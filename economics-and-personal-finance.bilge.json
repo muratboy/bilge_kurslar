@@ -1,0 +1,2665 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "economics-and-personal-finance",
+  "title": "Economics and Personal Finance",
+  "description": "From opportunity cost and budgeting to inflation and compound returns: manage money and economic choices with real numbers.",
+  "emoji": "💰",
+  "language": "en",
+  "author": "Bilge",
+  "outline": [
+    "Foundations of Economics",
+    "Budgeting and Cash Flow",
+    "Inflation and Purchasing Power",
+    "Interest and Compound Growth",
+    "Saving, Investing, and Risk"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Foundations of Economics",
+      "description": "Grasp scarcity, opportunity cost, incentives, and market equilibrium through everyday choices.",
+      "emoji": "⚖️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Scarcity and Opportunity Cost",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Why can't we have everything?",
+              "body": "**Scarcity** means our wants are unlimited while our time, money, and energy are limited.\n\nBecause every choice rules out something else, economists measure **opportunity cost**: the value of the **next-best alternative** you give up—not every option combined.",
+              "example": "If you spend Friday night working a 90 USD shift instead of going to a concert, the 90 USD wage is part of the concert's true cost."
+            },
+            {
+              "type": "choice",
+              "question": "Maya has 40 USD to spend tonight: a concert (worth 65 USD to her), a cooking class (worth 55 USD), or a movie (worth 30 USD). If she picks the concert, what is her opportunity cost?",
+              "answer": "The 55 USD cooking class",
+              "distractors": [
+                "The 30 USD movie ticket",
+                "85 USD (class plus movie)",
+                "0 USD because she chose best"
+              ],
+              "explanation": "Opportunity cost counts only the single highest-valued alternative you gave up, not all rejected choices added together.",
+              "hint": "Maya could only spend that 40 USD once, so look solely at her second-best option."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Even a free 3-hour coding workshop has an opportunity cost because you could have used those 3 hours elsewhere.",
+              "answer": true,
+              "explanation": "Time is just as scarce as cash! Giving up 3 hours of rest, study, or paid work creates a real time cost."
+            },
+            {
+              "type": "match",
+              "question": "Match each economic idea to its everyday example.",
+              "pairs": [
+                [
+                  "Scarcity",
+                  "Only 24 hours exist in a day"
+                ],
+                [
+                  "Opportunity cost",
+                  "Missing overtime pay to attend a game"
+                ],
+                [
+                  "Trade-off",
+                  "Choosing sleep over late-night streaming"
+                ],
+                [
+                  "Limited resource",
+                  "A student's 200 USD monthly budget"
+                ]
+              ],
+              "explanation": "Scarcity sets the boundary, trade-offs show competing options, and opportunity cost names the best option you gave up."
+            },
+            {
+              "type": "info",
+              "title": "Hidden costs count too",
+              "body": "Economists add two pieces to find full decision cost:\n\n- **Explicit cost:** Actual cash paid out of pocket.\n- **Implicit cost:** Value of forgone time, wages, or owned resources.\n\n$$\\text{Economic Cost} = \\text{Explicit} + \\text{Implicit}$$",
+              "example": "Skipping a 100 USD shift to paint your room yourself while buying 35 USD of paint carries a 135 USD total economic cost."
+            },
+            {
+              "type": "number",
+              "question": "Leo skips a 4-hour freelance shift paying 30 USD per hour so he can tune up his bike himself, spending 25 USD on new brake pads. What is Leo's total economic cost?",
+              "answer": 145,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Leo pays 25 USD out of pocket and gives up 120 USD in freelance earnings, making the true cost 145 USD.",
+              "solution": "1. Explicit cash cost: 25 USD\n2. Implicit time cost: $4 \\times 30 = 120$ USD\n3. Total economic cost: $25 + 120 = 145$ USD",
+              "hint": "Add the cash spent on parts to the wages Leo could have earned during those 4 hours."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the core rule of economic cost.",
+              "text": "Opportunity cost captures the value of the {{next-best}} alternative forgone, uniting {{explicit}} cash bills and implicit time.",
+              "distractors": [
+                "combined",
+                "guaranteed",
+                "sunk"
+              ],
+              "explanation": "Real-world decisions require counting both what leaves your wallet and what your time could otherwise earn."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these weekend food-stand costs into explicit or implicit costs.",
+              "categories": [
+                {
+                  "name": "Explicit cash costs",
+                  "items": [
+                    "Buying fresh taco ingredients",
+                    "Renting a weekend market booth"
+                  ]
+                },
+                {
+                  "name": "Implicit opportunity costs",
+                  "items": [
+                    "Wages missed from Saturday shift",
+                    "Using your own garage for storage"
+                  ]
+                }
+              ],
+              "explanation": "Explicit costs require writing a check or swiping a card, while implicit costs reflect the value of your own time and space."
+            },
+            {
+              "type": "order",
+              "question": "Order the steps for making a scarcity-aware decision.",
+              "items": [
+                "Identify your scarce cash or time limit",
+                "List the realistic options available",
+                "Measure each option's explicit and implicit cost",
+                "Pick the choice with the highest net value"
+              ],
+              "explanation": "You start by recognizing constraints, compare full costs across options, and then commit to the strongest choice."
+            },
+            {
+              "type": "type",
+              "question": "What one-word economic term describes limited resources meeting unlimited human wants?",
+              "answer": "scarcity",
+              "accept": [
+                "economic scarcity"
+              ],
+              "explanation": "Scarcity is the starting point of all economics because it forces every person and society to choose."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is opportunity cost?",
+              "back": "The value of the **next-best alternative** given up when you make a choice, combining both **explicit cash** and **implicit time**."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Incentives and Marginal Thinking",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Think one step at a time",
+              "body": "**Incentives** are rewards or penalties that nudge behavior—like early-bird discounts or late fees.\n\nInstead of all-or-nothing choices, smart decision-makers think **at the margin**: compare the **marginal benefit** (extra gain) against the **marginal cost** (extra expense) of *one more* unit.",
+              "example": "A coffee shop stays open one extra hour only if late-night sales beat the extra staff and electricity cost."
+            },
+            {
+              "type": "choice",
+              "question": "Priya already ate two 3 USD pizza slices; slice 3 gives her 4 USD of enjoyment, while slice 4 gives only 2 USD. How many slices total should she buy?",
+              "answer": "3 slices total",
+              "distractors": [
+                "4 slices total",
+                "2 slices total",
+                "1 slice total"
+              ],
+              "explanation": "Slice 3 adds 4 USD of value for a 3 USD price, while slice 4 adds less value than it costs, so stopping at 3 maximizes her net gain.",
+              "solution": "1. Slice 3: Benefit 4 USD > Cost 3 USD (worth it!)\n2. Slice 4: Benefit 2 USD < Cost 3 USD (skip it)\n3. Optimal stop: 3 slices",
+              "hint": "Check each next slice individually to see whether its benefit still beats its 3 USD price."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If a museum charges 0 USD admission, visiting it has zero opportunity cost.",
+              "answer": false,
+              "explanation": "Good recall from Lesson 1! Even with free admission, your hours spent traveling and touring still carry an implicit time cost."
+            },
+            {
+              "type": "match",
+              "question": "Match each decision concept to its real-world example.",
+              "pairs": [
+                [
+                  "Positive incentive",
+                  "20% cashback on transit passes"
+                ],
+                [
+                  "Marginal benefit",
+                  "Extra revenue from one late-night order"
+                ],
+                [
+                  "Marginal cost",
+                  "Fuel burned flying one more standby guest"
+                ],
+                [
+                  "Perverse incentive",
+                  "Paying bonuses strictly for lines of buggy code"
+                ]
+              ],
+              "explanation": "Incentives steer behavior—sometimes unpredictably—while marginal benefit and cost weigh the next single step."
+            },
+            {
+              "type": "number",
+              "question": "An airline has an empty seat before takeoff where serving one standby guest costs 18 USD in fuel and snacks, and a traveler offers 75 USD. What is the airline's net marginal gain?",
+              "answer": 57,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Because the flight is already departing, only the extra 18 USD cost matters, leaving a 57 USD marginal gain.",
+              "solution": "1. Marginal benefit (ticket fare): 75 USD\n2. Marginal cost (fuel + snacks): 18 USD\n3. Net marginal gain: $75 - 18 = 57$ USD",
+              "hint": "Subtract the extra cost of serving one more passenger from the 75 USD ticket offer."
+            },
+            {
+              "type": "info",
+              "title": "Beware the sunk cost fallacy",
+              "body": "Money or time you already spent and cannot recover is a **sunk cost**.\n\nFalling for the **sunk cost fallacy** means throwing good money or hours after bad just because you hate feeling wasteful—even though past spending cannot return.",
+              "example": "Walking out of a terrible movie saves your remaining evening; staying miserable does not refund your 15 USD ticket."
+            },
+            {
+              "type": "choice",
+              "question": "Sam paid 80 USD for a non-refundable concert ticket, then catches a high fever on show night and just wants rest. What does smart marginal thinking advise?",
+              "answer": "Stay home because the 80 USD is a sunk cost",
+              "distractors": [
+                "Go anyway to avoid wasting the 80 USD spent",
+                "Buy a second ticket to feel better tomorrow",
+                "Add 80 USD to tomorrow's grocery budget"
+              ],
+              "explanation": "Whether Sam stays in bed or suffers through the show, the 80 USD is gone; only future comfort and health should guide tonight's choice.",
+              "hint": "Ask which choice makes Sam feel better starting right now, ignoring money that cannot be refunded."
+            },
+            {
+              "type": "multi",
+              "question": "Which two habits demonstrate sound marginal thinking?",
+              "answers": [
+                "Ignoring unrecoverable past expenses when choosing next steps",
+                "Acting whenever marginal benefit exceeds marginal cost"
+              ],
+              "distractors": [
+                "Forcing yourself to finish a dull book solely because you bought it",
+                "Deciding based only on sunk costs already paid last year"
+              ],
+              "explanation": "Sound decisions look forward at incremental gains versus costs and refuse to let past unrecoverable expenses trap future time."
+            },
+            {
+              "type": "fill",
+              "question": "Fill in the term for an unrecoverable past expense.",
+              "text": "Money already spent that cannot be recovered regardless of what you choose next is called a {{sunk}} cost.",
+              "distractors": [],
+              "explanation": "Because sunk costs stay unchanged no matter which option you pick, rational choices leave them out of the comparison."
+            },
+            {
+              "type": "build",
+              "question": "Assemble the golden rule of marginal decision-making.",
+              "answer": [
+                "Act",
+                "only",
+                "when",
+                "marginal benefit",
+                "exceeds",
+                "marginal cost"
+              ],
+              "distractors": [
+                "sunk cost",
+                "equals"
+              ],
+              "accept": [],
+              "explanation": "Taking an extra step improves your position whenever the added gain beats the added cost."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the sunk cost fallacy?",
+              "back": "Continuing an unrewarding path just because you already invested money or time that **cannot be recovered**, instead of weighing future marginal benefits and costs."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Supply, Demand, and Equilibrium",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "How markets find a balance",
+              "body": "Higher prices make buyers purchase less (**law of demand**) and encourage sellers to offer more (**law of supply**).\n\nWhen quantity demanded equals quantity supplied, the market reaches **equilibrium**—clearing shelves without leftover stock or empty racks.",
+              "example": "In this coffee market, buyers want 60 cups and cafés brew 60 cups at 4 USD—that 4 USD intersection is equilibrium.",
+              "chart": {
+                "type": "line",
+                "title": "Artisan Coffee Market",
+                "labels": [
+                  "2 USD",
+                  "3 USD",
+                  "4 USD",
+                  "5 USD",
+                  "6 USD"
+                ],
+                "series": [
+                  {
+                    "name": "Demand",
+                    "values": [
+                      100,
+                      80,
+                      60,
+                      40,
+                      20
+                    ]
+                  },
+                  {
+                    "name": "Supply",
+                    "values": [
+                      20,
+                      40,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ],
+                "x": "Price per Cup",
+                "y": "Cups per Day"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Using the Artisan Coffee Market chart, what happens when the price is capped at 2 USD per cup?",
+              "answer": "An 80-cup shortage (excess demand)",
+              "distractors": [
+                "An 80-cup surplus (unsold stock)",
+                "Market equilibrium at 60 cups",
+                "A 20-cup surplus of coffee"
+              ],
+              "explanation": "At 2 USD, buyers want 100 cups while cafés supply only 20 cups, leaving an 80-cup shortage.",
+              "solution": "1. Quantity demanded at 2 USD: 100 cups\n2. Quantity supplied at 2 USD: 20 cups\n3. Shortage = $100 - 20 = 80$ cups",
+              "hint": "Compare the Demand line and Supply line directly above the 2 USD label.",
+              "chart": {
+                "type": "line",
+                "title": "Artisan Coffee Market",
+                "labels": [
+                  "2 USD",
+                  "3 USD",
+                  "4 USD",
+                  "5 USD",
+                  "6 USD"
+                ],
+                "series": [
+                  {
+                    "name": "Demand",
+                    "values": [
+                      100,
+                      80,
+                      60,
+                      40,
+                      20
+                    ]
+                  },
+                  {
+                    "name": "Supply",
+                    "values": [
+                      20,
+                      40,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ],
+                "x": "Price per Cup",
+                "y": "Cups per Day"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Suppose a bakery prices loaves at 7 USD, so bakers bring 95 loaves to market while shoppers buy only 35. How many loaves remain as an unsold surplus?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "loaves",
+              "explanation": "When price sits above equilibrium, supply outstrips demand by 60 loaves, creating pressure to discount.",
+              "solution": "1. Quantity supplied: 95 loaves\n2. Quantity demanded: 35 loaves\n3. Surplus = $95 - 35 = 60$ loaves",
+              "hint": "Surplus equals the excess of loaves supplied over loaves demanded."
+            },
+            {
+              "type": "truefalse",
+              "statement": "A café owner should keep selling an unprofitable pastry line solely because she already spent 2,000 USD on a specialty oven.",
+              "answer": false,
+              "explanation": "Nice callback to Lesson 2! That 2,000 USD oven payment is a sunk cost unless she can resell it—only future margins decide what to bake."
+            },
+            {
+              "type": "info",
+              "title": "Moving along vs. shifting the curve",
+              "body": "A change in the **product's own price** moves buyers or sellers *along* an existing curve.\n\nOutside forces—like **input costs, weather, technology, incomes, or prices of related goods**—**shift** the entire supply or demand curve to a brand-new equilibrium.",
+              "example": "A cheaper battery factory shifts EV supply right; rising household incomes shift EV demand right."
+            },
+            {
+              "type": "multi",
+              "question": "A severe frost wipes out half of the world's cocoa bean harvest. Which two shifts follow in the chocolate bar market?",
+              "answers": [
+                "Chocolate supply shifts left (decreases)",
+                "Equilibrium chocolate price rises"
+              ],
+              "distractors": [
+                "Chocolate supply shifts right (increases)",
+                "Equilibrium quantity sold increases"
+              ],
+              "explanation": "Scarce cocoa raises production costs and shrinks supply, pushing the equilibrium price up and total bars sold down."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each real-world event by which side of the bread market it shifts.",
+              "categories": [
+                {
+                  "name": "Shifts Supply",
+                  "items": [
+                    "Wheat flour prices jump 30%",
+                    "Bakeries install faster ovens"
+                  ]
+                },
+                {
+                  "name": "Shifts Demand",
+                  "items": [
+                    "Neighborhood household incomes rise",
+                    "Bagels (a substitute) get pricier"
+                  ]
+                }
+              ],
+              "explanation": "Costs and production tech shift supply, while shopper incomes and substitute prices shift demand."
+            },
+            {
+              "type": "fill",
+              "question": "Complete how markets correct excess stock.",
+              "text": "When price sits {{above}} equilibrium, sellers produce more than buyers want, creating a {{surplus}} that nudges prices down.",
+              "distractors": [
+                "below",
+                "shortage",
+                "freeze"
+              ],
+              "explanation": "Unsold inventory prompts sellers to trim prices, which attracts more buyers and brings supply and demand back into balance."
+            },
+            {
+              "type": "order",
+              "question": "Order the market adjustment when concert hoodies are priced below equilibrium.",
+              "items": [
+                "Price starts below market equilibrium",
+                "Fans try to buy more hoodies than exist",
+                "Vendors raise prices on remaining stock",
+                "Demand cools until quantity clears evenly"
+              ],
+              "explanation": "A below-equilibrium price triggers a shortage, bidding the price up until quantity demanded matches supply."
+            },
+            {
+              "type": "type",
+              "question": "What do economists call the state where quantity supplied equals quantity demanded?",
+              "answer": "equilibrium",
+              "accept": [
+                "market equilibrium",
+                "equilibrium price"
+              ],
+              "explanation": "At equilibrium, buyers and sellers agree on a clearing price with neither shortages nor surpluses."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do shortages and surpluses move prices?",
+              "back": "**Shortages** (price too low) push prices **up**; **surpluses** (price too high) pull prices **down** toward **equilibrium**."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Price Elasticity and Trade-offs",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Why price hikes hit goods differently",
+              "body": "**Price elasticity of demand** measures how sharply quantity bought reacts to a price change:\n\n$$|E_d| = \\frac{\\text{Pct change in } Q}{\\text{Pct change in } P}$$\n\n- **Inelastic ($|E_d| < 1$):** Necessities with few substitutes—buying barely budges.\n- **Elastic ($|E_d| > 1$):** Luxuries or easy-to-swap items—buying swings sharply.",
+              "example": "A 20% jump in insulin price barely alters patient purchases, whereas a 20% hike at one café sends customers next door."
+            },
+            {
+              "type": "choice",
+              "question": "Which item normally has the most inelastic demand when its price jumps 25%?",
+              "answer": "Prescribed insulin medication",
+              "distractors": [
+                "Designer polarized sunglasses",
+                "Boutique resort weekend stays",
+                "Artisan gelato cones"
+              ],
+              "explanation": "Patients cannot safely skip or substitute essential insulin, so quantity demanded stays steady even at higher prices."
+            },
+            {
+              "type": "number",
+              "question": "A city metro raises fares by 20% and daily ridership drops by 5%. What is the absolute price elasticity of demand?",
+              "answer": 0.25,
+              "tolerance": 0.01,
+              "unit": "",
+              "explanation": "Because 0.25 is below 1, metro commuting is price inelastic—most riders still have to get to work.",
+              "solution": "1. Percentage drop in quantity: 5%\n2. Percentage rise in price: 20%\n3. $|E_d| = 5 / 20 = 0.25$",
+              "hint": "Divide the percentage change in quantity (5) by the percentage change in price (20)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Because discounts lower prices, slashing the price of a strongly elastic product can actually increase a store's total revenue.",
+              "answer": true,
+              "explanation": "When demand is elastic, the percentage surge in units sold outweighs the percentage price cut, lifting total revenue."
+            },
+            {
+              "type": "info",
+              "title": "Taxes, discounts, and total revenue",
+              "body": "Elasticity shapes who shoulders price shocks:\n\n- **Elastic demand:** Raising prices shrinks total revenue because many buyers switch to substitutes.\n- **Inelastic demand:** Buyers absorb most of a price hike or sales tax because walking away is hard.",
+              "example": "A snack brand offering a 15% discount may earn more overall if unit sales jump 35%."
+            },
+            {
+              "type": "number",
+              "question": "A juice bar sells 130 smoothies a day at 2 USD each, or 25 smoothies a day at 5 USD each. How much higher is daily revenue at the 2 USD price?",
+              "answer": 135,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Smoothie demand here is elastic: cutting price from 5 USD to 2 USD lifts daily revenue from 125 USD to 260 USD.",
+              "solution": "1. Revenue at 2 USD: $2 \\times 130 = 260$ USD\n2. Revenue at 5 USD: $5 \\times 25 = 125$ USD\n3. Extra daily revenue: $260 - 125 = 135$ USD",
+              "hint": "Calculate Price × Units Sold at both prices, then subtract the smaller revenue from the larger one."
+            },
+            {
+              "type": "choice",
+              "question": "Reviewing equilibrium: if a new excise tax shifts bottled soda supply left while demand stays unchanged, what happens in the market?",
+              "answer": "Equilibrium price rises and quantity falls",
+              "distractors": [
+                "Equilibrium price falls and quantity rises",
+                "Both equilibrium price and quantity rise",
+                "Equilibrium price stays fixed indefinitely"
+              ],
+              "explanation": "Great tie-in to Lesson 3! Higher seller costs shrink supply, moving up along the demand curve to a higher price and lower sales."
+            },
+            {
+              "type": "match",
+              "question": "Match each concept to the consumer behavior it explains.",
+              "pairs": [
+                [
+                  "Inelastic demand",
+                  "Buying the same salt despite higher prices"
+                ],
+                [
+                  "Elastic demand",
+                  "Switching soda brands after a 15% hike"
+                ],
+                [
+                  "Substitute good",
+                  "Choosing tea when coffee gets pricey"
+                ],
+                [
+                  "Complementary good",
+                  "Buying fewer printers as ink prices soar"
+                ]
+              ],
+              "explanation": "Substitutes let shoppers swap easily (boosting elasticity), while complements rise and fall together."
+            },
+            {
+              "type": "order",
+              "question": "Rank these purchases from most inelastic to most elastic demand.",
+              "items": [
+                "Emergency ambulance transport",
+                "Monthly home electricity",
+                "Single brand of sparkling water",
+                "Luxury Caribbean cruise"
+              ],
+              "explanation": "Urgent necessities with zero substitutes sit on the inelastic end, while optional luxuries with many alternatives sit on the elastic end."
+            },
+            {
+              "type": "build",
+              "question": "Build the revenue rule for elastic goods.",
+              "answer": [
+                "When",
+                "demand",
+                "is",
+                "elastic,",
+                "raising",
+                "prices",
+                "lowers",
+                "revenue"
+              ],
+              "distractors": [
+                "inelastic,",
+                "raises"
+              ],
+              "accept": [],
+              "explanation": "Because buyers flee price increases on elastic goods, lost volume overpowers the higher tag."
+            },
+            {
+              "type": "flashcard",
+              "front": "What separates inelastic demand from elastic demand?",
+              "back": "**Inelastic ($|E_d| < 1$):** Necessities with few substitutes—volume barely moves on price changes. **Elastic ($|E_d| > 1$):** Optional goods or abundant substitutes—volume swings sharply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Budgeting and Cash Flow",
+      "description": "Track income and expenses, apply the 50/30/20 rule, and build financial resilience.",
+      "emoji": "🧾",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Income, Expenses, and Cash Flow",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "What actually hits your bank account?",
+              "body": "**Gross income** is your headline salary before deductions. **Net (take-home) income** is what arrives after taxes and withholdings.\n\n**Monthly cash flow** equals net income minus total expenses. Positive cash flow grows savings; negative cash flow drains reserves or adds debt.",
+              "example": "Earning 4,000 USD gross means budgeting around your 3,200 USD net paycheck—never the pre-tax figure."
+            },
+            {
+              "type": "choice",
+              "question": "Look at Maya's 4-Month Cash Flow chart. In which month did Maya record negative cash flow?",
+              "answer": "February (expenses exceeded net income)",
+              "distractors": [
+                "January (net income exceeded expenses)",
+                "March (net income jumped to 3,500 USD)",
+                "April (expenses dropped to 2,700 USD)"
+              ],
+              "explanation": "In February, Maya's expenses reached 3,400 USD against 3,200 USD of net income, leaving a 200 USD shortfall.",
+              "solution": "1. Jan: $3200 - 2800 = +400$ USD\n2. Feb: $3200 - 3400 = -200$ USD\n3. Mar: $3500 - 2900 = +600$ USD\n4. Apr: $3200 - 2700 = +500$ USD",
+              "hint": "Find the single month where the Expenses bar rises taller than the Net Income bar.",
+              "chart": {
+                "type": "bar",
+                "title": "Maya's 4-Month Cash Flow",
+                "labels": [
+                  "Jan",
+                  "Feb",
+                  "Mar",
+                  "Apr"
+                ],
+                "series": [
+                  {
+                    "name": "Net Income",
+                    "values": [
+                      3200,
+                      3200,
+                      3500,
+                      3200
+                    ]
+                  },
+                  {
+                    "name": "Expenses",
+                    "values": [
+                      2800,
+                      3400,
+                      2900,
+                      2700
+                    ]
+                  }
+                ],
+                "x": "Month",
+                "y": "USD"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "You should base monthly rent and grocery limits on your gross salary before taxes.",
+              "answer": false,
+              "explanation": "Taxes and payroll deductions never enter your checking account, so budgeting on gross pay almost guarantees overspending."
+            },
+            {
+              "type": "match",
+              "question": "Match each cash-flow term to its clear definition.",
+              "pairs": [
+                [
+                  "Gross income",
+                  "Total pay earned before taxes and deductions"
+                ],
+                [
+                  "Net income",
+                  "Take-home cash deposited into your account"
+                ],
+                [
+                  "Positive cash flow",
+                  "Monthly take-home pay exceeds total spending"
+                ],
+                [
+                  "Negative cash flow",
+                  "Monthly spending exceeds take-home pay"
+                ]
+              ],
+              "explanation": "Knowing the gap between net take-home pay and real outflows shows immediately whether wealth is rising or shrinking."
+            },
+            {
+              "type": "info",
+              "title": "Finding and plugging cash leaks",
+              "body": "Positive cash flow does not require extreme deprivation—it starts with **visibility**.\n\nTracking every dollar for 30 days spots small **spending leaks** (unused subscriptions, impulse fees) and reminds you of each dollar's **opportunity cost**.",
+              "example": "Trimming 8 USD a day in delivery fees frees 240 USD every single month for goals you actually care about."
+            },
+            {
+              "type": "number",
+              "question": "Noah earns a gross salary of 4,500 USD per month, pays 900 USD in taxes and deductions, and spends 3,150 USD. What is Noah's monthly cash flow?",
+              "answer": 450,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "First subtract taxes to find Noah's 3,600 USD net income, then subtract his 3,150 USD spending to get +450 USD.",
+              "solution": "1. Net income: $4500 - 900 = 3600$ USD\n2. Monthly cash flow: $3600 - 3150 = 450$ USD",
+              "hint": "Convert gross salary into net income before subtracting Noah's 3,150 USD expenses."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 1 review: When Maya skips a 40 USD takeout order and shifts that 40 USD to savings, which economic idea is she acting on?",
+              "answer": "Weighing the opportunity cost of spending today",
+              "distractors": [
+                "Ignoring sunk costs on past restaurant meals",
+                "Creating an artificial market shortage",
+                "Treating take-home pay as gross salary"
+              ],
+              "explanation": "Every dollar spent on takeout carries the opportunity cost of what that dollar could build in savings or debt relief."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the rule for building a realistic budget.",
+              "text": "To measure real monthly breathing room, subtract expenses from {{net}} income rather than {{gross}} pay.",
+              "distractors": [
+                "borrowed",
+                "annual"
+              ],
+              "explanation": "Net income reflects the cash actually available to pay bills and fund savings."
+            },
+            {
+              "type": "order",
+              "question": "Order the practical steps to calculate and improve monthly cash flow.",
+              "items": [
+                "Verify your actual net paycheck deposits",
+                "Log every expense for a full month",
+                "Subtract total spending from net income",
+                "Redirect leaks toward positive monthly surplus"
+              ],
+              "explanation": "You cannot manage cash flow without first knowing net inflows and true spending habits."
+            },
+            {
+              "type": "build",
+              "question": "Assemble the monthly cash flow equation.",
+              "answer": [
+                "Monthly Cash Flow",
+                "=",
+                "Net Income",
+                "−",
+                "Total Expenses"
+              ],
+              "distractors": [
+                "Gross Income",
+                "+"
+              ],
+              "accept": [],
+              "explanation": "Cash flow compares take-home money coming in against total money going out each month."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why must budgets start with net income instead of gross income?",
+              "back": "**Net income** is the actual cash left after taxes and payroll deductions—budgeting from **gross** pay counts money you never receive."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Fixed, Variable, and Discretionary Costs",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Three ways expenses behave",
+              "body": "Organizing bills by how they move makes cutting costs painless:\n\n- **Fixed costs:** Stay the same monthly (rent, loan payments).\n- **Variable costs:** Shift with usage (groceries, utilities).\n- **Discretionary costs:** Optional wants you can pause anytime (streaming, dining out).",
+              "example": "Heating bills vary with winter weather yet stay a need, whereas streaming tiers are fixed yet optional wants."
+            },
+            {
+              "type": "choice",
+              "question": "Which monthly bill is both a fixed cost and an essential need?",
+              "answer": "Apartment rent under a 12-month lease",
+              "distractors": [
+                "Weekend concert and festival tickets",
+                "Seasonal summer electricity usage",
+                "Afternoon café iced lattes"
+              ],
+              "explanation": "A lease locks in the same dollar rent every month, and housing is a core living necessity."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these six household expenses into Needs or Wants.",
+              "categories": [
+                {
+                  "name": "Needs (Essential)",
+                  "items": [
+                    "Monthly apartment rent",
+                    "Basic weekly groceries",
+                    "Required health insurance"
+                  ]
+                },
+                {
+                  "name": "Wants (Discretionary)",
+                  "items": [
+                    "Three video streaming plans",
+                    "Daily takeout espresso",
+                    "Resort vacation flights"
+                  ]
+                }
+              ],
+              "explanation": "Needs keep you housed, fed, healthy, and able to work; wants enhance lifestyle and can pause in a pinch."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Because grocery bills change from week to week, groceries count as an optional discretionary want.",
+              "answer": false,
+              "explanation": "Variable describes *how* a cost fluctuates, not whether it is essential! Basic food is a variable need."
+            },
+            {
+              "type": "info",
+              "title": "Where budget cuts hurt least",
+              "body": "When cash flow tightens, start with **elastic discretionary wants** rather than locking horns with fixed leases.\n\nBetter yet, canceling one unused **fixed want** (like a forgotten subscription) improves cash flow automatically every month without daily willpower.",
+              "example": "Dropping two unused 15 USD memberships frees 360 USD a year with a single click."
+            },
+            {
+              "type": "multi",
+              "question": "Unit 1 review: Which two expenses typically have elastic demand so you can cut them fast during a budget squeeze?",
+              "answers": [
+                "Restaurant delivery orders",
+                "Premium video streaming bundles"
+              ],
+              "distractors": [
+                "Prescribed daily heart medicine",
+                "Minimum municipal water service"
+              ],
+              "explanation": "Remember elasticity from Unit 1! Discretionary wants have ready substitutes (cooking at home, free libraries), making them easy to scale down.",
+              "hint": "Ask which two bills have easy free or homemade substitutes."
+            },
+            {
+              "type": "number",
+              "question": "Leo lists his month: Rent 1,200 USD, Internet 60 USD, Groceries 380 USD, Transit pass 90 USD, Dining out 220 USD, Streaming 30 USD. How much are his fixed essential bills (Rent, Internet, Transit pass)?",
+              "answer": 1350,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Rent, flat-rate internet, and a monthly transit pass stay predictable and essential each month, totaling 1,350 USD.",
+              "solution": "1. Rent: 1,200 USD\n2. Internet: 60 USD\n3. Transit pass: 90 USD\n4. Total fixed needs: $1200 + 60 + 90 = 1350$ USD",
+              "hint": "Add only the three fixed essential items listed in parentheses."
+            },
+            {
+              "type": "fill",
+              "question": "Type the category name for optional lifestyle spending.",
+              "text": "Optional purchases like hobbies, concerts, or dining out that can be paused without harming survival or work are called {{discretionary}} expenses.",
+              "distractors": [],
+              "explanation": "Discretionary spending is your flexible buffer—the first place to adjust when saving for bigger goals."
+            },
+            {
+              "type": "match",
+              "question": "Match each cost classification to the best household example.",
+              "pairs": [
+                [
+                  "Fixed need",
+                  "Monthly apartment lease"
+                ],
+                [
+                  "Variable need",
+                  "Winter home heating bill"
+                ],
+                [
+                  "Fixed want",
+                  "Monthly boutique gym plan"
+                ],
+                [
+                  "Variable want",
+                  "Weekend movie snacks"
+                ]
+              ],
+              "explanation": "Mixing 'fixed vs. variable' with 'need vs. want' clarifies both how predictable a bill is and how optional it is."
+            },
+            {
+              "type": "order",
+              "question": "Order these expenses from slowest to change to fastest to cut tomorrow.",
+              "items": [
+                "12-month apartment lease",
+                "Monthly grocery bill",
+                "Cancelable monthly streaming bundle",
+                "Daily impulse café snacks"
+              ],
+              "explanation": "Long-term contracts take months to alter, whereas discretionary habits can be adjusted today."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do fixed, variable, and discretionary expenses differ?",
+              "back": "**Fixed** stays constant monthly (rent); **variable** fluctuates with usage (groceries, utilities); **discretionary** covers optional wants you can skip (travel, dining out)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "The 50/30/20 Budget Rule",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "A simple three-bucket compass",
+              "body": "The **50/30/20 rule** offers a clear starting blueprint for **net (after-tax) income**:\n\n- **50% Needs:** Housing, utilities, basic food, health, transit.\n- **30% Wants:** Dining out, hobbies, travel, upgrades.\n- **20% Savings & Debt Payoff:** Emergency fund, investing, extra loan payments.",
+              "example": "On 3,000 USD net monthly income, the guide aims for 1,500 USD Needs, 900 USD Wants, and 600 USD Savings."
+            },
+            {
+              "type": "number",
+              "question": "Priya takes home 4,000 USD net per month. Using the Savings & Debt share on the pie chart, how many dollars should she target for Savings & Debt each month?",
+              "answer": 800,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Taking 20% of Priya's 4,000 USD net income sets aside 800 USD per month for saving and extra debt reduction.",
+              "solution": "1. Net monthly income: 4,000 USD\n2. Savings & Debt share from chart: 20% ($0.20$)\n3. Target: $4000 \\times 0.20 = 800$ USD",
+              "hint": "Read the percentage next to Savings & Debt in the pie legend and multiply it by 4,000 USD.",
+              "chart": {
+                "type": "pie",
+                "title": "50/30/20 Budget Target",
+                "labels": [
+                  "Needs",
+                  "Wants",
+                  "Savings & Debt"
+                ],
+                "values": [
+                  50,
+                  30,
+                  20
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Extra payments above your required monthly minimum on high-interest debt belong inside the 20% savings and debt-payoff bucket.",
+              "answer": true,
+              "explanation": "Reducing debt increases your net wealth just like adding savings—both belong in the forward-looking 20% slice!"
+            },
+            {
+              "type": "number",
+              "question": "On that same 4,000 USD net monthly income, what is Priya's 50% guideline cap for Needs?",
+              "answer": 2000,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Half of 4,000 USD is 2,000 USD; keeping housing and core bills near or under that cap leaves room for life and savings.",
+              "solution": "1. Net income: 4,000 USD\n2. Needs target: 50% ($0.50$)\n3. Cap: $4000 \\times 0.50 = 2000$ USD"
+            },
+            {
+              "type": "info",
+              "title": "Pay yourself first & adapt",
+              "body": "When rent is expensive, Needs might creep to 55%–60%. Trim Wants first so the **20% savings bucket** stays protected.\n\n**Pay yourself first:** automate that 20% transfer on payday before discretionary spending eats what is left.",
+              "example": "A 60/20/20 split in an expensive city still keeps your future-building goal on track."
+            },
+            {
+              "type": "choice",
+              "question": "Sam earns 3,000 USD net and spends 1,800 USD on Needs, 900 USD on Wants, and 300 USD on Savings. Which category exceeds its 50/30/20 target?",
+              "answer": "Needs (60% versus the 50% target)",
+              "distractors": [
+                "Wants (30% versus the 30% target)",
+                "Savings (10% versus the 20% target)",
+                "All three categories exceed target"
+              ],
+              "explanation": "Sam's 1,800 USD Needs consume 60% of his 3,000 USD net pay, squeezing Savings down to 10% while Wants sit right at 30%.",
+              "solution": "1. Needs: $1800 / 3000 = 0.60$ (60%, above 50%)\n2. Wants: $900 / 3000 = 0.30$ (30%, on target)\n3. Savings: $300 / 3000 = 0.10$ (10%, below 20%)",
+              "hint": "Divide each spending amount by Sam's 3,000 USD net paycheck to find the percentages."
+            },
+            {
+              "type": "number",
+              "question": "In Sam's 3,000 USD net budget, if his Needs stay fixed at 1,800 USD and he wants to hit the full 20% (600 USD) savings target, how much remains for Wants?",
+              "answer": 600,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Temporarily adjusting to 60/20/20 lets Sam protect his full 600 USD savings goal without moving apartments overnight.",
+              "solution": "1. Net income: 3,000 USD\n2. Fixed Needs + Target Savings: $1800 + 600 = 2400$ USD\n3. Remaining Wants: $3000 - 2400 = 600$ USD",
+              "hint": "Subtract both 1,800 USD Needs and 600 USD Savings from Sam's 3,000 USD net pay."
+            },
+            {
+              "type": "categorize",
+              "question": "Lesson 2 review: Sort these six items into the three 50/30/20 buckets.",
+              "categories": [
+                {
+                  "name": "Needs (50%)",
+                  "items": [
+                    "Rent and utility bills",
+                    "Basic weekly groceries"
+                  ]
+                },
+                {
+                  "name": "Wants (30%)",
+                  "items": [
+                    "Live concert tickets",
+                    "Weekend restaurant meals"
+                  ]
+                },
+                {
+                  "name": "Savings & Debt (20%)",
+                  "items": [
+                    "Emergency fund deposit",
+                    "Extra student loan payoff"
+                  ]
+                }
+              ],
+              "explanation": "Sorting everyday cash outflows into the three buckets quickly reveals where money is flowing."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the payday habit that protects savings.",
+              "text": "Automating your {{20%}} savings transfer on payday—known as paying yourself {{first}}—keeps wants from eating your future.",
+              "distractors": [
+                "50%",
+                "last",
+                "gross"
+              ],
+              "explanation": "Moving savings out on day one ensures you only spend what remains rather than hoping for leftovers at month-end."
+            },
+            {
+              "type": "type",
+              "question": "In the 50/30/20 rule, which category receives the 50% share?",
+              "answer": "needs",
+              "accept": [
+                "essential needs",
+                "essentials"
+              ],
+              "explanation": "Half of net income is reserved as a guideline ceiling for core living essentials."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the 50/30/20 budget rule?",
+              "back": "A flexible guide dividing **net income** into **50% Needs**, **30% Wants**, and **20% Savings & extra debt payoff**."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Emergency Funds and Net Worth",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Your financial shock absorber",
+              "body": "An **emergency fund** holds **3 to 6 months of essential living expenses**—never luxury wants—in a safe, instant-access cash account.\n\nIt protects you from car repairs, medical bills, or job loss without swiping a high-interest credit card.",
+              "example": "If rent, groceries, and utilities cost 2,000 USD monthly, a 3-month cushion equals 6,000 USD."
+            },
+            {
+              "type": "number",
+              "question": "Elena earns 4,200 USD net monthly, spends 2,100 USD on essential Needs, and spends 1,100 USD on Wants. How much should she save for a 4-month emergency fund?",
+              "answer": 8400,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Emergency funds size around essential survival bills (2,100 USD), not total income or dining-out wants.",
+              "solution": "1. Monthly essential Needs: 2,100 USD\n2. Target coverage: 4 months\n3. Emergency fund = $2100 \\times 4 = 8400$ USD",
+              "hint": "Multiply only Elena's essential Needs by 4 months, leaving out discretionary Wants."
+            },
+            {
+              "type": "choice",
+              "question": "Why should your emergency fund cover 3 to 6 months of essential expenses rather than your full take-home income?",
+              "answer": "You can pause wants during a crisis, making the safety goal faster to hit",
+              "distractors": [
+                "Banks prohibit keeping more than 3 months of expenses in cash",
+                "Essential bills automatically double during emergencies",
+                "Savings accounts lose half their principal each year"
+              ],
+              "explanation": "Focusing on bare-bones living costs shrinks the dollar target so you build real security much sooner."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Under the 50/30/20 guideline, monthly contributions toward building your emergency fund count inside the 20% savings bucket.",
+              "answer": true,
+              "explanation": "Good recall from Lesson 3! Building a liquid emergency cushion is usually priority number one inside the 20% bucket."
+            },
+            {
+              "type": "info",
+              "title": "Measuring wealth with Net Worth",
+              "body": "Income measures monthly flow, whereas **net worth** is your financial snapshot:\n\n$$\\text{Net Worth} = \\text{Assets} - \\text{Liabilities}$$\n\n- **Assets:** What you own (cash, investments, property value).\n- **Liabilities:** What you owe (credit cards, student loans, car loans).",
+              "example": "Owning 25,000 USD in assets while owing 10,000 USD in debt gives a net worth of 15,000 USD."
+            },
+            {
+              "type": "number",
+              "question": "Tariq has 6,000 USD in cash, 14,000 USD in investments, and a 10,000 USD car, while owing 4,500 USD in student loans and 1,500 USD on credit cards. What is Tariq's net worth?",
+              "answer": 24000,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Tariq's assets total 30,000 USD and his liabilities total 6,000 USD, leaving a net worth of 24,000 USD.",
+              "solution": "1. Total Assets: $6000 + 14000 + 10000 = 30000$ USD\n2. Total Liabilities: $4500 + 1500 = 6000$ USD\n3. Net Worth: $30000 - 6000 = 24000$ USD"
+            },
+            {
+              "type": "choice",
+              "question": "Suppose Tariq takes 1,500 USD from his cash savings to wipe out his 1,500 USD credit card debt today. What happens immediately to his net worth?",
+              "answer": "It stays unchanged at 24,000 USD",
+              "distractors": [
+                "It rises immediately to 25,500 USD",
+                "It drops immediately to 22,500 USD",
+                "It doubles to 48,000 USD"
+              ],
+              "explanation": "Both Assets and Liabilities shrink by 1,500 USD at the same moment, leaving net worth unchanged today—though future interest savings will grow it faster!",
+              "solution": "1. New Assets: $30000 - 1500 = 28500$ USD\n2. New Liabilities: $6000 - 1500 = 4500$ USD\n3. New Net Worth: $28500 - 4500 = 24000$ USD",
+              "hint": "Recalculate both Total Assets and Total Liabilities after moving the 1,500 USD."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these balance-sheet items into Assets or Liabilities.",
+              "categories": [
+                {
+                  "name": "Assets (What you own)",
+                  "items": [
+                    "Checking account cash",
+                    "Index fund balance",
+                    "Resale value of paid-off bike"
+                  ]
+                },
+                {
+                  "name": "Liabilities (What you owe)",
+                  "items": [
+                    "Unpaid credit card balance",
+                    "Remaining auto loan",
+                    "Outstanding medical bill"
+                  ]
+                }
+              ],
+              "explanation": "Anything adding positive resale or cash value is an asset; anything you legally owe to a lender or provider is a liability."
+            },
+            {
+              "type": "build",
+              "question": "Build the fundamental net worth equation.",
+              "answer": [
+                "Net Worth",
+                "=",
+                "Total Assets",
+                "−",
+                "Total Liabilities"
+              ],
+              "distractors": [
+                "Monthly Income",
+                "+"
+              ],
+              "accept": [],
+              "explanation": "Net worth captures the true value you would keep if you sold every asset and settled every debt."
+            },
+            {
+              "type": "multi",
+              "question": "Lesson 1 review: Which two habits steadily raise net worth over time?",
+              "answers": [
+                "Keeping positive monthly cash flow to grow savings",
+                "Paying down loan principal using earned income"
+              ],
+              "distractors": [
+                "Taking a 5,000 USD personal loan to park in checking",
+                "Earning a big salary while spending 105% of net pay"
+              ],
+              "explanation": "Borrowing cash raises assets and liabilities equally, and negative cash flow shrinks net worth—only saving or paying debt out of earnings lifts it."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you size an emergency fund and calculate net worth?",
+              "back": "Hold **3–6 months of essential expenses** in safe liquid cash. Calculate **Net Worth = Assets − Liabilities**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Inflation and Purchasing Power",
+      "description": "See how rising prices erode money over time and how real returns differ from nominal numbers.",
+      "emoji": "📉",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "What Inflation Does",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "When dollars buy less",
+              "body": "**Inflation** is a sustained, broad rise in prices across an entire economy—not just one pricey concert.\n\nAs general prices climb, each dollar's **purchasing power** falls. Cash sitting idle at 0% keeps the same face number while quietly buying fewer goods each year.",
+              "example": "If 100 USD bought a full grocery cart ten years ago and today buys two-thirds of that cart, inflation shrank your dollar's buying power."
+            },
+            {
+              "type": "choice",
+              "question": "A local café raises espresso prices by 25% after buying luxury Italian machines, while rent, groceries, and fuel stay flat. Is that inflation?",
+              "answer": "No—inflation requires a broad rise across many goods",
+              "distractors": [
+                "Yes—any price hike at any store counts as inflation",
+                "Yes—higher coffee prices prove purchasing power collapsed",
+                "No—only falling wages count as price inflation"
+              ],
+              "explanation": "One item rising reflects a relative price change, whereas inflation describes a sustained increase across the overall economy."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Keeping 5,000 USD in a 0% interest drawer during a year of 4% inflation leaves your purchasing power completely untouched.",
+              "answer": false,
+              "explanation": "Your stack still reads 5,000 USD on paper, but because typical prices rose 4%, that stack buys roughly 4% less than last year."
+            },
+            {
+              "type": "number",
+              "question": "Last year, 100 USD bought 20 lunches at 5 USD each. After prices jump 25% to 6.25 USD per lunch, how many lunches does that same 100 USD buy?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "lunches",
+              "explanation": "A 25% price increase shrinks what 100 USD buys from 20 lunches down to 16 lunches.",
+              "solution": "1. Cash budget: 100 USD\n2. New price per lunch: 6.25 USD\n3. Lunches bought: $100 \\div 6.25 = 16$ lunches",
+              "hint": "Divide the unchanged 100 USD budget by the new 6.25 USD price per lunch."
+            },
+            {
+              "type": "info",
+              "title": "Why idle cash loses vs. emergency cash",
+              "body": "Central banks often aim for mild ~2% inflation; **disinflation** means inflation slows down, while **deflation** means overall prices actually fall.\n\nLong-term savings should outpace inflation, yet **emergency cash** still stays safe and liquid even if checking yields lag slightly.",
+              "example": "Accepting tiny inflation drag on your 3-month emergency fund buys peace of mind against sudden market drops."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 2 review: Knowing inflation slowly erodes idle cash, why do people still hold their 3-month emergency fund in liquid savings?",
+              "answer": "Immediate access and principal safety outweigh small inflation drag",
+              "distractors": [
+                "Emergency savings accounts are exempt from inflation by law",
+                "High-yield savings always beat inflation by 15% every year",
+                "Stocks never drop in value when you suddenly need cash"
+              ],
+              "explanation": "Great link back to Unit 2! An emergency fund acts like insurance—instant cash without stock-market crash risk matters more than chasing peak yield."
+            },
+            {
+              "type": "fill",
+              "question": "Complete how inflation separates face value from real value.",
+              "text": "When broad prices rise, each dollar buys fewer goods, so your {{purchasing power}} falls even when your {{nominal}} dollar balance stays flat.",
+              "distractors": [
+                "liability",
+                "liquidity"
+              ],
+              "explanation": "Separating nominal dollars (face amount) from purchasing power (what it buys) is key to smart financial thinking."
+            },
+            {
+              "type": "match",
+              "question": "Match each price-trend term to its exact meaning.",
+              "pairs": [
+                [
+                  "Inflation",
+                  "Broad, sustained rise in overall price levels"
+                ],
+                [
+                  "Purchasing power",
+                  "Amount of real goods one dollar can buy"
+                ],
+                [
+                  "Disinflation",
+                  "Inflation continues, but at a slower pace"
+                ],
+                [
+                  "Deflation",
+                  "Broad drop in average prices across the economy"
+                ]
+              ],
+              "explanation": "Notice the difference: disinflation still sees prices rising slower (say 6% down to 2%), whereas deflation is negative price growth."
+            },
+            {
+              "type": "order",
+              "question": "Rank these one-year outcomes from largest gain in purchasing power to largest loss.",
+              "items": [
+                "Income rises 7% while inflation is 2%",
+                "Income rises 3% while inflation is 3%",
+                "Cash earns 0% while inflation is 3%",
+                "Cash earns 0% while inflation is 8%"
+              ],
+              "explanation": "Only income growing faster than prices adds buying power; flat cash during high inflation loses fastest."
+            },
+            {
+              "type": "type",
+              "question": "What single economic term describes a sustained broad rise in general prices?",
+              "answer": "inflation",
+              "accept": [
+                "price inflation"
+              ],
+              "explanation": "Inflation tracks economy-wide price growth rather than a single item's price swing."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why does idle cash lose value even when the dollar number stays the same?",
+              "back": "**Inflation** raises general prices over time, cutting the **purchasing power**—how many goods and services each dollar can actually buy."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Consumer Price Index and Basket Math",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Measuring prices with a basket",
+              "body": "Economists measure inflation using the **Consumer Price Index (CPI)**—a weighted basket of everyday housing, groceries, energy, and transit.\n\nAnnual inflation measures the percentage jump in that basket:\n\n$$\\text{Inflation Rate} = \\frac{\\text{New Basket} - \\text{Old Basket}}{\\text{Old Basket}} \\times 100$$",
+              "example": "If a household basket climbs from 400 USD to 420 USD, CPI rose 5%."
+            },
+            {
+              "type": "number",
+              "question": "Using the Household Basket Cost chart, calculate the percentage inflation rate from 2022 to 2023.",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "The basket grew by 20 USD on a 400 USD starting base, which equals a 5% annual inflation rate.",
+              "solution": "1. 2022 basket: 400 USD; 2023 basket: 420 USD\n2. Change: $420 - 400 = 20$ USD\n3. Rate: $(20 / 400) \\times 100 = 5$%",
+              "hint": "Divide the dollar increase between 2022 and 2023 by the 2022 cost, then multiply by 100.",
+              "chart": {
+                "type": "bar",
+                "title": "Household Basket Cost Over Time",
+                "labels": [
+                  "2022",
+                  "2023",
+                  "2024",
+                  "2025"
+                ],
+                "values": [
+                  400,
+                  420,
+                  441,
+                  450
+                ],
+                "x": "Year",
+                "y": "Basket Cost (USD)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Using those same basket costs (400, 420, 441, 450 USD), when did the basket show disinflation (still rising, but at a slower percentage pace)?",
+              "answer": "From 2024 to 2025 (slowing to ~2%)",
+              "distractors": [
+                "From 2022 to 2023 (dropping below 0%)",
+                "From 2023 to 2024 (jumping to 10%)",
+                "Prices actually fell in 2025"
+              ],
+              "explanation": "Between 2022–2024 inflation held at 5% each year, whereas 441 to 450 USD is about 2%—classic disinflation!",
+              "solution": "1. 2022–2023: $20 / 400 = 0.05$ (5%)\n2. 2023–2024: $21 / 420 = 0.05$ (5%)\n3. 2024–2025: $9 / 441 \\approx 0.0204$ (~2.0%)"
+            },
+            {
+              "type": "truefalse",
+              "statement": "If housing carries a 40% weight in CPI and movie tickets carry 2%, a 10% rent spike raises headline CPI much more than a 10% ticket spike.",
+              "answer": true,
+              "explanation": "CPI weights categories by household budget share, so big staples like rent and food move the index far more than minor treats."
+            },
+            {
+              "type": "info",
+              "title": "Your personal inflation rate",
+              "body": "Official CPI reflects an *average* household—yet your **personal inflation rate** depends on what *you* actually buy.\n\nA renter facing a 12% lease renewal feels much steeper inflation than a homeowner with a fixed mortgage, even inside the same city.",
+              "example": "Tracking your own top 3 categories shows why headlines can feel gentler than your real grocery and rent bills."
+            },
+            {
+              "type": "number",
+              "question": "Maya's weekly basket of 2 grocery bags and 1 transit pass rises from 100 USD total (bags 40 USD, pass 20 USD) to bags at 46 USD and the pass at 23 USD. What is her personal inflation rate?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Maya's weekly basket jumps from 100 USD to 115 USD, giving her a 15% personal inflation rate.",
+              "solution": "1. Old basket: $2(40) + 20 = 100$ USD\n2. New basket: $2(46) + 23 = 115$ USD\n3. Inflation: $(115 - 100) / 100 \\times 100 = 15$%",
+              "hint": "Compute the new cost of 2 bags at 46 USD plus 1 pass at 23 USD, then compare with 100 USD."
+            },
+            {
+              "type": "multi",
+              "question": "Why might Maya's personal inflation rate feel higher than an official 3% CPI report?",
+              "answers": [
+                "Rent takes half of her budget while apartment leases jump 9%",
+                "She drives long commutes during a sharp gasoline surge"
+              ],
+              "distractors": [
+                "Official CPI completely ignores housing, groceries, and energy",
+                "Every local shop is legally forced to raise prices exactly 3%"
+              ],
+              "explanation": "Personal spending weights vary widely—when your heaviest categories spike, your cost of living outpaces the national average."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the CPI percentage-change formula.",
+              "text": "To compute annual inflation from CPI, divide the {{change}} in basket cost by the {{starting}} cost and multiply by 100.",
+              "distractors": [
+                "ending",
+                "doubled"
+              ],
+              "explanation": "Percentage changes always divide the dollar difference by the original starting level."
+            },
+            {
+              "type": "order",
+              "question": "Order the steps for computing inflation from a household price basket.",
+              "items": [
+                "Multiply quantities by base-year prices to total the old basket",
+                "Reprice the same basket quantities using current prices",
+                "Subtract old basket cost from new basket cost",
+                "Divide the difference by old cost and multiply by 100"
+              ],
+              "explanation": "Keeping basket quantities constant isolates pure price changes rather than shifts in what people bought."
+            },
+            {
+              "type": "choice",
+              "question": "Lesson 1 review: If CPI rises from 200 to 210 while Leo's net paycheck climbs from 3,000 USD to 3,150 USD, what happens to Leo's purchasing power?",
+              "answer": "It stays roughly unchanged because both rose 5%",
+              "distractors": [
+                "It grows 5% because his paycheck added 150 USD",
+                "It drops 10% because CPI hit 210 points",
+                "It doubles alongside the CPI index"
+              ],
+              "explanation": "Nice check! Both prices and net pay rose 5%, so Leo's nominal paycheck grew without changing his real living standard.",
+              "solution": "1. CPI rise: $(210 - 200) / 200 = 0.05$ (5%)\n2. Pay rise: $(3150 - 3000) / 3000 = 0.05$ (5%)\n3. Real change: ~0%"
+            },
+            {
+              "type": "flashcard",
+              "front": "What does the Consumer Price Index (CPI) measure?",
+              "back": "The changing cost of a **weighted basket of household goods and services**, showing how quickly average living costs rise."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Nominal vs Real Returns",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Headline numbers vs. real gains",
+              "body": "A **nominal return** is the raw percentage printed on your bank or brokerage statement.\n\n**Real return** reveals how much your **purchasing power** actually grew after inflation. Quick rule of thumb:\n\n$$\\text{Real Return} \\approx \\text{Nominal Return} - \\text{Inflation}$$",
+              "example": "Earning 5% at the bank when inflation runs 3% grows your real buying power by roughly 2%."
+            },
+            {
+              "type": "number",
+              "question": "Your high-yield savings account pays 5% nominal interest during a year of 3% inflation. Using the quick approximation, what is your real return?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Subtracting 3% inflation from the 5% nominal interest leaves roughly 2% in genuine purchasing-power growth.",
+              "solution": "1. Nominal rate: 5%\n2. Inflation rate: 3%\n3. Approximate real return: $5 - 3 = 2$%",
+              "hint": "Subtract the inflation rate from the nominal savings rate."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If a savings account pays 4% nominal interest while inflation hits 6%, your account balance grows in dollars yet your real return is negative.",
+              "answer": true,
+              "explanation": "Your balance looks 4% larger, yet prices rose 6%—leaving you able to buy roughly 2% less than a year ago."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 2 & Lesson 1 review: Maya gets a 4% net pay raise while annual inflation is 5%. What happens to her real income?",
+              "answer": "Her real purchasing power drops by roughly 1%",
+              "distractors": [
+                "Her real purchasing power rises by 4%",
+                "Her real purchasing power jumps by 9%",
+                "It stays untouched because raises are never taxed"
+              ],
+              "explanation": "A raise smaller than inflation still leaves your paycheck buying slightly less at the store than the year before."
+            },
+            {
+              "type": "info",
+              "title": "The exact Fisher relationship",
+              "body": "Because inflation also shrinks the buying power of your *gains*, the exact **Fisher equation** uses division rather than simple subtraction:\n\n$$1 + r_{\\text{real}} = \\frac{1 + r_{\\text{nominal}}}{1 + i}$$\n\nSubtraction works well for small rates, while high rates need the Fisher formula.",
+              "example": "At 20% nominal and 10% inflation, $(1.20 / 1.10) - 1 \\approx 0.0909$ (9.1% real—slightly under 10%)."
+            },
+            {
+              "type": "number",
+              "question": "An investment earns a 20% nominal return ($0.20$) during a year with 10% inflation ($0.10$). Using the exact Fisher formula, what is the real return in percent (round to one decimal)?",
+              "answer": 9.1,
+              "tolerance": 0.2,
+              "unit": "%",
+              "explanation": "Dividing 1.20 by 1.10 yields 1.0909, meaning your real purchasing power grew by 9.1%.",
+              "solution": "1. Growth factors: $1 + 0.20 = 1.20$, $1 + 0.10 = 1.10$\n2. Divide: $1.20 / 1.10 \\approx 1.0909$\n3. Subtract 1 and convert to %: $0.0909 \\times 100 \\approx 9.1$%",
+              "hint": "Divide (1 + 0.20) by (1 + 0.10), subtract 1, then multiply by 100."
+            },
+            {
+              "type": "choice",
+              "question": "Why is the exact Fisher real return (9.1%) slightly below the quick subtraction shortcut (20% − 10% = 10%)?",
+              "answer": "Inflation shrinks the buying power of the 20% gain itself",
+              "distractors": [
+                "Banks subtract an automatic 0.9% Fisher fee every December",
+                "Nominal returns only apply to half of the original deposit",
+                "Inflation stops affecting money once it earns over 15%"
+              ],
+              "explanation": "Every dollar you earned in gains faces the exact same 10% higher store prices as your starting principal!"
+            },
+            {
+              "type": "fill",
+              "question": "Type the adjective for unadjusted headline returns.",
+              "text": "The raw percentage printed on an account statement before adjusting for inflation is the {{nominal}} return.",
+              "distractors": [],
+              "explanation": "Always ask whether a quoted yield is nominal or real before celebrating future wealth."
+            },
+            {
+              "type": "match",
+              "question": "Match each rate pair or formula to its real outcome.",
+              "pairs": [
+                [
+                  "6% nominal, 2% inflation",
+                  "Roughly +4% real gain"
+                ],
+                [
+                  "3% nominal, 5% inflation",
+                  "Roughly -2% real loss"
+                ],
+                [
+                  "Fisher equation",
+                  "Exact division adjusting gains for inflation"
+                ],
+                [
+                  "Real wage growth",
+                  "Pay raise percentage minus inflation rate"
+                ]
+              ],
+              "explanation": "Comparing nominal growth against inflation reveals whether wealth, savings, and wages actually moved forward."
+            },
+            {
+              "type": "build",
+              "question": "Assemble the quick real-return approximation.",
+              "answer": [
+                "Real Return",
+                "≈",
+                "Nominal Return",
+                "−",
+                "Inflation Rate"
+              ],
+              "distractors": [
+                "+",
+                "Gross Income"
+              ],
+              "accept": [],
+              "explanation": "For everyday single-digit percentages, subtracting inflation from nominal return gives an instant reality check."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do nominal and real returns differ?",
+              "back": "**Nominal return** is the raw dollar percentage; **real return** adjusts for inflation ($r_{\\text{real}} \\approx r_{\\text{nom}} - i$, or exact $(1+r_{\\text{nom}})/(1+i) - 1$)."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Time Value of Money Basics",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Why today's dollar beats tomorrow's",
+              "body": "The **Time Value of Money (TVM)** states that 1,000 USD today is worth more than 1,000 USD five years from now for three reasons:\n\n1. You can **invest** today's money to earn returns.\n2. **Inflation** erodes future buying power.\n3. Cash in hand avoids **uncertainty**.",
+              "example": "Even in a low-inflation world, receiving 1,000 USD now lets you earn five years of interest on it."
+            },
+            {
+              "type": "choice",
+              "question": "Suppose you win a prize offering either 1,000 USD today or 1,000 USD five years from now with zero interest. Why does taking it today win even if inflation turns out to be 0%?",
+              "answer": "Today's cash can be invested immediately to earn returns",
+              "distractors": [
+                "Paper bills lose legal validity after four years",
+                "Delayed payouts always carry an automatic 50% tax penalty",
+                "Future money cannot be spent on essential Needs"
+              ],
+              "explanation": "Giving up five years of potential investment growth is a massive opportunity cost even without inflation."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If inflation is 0% for the next five years, receiving 1,000 USD today and receiving 1,000 USD five years from now have identical economic value.",
+              "answer": false,
+              "explanation": "Even at zero inflation, getting the money today lets you earn positive interest or returns—plus eliminates the risk of non-payment."
+            },
+            {
+              "type": "multi",
+              "question": "Which two forces directly drive the Time Value of Money?",
+              "answers": [
+                "Money received earlier can earn compounding investment returns",
+                "Inflation gradually reduces what future dollars can buy"
+              ],
+              "distractors": [
+                "Bank accounts charge extra fees solely for holding cash today",
+                "Prices in modern economies always shrink by half every decade"
+              ],
+              "explanation": "Missed earning potential and inflation erosion both make waiting for the same dollar amount costly."
+            },
+            {
+              "type": "info",
+              "title": "Comparing money across different dates",
+              "body": "Never compare dollars from different years directly! Shift future cash back to today (**Present Value**, PV) using a return rate $r$ over $n$ years:\n\n$$PV = \\frac{FV}{(1 + r)^n}$$\n\nAnd shift today's cash forward (**Future Value**, FV) with $FV = PV(1 + r)^n$.",
+              "example": "At a 10% rate, 1,100 USD next year equals $1100 / 1.10 = 1000$ USD in today's value."
+            },
+            {
+              "type": "number",
+              "question": "When you can safely earn 10% ($0.10$) per year, a client offers to pay you 1,100 USD exactly 1 year from today. What is the present value of that offer today?",
+              "answer": 1000,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Discounting 1,100 USD back one year at 10% shows it equals 1,000 USD in cash today.",
+              "solution": "1. Future Value ($FV$): 1,100 USD; $r = 0.10$, $n = 1$\n2. $PV = 1100 / (1 + 0.10)^1$\n3. $PV = 1100 / 1.10 = 1000$ USD",
+              "hint": "Divide the future 1,100 USD payment by (1 + 0.10)."
+            },
+            {
+              "type": "choice",
+              "question": "You can take 980 USD today or 1,050 USD one year from now, while safe deposits earn 10%. Which choice leaves you wealthier in one year?",
+              "answer": "Take 980 USD today, growing to 1,078 USD in one year",
+              "distractors": [
+                "Wait for 1,050 USD because 1,050 is bigger than 980",
+                "Both yield the exact same 1,050 USD after one year",
+                "Wait for 1,050 USD because discounting raises future cash"
+              ],
+              "explanation": "Investing 980 USD at 10% turns it into 1,078 USD in 12 months—beating the 1,050 USD delayed offer by 28 USD!",
+              "solution": "1. Future value of 980 USD at 10%: $980 \\times 1.10 = 1078$ USD\n2. Delayed offer in 1 year: 1,050 USD\n3. Advantage of taking today: $1078 - 1050 = 28$ USD",
+              "hint": "Grow 980 USD forward by 10% for one year, then compare both options on the same date."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the TVM vocabulary.",
+              "text": "Converting a future payout into what it is worth in today's dollars is called {{discounting}} to find its {{present value}}.",
+              "distractors": [
+                "compounding",
+                "nominal cost"
+              ],
+              "explanation": "Compounding pushes today's money forward into the future, while discounting pulls future money back to today."
+            },
+            {
+              "type": "number",
+              "question": "Lesson 3 review: If a safe government bond pays a 7% nominal return while inflation runs at 2.5%, what is its approximate real annual return?",
+              "answer": 4.5,
+              "tolerance": 0.1,
+              "unit": "%",
+              "explanation": "Subtracting 2.5% inflation from the 7% nominal yield leaves roughly 4.5% real growth per year.",
+              "solution": "1. Nominal yield: 7%\n2. Inflation: 2.5%\n3. Approximate real return: $7 - 2.5 = 4.5$%"
+            },
+            {
+              "type": "order",
+              "question": "Rank these payouts from highest present value today to lowest (assuming a 5% annual return rate).",
+              "items": [
+                "1,000 USD paid today",
+                "1,000 USD paid in 1 year",
+                "1,000 USD paid in 5 years",
+                "1,000 USD paid in 10 years"
+              ],
+              "explanation": "The longer you must wait for the same 1,000 USD, the more investment growth you miss and the smaller its value today."
+            },
+            {
+              "type": "flashcard",
+              "front": "What does the Time Value of Money teach us?",
+              "back": "Money today is worth **more** than the same dollar amount later because today's cash can **earn returns**, avoids **inflation loss**, and carries less risk."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Interest and Compound Growth",
+      "description": "Understand exponential compounding, apply the Rule of 72, and spot expensive debt.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Simple vs Compound Interest",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Straight line vs. snowball curve",
+              "body": "**Simple interest** pays interest only on your original **principal**: $A = P(1 + rt)$.\n\n**Compound interest** pays *interest on past interest* too: $A = P(1 + r)^t$. Notice how the curved compound line pulls sharply away from the straight simple-interest line!",
+              "example": "Over 15 years at 10%, 100 USD grows linearly to 250 USD with simple interest—but curves past 417 USD with compounding.",
+              "chart": {
+                "type": "function",
+                "title": "100 USD at 10%: Simple vs Compound",
+                "fn": [
+                  "100*(1+0.1*x)",
+                  "100*1.1^x"
+                ],
+                "from": 0,
+                "to": 15,
+                "x": "Years",
+                "y": "Balance (USD)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "In this 15-year chart comparing 100 USD at 10% simple vs. compound interest, the straight line ends at 250 USD. Roughly where does the compound curve finish at year 15?",
+              "answer": "Around 418 USD",
+              "distractors": [
+                "Around 265 USD",
+                "Around 160 USD",
+                "Around 850 USD"
+              ],
+              "explanation": "Compounding turns 100 USD into nearly 418 USD in 15 years—adding 168 USD extra compared to simple interest!",
+              "solution": "1. Simple at yr 15: $100 \\times (1 + 0.10 \\times 15) = 250$ USD\n2. Compound at yr 15: $100 \\times 1.1^{15} \\approx 417.72$ USD\n3. Nearest chart reading: ~418 USD",
+              "hint": "Follow the upper curved line all the way to x = 15 on the right edge of the chart.",
+              "chart": {
+                "type": "function",
+                "title": "100 USD at 10%: Simple vs Compound",
+                "fn": [
+                  "100*(1+0.1*x)",
+                  "100*1.1^x"
+                ],
+                "from": 0,
+                "to": 15,
+                "x": "Years",
+                "y": "Balance (USD)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Over a single 1-year period with annual compounding, 10% simple interest and 10% compound interest yield the exact same balance.",
+              "answer": true,
+              "explanation": "In Year 1, there is no prior interest yet to compound upon! The magic gap starts in Year 2 and widens rapidly over time."
+            },
+            {
+              "type": "number",
+              "question": "You put 2,000 USD into a certificate paying 6% simple annual interest for 4 years (no compounding). What is your total balance after 4 years?",
+              "answer": 2480,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "With simple interest, each year adds 120 USD (6% of 2,000 USD), giving 480 USD total interest across 4 years.",
+              "solution": "1. Annual simple interest: $2000 \\times 0.06 = 120$ USD\n2. 4 years of interest: $120 \\times 4 = 480$ USD\n3. Final balance: $2000 + 480 = 2480$ USD"
+            },
+            {
+              "type": "info",
+              "title": "Why time sits in the exponent",
+              "body": "In $A = P(1 + r)^t$, time $t$ sits in the **exponent**, so each year's growth multiplies a larger base.\n\nReinvesting returns instead of withdrawing them lets your prior interest generate brand-new interest of its own.",
+              "example": "Year 1 of 10% on 1,000 USD earns 100 USD; Year 2 earns 10% on 1,100 USD, adding 110 USD."
+            },
+            {
+              "type": "number",
+              "question": "You invest 1,000 USD at 10% annual compound interest and leave every gain inside. What is your balance at the end of year 2?",
+              "answer": 1210,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Year 1 reaches 1,100 USD, and Year 2 earns 10% on that full 1,100 USD (110 USD), reaching 1,210 USD.",
+              "solution": "1. After Year 1: $1000 \\times 1.10 = 1100$ USD\n2. After Year 2: $1100 \\times 1.10 = 1210$ USD",
+              "hint": "Apply the second year's 10% growth to the 1,100 USD balance from Year 1, not just 1,000 USD."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the contrast between simple and compound growth.",
+              "text": "Simple interest grows {{linearly}} on principal alone, while compound interest grows {{exponentially}} because past interest earns interest too.",
+              "distractors": [
+                "slowly",
+                "randomly"
+              ],
+              "explanation": "Linear additions add the same dollar amount each year; exponential compounding multiplies a growing balance."
+            },
+            {
+              "type": "number",
+              "question": "In that 2-year deposit of 1,000 USD at 10%, compound interest finishes at 1,210 USD while simple interest finishes at 1,200 USD. How many extra dollars came strictly from interest-on-interest?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Those 10 USD are literally 10% earned on the 100 USD of Year 1 interest—small in Year 2, huge by Year 20!",
+              "solution": "1. Compound balance: 1,210 USD\n2. Simple balance: 1,200 USD\n3. Interest on interest: $1210 - 1200 = 10$ USD"
+            },
+            {
+              "type": "build",
+              "question": "Build the compound balance formula.",
+              "answer": [
+                "A",
+                "=",
+                "P",
+                "×",
+                "(1 + r)^t"
+              ],
+              "distractors": [
+                "÷",
+                "(1 + rt)"
+              ],
+              "accept": [],
+              "explanation": "Notice the exponent t on (1 + r)—multiplying once for each compounding period."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 3 review: Why does compound interest magnify the Time Value of Money lesson about starting today?",
+              "answer": "Delaying cuts off the steepest compounding years at the end",
+              "distractors": [
+                "Compounding stops working completely after year 5",
+                "Banks only allow compound growth in your first year",
+                "Inflation doubles your balance if you wait ten years"
+              ],
+              "explanation": "Good connection to Unit 3! Because exponential growth accelerates late in the curve, losing early years forfeits your biggest payoffs."
+            },
+            {
+              "type": "flashcard",
+              "front": "What makes compound interest stronger than simple interest?",
+              "back": "**Simple interest** pays only on original principal ($P(1+rt)$). **Compound interest** pays on principal **plus past accumulated interest** ($P(1+r)^t$)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "The Rule of 72 and Starting Early",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mental math for doubling time",
+              "body": "Want to know how fast money—or prices—double? Use the **Rule of 72**:\n\n$$t_{\\text{double}} \\approx \\frac{72}{r}$$\n\nDivide 72 by the annual percentage rate $r$. At 8% compounded annually, money doubles in roughly $72 \\div 8 = 9$ years.",
+              "example": "At 12% annual growth, a balance doubles roughly every 6 years ($72 \\div 12 = 6$)."
+            },
+            {
+              "type": "number",
+              "question": "Using the Rule of 72, roughly how many years does an investment earning 6% compounded annually take to double?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "years",
+              "explanation": "Dividing 72 by 6 gives 12 years—remarkably close to the exact logarithm calculation of 11.9 years!",
+              "solution": "1. Rule of 72: $t \\approx 72 / r$\n2. $72 \\div 6 = 12$ years"
+            },
+            {
+              "type": "choice",
+              "question": "Unit 3 review: If annual inflation stays at 4%, roughly how long will it take general prices to double (cutting cash's buying power in half)?",
+              "answer": "About 18 years",
+              "distractors": [
+                "About 4 years",
+                "About 28 years",
+                "About 9 years"
+              ],
+              "explanation": "The Rule of 72 works on inflation too! At 4% annual inflation, $72 \\div 4 = 18$ years doubles the price basket.",
+              "solution": "1. Annual inflation rate: 4%\n2. Doubling time: $72 \\div 4 = 18$ years"
+            },
+            {
+              "type": "match",
+              "question": "Match each annual rate to its Rule-of-72 doubling time.",
+              "pairs": [
+                [
+                  "9% annual return",
+                  "8 years"
+                ],
+                [
+                  "12% annual return",
+                  "6 years"
+                ],
+                [
+                  "4% annual return",
+                  "18 years"
+                ],
+                [
+                  "3% annual return",
+                  "24 years"
+                ]
+              ],
+              "explanation": "Since 72 divides cleanly by 3, 4, 6, 8, 9, and 12, it makes comparing returns effortless in your head."
+            },
+            {
+              "type": "info",
+              "title": "Why starting 10 years earlier wins",
+              "body": "Suppose Maya invests 200 USD/month from age 25 to 35 (24,000 USD total) and stops, while Leo invests 200 USD/month from age 35 to 65 (72,000 USD total) at 8%.\n\nBecause Maya's money gets an **extra doubling cycle**, she can still finish **ahead** at 65!",
+              "example": "Even one extra 9-year doubling turns a head start into a lifelong lead."
+            },
+            {
+              "type": "choice",
+              "question": "Why can Maya (contributing 24,000 USD from age 25–35) beat Leo (contributing 72,000 USD from age 35–65) at the same 8% return?",
+              "answer": "Maya's early deposits earn an extra decade-long doubling period",
+              "distractors": [
+                "Investments made in your twenties are legally doubled by banks",
+                "Compounding automatically slows down after age 35",
+                "Smaller monthly deposits earn higher percentage yields"
+              ],
+              "explanation": "Time in the exponent beats larger late deposits—starting early gives your money more full doubling cycles.",
+              "hint": "Think about what happens to money sitting untouched for 40 years versus 30 years."
+            },
+            {
+              "type": "number",
+              "question": "Suppose 5,000 USD earns 9% compounded annually (doubling every 8 years by the Rule of 72). Roughly how much will it be worth after 24 years?",
+              "answer": 40000,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Twenty-four years spans three full 8-year doublings: 5,000 → 10,000 → 20,000 → 40,000 USD!",
+              "solution": "1. Doubling time: $72 \\div 9 = 8$ years\n2. Number of doublings in 24 years: $24 \\div 8 = 3$\n3. Growth: $5000 \\times 2^3 = 5000 \\times 8 = 40000$ USD",
+              "hint": "Count how many 8-year doubling cycles fit inside 24 years, then double 5,000 USD that many times."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Under the Rule of 72, raising your compound return from 4% to 8% cuts your doubling time in half.",
+              "answer": true,
+              "explanation": "At 4%, money doubles in 18 years; at 8%, it doubles in 9 years—twice as fast!"
+            },
+            {
+              "type": "order",
+              "question": "Order these annual rates from shortest doubling time to longest doubling time.",
+              "items": [
+                "18% credit card balance",
+                "9% stock index portfolio",
+                "6% balanced bond-stock mix",
+                "3% savings certificate"
+              ],
+              "explanation": "Higher rates divide into 72 to give shorter doubling times—great for investments, terrifying for unpaid debt!"
+            },
+            {
+              "type": "fill",
+              "question": "Fill in the constant used in the doubling-time rule.",
+              "text": "To estimate how many years an investment takes to double, divide {{72}} by the annual percentage return.",
+              "distractors": [],
+              "explanation": "Keeping 72 in your back pocket lets you test promised returns or inflation impacts in seconds."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the Rule of 72 and why does starting early matter so much?",
+              "back": "**$t \\approx 72 / r$** gives approximate doubling years. Starting 10 years earlier adds an **extra doubling cycle**, often beating much bigger late contributions."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Borrowing, APR, and Credit Card Traps",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "When compounding works against you",
+              "body": "**APR (Annual Percentage Rate)** states the yearly cost of borrowing. Credit cards often charge 20%–28% APR—compounding *against* you every month.\n\nPaying only the tiny **minimum payment** barely covers monthly interest, keeping balances alive for years.",
+              "example": "On a 2,400 USD balance at 24% APR (2% monthly), paying 60 USD/month reduces debt painfully slowly."
+            },
+            {
+              "type": "choice",
+              "question": "Look at the debt payoff chart for 2,400 USD at 24% APR. Roughly how much debt still remains at Month 24 when paying 60 USD per month?",
+              "answer": "Over 2,000 USD is still owed",
+              "distractors": [
+                "The debt is completely paid to 0 USD",
+                "Under 400 USD remains unpaid",
+                "Exactly 1,000 USD remains owed"
+              ],
+              "explanation": "Even after paying 1,440 USD over 24 months ($24 \\times 60$), the 60 USD/mo borrower still owes 2,035 USD—while the 130 USD/mo borrower hits 0 USD!",
+              "hint": "Read the height of the upper 60 USD/mo curve right above 'Mo 24' on the horizontal axis.",
+              "chart": {
+                "type": "line",
+                "title": "Paying Off 2,400 USD at 24% APR",
+                "labels": [
+                  "Mo 0",
+                  "Mo 6",
+                  "Mo 12",
+                  "Mo 18",
+                  "Mo 24",
+                  "Mo 30"
+                ],
+                "series": [
+                  {
+                    "name": "60 USD/mo (Near Min)",
+                    "values": [
+                      2400,
+                      2324,
+                      2239,
+                      2143,
+                      2035,
+                      1913
+                    ]
+                  },
+                  {
+                    "name": "130 USD/mo (Aggressive)",
+                    "values": [
+                      2400,
+                      1883,
+                      1300,
+                      644,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "x": "Month",
+                "y": "Balance Owed (USD)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "You carry a 3,000 USD balance on a credit card charging 24% APR (2% per month). How much interest is added in the very first month?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Two percent of 3,000 USD adds 60 USD of interest right away—meaning a 75 USD payment trims only 15 USD of actual debt!",
+              "solution": "1. Monthly rate: $24 \\div 12 = 2$% ($0.02$)\n2. First-month interest: $3000 \\times 0.02 = 60$ USD",
+              "hint": "Multiply the 3,000 USD balance by the 2% monthly interest rate."
+            },
+            {
+              "type": "choice",
+              "question": "Maya holds 2,000 USD in spare cash, a 2,000 USD credit card balance at 24% APR, and an index fund averaging 8% per year. Which move gives the higher guaranteed gain?",
+              "answer": "Pay off the 24% APR card for a guaranteed 24% saving",
+              "distractors": [
+                "Invest in the 8% fund while keeping the 24% card debt",
+                "Keep 2,000 USD in 0% checking and pay minimums",
+                "Split half into 0% checking and pay 24% interest"
+              ],
+              "explanation": "Eliminating 24% debt is like earning a risk-free, tax-free 24% return—beating an uncertain 8% market gain by 16 points!",
+              "hint": "Compare the guaranteed cost avoided (24%) against the uncertain investment return (8%)."
+            },
+            {
+              "type": "info",
+              "title": "Why unpaid card debt snowballs",
+              "body": "Remember the **Rule of 72** from Lesson 2? Unpaid 24% APR debt doubles in just $72 \\div 24 = 3$ years if left untouched!\n\nWhenever you pay **above** the minimum—or clear the **statement balance in full** each month—interest stops snowballing.",
+              "example": "Paying your full statement balance inside the grace period lets you use a credit card at 0% interest."
+            },
+            {
+              "type": "number",
+              "question": "Lesson 2 review: Using the Rule of 72, about how many years would an untouched 24% APR debt balance take to double?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "years",
+              "explanation": "At 24% APR, debt doubles roughly every 3 years—showing why high-interest consumer debt must be crushed early.",
+              "solution": "1. Rule of 72: $t \\approx 72 / r$\n2. $72 \\div 24 = 3$ years"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Paying your credit card's full statement balance on time every month avoids credit card interest charges completely.",
+              "answer": true,
+              "explanation": "Cards grant a grace period when you pay the full statement balance each month—interest only bites when balances roll over."
+            },
+            {
+              "type": "multi",
+              "question": "Which two habits trap borrowers in long-term credit card debt?",
+              "answers": [
+                "Paying only the 2%–3% minimum due each month",
+                "Putting cash into 5% savings while carrying 24% card debt"
+              ],
+              "distractors": [
+                "Paying the full monthly statement balance before the due date",
+                "Directing extra cash toward the highest-APR card first"
+              ],
+              "explanation": "Tiny minimum payments let monthly interest consume most of your check, while holding 24% debt cancels out normal savings returns."
+            },
+            {
+              "type": "fill",
+              "question": "Complete the rule comparing debt payoff to investing.",
+              "text": "Paying off high-APR debt delivers a {{guaranteed}} return equal to the loan's rate, beating an {{uncertain}} stock return.",
+              "distractors": [
+                "negative",
+                "sunk"
+              ],
+              "explanation": "No reliable investment guarantees 24% a year—crushing high-APR debt is almost always your sharpest financial move."
+            },
+            {
+              "type": "type",
+              "question": "What three-letter acronym stands for the yearly percentage cost of borrowing on a loan or card?",
+              "answer": "APR",
+              "accept": [
+                "annual percentage rate"
+              ],
+              "explanation": "Checking APR lets you compare borrowing costs fairly across different credit cards and lenders."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why is the minimum-payment habit a credit card trap?",
+              "back": "Minimum payments mostly cover monthly **APR interest** and shave almost nothing off principal, stretching payoff across years while costing thousands extra."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Comparing Loans and Total Cost",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Look past the monthly payment",
+              "body": "Salespeople love quoting low **monthly payments** by stretching the **loan term** (number of months).\n\nLonger terms lower each monthly bill, yet you pay interest over many more years—drastically inflating the **total cost** you actually pay.",
+              "example": "Stretching a car loan from 36 to 72 months shrinks the monthly check while adding thousands in extra interest."
+            },
+            {
+              "type": "choice",
+              "question": "Two dealerships sell the same 15,000 USD car: Dealer A offers 470 USD/month for 36 months, while Dealer B offers 280 USD/month for 72 months. Which statement is right?",
+              "answer": "Dealer B feels cheaper monthly but costs much more overall",
+              "distractors": [
+                "Dealer B saves money overall because 280 is under 470",
+                "Both loans cost 15,000 USD because car prices match",
+                "Dealer A pays double the interest of Dealer B"
+              ],
+              "explanation": "Monthly payment hides total duration! Multiplying payment by months reveals that Dealer B charges far more total dollars."
+            },
+            {
+              "type": "number",
+              "question": "Compare those two loans for the same 15,000 USD car: Option A is 470 USD/month for 36 months (16,920 USD total), and Option B is 280 USD/month for 72 months (20,160 USD total). How much extra total interest does Option B cost?",
+              "answer": 3240,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Chasing the smaller 280 USD monthly payment costs an extra 3,240 USD in interest over six years!",
+              "solution": "1. Option B total paid: $280 \\times 72 = 20160$ USD\n2. Option A total paid: $470 \\times 36 = 16920$ USD\n3. Extra interest paid: $20160 - 16920 = 3240$ USD",
+              "hint": "Subtract Option A's 16,920 USD total from Option B's 20,160 USD total."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Stretching a loan to a longer repayment term reduces the total lifetime interest you pay.",
+              "answer": false,
+              "explanation": "Longer terms stretch out the balance so interest accrues across more months, increasing total lifetime interest paid."
+            },
+            {
+              "type": "info",
+              "title": "Four numbers to check before signing",
+              "body": "Always inspect four facts on any loan quote:\n\n- **Principal:** Amount actually borrowed.\n- **APR & Fees:** True annual rate plus upfront charges.\n- **Term:** Total repayment months.\n- **Total Cost:** $(\\text{Monthly Payment} \\times \\text{Months}) + \\text{Fees}$.",
+              "example": "Adding small extra principal-only payments early can shave months off a loan without prepayment penalties."
+            },
+            {
+              "type": "number",
+              "question": "Sam borrows 10,000 USD with zero upfront fees and pays 320 USD per month for 36 months. How much total interest does Sam pay above the 10,000 USD principal?",
+              "answer": 1520,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Sam's 36 monthly checks sum to 11,520 USD, meaning 1,520 USD goes purely to interest.",
+              "solution": "1. Total paid: $320 \\times 36 = 11520$ USD\n2. Original principal: 10,000 USD\n3. Total interest: $11520 - 10000 = 1520$ USD",
+              "hint": "Multiply 320 USD by 36 months first, then subtract the 10,000 USD borrowed."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these borrowing choices by whether they lower or raise total interest paid.",
+              "categories": [
+                {
+                  "name": "Lowers total interest",
+                  "items": [
+                    "Choosing a shorter 36-month term",
+                    "Making extra principal-only payments"
+                  ]
+                },
+                {
+                  "name": "Raises total interest",
+                  "items": [
+                    "Extending a 3-year loan to 6 years",
+                    "Accepting a higher APR for lower fees"
+                  ]
+                }
+              ],
+              "explanation": "Anything that shrinks principal faster or trims your APR lowers total interest; stretching months or raising rates inflates it."
+            },
+            {
+              "type": "match",
+              "question": "Match each loan term to its plain-English meaning.",
+              "pairs": [
+                [
+                  "Principal",
+                  "Original dollar amount borrowed"
+                ],
+                [
+                  "Loan term",
+                  "Total months until final payoff"
+                ],
+                [
+                  "Total interest",
+                  "All money paid above borrowed principal"
+                ],
+                [
+                  "Prepayment",
+                  "Paying extra principal early to save interest"
+                ]
+              ],
+              "explanation": "Reading all four components keeps you from being dazzled by a slick monthly-payment quote."
+            },
+            {
+              "type": "order",
+              "question": "Order the smart steps for comparing two personal or auto loan offers.",
+              "items": [
+                "Verify both loans borrow the exact same principal",
+                "Check each loan's APR and upfront origination fees",
+                "Multiply monthly payment by total months to find total cost",
+                "Choose the lowest total cost your cash flow handles safely"
+              ],
+              "explanation": "Starting from equal principals and calculating full lifetime cost puts offers on an honest apples-to-apples scale."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 2 & Lesson 3 review: Why can chasing the lowest monthly payment damage your long-term budget?",
+              "answer": "Long terms lock up monthly cash flow while inflating interest",
+              "distractors": [
+                "Short loans automatically eliminate your need for car insurance",
+                "Longer loans force your employer to withhold higher income tax",
+                "Lower monthly payments raise your credit card grace period"
+              ],
+              "explanation": "A 6- or 7-year loan locks up future cash flow long after the car loses value—and hands thousands more to the lender."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why is comparing monthly payments alone misleading when shopping for a loan?",
+              "back": "A lower monthly bill often hides a **longer term** or higher fees. Multiply **monthly payment × months** (plus fees) to see the true **total cost**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Saving, Investing, and Risk",
+      "description": "Balance risk, return, and liquidity; diversify assets; and evaluate real financial plans.",
+      "emoji": "🛡️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Risk, Return, and Liquidity Triangle",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "No single account excels at everything",
+              "body": "Every financial tool balances three corners of a triangle:\n\n- **Safety:** Low chance of losing principal.\n- **Return:** Potential for higher long-term growth.\n- **Liquidity:** How fast you turn it into cash without penalty.\n\nNo legitimate asset maximizes all three at once!",
+              "example": "Checking cash offers instant liquidity and high safety, so it accepts low returns."
+            },
+            {
+              "type": "choice",
+              "question": "Look at the Risk vs. Expected Return scatter plot. Moving from 0.5% volatility (3% return) to 15% volatility (9% return), what trade-off appears?",
+              "answer": "Higher expected returns require accepting greater price swings",
+              "distractors": [
+                "Higher volatility guarantees lower returns over time",
+                "Every investment clusters at the exact same 6% return",
+                "Risk disappears completely once expected return passes 8%"
+              ],
+              "explanation": "The upward slope illustrates the core risk-return trade-off: earning higher long-run returns demands tolerating bumpier rides.",
+              "hint": "Watch how the plotted points slope as Volatility increases along the horizontal axis.",
+              "chart": {
+                "type": "scatter",
+                "title": "Risk vs Expected Annual Return",
+                "x": "Annual Volatility (%)",
+                "y": "Expected Return (%)",
+                "points": [
+                  [
+                    0.5,
+                    3
+                  ],
+                  [
+                    4,
+                    4.5
+                  ],
+                  [
+                    9,
+                    6.5
+                  ],
+                  [
+                    15,
+                    9
+                  ],
+                  [
+                    32,
+                    11
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "An ad promising '20% guaranteed annual returns with zero risk and instant cash withdrawal anytime' is a classic warning sign of fraud.",
+              "answer": true,
+              "explanation": "Legitimate finance never delivers huge guaranteed returns alongside zero risk and instant liquidity—always walk away from impossible triangles!"
+            },
+            {
+              "type": "match",
+              "question": "Match each financial goal to the account matching its time horizon.",
+              "pairs": [
+                [
+                  "Next week's rent & bills",
+                  "Everyday checking account"
+                ],
+                [
+                  "4-month emergency cushion",
+                  "High-yield savings account"
+                ],
+                [
+                  "Home down payment in 2 years",
+                  "Short-term CDs or T-bills"
+                ],
+                [
+                  "Retirement in 25 years",
+                  "Broad stock index portfolio"
+                ]
+              ],
+              "explanation": "Money needed soon demands safety and liquidity; money invested for decades can ride out market volatility."
+            },
+            {
+              "type": "info",
+              "title": "Match the tool to your time horizon",
+              "body": "Your **time horizon** decides which corner matters most:\n\n- **Under 3 years:** Prioritize safety and **liquidity** so a sudden market dip doesn't force you to sell at a loss.\n- **10+ years:** Prioritize long-term **return** because you have time to recover from downturns.",
+              "example": "Never put next semester's tuition money inside volatile stocks."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 2 review: Leo needs 12,000 USD in 10 months for a reliable used car to commute to work. Where should he park that 12,000 USD right now?",
+              "answer": "A high-yield savings account or short-term Treasury bill",
+              "distractors": [
+                "A volatile single technology company stock",
+                "A 10-year illiquid private real-estate partnership",
+                "Speculative unbacked cryptocurrency tokens"
+              ],
+              "explanation": "With a 10-month horizon, protecting principal and liquidity matters far more than chasing big market swings."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these six items by how liquid they are (how fast they turn into cash at fair value).",
+              "categories": [
+                {
+                  "name": "High Liquidity (Days)",
+                  "items": [
+                    "Checking account balance",
+                    "High-yield savings cash",
+                    "Money market fund shares"
+                  ]
+                },
+                {
+                  "name": "Low Liquidity (Months+)",
+                  "items": [
+                    "Single-family house",
+                    "Private startup shares",
+                    "Rare collectible paintings"
+                  ]
+                }
+              ],
+              "explanation": "Cash accounts clear within days, whereas houses, private shares, and collectibles take months or big discounts to sell quickly."
+            },
+            {
+              "type": "fill",
+              "question": "Type the financial term for fast cash access.",
+              "text": "How quickly and easily an asset converts into cash without losing fair value is called {{liquidity}}.",
+              "distractors": [],
+              "explanation": "High liquidity protects you when unexpected expenses demand cash right away."
+            },
+            {
+              "type": "number",
+              "question": "Unit 3 review: A balanced portfolio on the chart expects a 6.5% nominal return while inflation runs at 2.5%. What is its approximate real annual return?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Subtracting 2.5% inflation from 6.5% nominal growth leaves about 4% real purchasing-power growth per year.",
+              "solution": "1. Expected nominal return: 6.5%\n2. Inflation: 2.5%\n3. Approximate real return: $6.5 - 2.5 = 4$%",
+              "hint": "Subtract the 2.5% inflation rate from the 6.5% expected return."
+            },
+            {
+              "type": "build",
+              "question": "Build the short-horizon rule of thumb.",
+              "answer": [
+                "Short",
+                "horizons",
+                "prioritize",
+                "safety",
+                "and",
+                "liquidity"
+              ],
+              "distractors": [
+                "volatility",
+                "leverage"
+              ],
+              "accept": [],
+              "explanation": "When you need cash soon, protecting what you have beats stretching for extra yield."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the Risk, Return, and Liquidity triangle?",
+              "back": "Every asset trades off **safety**, **return**, and **liquidity**. Short horizons need **safety + liquidity**; long horizons can accept volatility for **higher returns**."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Asset Classes and Diversification",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Don't put all eggs in one basket",
+              "body": "Investors combine core **asset classes** with different roles:\n\n- **Cash & T-Bills:** Stability and instant liquidity.\n- **Bonds:** Loans to governments or firms paying steady interest.\n- **Equities (Stocks):** Business ownership with higher volatility and long-term growth.\n\n**Diversification** spreads risk so one stumble can't sink everything.",
+              "example": "Buying a broad stock index fund spreads your money across hundreds of firms instead of betting on one CEO."
+            },
+            {
+              "type": "choice",
+              "question": "Why does putting 100% of your retirement savings into your own employer's stock create severe concentration risk?",
+              "answer": "A downturn can hurt both your job and savings at once",
+              "distractors": [
+                "Employee stock purchases are barred from compounding",
+                "Owning one stock doubles your annual fund management fee",
+                "Employer shares automatically lose value during inflation"
+              ],
+              "explanation": "Your paycheck already depends on your employer! Tying your life savings to the exact same company doubles your downside."
+            },
+            {
+              "type": "number",
+              "question": "Look at the 100,000 USD Balanced Growth Portfolio pie chart. If Global Stocks (60%) gain 10% this year while the other slices stay flat, what is the new dollar value of the Global Stocks slice?",
+              "answer": 66000,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "The 60% stock slice starts at 60,000 USD and grows 10% (+6,000 USD) to reach 66,000 USD.",
+              "solution": "1. Starting stock value: $100000 \\times 0.60 = 60000$ USD\n2. 10% gain: $60000 \\times 1.10 = 66000$ USD",
+              "hint": "Find 60% of 100,000 USD first, then increase that slice by 10%.",
+              "chart": {
+                "type": "pie",
+                "title": "Balanced Growth Portfolio",
+                "labels": [
+                  "Global Stocks (Index)",
+                  "Investment Bonds",
+                  "Cash / T-Bills",
+                  "REITs (Real Estate)"
+                ],
+                "values": [
+                  60,
+                  25,
+                  10,
+                  5
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Buying one broad global stock index fund diversifies your money across hundreds or thousands of companies at once.",
+              "answer": true,
+              "explanation": "Index funds bundle broad markets into a single ticket, slashing single-company bankruptcy risk effortlessly."
+            },
+            {
+              "type": "info",
+              "title": "Correlation and rebalancing",
+              "body": "Mixing assets with low **correlation**—like stocks and investment-grade bonds that don't always move identically—smooths portfolio drops.\n\n**Rebalancing** periodically trims slices that grew above target and adds to lagging slices to preserve your intended risk level.",
+              "example": "If a bull run lifts stocks from 60% to 70%, rebalancing trims back to 60%—systematically selling high."
+            },
+            {
+              "type": "choice",
+              "question": "In a 60% stocks / 40% bonds target plan, a big stock rally pushes stocks up to 72% of your portfolio. What does rebalancing mean?",
+              "answer": "Trim some stocks and add to bonds to restore the 60/40 target mix",
+              "distractors": [
+                "Sell all bonds immediately so stocks can climb to 100%",
+                "Ignore the drift forever and stop contributing",
+                "Switch the entire portfolio into a 0% checking account"
+              ],
+              "explanation": "Rebalancing keeps risk from silently drifting higher after big rallies and enforces disciplined 'buy low, trim high' behavior."
+            },
+            {
+              "type": "match",
+              "question": "Match each investing concept to its definition.",
+              "pairs": [
+                [
+                  "Equities (Stocks)",
+                  "Partial ownership shares in businesses"
+                ],
+                [
+                  "Bonds",
+                  "IOUs paying interest over a set schedule"
+                ],
+                [
+                  "Index fund",
+                  "Low-cost basket tracking a broad market index"
+                ],
+                [
+                  "Rebalancing",
+                  "Resetting drifted weights back to target mix"
+                ]
+              ],
+              "explanation": "Combining equities for growth, bonds for ballast, and rebalancing for discipline forms the backbone of modern portfolios."
+            },
+            {
+              "type": "fill",
+              "question": "Complete how asset allocation protects wealth.",
+              "text": "Holding both stocks and high-grade bonds reduces portfolio swings through {{diversification}} because different asset classes rarely move in exact {{lockstep}}.",
+              "distractors": [
+                "concentration",
+                "leverage"
+              ],
+              "explanation": "Imperfect correlation between bonds and stocks cushions shocks when one market hits turbulence."
+            },
+            {
+              "type": "number",
+              "question": "Unit 4 review: Suppose a diversified 50,000 USD portfolio earns 8% compounded annually for 2 years. What is its value after 2 years?",
+              "answer": 58320,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "After Year 1 it hits 54,000 USD, and Year 2 compounds 8% on that higher balance to reach 58,320 USD.",
+              "solution": "1. After Year 1: $50000 \\times 1.08 = 54000$ USD\n2. After Year 2: $54000 \\times 1.08 = 58320$ USD",
+              "hint": "Multiply 50,000 USD by 1.08 twice in a row."
+            },
+            {
+              "type": "type",
+              "question": "What strategy spreads money across multiple asset classes, sectors, and regions to reduce single-company risk?",
+              "answer": "diversification",
+              "accept": [
+                "diversifying",
+                "portfolio diversification"
+              ],
+              "explanation": "Diversification is often called the only free lunch in finance because it cuts idiosyncratic risk without sacrificing market return."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do diversification and rebalancing work together?",
+              "back": "**Diversification** mixes uncorrelated asset classes (stocks, bonds, cash) to soften shocks; **rebalancing** periodically resets weights back to your target mix."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Investing Habits and Hidden Fees",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Steadier habits beat market guessing",
+              "body": "**Dollar-cost averaging (DCA)** means investing a fixed dollar amount on a regular schedule (like every payday), regardless of headlines.\n\nWhen prices drop, your fixed dollar budget automatically buys **more** shares; when prices surge, it buys fewer—removing emotional timing traps.",
+              "example": "Investing 300 USD monthly keeps you steadily accumulating through calm and stormy markets alike."
+            },
+            {
+              "type": "number",
+              "question": "Priya invests 300 USD monthly into an index fund, paying 60 USD per share in January and 50 USD per share in February. How many total shares does she buy across both months?",
+              "answer": 11,
+              "tolerance": 0,
+              "unit": "shares",
+              "explanation": "Because the price dipped in February, her fixed 300 USD automatically picked up 6 shares instead of 5, giving 11 shares total!",
+              "solution": "1. January shares: $300 \\div 60 = 5$ shares\n2. February shares: $300 \\div 50 = 6$ shares\n3. Total shares bought: $5 + 6 = 11$ shares",
+              "hint": "Divide 300 USD by 60 USD for January, then divide 300 USD by 50 USD for February."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Dollar-cost averaging guarantees that your portfolio can never lose value during a stock market downturn.",
+              "answer": false,
+              "explanation": "DCA lowers your average purchase price during dips and builds strong discipline, yet equity prices can still fall below your cost temporarily."
+            },
+            {
+              "type": "info",
+              "title": "Tiny fees, giant 30-year gap",
+              "body": "Watch every fund's annual **expense ratio**! Paying **1.5%** vs. **0.1%** sounds tiny for one year—yet fees compound against you every single year.\n\nOn 10,000 USD earning 7% gross over 30 years, the `0.1%` fund grows to **74,017 USD** while the `1.5%` fund finishes at **49,840 USD**.",
+              "example": "Checking expense ratios before buying takes 10 seconds and can save tens of thousands over a career."
+            },
+            {
+              "type": "number",
+              "question": "In that 30-year 10,000 USD investment earning 7% gross, the 0.1% index fund grows to 74,017 USD while the 1.5% active fund reaches 49,840 USD. How many dollars did the higher fee cost?",
+              "answer": 24177,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "A seemingly tiny 1.4% annual fee difference quietly compounds into 24,177 USD lost—more than twice your original investment!",
+              "solution": "1. Ending value at 0.1% fee: 74,017 USD\n2. Ending value at 1.5% fee: 49,840 USD\n3. 30-year fee drag: $74017 - 49840 = 24177$ USD",
+              "hint": "Subtract the ending balance of the 1.5% fee fund from the ending balance of the 0.1% fee fund."
+            },
+            {
+              "type": "choice",
+              "question": "Unit 4 review: Why does a tiny 1.4% annual fee gap grow into a 24,177 USD difference over 30 years?",
+              "answer": "Every dollar lost to fees misses decades of compounding growth",
+              "distractors": [
+                "Low-fee funds double automatically during the final month",
+                "Fees only get deducted from principal in year 30",
+                "Inflation charges extra taxes solely on low-fee funds"
+              ],
+              "explanation": "Fee drag compounds in reverse: money skimmed out in Year 3 never gets to compound through Years 4 to 30."
+            },
+            {
+              "type": "multi",
+              "question": "Which two habits best protect long-term investors from emotional errors and high fees?",
+              "answers": [
+                "Automating monthly contributions into low-fee index funds",
+                "Sticking to your long-term plan through noisy market dips"
+              ],
+              "distractors": [
+                "Chasing last year's hot fund despite a 1.8% annual fee",
+                "Selling everything to cash after every 10% market drop"
+              ],
+              "explanation": "Consistency and low costs are two factors investors actually control, unlike short-term market swings."
+            },
+            {
+              "type": "fill",
+              "question": "Complete how regular investing behaves in market dips.",
+              "text": "Investing a fixed dollar amount every month—called {{dollar-cost averaging}}—automatically buys {{more}} shares whenever prices drop.",
+              "distractors": [
+                "fewer",
+                "market timing"
+              ],
+              "explanation": "Automating purchases turns volatility from an emotional threat into an automatic discount mechanism."
+            },
+            {
+              "type": "order",
+              "question": "Order these investing behaviors from most destructive to most effective over 25 years.",
+              "items": [
+                "Panic-selling during crashes and sitting in 0% cash",
+                "Trying to guess weekly tops and bottoms",
+                "Investing randomly only after upbeat news",
+                "Automating monthly low-fee index contributions"
+              ],
+              "explanation": "Panic selling locks in losses, timing misses rebounds, and automated low-fee investing captures full compounding."
+            },
+            {
+              "type": "build",
+              "question": "Assemble the compounding cost principle.",
+              "answer": [
+                "Low",
+                "annual",
+                "fees",
+                "keep",
+                "more",
+                "compounding",
+                "working",
+                "for you"
+              ],
+              "distractors": [
+                "High",
+                "less"
+              ],
+              "accept": [],
+              "explanation": "Keeping expense ratios tiny ensures your money works for your future instead of paying middlemen."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why do low fees and dollar-cost averaging matter over decades?",
+              "back": "**DCA** removes market-timing panic by buying more shares on dips; **low fees** (like `0.1%` vs `1.5%`) prevent compounding fee drag from draining tens of thousands."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Real-Life Financial Case Study",
+          "context": "Maya, 27, earns 4,000 USD net per month. Her essential Needs (rent, groceries, utilities, transit) total 2,200 USD and her discretionary Wants are 1,000 USD, leaving 800 USD monthly cash flow. She holds 1,000 USD in checking, zero investments, and a 3,400 USD credit card balance at 24% APR (2% monthly interest). Today she receives a one-time 3,000 USD work bonus. Her goals: clear expensive debt, build a 3-month emergency fund, and invest long term.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Case study: Maya's financial roadmap",
+              "body": "Put everything from Units 1–5 together! Use **Maya's profile** above to guide her 3,000 USD bonus and 800 USD monthly cash flow.\n\nRemember the sequence: stop high-APR interest bleeding, build a liquid safety net, then automate low-fee compounding.",
+              "example": "Smart financial planning connects cash flow, debt cost, liquidity, and long-term growth into one ordered plan."
+            },
+            {
+              "type": "choice",
+              "question": "How should Maya deploy her 3,000 USD bonus today?",
+              "answer": "Put all 3,000 USD toward the 24% APR card, leaving 400 USD debt",
+              "distractors": [
+                "Invest all 3,000 USD in stocks while paying card minimums",
+                "Leave all 3,000 USD in 0% checking while paying 24% APR",
+                "Spend the 3,000 USD bonus on luxury travel right away"
+              ],
+              "explanation": "Wiping out 3,000 USD of 24% APR debt gives Maya an instant, guaranteed 24% return—she already has 1,000 USD in checking as a starter buffer.",
+              "hint": "Compare the 24% guaranteed interest cost against every alternative investment or cash yield."
+            },
+            {
+              "type": "number",
+              "question": "With 400 USD left on her card accruing 8 USD of 2% monthly interest (408 USD payoff), Maya uses next month's 800 USD cash flow to eliminate the card completely. How much cash flow remains that month to add to savings?",
+              "answer": 392,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "In just one extra month, Maya becomes completely credit-card-debt free and still adds 392 USD to her savings!",
+              "solution": "1. Remaining payoff: $400 + 8 = 408$ USD\n2. Monthly cash flow: 800 USD\n3. Left for savings: $800 - 408 = 392$ USD",
+              "hint": "Subtract the 408 USD final card payoff from Maya's 800 USD monthly cash flow."
+            },
+            {
+              "type": "number",
+              "question": "Maya's essential Needs cost 2,200 USD per month. What is her exact dollar target for a 3-month emergency fund?",
+              "answer": 6600,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "Sizing the emergency fund strictly on 2,200 USD of Needs gives Maya a clear 6,600 USD safety target.",
+              "solution": "1. Monthly essential Needs: 2,200 USD\n2. Target months: 3\n3. Emergency fund goal: $2200 \\times 3 = 6600$ USD"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Under the 50/30/20 rule, Maya's 2,200 USD Needs consume 55% of her 4,000 USD net pay, yet she still hits the full 20% (800 USD) savings mark by keeping Wants at 25%.",
+              "answer": true,
+              "explanation": "Spot on! Because Maya holds discretionary Wants to 1,000 USD (25%), she hits 55/25/20 and keeps her 20% future-building slice intact."
+            },
+            {
+              "type": "number",
+              "question": "Once debt-free with 1,392 USD saved (1,000 USD starting cash plus 392 USD), how many more dollars must Maya add to reach her 6,600 USD emergency fund goal?",
+              "answer": 5208,
+              "tolerance": 0,
+              "unit": "USD",
+              "explanation": "At 800 USD per month, Maya will bridge that remaining 5,208 USD gap in under seven months!",
+              "solution": "1. 3-month target: 6,600 USD\n2. Current savings: $1000 + 392 = 1392$ USD\n3. Gap remaining: $6600 - 1392 = 5208$ USD",
+              "hint": "Subtract Maya's 1,392 USD current savings from her 6,600 USD emergency target."
+            },
+            {
+              "type": "choice",
+              "question": "Where should Maya keep her 6,600 USD emergency fund once completed?",
+              "answer": "A liquid, FDIC/government-insured high-yield savings account",
+              "distractors": [
+                "A single fast-growing technology company stock",
+                "A 10-year locked fund with steep early withdrawal penalties",
+                "An actively managed stock fund charging 1.8% annual fees"
+              ],
+              "explanation": "Emergency cash requires high safety and high liquidity so a sudden job change never forces selling stocks at a loss."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort Maya's action items into immediate priorities vs. post-foundation investing steps.",
+              "categories": [
+                {
+                  "name": "Do First (Months 1–8)",
+                  "items": [
+                    "Wipe out 24% APR credit card debt",
+                    "Finish 6,600 USD emergency fund"
+                  ]
+                },
+                {
+                  "name": "Do After Foundation (Month 9+)",
+                  "items": [
+                    "Automate monthly index-fund investing",
+                    "Rebalance retirement portfolio yearly"
+                  ]
+                }
+              ],
+              "explanation": "Locking down debt and liquidity first ensures long-term investments can compound uninterrupted for decades."
+            },
+            {
+              "type": "number",
+              "question": "Once Maya begins investing 800 USD/month into a diversified low-fee index fund averaging 8% nominal return while inflation runs 2%, what is her approximate real annual return?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "At roughly 6% real growth—doubling purchasing power every ~12 years by the Rule of 72—her steady investing builds lasting wealth!",
+              "solution": "1. Nominal expected return: 8%\n2. Annual inflation: 2%\n3. Approximate real return: $8 - 2 = 6$%",
+              "hint": "Subtract the 2% inflation rate from the 8% nominal portfolio return."
+            },
+            {
+              "type": "order",
+              "question": "Order the complete personal-finance roadmap uniting Units 1 through 5.",
+              "items": [
+                "Track net cash flow and protect a 20% savings surplus",
+                "Eliminate high-interest debt like 24% APR cards",
+                "Build a liquid 3–6 month emergency fund",
+                "Automate diversified low-fee investing for long-term compounding"
+              ],
+              "explanation": "Each stage shields the next: cash flow feeds debt payoff, debt freedom builds your cushion, and your cushion protects decades of compounding."
+            },
+            {
+              "type": "flashcard",
+              "front": "What are the 4 checkpoints before investing aggressively?",
+              "back": "1) Positive **net cash flow**, 2) Zero **high-APR debt**, 3) Funded **3–6 month liquid emergency cushion**, and 4) A **10+ year horizon** with **low fees & diversification**."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

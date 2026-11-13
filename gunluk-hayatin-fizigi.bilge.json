@@ -1,0 +1,1565 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "gunluk-hayatin-fizigi",
+  "title": "Günlük Hayatın Fiziği",
+  "description": "Bisikletten çaydanlığa, prizden gökkuşağına: etrafındaki doğa yasalarını formüller ve grafiklerle keşfet.",
+  "emoji": "⚡",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Hareket ve Kuvvet",
+    "İş, Enerji ve Basit Makineler",
+    "Basınç ve Isı",
+    "Elektrik Devreleri",
+    "Dalgalar ve Işık"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Hareket ve Kuvvet",
+      "description": "Hız, ivme ve Newton’un hareket yasalarını günlük olaylarla çöz.",
+      "emoji": "🏃",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Hız, Yol ve Zaman",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ne kadar yol, ne kadar sürede?",
+              "body": "Sabit hızla hareket eden bir cismin aldığı yol $x$, hız $v$ ve süre $t$ ile ilişkilidir:\n\n$$v = \\frac{x}{t} \\qquad x = v \\cdot t$$\n\n**Ortalama sürat**, toplam alınan yolun toplam süreye bölünmesiyle bulunur.",
+              "example": "180 km’yi 2 saatte alan trenin ortalama sürati $180 \\div 2 = 90\\text{ km/sa}$’dir.",
+              "chart": {
+                "type": "function",
+                "title": "Sabit 60 km/sa hızla alınan yol",
+                "fn": "60*x",
+                "from": 0,
+                "to": 5,
+                "x": "Süre (sa)",
+                "y": "Yol (km)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre 60 km/sa sabit hızla giden araç 3 saatte kaç km yol alır?",
+              "answer": "180 km",
+              "distractors": [
+                "120 km",
+                "240 km",
+                "90 km"
+              ],
+              "explanation": "$x = v \\cdot t = 60 \\cdot 3 = 180$ km olur.",
+              "chart": {
+                "type": "function",
+                "title": "Sabit 60 km/sa hızla alınan yol",
+                "fn": "60*x",
+                "from": 0,
+                "to": 5,
+                "x": "Süre (sa)",
+                "y": "Yol (km)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Bir bisikletli sabit $15\\text{ km/sa}$ hızla 4 saat sürerse toplam kaç km yol alır?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "km",
+              "explanation": "Yol = hız $\\times$ süre olduğundan $15 \\cdot 4 = 60$ km yol alır.",
+              "solution": "1. Formül: $x = v \\cdot t$\n2. Yerine koy: $x = 15 \\cdot 4 = 60$ km"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı mesafeyi iki kat hızlı giden bir araç, yolu yarı sürede tamamlar.",
+              "answer": true,
+              "explanation": "$t = \\frac{x}{v}$ ilişkisinde hız 2 katına çıkınca süre yarıya düşer."
+            },
+            {
+              "type": "number",
+              "question": "Bir yürüyüşçü 100 metreyi 20 saniyede yürüyor. Ortalama sürati kaç m/s’dir?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "m/s",
+              "explanation": "Sürat = yol $\\div$ süre: $100 \\div 20 = 5$ m/s.",
+              "hint": "Alınan yolu geçen süreye böl: $v = \\frac{x}{t}$.",
+              "solution": "1. $x = 100$ m, $t = 20$ s\n2. $v = \\frac{100}{20} = 5$ m/s"
+            },
+            {
+              "type": "build",
+              "question": "Hızı veren temel formülü kur.",
+              "answer": [
+                "$v$",
+                "=",
+                "$x$",
+                "$\\div$",
+                "$t$"
+              ],
+              "distractors": [
+                "$\\times$",
+                "+"
+              ],
+              "accept": [],
+              "explanation": "Hız, alınan yolun geçen süreye bölünmesiyle bulunur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Uluslararası birim sisteminde hızın temel birimi {{m/s}} (metre/saniye) olarak kullanılır.",
+              "distractors": [
+                "kg",
+                "Watt"
+              ],
+              "explanation": "Günlük trafikte km/sa, fizikte ise çoğunlukla m/s tercih edilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sabit hızda yol, hız ve zaman arasındaki temel bağıntı nedir?",
+              "back": "$x = v \\cdot t$ (Yol = Hız $\\times$ Süre)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "İvme ve Serbest Düşüş",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hızdaki değişim: İvme",
+              "body": "Hız her saniye değişiyorsa orada **ivme** ($a$) vardır. İvme, birim zamandaki hız değişimidir:\n\n$$a = \\frac{\\Delta v}{t}$$\n\nDünya yüzeyine yakın yerlerde hava direnci ihmal edilirse düşen cisimler yerçekimi sayesinde saniyede yaklaşık $g = 10\\text{ m/s}^2$ ivmeyle hızlanır!",
+              "example": "Durgun hâlden serbest bırakılan bir topun hızı 1. sn sonunda 10 m/s, 2. sn sonunda 20 m/s olur.",
+              "chart": {
+                "type": "line",
+                "title": "Serbest düşen cismin hızı (g = 10 m/s²)",
+                "labels": [
+                  "0 s",
+                  "1 s",
+                  "2 s",
+                  "3 s",
+                  "4 s"
+                ],
+                "values": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40
+                ],
+                "x": "Süre (s)",
+                "y": "Hız (m/s)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre serbest düşmeye bırakılan bir cismin 3. saniye sonundaki hızı kaç m/s olur?",
+              "answer": "30 m/s",
+              "distractors": [
+                "10 m/s",
+                "20 m/s",
+                "40 m/s"
+              ],
+              "explanation": "Her saniye hız 10 m/s arttığı için 3. saniyede $10 \\cdot 3 = 30$ m/s’ye ulaşır.",
+              "chart": {
+                "type": "line",
+                "title": "Serbest düşen cismin hızı (g = 10 m/s²)",
+                "labels": [
+                  "0 s",
+                  "1 s",
+                  "2 s",
+                  "3 s",
+                  "4 s"
+                ],
+                "values": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40
+                ],
+                "x": "Süre (s)",
+                "y": "Hız (m/s)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Duran bir araba 4 saniyede hızını $0$’dan $24\\text{ m/s}$’ye çıkarıyor. İvmesi kaç $\\text{m/s}^2$’dir?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "m/s²",
+              "explanation": "Hız değişimi $24 - 0 = 24$ m/s, süre 4 s. İvme $24 \\div 4 = 6\\text{ m/s}^2$.",
+              "hint": "Hız değişimini geçen süreye böl.",
+              "solution": "1. $\\Delta v = 24 - 0 = 24$ m/s\n2. $a = \\frac{24}{4} = 6\\text{ m/s}^2$"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Havasız (vakum) ortamda aynı yükseklikten bırakılan bir tüy ve bir bowling topu yere aynı anda düşer.",
+              "answer": true,
+              "explanation": "Yerçekimi ivmesi cismin kütlesinden bağımsızdır; günlük hayatta tüyü yavaşlatan yalnızca **hava direncidir**."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir cismin hızının zamanla artması veya azalması olayına {{ivme}} denir.",
+              "distractors": [
+                "basınç",
+                "kütle"
+              ],
+              "explanation": "Sadece hızlanırken değil, frene basıp yavaşlarken de ivme (negatif ivme) vardır."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı birimiyle eşleştir.",
+              "pairs": [
+                [
+                  "Yol / mesafe",
+                  "m (metre)"
+                ],
+                [
+                  "Hız",
+                  "m/s"
+                ],
+                [
+                  "İvme",
+                  "m/s²"
+                ],
+                [
+                  "Zaman",
+                  "s (saniye)"
+                ]
+              ],
+              "explanation": "İvme, saniyede kaç m/s hız değişimi olduğunu ölçtüğü için birimi $\\text{m/s}^2$’dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sabit hızla düz yolda giden bir trenin ivmesi sıfırdır.",
+              "answer": true,
+              "explanation": "Hız değişmiyorsa ($\\Delta v = 0$) ivme de sıfırdır."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: 20 m/s sabit hızla giden bir araç 5 saniyede kaç metre yol alır?",
+              "answer": "100 m",
+              "distractors": [
+                "4 m",
+                "25 m",
+                "50 m"
+              ],
+              "explanation": "$x = v \\cdot t = 20 \\cdot 5 = 100$ m."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Newton’un Üç Yasası",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hareketin kuralları",
+              "body": "Isaac Newton hareketi 3 yasayla açıkladı:\n1. **Eylemsizlik**: Net kuvvet sıfırsa duran durur, giden aynı hızla gider (emniyet kemeri!).\n2. **$F = m \\cdot a$**: Kuvvet, kütle ile ivmenin çarpımıdır (Newton, N).\n3. **Etki–Tepki**: Her etkiye eşit büyüklükte ve zıt yönde tepki doğar.",
+              "example": "Kaykayın üzerinde duvara itme uyguladığında duvar da seni geriye iter."
+            },
+            {
+              "type": "choice",
+              "question": "Otobüs aniden frene bastığında yolcuların öne doğru savrulması Newton’un hangi yasasıyla açıklanır?",
+              "answer": "Eylemsizlik yasası (1. yasa)",
+              "distractors": [
+                "Etki–tepki yasası (3. yasa)",
+                "Ohm yasası",
+                "Arşimet ilkesi"
+              ],
+              "explanation": "Vücudumuz önceki ileri hareketini sürdürmek ister; emniyet kemeri de bizi bu savrulmadan korur."
+            },
+            {
+              "type": "number",
+              "question": "Kütlesi $5\\text{ kg}$ olan bir kutuya $3\\text{ m/s}^2$ ivme kazandırmak için kaç Newton net kuvvet gerekir?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "N",
+              "explanation": "$F = m \\cdot a = 5 \\cdot 3 = 15$ N.",
+              "solution": "1. Formül: $F = m \\cdot a$\n2. $F = 5 \\cdot 3 = 15$ N"
+            },
+            {
+              "type": "match",
+              "question": "Günlük örneği Newton yasasıyla eşleştir.",
+              "pairs": [
+                [
+                  "Ani frende öne eğilmek",
+                  "Eylemsizlik"
+                ],
+                [
+                  "Boş arabayı doludan kolay itmek",
+                  "F = m · a"
+                ],
+                [
+                  "Roketin gaz itip yükselmesi",
+                  "Etki – tepki"
+                ]
+              ],
+              "explanation": "Newton yasaları mutfaktan uzay roketlerine kadar her yerde işler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı kuvvet uygulandığında kütlesi daha büyük olan cisim daha az ivme kazanır.",
+              "answer": true,
+              "explanation": "$a = \\frac{F}{m}$ olduğu için kütle büyüdükçe ivme küçülür."
+            },
+            {
+              "type": "build",
+              "question": "Newton’un ikinci yasasını ifade eden formülü kur.",
+              "answer": [
+                "$F$",
+                "=",
+                "$m$",
+                "$\\cdot$",
+                "$a$"
+              ],
+              "distractors": [
+                "$\\div$",
+                "+"
+              ],
+              "accept": [],
+              "explanation": "Kuvvet = Kütle $\\times$ İvme."
+            },
+            {
+              "type": "type",
+              "question": "Kuvvetin uluslararası biriminin adı nedir?",
+              "answer": "Newton",
+              "accept": [
+                "N"
+              ],
+              "explanation": "Kuvvet **Newton (N)** birimiyle ölçülür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Eylemsizlik nedir?",
+              "back": "Cisimlerin **mevcut hareket durumunu koruma eğilimi** (duranın durmak, gidenin gitmek istemesi)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "İş, Enerji ve Basit Makineler",
+      "description": "Kuvvetin ne zaman iş yaptığını, enerjinin nasıl dönüştüğünü ve makinelerin sırrını öğren.",
+      "emoji": "⚙️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İş ve Güç",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Fiziksel anlamda iş",
+              "body": "Fizikte **iş** ($W$), yalnızca bir kuvvete ($F$) paralel olarak **yol ($x$) aldırıldığında** yapılır:\n\n$$W = F \\cdot x$$\n\nBirimi **Joule (J)**’dür. Bir işi ne kadar kısa sürede yaptığını ise **güç** ($P = \\frac{W}{t}$) ölçer; birimi **Watt (W)**’tır.",
+              "example": "Ağır bir duvarı tüm gücünle itsen ama duvar hiç kıpırdamasa ($x = 0$), fiziksel anlamda iş **sıfırdır**!"
+            },
+            {
+              "type": "choice",
+              "question": "Fiziksel anlamda iş yapılabilmesi için kuvvetin yanında mutlaka ne gerçekleşmelidir?",
+              "answer": "Kuvvet doğrultusunda yer değiştirme",
+              "distractors": [
+                "Yüksek ses çıkması",
+                "Sıcaklığın artması",
+                "Cismin yuvarlak olması"
+              ],
+              "explanation": "Hareket ($x$) yoksa $W = F \\cdot 0 = 0$ olur; yorulsak bile fiziksel iş yapılmamış sayılır."
+            },
+            {
+              "type": "number",
+              "question": "Bir kutuyu $20\\text{ N}$ kuvvetle $4\\text{ m}$ ittiğinde kaç Joule iş yaparsın?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "J",
+              "explanation": "$W = F \\cdot x = 20 \\cdot 4 = 80$ J.",
+              "solution": "1. $F = 20$ N, $x = 4$ m\n2. $W = 20 \\cdot 4 = 80$ Joule"
+            },
+            {
+              "type": "number",
+              "question": "200 Joule’lük bir iş 10 saniyede yapılırsa güç kaç Watt olur?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "W",
+              "explanation": "$P = \\frac{W}{t} = \\frac{200}{10} = 20$ W.",
+              "hint": "Yapılan işi geçen süreye böl."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı merdiveni koşarak çıkan biri, yürüyerek çıkan biriyle aynı işi yapar ama daha yüksek **güç** harcar.",
+              "answer": true,
+              "explanation": "Yükseklik ve ağırlık aynı olduğu için iş aynıdır; süre kısaldığından güç ($P = W / t$) artar."
+            },
+            {
+              "type": "match",
+              "question": "Büyüklüğü birimiyle eşleştir.",
+              "pairs": [
+                [
+                  "Kuvvet (F)",
+                  "Newton (N)"
+                ],
+                [
+                  "İş / Enerji (W)",
+                  "Joule (J)"
+                ],
+                [
+                  "Güç (P)",
+                  "Watt (W)"
+                ]
+              ],
+              "explanation": "Bu üç birim enerji fiziğinin temel sözlüğüdür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Birim zamanda yapılan işe {{güç}} denir ve Watt ile ölçülür.",
+              "distractors": [
+                "ivme",
+                "basınç"
+              ],
+              "explanation": "1 Watt = saniyede 1 Joule iş demektir."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: 2 kg’lık cisme 10 N kuvvet uygulanırsa ivmesi kaç m/s² olur?",
+              "answer": "5 m/s²",
+              "distractors": [
+                "20 m/s²",
+                "8 m/s²",
+                "12 m/s²"
+              ],
+              "explanation": "$a = \\frac{F}{m} = \\frac{10}{2} = 5\\text{ m/s}^2$."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kinetik ve Potansiyel Enerji",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hareket ve konum enerjisi",
+              "body": "Enerji yok olmaz, biçim değiştirir! Mekanik enerjinin iki temel biçimi vardır:\n- **Kinetik enerji** (hareket): $E_k = \\frac{1}{2}mv^2$\n- **Çekim potansiyel enerjisi** (yükseklik): $E_p = m \\cdot g \\cdot h$\n\nDikkat: Kinetik enerji hızın **karesi** ile artar; hız 2 katına çıkarsa durma mesafesi ve enerji **4 katına** çıkar!",
+              "example": "Kaydıraktan inerken tepedeki potansiyel enerji altta kinetik enerjiye dönüşür."
+            },
+            {
+              "type": "choice",
+              "question": "Bir aracın hızı 2 katına çıktığında kinetik enerjisi kaç katına çıkar?",
+              "answer": "4 katına",
+              "distractors": [
+                "2 katına",
+                "8 katına",
+                "Değişmez"
+              ],
+              "explanation": "$E_k = \\frac{1}{2}mv^2$ formülünde hızın karesi alındığından $2^2 = 4$ kat artar! Şehir içinde hız sınırlarının önemi buradan gelir."
+            },
+            {
+              "type": "number",
+              "question": "Kütlesi $2\\text{ kg}$ olan bir saksı yerden $5\\text{ m}$ yükseklikteki balkondadır ($g = 10\\text{ m/s}^2$). Potansiyel enerjisi kaç Joule’dür?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "J",
+              "explanation": "$E_p = m \\cdot g \\cdot h = 2 \\cdot 10 \\cdot 5 = 100$ J.",
+              "solution": "1. $E_p = m \\cdot g \\cdot h$\n2. $E_p = 2 \\cdot 10 \\cdot 5 = 100$ J"
+            },
+            {
+              "type": "number",
+              "question": "Kütlesi $2\\text{ kg}$ olan bir top $3\\text{ m/s}$ hızla yuvarlanıyor. Kinetik enerjisi kaç Joule’dür?",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": "J",
+              "explanation": "$E_k = \\frac{1}{2} \\cdot 2 \\cdot 3^2 = 1 \\cdot 9 = 9$ J.",
+              "hint": "Hızın karesini almayı ($3^2 = 9$) unutma.",
+              "solution": "1. $E_k = \\frac{1}{2}mv^2$\n2. $E_k = \\frac{1}{2} \\cdot 2 \\cdot 9 = 9$ J"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yerden yukarı fırlatılan bir top yükselirken kinetik enerjisi artar, potansiyel enerjisi azalır.",
+              "answer": false,
+              "explanation": "Top yükseldikçe yavaşlar (kinetik azalır), yüksekliği arttığı için potansiyel enerjisi artar."
+            },
+            {
+              "type": "categorize",
+              "question": "Örnekleri sahip oldukları baskın enerji türüne göre ayır.",
+              "categories": [
+                {
+                  "name": "Kinetik enerji",
+                  "items": [
+                    "Koşan atlet",
+                    "Esen rüzgâr",
+                    "Giden bisiklet"
+                  ]
+                },
+                {
+                  "name": "Potansiyel enerji",
+                  "items": [
+                    "Barajda biriken su",
+                    "Raftaki kitap",
+                    "Gerilmiş yay"
+                  ]
+                }
+              ],
+              "explanation": "Hareket varsa kinetik, konum/gerginlik nedeniyle depolanmışsa potansiyel enerji öne çıkar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Enerjinin yoktan var edilememesi ve yok olmaması ilkesine enerjinin {{korunumu}} yasası denir.",
+              "distractors": [
+                "eylemsizliği",
+                "kırılması"
+              ],
+              "explanation": "Enerji sadece bir biçimden diğerine (örneğin potansiyelden kinetiğe veya ısıya) dönüşür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Hız 3 katına çıkarsa kinetik enerji kaç katına çıkar?",
+              "back": "**9 katına** ($3^2 = 9$)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Basit Makineler: Kaldıraç ve Rampa",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kuvvetten kazanç, yoldan kayıp",
+              "body": "Makas, eğik düzlem (rampa) ve kaldıraç birer **basit makinedir**. Ağır bir taşı az kuvvetle kaldırmamızı sağlarlar.\n\nAma fizikte bedava öğle yemeği yoktur: basit makineler **işten veya enerjiden kazanç sağlamaz!** Kuvvetten 2 kat kazanıyorsan ipi veya kolu 2 kat daha uzun yoldan çekersin.",
+              "example": "Tekerlekli sandalyeler için dik merdiven yerine uzun rampa yapılması eğik düzlemin kuvvet kazancındandır."
+            },
+            {
+              "type": "choice",
+              "question": "Tüm basit makineler için değişmez temel kural hangisidir?",
+              "answer": "İşten ve enerjiden kazanç sağlamazlar",
+              "distractors": [
+                "Sürtünmeyi tamamen sıfırlarlar",
+                "Her zaman kuvvetten kaybettirirler",
+                "Elektrikle çalışmak zorundadırlar"
+              ],
+              "explanation": "İdeal bir makinede giriş işi çıkış işine eşittir; yalnızca kuvvetin yönünü ya da büyüklüğünü değiştirirler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir kaldıraçta kuvvet kolunu uzatırsak ağır bir yükü daha az kuvvetle kaldırabiliriz.",
+              "answer": true,
+              "explanation": "Destek noktasına uzaklık arttıkça uygulaman gereken kuvvet azalır; ancak kolu daha uzun mesafe indirmen gerekir."
+            },
+            {
+              "type": "multi",
+              "question": "Günlük hayattaki basit makine örnekleri hangileridir?",
+              "answers": [
+                "Makas",
+                "El arabası",
+                "Eğik rampa"
+              ],
+              "distractors": [
+                "Pil",
+                "Termometre"
+              ],
+              "explanation": "Makas ve el arabası kaldıraçtır, rampa ise eğik düzlemdir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir rampada (eğik düzlem) kuvvetten 3 kat kazanç sağlıyorsak yoldan 3 kat {{kayıp}} yaşarız.",
+              "distractors": [
+                "kazanç",
+                "enerji"
+              ],
+              "explanation": "Kuvvet $\\times$ Yol çarpımı (yapılan iş) korunur."
+            },
+            {
+              "type": "order",
+              "question": "Bir kaldıracı en az kuvvetle yük kaldıracak biçimde adım adım kur.",
+              "items": [
+                "Yükü destek noktasına yakın koy",
+                "Destek noktasını sağlam bir zemine oturt",
+                "Kuvvet kolunu mümkün olduğunca uzun tut",
+                "Kuvvet kolunun ucundan aşağı doğru bastır"
+              ],
+              "explanation": "Kuvvet kolu yük kolundan ne kadar uzunsa kuvvet kazancı o kadar artar."
+            },
+            {
+              "type": "build",
+              "question": "Basit makinelerin altın kuralını kur.",
+              "answer": [
+                "Basit",
+                "makineler",
+                "işten",
+                "kazanç",
+                "sağlamaz"
+              ],
+              "distractors": [
+                "kuvvetten",
+                "hiç"
+              ],
+              "accept": [],
+              "explanation": "Kuvvetten ya da hızdan kazanç olabilir ama toplam işten kazanç olmaz."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: 100 J işi 4 saniyede yapan motorun gücü kaç Watt’tır?",
+              "answer": "25 W",
+              "distractors": [
+                "400 W",
+                "96 W",
+                "104 W"
+              ],
+              "explanation": "$P = \\frac{100}{4} = 25$ W."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Basınç ve Isı",
+      "description": "Kar ayakkabısının sırrını, ısı aktarım yollarını ve hal değişimlerini keşfet.",
+      "emoji": "🌡️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Basınç ve Kaldırma Kuvveti",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı kuvvet, farklı yüzey",
+              "body": "**Basınç** ($P$), birim yüzeye dik etki eden kuvvettir:\n\n$$P = \\frac{F}{A}$$\n\nKuvvet aynı kalırken yüzey alanı ($A$) küçülürse basınç artar (bıçağın keskin ağzı); alan büyürse basınç azalır (kar ayakkabısı!).",
+              "example": "Raptiyenin geniş başına bastırıp sivri ucunu duvara sokmamız basıncı artırmak içindir."
+            },
+            {
+              "type": "choice",
+              "question": "Karda batmadan yürümek için geniş tabanlı kar ayakkabısı giymenin fiziksel nedeni nedir?",
+              "answer": "Yüzey alanını büyüterek basıncı azaltmak",
+              "distractors": [
+                "Ağırlığımızı sıfırlamak",
+                "Karın sıcaklığını düşürmek",
+                "Sürtünmeyi tamamen yok etmek"
+              ],
+              "explanation": "Alan ($A$) büyüdükçe $P = \\frac{F}{A}$ formülüne göre basınç düşer ve kara batmayız."
+            },
+            {
+              "type": "number",
+              "question": "Ağırlığı $600\\text{ N}$ olan bir kutunun taban alanı $2\\text{ m}^2$ ise zemine yaptığı basınç kaç Pascal’dır (Pa)?",
+              "answer": 300,
+              "tolerance": 0,
+              "unit": "Pa",
+              "explanation": "$P = \\frac{F}{A} = \\frac{600}{2} = 300$ Pa.",
+              "solution": "1. $F = 600$ N, $A = 2\\text{ m}^2$\n2. $P = \\frac{600}{2} = 300$ Pa"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bıçağın ağzını bilemek, temas alanını küçültüp kesme basıncını artırmaya yarar.",
+              "answer": true,
+              "explanation": "Daha dar alana odaklanan kuvvet çok yüksek basınç üretir."
+            },
+            {
+              "type": "info",
+              "title": "Sıvılarda kaldırma kuvveti",
+              "body": "Arşimet İlkesi’ne göre bir sıvıya batan cisme, yerini değiştirdiği sıvının ağırlığı kadar yukarı yönlü **kaldırma kuvveti** etki eder. Cismin yoğunluğu sıvıdan küçükse **yüzer**, büyükse **batar**.",
+              "example": "Çelikten yapılan dev gemiler, içlerindeki hava boşlukları sayesinde ortalama yoğunlukları sudan küçük kaldığı için yüzer!"
+            },
+            {
+              "type": "categorize",
+              "question": "Örnekleri basınç artırıcı ve azaltıcı olarak grupla.",
+              "categories": [
+                {
+                  "name": "Basıncı artırır (dar alan)",
+                  "items": [
+                    "Bıçağın keskin kenarı",
+                    "Raptiyenin sivri ucu",
+                    "Buz pateni bıçağı"
+                  ]
+                },
+                {
+                  "name": "Basıncı azaltır (geniş alan)",
+                  "items": [
+                    "Kar ayakkabısı",
+                    "Traktörün geniş tekeri",
+                    "Geniş sırt çantası askısı"
+                  ]
+                }
+              ],
+              "explanation": "İhtiyaca göre bazen basıncı yükseltmek, bazen düşürmek isteriz."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir cismin ortalama yoğunluğu suyun yoğunluğundan küçükse o cisim suda {{yüzer}}.",
+              "distractors": [
+                "batar",
+                "buharlaşır"
+              ],
+              "explanation": "Zeytinyağının suyun üstünde kalmasının nedeni de yoğunluğunun sudan küçük olmasıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Basınç formülü nedir ve birimi neyle ifade edilir?",
+              "back": "$P = \\frac{F}{A}$ (Kuvvet / Yüzey Alanı); birimi **Pascal (Pa)**’dır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sıcaklık ve Isı Aktarımı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Isı mı sıcaklık mı?",
+              "body": "Günlük dilde karıştırılsa da iki kavram farklıdır:\n- **Sıcaklık**: taneciklerin ortalama hareket enerjisinin göstergesi (**termometre**, °C).\n- **Isı**: sıcak cisimden soğuk cisme **aktarılan enerji** (**Joule** veya **kalori**).\n\nIsı üç yolla aktarılır: **iletim** (katılarda), **konveksiyon** (sıvı/gaz akışıyla), **ışıma** (boşlukta bile ışıkla!).",
+              "example": "Güneş ışığının uzay boşluğunu aşıp Dünya’yı ısıtması **ışıma** yoludur."
+            },
+            {
+              "type": "match",
+              "question": "Isı aktarım yolunu örneğiyle eşleştir.",
+              "pairs": [
+                [
+                  "İletim",
+                  "Sıcak çorbadaki metal kaşığın ısınması"
+                ],
+                [
+                  "Konveksiyon",
+                  "Isınan havanın odada yukarı yükselmesi"
+                ],
+                [
+                  "Işıma",
+                  "Güneş’in uzaydan Dünya’yı ısıtması"
+                ]
+              ],
+              "explanation": "Katılarda titreşimle (iletim), akışkanlarda dolaşımla (konveksiyon), boşlukta ise elektromanyetik dalgalarla (ışıma) yayılır."
+            },
+            {
+              "type": "choice",
+              "question": "Boşlukta (maddesel ortam olmadan) gerçekleşebilen tek ısı aktarımı yolu hangisidir?",
+              "answer": "Işıma (radyasyon)",
+              "distractors": [
+                "İletim",
+                "Konveksiyon",
+                "Kaynama"
+              ],
+              "explanation": "İletim ve konveksiyon madde tanecikleri gerektirir; ışıma ise uzay boşluğunda ilerler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir bardak sıcak çay ile aynı sıcaklıktaki bir tencere çorba aynı ısı enerjisine sahiptir.",
+              "answer": false,
+              "explanation": "Sıcaklıkları aynı olabilir ama tenceredeki madde miktarı çok daha fazla olduğu için aktarabileceği toplam ısıl enerji farklıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri Sıcaklık ve Isı başlıklarına yerleştir.",
+              "categories": [
+                {
+                  "name": "Sıcaklık",
+                  "items": [
+                    "Termometre ile ölçülür",
+                    "Birimi °C veya Kelvin’dir"
+                  ]
+                },
+                {
+                  "name": "Isı",
+                  "items": [
+                    "Sıcaktan soğuğa aktarılan enerjidir",
+                    "Birimi Joule veya kaloridir"
+                  ]
+                }
+              ],
+              "explanation": "Termometre ısıyı değil, sıcaklığı ölçer."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Metaller ısıyı iyi {{ilettiği}} için tencere gövdeleri metalden, tutacakları ise plastik ya da ahşaptan yapılır.",
+              "distractors": [
+                "yansıttığı",
+                "soğurduğu"
+              ],
+              "explanation": "Plastik ve ahşap ısı yalıtkanıdır; elimizin yanmasını önler."
+            },
+            {
+              "type": "build",
+              "question": "Isı akışının yönünü anlatan cümleyi kur.",
+              "answer": [
+                "Isı",
+                "sıcak",
+                "cisimden",
+                "soğuk",
+                "cisme",
+                "akar"
+              ],
+              "distractors": [
+                "soğuktan",
+                "sıcağa"
+              ],
+              "accept": [],
+              "explanation": "İki cisim aynı sıcaklığa (ısıl dengeye) ulaşana kadar aktarım sürer."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Kalın tekerlekli iş makinelerinin toprağa saplanmamasının nedeni nedir?",
+              "answer": "Geniş yüzeyle basıncı azaltması",
+              "distractors": [
+                "Ağırlığını artırması",
+                "Sıcaklığı düşürmesi",
+                "Enerjiyi yok etmesi"
+              ],
+              "explanation": "Geniş temas alanı zemin basıncını düşürür."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Hal Değişimleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Erirken neden sıcaklık durur?",
+              "body": "Buzu ısıttığımızda önce sıcaklığı 0 °C’ye çıkar. Tam erime başlarken ilginç bir şey olur: ocak yanmaya devam ettiği hâlde buz tamamen eriyene kadar **sıcaklık 0 °C’de sabit kalır**!\n\nÇünkü verilen ısı o sırada sıcaklığı artırmaya değil, moleküller arası bağları koparıp **hal değiştirmeye** harcanır.",
+              "example": "Aynı durum 100 °C’de su kaynarken de görülür.",
+              "chart": {
+                "type": "line",
+                "title": "Buzdan buhara ısınma eğrisi",
+                "labels": [
+                  "0 dk",
+                  "2 dk",
+                  "5 dk",
+                  "8 dk",
+                  "11 dk",
+                  "14 dk"
+                ],
+                "values": [
+                  -20,
+                  0,
+                  0,
+                  100,
+                  100,
+                  120
+                ],
+                "x": "Isıtma süresi",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre 2. ile 5. dakikalar arasında sıcaklık 0 °C’de sabit kalırken ne gerçekleşmektedir?",
+              "answer": "Buz eriyip suya dönüşmektedir",
+              "distractors": [
+                "Su donmaktadır",
+                "Ocak tamamen kapatılmıştır",
+                "Su 100 °C’de kaynamaktadır"
+              ],
+              "explanation": "Isı verilmeye devam ederken sıcaklığın sabit kaldığı yatay basamaklar **hal değişimi** anlarıdır.",
+              "chart": {
+                "type": "line",
+                "title": "Buzdan buhara ısınma eğrisi",
+                "labels": [
+                  "0 dk",
+                  "2 dk",
+                  "5 dk",
+                  "8 dk",
+                  "11 dk",
+                  "14 dk"
+                ],
+                "values": [
+                  -20,
+                  0,
+                  0,
+                  100,
+                  100,
+                  120
+                ],
+                "x": "Isıtma süresi",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Deniz seviyesinde saf su 100 °C’de kaynamaya başladığında, tamamı buharlaşana kadar sıcaklığı 100 °C’de sabit kalır.",
+              "answer": true,
+              "explanation": "Kaynama boyunca verilen ısı tanecikleri gaz hâline geçirmek için kullanılır."
+            },
+            {
+              "type": "match",
+              "question": "Hal değişimini doğru adıyla eşleştir.",
+              "pairs": [
+                [
+                  "Katı → Sıvı",
+                  "Erime"
+                ],
+                [
+                  "Sıvı → Gaz",
+                  "Buharlaşma"
+                ],
+                [
+                  "Gaz → Sıvı",
+                  "Yoğuşma"
+                ],
+                [
+                  "Sıvı → Katı",
+                  "Donma"
+                ]
+              ],
+              "explanation": "Soğuk camda oluşan su damlacıkları havadaki su buharının **yoğuşmasıdır**."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yazın denizden çıkınca üşümemizin nedeni, tenimizdeki suyun {{buharlaşırken}} vücudumuzdan ısı almasıdır.",
+              "distractors": [
+                "donarken",
+                "iletilirken"
+              ],
+              "explanation": "Buharlaşma çevreden ısı soğurur; terleme de vücudumuzu bu sayede serinletir."
+            },
+            {
+              "type": "order",
+              "question": "Suyun ısıtıldıkça izlediği sıcaklık aşamalarını sıraya diz.",
+              "items": [
+                "−10 °C’de katı buz",
+                "0 °C’de erime",
+                "50 °C’de sıvı su",
+                "100 °C’de kaynama ve buhar"
+              ],
+              "explanation": "Sıcaklık arttıkça tanecikler daha serbest hareket eder."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre 8. dakikada suyun sıcaklığı kaç °C’ye ulaşmıştır?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "°C",
+              "explanation": "8. dakikada sıvı su kaynama noktası olan **100 °C**’ye ulaşır.",
+              "chart": {
+                "type": "line",
+                "title": "Buzdan buhara ısınma eğrisi",
+                "labels": [
+                  "0 dk",
+                  "2 dk",
+                  "5 dk",
+                  "8 dk",
+                  "11 dk",
+                  "14 dk"
+                ],
+                "values": [
+                  -20,
+                  0,
+                  0,
+                  100,
+                  100,
+                  120
+                ],
+                "x": "Isıtma süresi",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "flashcard",
+              "front": "Hal değişimi sırasında verilen ısı nereye gider?",
+              "back": "Sıcaklığı artırmaya değil, **moleküller arasındaki bağları zayıflatıp** maddeyi yeni hâle geçirmeye gider."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Elektrik Devreleri",
+      "description": "Gerilim, akım ve direnç ilişkisini çöz; evindeki elektrik faturasını hesapla.",
+      "emoji": "💡",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ohm Yasası: V = I · R",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Devredeki üç arkadaş",
+              "body": "Bir elektrik devresini su borusuna benzetebiliriz:\n- **Gerilim ($V$, Volt)**: suyu iten pompa basıncı\n- **Akım ($I$, Amper)**: borudan saniyede geçen su miktarı\n- **Direnç ($R$, Ohm $\\Omega$)**: borudaki daralma ve zorluk\n\n**Ohm Yasası**: $V = I \\cdot R$",
+              "example": "Aynı gerilimde direnç artarsa akım düşer: $I = \\frac{V}{R}$."
+            },
+            {
+              "type": "match",
+              "question": "Elektrik büyüklüğünü birimiyle eşleştir.",
+              "pairs": [
+                [
+                  "Gerilim (V)",
+                  "Volt (V)"
+                ],
+                [
+                  "Akım (I)",
+                  "Amper (A)"
+                ],
+                [
+                  "Direnç (R)",
+                  "Ohm (Ω)"
+                ]
+              ],
+              "explanation": "Üçü de birimleriyle kendi keşifçilerinin adını taşır."
+            },
+            {
+              "type": "number",
+              "question": "Direnci $4\\,\\Omega$ olan bir ampulden $3\\text{ A}$ akım geçiyor. Devredeki gerilim kaç Volt’tur?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "V",
+              "explanation": "$V = I \\cdot R = 3 \\cdot 4 = 12$ V.",
+              "solution": "1. Ohm Yasası: $V = I \\cdot R$\n2. $V = 3 \\cdot 4 = 12$ Volt"
+            },
+            {
+              "type": "number",
+              "question": "$24\\text{ V}$’luk bir batarya $6\\,\\Omega$ dirençli bir ısıtıcıya bağlanırsa kaç Amper akım geçer?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "A",
+              "explanation": "$I = \\frac{V}{R} = \\frac{24}{6} = 4$ A.",
+              "hint": "Akımı bulmak için gerilimi dirence böl.",
+              "solution": "1. $I = \\frac{V}{R}$\n2. $I = \\frac{24}{6} = 4$ A"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir devrede gerilim sabitken direnci artırırsak devreden geçen akım da artar.",
+              "answer": false,
+              "explanation": "Direnç akıma karşı gösterilen zorluktur; direnç artarsa ($I = \\frac{V}{R}$) akım **azalır**."
+            },
+            {
+              "type": "build",
+              "question": "Ohm Yasası formülünü kur.",
+              "answer": [
+                "$V$",
+                "=",
+                "$I$",
+                "$\\cdot$",
+                "$R$"
+              ],
+              "distractors": [
+                "+",
+                "$\\div$"
+              ],
+              "accept": [],
+              "explanation": "Gerilim = Akım $\\times$ Direnç."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Elektrik akımının birimi {{Amper}}, direncin birimi ise Ohm’dur.",
+              "distractors": [
+                "Joule",
+                "Pascal"
+              ],
+              "explanation": "Amper (`A`) saniyedeki elektrik yükü akışını ölçer."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Güneş ışığının uzaydan Dünya’ya ulaşması hangi ısı aktarım yoludur?",
+              "answer": "Işıma",
+              "distractors": [
+                "İletim",
+                "Konveksiyon",
+                "Yoğuşma"
+              ],
+              "explanation": "Işıma maddesel ortam olmadan da yayılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Seri ve Paralel Devreler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Evdeki prizler neden paralel?",
+              "body": "İki devre bağlama biçimi vardır:\n- **Seri devre**: tüm ampuller tek kablo üzerindedir. Biri patlarsa devre kopar, hepsi söner!\n- **Paralel devre**: her cihazın kendi kolu vardır. Biri kapatılsa bile diğerleri aynı gerilimle çalışmayı sürdürür.",
+              "example": "Evimizdeki tüm lambalar ve prizler **paralel** bağlıdır; bu yüzden mutfak lambasını kapatınca buzdolabı durmaz."
+            },
+            {
+              "type": "choice",
+              "question": "Evinizdeki odalardan birinin ampulünü kapattığınızda diğer odaların ışığının yanmaya devam etmesi neyi gösterir?",
+              "answer": "Ev tesisatının paralel bağlı olduğunu",
+              "distractors": [
+                "Ev tesisatının seri bağlı olduğunu",
+                "Dirençlerin sıfır olduğunu",
+                "Elektriğin ışıma ile taşındığını"
+              ],
+              "explanation": "Paralel kollarda her cihaz ana gerilime bağımsız bağlanır ve birbirini kesmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Seri bağlı üç ampulden biri duyundan çıkarılırsa diğer iki ampul daha parlak yanmaya devam eder.",
+              "answer": false,
+              "explanation": "Seri devrede tek bir yol olduğu için bir ampul çıkarılınca devre tamamen açılır ve tüm ampuller söner."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri Seri ve Paralel devreye ayır.",
+              "categories": [
+                {
+                  "name": "Seri devre",
+                  "items": [
+                    "Tek akım yolu vardır",
+                    "Biri bozulursa hepsi söner"
+                  ]
+                },
+                {
+                  "name": "Paralel devre",
+                  "items": [
+                    "Birden çok kol vardır",
+                    "Evdeki prizler böyle bağlanır",
+                    "Bir kol kapanınca diğeri çalışır"
+                  ]
+                }
+              ],
+              "explanation": "Eski yılbaşı ışıklarında bir ampul yanınca tüm dizinin sönmesi seri bağlama yüzündendi."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Evdeki elektrikli aletlerin bağımsız çalışabilmesi için hepsi şebekeye {{paralel}} bağlanır.",
+              "distractors": [
+                "seri",
+                "dikey"
+              ],
+              "explanation": "Paralel bağlamada her cihaz aynı şebeke gerilimini (ör. 220–230 V) alır."
+            },
+            {
+              "type": "multi",
+              "question": "Paralel bağlamanın avantajları nelerdir?",
+              "answers": [
+                "Her cihaz bağımsız açılıp kapatılabilir",
+                "Bir cihaz bozulsa diğerleri çalışmayı sürdürür"
+              ],
+              "distractors": [
+                "Kablo hiç kullanılmaz",
+                "Akım sıfıra iner"
+              ],
+              "explanation": "Paralel bağlantı güvenlik ve bağımsız kullanım sunar."
+            },
+            {
+              "type": "build",
+              "question": "Seri devredeki kopma kuralını özetle.",
+              "answer": [
+                "Seri",
+                "devrede",
+                "biri",
+                "sönerse",
+                "hepsi",
+                "söner"
+              ],
+              "distractors": [
+                "paralel",
+                "parlar"
+              ],
+              "accept": [],
+              "explanation": "Seri devrede akımın geçebileceği alternatif bir kol yoktur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Seri ile paralel devre arasındaki temel fark nedir?",
+              "back": "**Seride** akım tek yoldan geçer (biri koparsa hepsi durur); **paralelde** her cihazın ayrı kolu vardır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Elektrik Gücü ve Fatura",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Watt ve Kilovat-saat (kWh)",
+              "body": "Bir cihazın elektrik gücü gerilim ile akımın çarpımıdır:\n\n$$P = V \\cdot I$$\n\nElektrik faturalarında harcanan enerji **kilovat-saat (kWh)** ile ölçülür. $1\\text{ kW} = 1000\\text{ W}$’lık bir cihazı 1 saat çalıştırırsan $1\\text{ kWh}$ enerji tüketirsin.",
+              "example": "100 W’lık bir lamba, 1000 W’lık bir ütünün onda biri kadar güç çeker."
+            },
+            {
+              "type": "number",
+              "question": "$220\\text{ V}$’luk prize takılı bir su ısıtıcısı $5\\text{ A}$ akım çekiyorsa gücü kaç Watt’tır?",
+              "answer": 1100,
+              "tolerance": 0,
+              "unit": "W",
+              "explanation": "$P = V \\cdot I = 220 \\cdot 5 = 1100$ W.",
+              "solution": "1. Formül: $P = V \\cdot I$\n2. $P = 220 \\cdot 5 = 1100$ W"
+            },
+            {
+              "type": "number",
+              "question": "Gücü $2\\text{ kW}$ (2000 W) olan bir fırın günde **3 saat** çalışırsa kaç kWh elektrik harcar?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "kWh",
+              "explanation": "Enerji = Güç $\\times$ Süre: $2\\text{ kW} \\cdot 3\\text{ sa} = 6$ kWh.",
+              "hint": "Kilovat değerini saatle doğrudan çarp."
+            },
+            {
+              "type": "choice",
+              "question": "Elektrik faturasında ödediğimiz **kWh** birimi neyi ölçer?",
+              "answer": "Tüketilen toplam elektrik enerjisini",
+              "distractors": [
+                "Anlık gerilimi",
+                "Kablo kalınlığını",
+                "Ampulün rengini"
+              ],
+              "explanation": "Kilovat-saat (kWh), güç ile zamanın çarpımı olduğu için doğrudan harcanan **enerji** miktarıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "10 Watt’lık bir LED ampul, aynı ışığı veren 60 Watt’lık eski akkor ampule göre 6 kat daha az elektrik tüketir.",
+              "answer": true,
+              "explanation": "LED ampuller enerjinin çoğunu ısıya değil ışığa çevirdiği için çok verimlidir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "1 kilovat (kW), tam olarak {{1000}} Watt’a eşittir.",
+              "distractors": [
+                "100",
+                "10"
+              ],
+              "explanation": "\"Kilo\" ön eki daima 1000 kat anlamına gelir (kilometre, kilogram, kilovat)."
+            },
+            {
+              "type": "order",
+              "question": "Cihazları güç tüketimine göre en azdan en çoğa sırala.",
+              "items": [
+                "Telefon şarj adaptörü (20 W)",
+                "Televizyon (100 W)",
+                "Saç kurutma makinesi (1800 W)"
+              ],
+              "explanation": "Isı üreten elektrikli cihazlar genellikle en yüksek gücü çeker."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: 12 V gerilimde 4 Ohm dirençten kaç Amper akım geçer?",
+              "answer": "3 A",
+              "distractors": [
+                "48 A",
+                "8 A",
+                "16 A"
+              ],
+              "explanation": "$I = \\frac{12}{4} = 3$ A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Dalgalar ve Işık",
+      "description": "Dalga hızını hesapla, ışığın yansıma-kırılma oyunlarını ve renk tayfını çöz.",
+      "emoji": "🌈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Dalga Boyu ve Frekans",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dalgaların ortak dili",
+              "body": "İster deniz dalgası ister ses ister ışık olsun, tüm dalgaların ortak bir hız denklemi vardır:\n\n$$v = \\lambda \\cdot f$$\n\nBurada $\\lambda$ (lambda) iki tepe arası uzaklık olan **dalga boyu**, $f$ ise saniyedeki titreşim olan **frekanstır**. Aynı hızda dalga boyu kısaldıkça frekans artar!",
+              "example": "Şimşek çaktığında ışığı anında görür, gök gürültüsünü saniyeler sonra duyarız; çünkü ışık sesten yaklaşık bir milyon kat hızlıdır!"
+            },
+            {
+              "type": "choice",
+              "question": "Şimşeği gördükten birkaç saniye sonra gök gürültüsünü duymamızın nedeni nedir?",
+              "answer": "Işığın havada sesten çok daha hızlı ilerlemesi",
+              "distractors": [
+                "Sesin yalnızca gece ilerleyebilmesi",
+                "Gök gürültüsünün şimşekten sonra oluşması",
+                "Işığın kütlesinin çok ağır olması"
+              ],
+              "explanation": "Işık saniyede ~300.000 km, ses ise havada saniyede yalnızca ~340 metre yol alır."
+            },
+            {
+              "type": "number",
+              "question": "Bir dalganın dalga boyu $\\lambda = 2\\text{ m}$ ve frekansı $f = 5\\text{ Hz}$ ise yayılma hızı kaç m/s’dir?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "m/s",
+              "explanation": "$v = \\lambda \\cdot f = 2 \\cdot 5 = 10$ m/s.",
+              "solution": "1. Formül: $v = \\lambda \\cdot f$\n2. $v = 2 \\cdot 5 = 10$ m/s"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ses dalgaları uzay boşluğunda da ışık gibi rahatça yayılabilir.",
+              "answer": false,
+              "explanation": "Ses mekanik bir dalgadır; yayılmak için hava, su veya katı gibi bir **ortama** ihtiyaç duyar. Uzay sessizdir."
+            },
+            {
+              "type": "match",
+              "question": "Dalga özelliğini sembolü veya tanımıyla eşleştir.",
+              "pairs": [
+                [
+                  "Dalga boyu (λ)",
+                  "İki ardışık tepe arası mesafe"
+                ],
+                [
+                  "Frekans (f)",
+                  "Saniyedeki dalga sayısı"
+                ],
+                [
+                  "Işık hızı",
+                  "Boşlukta ~300.000 km/s"
+                ]
+              ],
+              "explanation": "Bu üç kavram hem akustikte hem optikte kullanılır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Aynı ortamda hız sabitken frekans artarsa dalga boyu {{küçülür}}.",
+              "distractors": [
+                "büyür",
+                "değişmez"
+              ],
+              "explanation": "$v = \\lambda \\cdot f$ çarpımı sabit kaldığı için biri büyürken diğeri küçülür."
+            },
+            {
+              "type": "build",
+              "question": "Dalga hızı formülünü kur.",
+              "answer": [
+                "$v$",
+                "=",
+                "$\\lambda$",
+                "$\\cdot$",
+                "$f$"
+              ],
+              "distractors": [
+                "+",
+                "$\\div$"
+              ],
+              "accept": [],
+              "explanation": "Dalga hızı = Dalga boyu $\\times$ Frekans."
+            },
+            {
+              "type": "flashcard",
+              "front": "Işık ile sesin boşlukta yayılma farkı nedir?",
+              "back": "**Işık** boşlukta yayılabilir; **ses** yayılmak için mutlaka maddesel bir ortama (hava, su, katı) ihtiyaç duyar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Yansıma ve Kırılma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ayna ve bardaktaki kaşık",
+              "body": "Işık pürüzsüz bir aynaya çarptığında **yansır**: gelme açısı her zaman yansıma açısına eşittir.\n\nIşık havadan su veya cam gibi farklı yoğunlukta saydam bir ortama geçerken hızı değiştiği için yönü bükülür; buna **kırılma** denir.",
+              "example": "Su dolu bardaktaki kaşığın kırık gibi görünmesinin nedeni ışığın kırılmasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Su dolu bardağın içindeki bir pipetin su yüzeyinde kırık gibi görünmesinin fiziksel sebebi nedir?",
+              "answer": "Işığın su ile hava arasında kırılması",
+              "distractors": [
+                "Pipetin su içinde gerçekten bükülmesi",
+                "Bardağın elektrik üretmesi",
+                "Suyun donmaya başlaması"
+              ],
+              "explanation": "Işık sudan havaya çıkarken hızlanıp yön değiştirir; gözümüz ışınları düz geldiğini varsaydığı için pipeti kaymış görür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Düz bir aynaya 35° açıyla gelen ışık ışını yine 35° açıyla yansır.",
+              "answer": true,
+              "explanation": "Yansıma yasasına göre gelme açısı ile yansıma açısı birbirine eşittir."
+            },
+            {
+              "type": "categorize",
+              "question": "Olayları yansıma ve kırılma olarak ayır.",
+              "categories": [
+                {
+                  "name": "Yansıma",
+                  "items": [
+                    "Aynada kendimizi görmek",
+                    "Durgun gölde dağ görüntüsü",
+                    "Araba dikiz aynası"
+                  ]
+                },
+                {
+                  "name": "Kırılma",
+                  "items": [
+                    "Gözlük merceği",
+                    "Sudaki balığın yakın görünmesi",
+                    "Bardaktaki kaşığın bükük görünmesi"
+                  ]
+                }
+              ],
+              "explanation": "Ayna ışığı geri çevirir; mercek ve saydam geçişler ışığı kırarak yönlendirir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Işık yoğunluğu farklı bir saydam ortama geçerken hızının değişmesi sonucu yön değiştirmesine {{kırılma}} denir.",
+              "distractors": [
+                "yansıma",
+                "iletim"
+              ],
+              "explanation": "Fotoğraf makinesi ve teleskop mercekleri kırılma ilkesiyle çalışır."
+            },
+            {
+              "type": "type",
+              "question": "Yansıma kuralına göre aynaya 40 derece gelme açısıyla düşen ışığın yansıma açısı kaç derecedir? (yalnızca sayı)",
+              "answer": "40",
+              "accept": [],
+              "explanation": "Gelme açısı = Yansıma açısı = 40°."
+            },
+            {
+              "type": "build",
+              "question": "Kırılmanın temel nedenini anlatan cümleyi kur.",
+              "answer": [
+                "Işık",
+                "farklı",
+                "ortamda",
+                "hız",
+                "değiştirince",
+                "kırılır"
+              ],
+              "distractors": [
+                "durunca",
+                "soğuyunca"
+              ],
+              "accept": [],
+              "explanation": "Işık havada sudakinden daha hızlı ilerler; sınırda bu hız farkı bükülmeye yol açar."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: 2000 W gücündeki bir cihaz 3 saat çalışırsa kaç kWh tüketir?",
+              "answer": "6 kWh",
+              "distractors": [
+                "6000 kWh",
+                "2 kWh",
+                "1,5 kWh"
+              ],
+              "explanation": "$2000\\text{ W} = 2\\text{ kW}$, $2 \\cdot 3 = 6$ kWh."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gökkuşağı ve Renk Tayfı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Beyaz ışığın içindeki renkler",
+              "body": "Güneş’ten gelen beyaz ışık aslında tek bir renk değildir; cam bir **prizmadan** ya da yağmur damlalarından geçtiğinde kırılma açısı renge göre değiştiği için **renk tayfına** ayrılır.\n\n**Kırmızı** en az kırılır (en uzun dalga boyu); **mor** en çok kırılır (en kısa dalga boyu).",
+              "example": "Gökkuşağının dıştan içe sırası: Kırmızı, Turuncu, Sarı, Yeşil, Mavi, Lacivert, Mor.",
+              "chart": {
+                "type": "bar",
+                "title": "Görünür ışık renklerinin dalga boyu (yaklaşık nm)",
+                "labels": [
+                  "Mor",
+                  "Mavi",
+                  "Yeşil",
+                  "Sarı",
+                  "Turuncu",
+                  "Kırmızı"
+                ],
+                "values": [
+                  410,
+                  470,
+                  530,
+                  580,
+                  610,
+                  680
+                ],
+                "y": "Dalga boyu (nm)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre görünür ışık tayfında dalga boyu en **uzun** olan renk hangisidir?",
+              "answer": "Kırmızı",
+              "distractors": [
+                "Mor",
+                "Yeşil",
+                "Mavi"
+              ],
+              "explanation": "Kırmızı yaklaşık 620–750 nm aralığıyla görünür ışığın en uzun dalga boylu rengidir.",
+              "chart": {
+                "type": "bar",
+                "title": "Görünür ışık renklerinin dalga boyu (yaklaşık nm)",
+                "labels": [
+                  "Mor",
+                  "Mavi",
+                  "Yeşil",
+                  "Sarı",
+                  "Turuncu",
+                  "Kırmızı"
+                ],
+                "values": [
+                  410,
+                  470,
+                  530,
+                  580,
+                  610,
+                  680
+                ],
+                "y": "Dalga boyu (nm)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Prizmada beyaz ışık renklerine ayrılırken kırmızı ışık mor ışığa göre daha az kırılır.",
+              "answer": true,
+              "explanation": "Uzun dalga boylu kırmızı en az bükülür; kısa dalga boylu mor ise en fazla bükülür."
+            },
+            {
+              "type": "order",
+              "question": "Renkleri en kısa dalga boyundan en uzun dalga boyuna sırala.",
+              "items": [
+                "Mor",
+                "Mavi",
+                "Yeşil",
+                "Sarı",
+                "Kırmızı"
+              ],
+              "explanation": "Mor (~410 nm) → Mavi → Yeşil → Sarı → Kırmızı (~680 nm)."
+            },
+            {
+              "type": "choice",
+              "question": "Güneşli bir havada yağmur yağarken arkamızı Güneş’e döndüğümüzde gökkuşağı görmemizin sebebi nedir?",
+              "answer": "Yağmur damlalarının ışığı kırıp yansıtarak tayfa ayırması",
+              "distractors": [
+                "Bulutların kendi ışığını üretmesi",
+                "Gökkuşağının katı bir köprü olması",
+                "Rüzgârın havayı boyaması"
+              ],
+              "explanation": "Milyonlarca su damlası minik birer prizma ve ayna gibi çalışır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Kırmızı, yeşil ve mavi (**RGB**) ışık renkleri ekranda tam güçle birleştiğinde ortaya {{beyaz}} ışık çıkar.",
+              "distractors": [
+                "siyah",
+                "mor"
+              ],
+              "explanation": "Işıkta ana renklerin toplamı beyazı verir; boyada ise renkler ışığı soğurduğu için karışınca koyulaşır."
+            },
+            {
+              "type": "match",
+              "question": "Optik terimi açıklamasıyla eşleştir.",
+              "pairs": [
+                [
+                  "Prizma",
+                  "Beyaz ışığı renklere ayırır"
+                ],
+                [
+                  "Kırmızı ışık",
+                  "En uzun dalga boylu görünür ışık"
+                ],
+                [
+                  "Mor ışık",
+                  "En kısa dalga boylu görünür ışık"
+                ]
+              ],
+              "explanation": "Isaac Newton prizma deneyiyle renklerin prizmadan değil, doğrudan beyaz ışıktan çıktığını kanıtlamıştı."
+            },
+            {
+              "type": "flashcard",
+              "front": "Görünür ışık tayfında dalga boyu en uzun ve en kısa renkler hangileridir?",
+              "back": "En uzun: **Kırmızı** · En kısa: **Mor**."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

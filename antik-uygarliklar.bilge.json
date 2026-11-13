@@ -1,0 +1,1471 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "antik-uygarliklar",
+  "title": "Antik Uygarlıklar",
+  "description": "Göbeklitepe’den Roma’ya: insanlığın ilk şehirlerini, yazılarını ve buluşlarını keşfet.",
+  "emoji": "🏛️",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Tarım Devrimi ve Anadolu’nun İlkleri",
+    "Mezopotamya: Yazı ve Yasalar",
+    "Antik Mısır ve Nil’in Armağanı",
+    "Anadolu ve Akdeniz Uygarlıkları",
+    "Antik Yunan, Roma ve İnsanlık Mirası"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Tarım Devrimi ve Anadolu’nun İlkleri",
+      "description": "İnsanların avcılıktan yerleşik hayata geçişini ve Anadolu’daki en eski izleri tanı.",
+      "emoji": "🌾",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Avcılıktan Yerleşik Hayata",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Büyük dönüşüm: Neolitik",
+              "body": "İnsanlar yüz binlerce yıl boyunca avcılık ve toplayıcılıkla göçebe yaşadı. Yaklaşık **11–12 bin yıl önce** bitkileri ekmeyi ve hayvanları evcilleştirmeyi öğrenince **yerleşik hayata** geçtiler.\n\nBu köklü değişime **Tarım Devrimi (Neolitik Devrim)** denir.",
+              "example": "Buğday ve arpa yetiştirip koyun ve keçi evcilleştirmek, aynı yerde kalmayı mümkün kıldı."
+            },
+            {
+              "type": "choice",
+              "question": "İnsanların göçebelikten yerleşik köylere geçmesini sağlayan en temel gelişme nedir?",
+              "answer": "Tarım ve hayvan evcilleştirme",
+              "distractors": [
+                "Demir kılıçların yapılması",
+                "Matbaanın icat edilmesi",
+                "Buhar makinesinin bulunması"
+              ],
+              "explanation": "Kendi yiyeceğini yetiştirebilen topluluklar mevsimlik göç etmek zorunda kalmayıp kalıcı evler kurdu."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yerleşik hayata geçilmesiyle birlikte insanlar ilk kez çömlek yapımına ve tahıl depolamaya ihtiyaç duydu.",
+              "answer": true,
+              "explanation": "Toplanan ve üretilen tahılı saklamak için pişmiş toprak kaplar (seramik/çömlek) ve depolar geliştirildi."
+            },
+            {
+              "type": "info",
+              "title": "Artı ürün ve iş bölümü",
+              "body": "Tarım sayesinde bir kişi kendi ailesinden fazlasını besleyecek kadar **artı ürün** elde etmeye başladı. Böylece herkes çiftçi olmak zorunda kalmadı; kimileri çömlekçi, dokumacı ya da duvar ustası oldu.",
+              "example": "Artı ürün → yeni meslekler ve ticaret."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "İhtiyaçtan fazla üretilip depolanan veya takas edilen gıdaya {{artı ürün}} denir.",
+              "distractors": [
+                "kral yolu",
+                "çivi yazısı"
+              ],
+              "explanation": "Artı ürün, toplumda farklı mesleklerin ve şehirlerin doğmasını sağladı."
+            },
+            {
+              "type": "order",
+              "question": "İnsanlık tarihindeki yaşam biçimi değişimini eskiden yeniye sırala.",
+              "items": [
+                "Avcı-toplayıcı göçebe yaşam",
+                "Bitki ekimi ve hayvan evcilleştirme",
+                "Kalıcı köy yerleşimleri",
+                "Mesleklerin ayrışması ve şehirleşme"
+              ],
+              "explanation": "Tarım, yerleşik köylerin; artı ürün ise iş bölümü ve şehirlerin önünü açtı."
+            },
+            {
+              "type": "build",
+              "question": "Tarım Devrimi’nin sonucunu özetleyen cümleyi kur.",
+              "answer": [
+                "Tarım",
+                "yerleşik",
+                "hayatı",
+                "başlattı"
+              ],
+              "distractors": [
+                "yazıyı",
+                "söndürdü"
+              ],
+              "accept": [],
+              "explanation": "Tarım insanları toprakla buluşturarak kalıcı yerleşimleri başlattı."
+            },
+            {
+              "type": "flashcard",
+              "front": "Neolitik Devrim neyi anlatır?",
+              "back": "İnsanların **avcılık-toplayıcılıktan tarım ve yerleşik köy yaşamına** geçişini anlatır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Göbeklitepe ve Çatalhöyük",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Anadolu’nun kadim izleri",
+              "body": "Şanlıurfa yakınlarındaki **Göbeklitepe**, günümüzden yaklaşık **11.500 yıl öncesine** tarihlenen T biçimli dev dikilitaşlarıyla bilinir.\n\nKonya’daki **Çatalhöyük** ise yaklaşık **9.000 yıl önce** kurulmuş, sokaksız ve evlerine **çatıdan merdivenle** girilen büyük bir Neolitik yerleşimdir.",
+              "example": "Çatalhöyük’te evler birbirine bitişik yapıldığı için kapılar damdaydı."
+            },
+            {
+              "type": "choice",
+              "question": "Çatalhöyük’teki evlerin en dikkat çekici mimari özelliği nedir?",
+              "answer": "Evlerin bitişik olması ve girişlerin çatıdan yapılması",
+              "distractors": [
+                "Evlerin nehir üstünde yüzen sallara kurulması",
+                "Her evin üç katlı mermer saray olması",
+                "Evlerin cam kubbelerle örtülmesi"
+              ],
+              "explanation": "Çatalhöyük’te sokaklar yoktu; insanlar damlarda yürür, merdivenle evin içine inerdi."
+            },
+            {
+              "type": "match",
+              "question": "Anadolu merkezini özelliğiyle eşleştir.",
+              "pairs": [
+                [
+                  "Göbeklitepe",
+                  "T biçimli dikilitaşlar (Şanlıurfa)"
+                ],
+                [
+                  "Çatalhöyük",
+                  "Damdan girilen bitişik evler (Konya)"
+                ],
+                [
+                  "Artı ürün",
+                  "Farklı mesleklerin ortaya çıkışı"
+                ]
+              ],
+              "explanation": "Anadolu, insanlığın ilk yerleşik ve anıtsal yapılarından bazılarına ev sahipliği yapar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Göbeklitepe, Mısır piramitlerinden binlerce yıl daha eskidir.",
+              "answer": true,
+              "explanation": "Göbeklitepe yaklaşık MÖ 9500’lere, Mısır’daki ilk piramitler ise MÖ 2600’lere tarihlenir; aralarında yaklaşık 7 bin yıl vardır."
+            },
+            {
+              "type": "type",
+              "question": "Şanlıurfa’da bulunan ve T biçimli dikilitaşlarıyla ünlü Neolitik alanın adı nedir?",
+              "answer": "Göbeklitepe",
+              "accept": [
+                "gobeklitepe"
+              ],
+              "explanation": "**Göbeklitepe**, insanlık tarihinin bilinen en eski anıtsal yapılarındandır."
+            },
+            {
+              "type": "multi",
+              "question": "Çatalhöyük hakkında hangileri doğrudur?",
+              "answers": [
+                "Konya yakınlarındadır",
+                "Kerpiçten yapılmış bitişik evlerden oluşur"
+              ],
+              "distractors": [
+                "Demir Çağı’nda kurulmuştur",
+                "Geniş taş caddelere sahiptir"
+              ],
+              "explanation": "Çatalhöyük Neolitik Dönem’e aittir ve sokaksız bitişik kerpiç evleriyle tanınır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Çatalhöyük’te insanlar evlerine sokak kapısından değil {{çatıdan}} girerlerdi.",
+              "distractors": [
+                "nehirden",
+                "tünelden"
+              ],
+              "explanation": "Bitişik duvarlar hem dış tehlikelere karşı koruma hem de yapısal dayanıklılık sağlıyordu."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: İnsanların tarıma geçmeden önceki yaşam biçimi nasıldı?",
+              "answer": "Avcılık ve toplayıcılık",
+              "distractors": [
+                "Fabrika işçiliği",
+                "Deniz ticareti",
+                "Demir madenciliği"
+              ],
+              "explanation": "Neolitik Devrim öncesinde topluluklar doğada bulduklarını toplayıp avlanarak yaşıyordu."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "İlk Şehirlerin Doğuşu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Nehirlerin kıyısında büyüyen şehirler",
+              "body": "İlk büyük şehirler neden **Fırat, Dicle ve Nil** gibi büyük nehirlerin kıyısında kuruldu? Çünkü verimli alüvyon toprak ve **sulama kanalları** yüksek ürün sağlıyordu.\n\nKalabalıklaştıkça kurallar, yöneticiler ve kayıt tutma ihtiyacı doğdu.",
+              "example": "Sulama kanallarını birlikte açmak ortak örgütlenme gerektirirdi."
+            },
+            {
+              "type": "choice",
+              "question": "İlk büyük uygarlıkların çoğunlukla büyük nehir vadilerinde kurulmasının temel nedeni nedir?",
+              "answer": "Verimli tarım toprakları ve kolay sulama imkânı",
+              "distractors": [
+                "Yüksek dağların buzullarından kaçmak",
+                "Altın madenlerinin yalnızca nehir dibinde bulunması",
+                "Kışların tamamen sıfırın altında geçmesi"
+              ],
+              "explanation": "Nehirler hem tarlaları sular hem de taşkınlarla toprağa bereketli mineraller taşırdı."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri göçebe avcılık ve ilk şehir yaşamı olarak ayır.",
+              "categories": [
+                {
+                  "name": "Göçebe avcılık",
+                  "items": [
+                    "Küçük geçici kamplar",
+                    "Sık yer değiştirme",
+                    "Doğadaki hazır besinler"
+                  ]
+                },
+                {
+                  "name": "İlk şehirler",
+                  "items": [
+                    "Sulama kanalları",
+                    "Meslek dalları",
+                    "Tahıl ambarları"
+                  ]
+                }
+              ],
+              "explanation": "Şehirleşme kalıcı altyapı ve iş bölümü getirmiştir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Büyük sulama kanallarının inşası, toplulukların ortak kurallar ve yönetim oluşturmasını hızlandırdı.",
+              "answer": true,
+              "explanation": "Kanalları kazmak, onarmak ve suyu adil dağıtmak güçlü bir toplumsal düzen gerektiriyordu."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Mezopotamya uygarlıkları {{Fırat ve Dicle}} nehirleri arasında gelişti.",
+              "distractors": [
+                "Tuna ve Ren",
+                "Amazon ve Kongo"
+              ],
+              "explanation": "Yunanca \"iki nehir arası\" anlamına gelen Mezopotamya, Fırat ve Dicle havzasıdır."
+            },
+            {
+              "type": "build",
+              "question": "Şehirlerin doğuş sırasını özetleyen cümleyi kur.",
+              "answer": [
+                "Verimli",
+                "nehirler",
+                "büyük",
+                "şehirleri",
+                "doğurdu"
+              ],
+              "distractors": [
+                "çöller",
+                "yok etti"
+              ],
+              "accept": [],
+              "explanation": "Bereketli su kaynakları tarımı ve kalabalık yerleşimleri destekledi."
+            },
+            {
+              "type": "number",
+              "question": "Göbeklitepe yaklaşık MÖ 9500’de, ilk Sümer şehirleri ise yaklaşık MÖ 3500’de yükseldi. İkisi arasında yaklaşık kaç bin yıl vardır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "bin yıl",
+              "explanation": "$9500 - 3500 = 6000$ yıl, yani yaklaşık **6 bin yıl** fark vardır.",
+              "hint": "9500 ile 3500 arasındaki farkı bin yıl cinsinden hesapla."
+            },
+            {
+              "type": "flashcard",
+              "front": "Mezopotamya sözcüğü ne anlama gelir?",
+              "back": "**İki nehir arası** (Fırat ve Dicle nehirleri arasındaki bereketli bölge)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Mezopotamya: Yazı ve Yasalar",
+      "description": "İnsanlığın ilk yazısını, tapınak gözlemevlerini ve yazılı hukuk kurallarını keşfet.",
+      "emoji": "📜",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sümerler ve Çivi Yazısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tarih yazıyla başlar",
+              "body": "MÖ 3200 dolaylarında **Sümerler**, tapınak depolarına giren çıkan arpa ve koyunları saymak için ıslak **kil tabletlere** kamış kalemle işaretler bastılar. Bu işaretler zamanla **çivi yazısına** dönüştü.\n\nTarihçiler yazının icadıyla **tarih öncesi** çağların bitip **tarih çağlarının** başladığını kabul eder.",
+              "example": "İlk yazılı belgeler şiir değil, muhasebe ve depo kayıtlarıydı!"
+            },
+            {
+              "type": "choice",
+              "question": "Sümerlerin ilk yazılı kayıtları hangi amaçla tutulmuştur?",
+              "answer": "Depo ve ticaret hesaplarını kaydetmek için",
+              "distractors": [
+                "Roman ve masal yazmak için",
+                "Harita boyamak için",
+                "Müzik notası yazmak için"
+              ],
+              "explanation": "Artı ürün büyüyünce kimin ne kadar tahıl getirdiğini akılda tutmak yetmedi; yazı muhasebe ihtiyacından doğdu."
+            },
+            {
+              "type": "info",
+              "title": "60’lık sistem ve tekerlek",
+              "body": "Sümerler yalnızca yazıyı değil, taşımacılıkta devrim yapan **tekerleği** de erken dönemde kullandılar. Ayrıca saymada **60 tabanlı** bir sistem geliştirdiler.\n\nBugün hâlâ bir saatin **60 dakika**, bir çemberin **360 derece** olması bu mirasın izidir!",
+              "example": "1 dakika = 60 saniye · 1 saat = 60 dakika."
+            },
+            {
+              "type": "type",
+              "question": "Sümerlerin ıslak kil tabletler üzerine kamışla yazdığı yazıya ne ad verilir?",
+              "answer": "Çivi yazısı",
+              "accept": [
+                "civi yazisi"
+              ],
+              "explanation": "Kamış ucunun kilde bıraktığı üçgen izler çiviye benzediği için bu ad verilmiştir."
+            },
+            {
+              "type": "number",
+              "question": "Sümerlerin 60’lık sayı sistemine göre 3 saat kaç dakikadır?",
+              "answer": 180,
+              "tolerance": 0,
+              "unit": "dakika",
+              "explanation": "Her saat 60 dakika olduğundan $3 \\times 60 = 180$ dakikadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tarih öncesi çağlar yazının icadıyla sona ermiştir.",
+              "answer": true,
+              "explanation": "Yazılı belgelerin ortaya çıkmasıyla olayları doğrudan kayıtlardan okuyabildiğimiz tarih çağları başlar."
+            },
+            {
+              "type": "match",
+              "question": "Sümer buluşunu günümüzdeki karşılığıyla eşleştir.",
+              "pairs": [
+                [
+                  "Kil tablet",
+                  "Defter / kayıt belgesi"
+                ],
+                [
+                  "60’lık sistem",
+                  "Saat ve dakika bölünmesi"
+                ],
+                [
+                  "Tekerlek",
+                  "Kara taşımacılığı"
+                ]
+              ],
+              "explanation": "Günlük hayatımızdaki pek çok temel düzen binlerce yıl önce Mezopotamya’da şekillendi."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Çatalhöyük hangi Anadolu ilimizin sınırları içindedir?",
+              "answer": "Konya",
+              "distractors": [
+                "Şanlıurfa",
+                "İzmir",
+                "Trabzon"
+              ],
+              "explanation": "Çatalhöyük Konya’da, Göbeklitepe ise Şanlıurfa’dadır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Zigguratlar ve Bilim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çok katlı tapınaklar",
+              "body": "Sümer şehirlerinin ortasında basamaklı piramitlere benzeyen **zigguratlar** yükselirdi. Ziggurat tek bir işe yaramazdı:\n- Alt katlar: **tahıl ve malzeme deposu**\n- Orta katlar: **okul ve yönetim**\n- En üst kat: **tapınak ve gökyüzü gözlemevi**",
+              "example": "Rahipler tepeden Ay ve yıldızları izleyerek ay takvimini hesapladı."
+            },
+            {
+              "type": "choice",
+              "question": "Zigguratların en üst katı tapınak olmasının yanında hangi bilimsel amaçla kullanılırdı?",
+              "answer": "Gökyüzünü ve yıldızları gözlemlemek",
+              "distractors": [
+                "Denizaltı inşa etmek",
+                "Buz üretmek",
+                "Cam üflemek"
+              ],
+              "explanation": "Mezopotamya düzlüğünde yüksek ziggurat tepeleri gökyüzü gözlemi (astronomi) için kusursuz bir noktaydı."
+            },
+            {
+              "type": "categorize",
+              "question": "Ziggurat bölümlerini işlevine göre ayır.",
+              "categories": [
+                {
+                  "name": "Alt kat",
+                  "items": [
+                    "Tahıl deposu",
+                    "Ürün kaydı"
+                  ]
+                },
+                {
+                  "name": "Üst kat",
+                  "items": [
+                    "Gözlemevi",
+                    "Tapınak"
+                  ]
+                }
+              ],
+              "explanation": "Ziggurat hem ekonomik merkez hem de inanç ve bilim merkeziydi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sümerler yıldız ve Ay hareketlerini izleyerek Ay esaslı bir takvim oluşturmuşlardır.",
+              "answer": true,
+              "explanation": "Ay’ın evrelerini izleyerek ayları belirlediler; bu sayede ekim ve hasat zamanlarını planladılar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Mezopotamya’da hem depo hem okul hem de gözlemevi işlevi gören basamaklı yapıya {{ziggurat}} denir.",
+              "distractors": [
+                "piramit",
+                "akropol"
+              ],
+              "explanation": "Piramitler Mısır’da kral mezarıydı; zigguratlar ise Sümer şehirlerinin canlı merkeziydi."
+            },
+            {
+              "type": "build",
+              "question": "Zigguratların çok yönlü rolünü anlatan cümleyi kur.",
+              "answer": [
+                "Ziggurat",
+                "hem",
+                "depo",
+                "hem",
+                "gözlemeviydi"
+              ],
+              "distractors": [
+                "mezar",
+                "sadece"
+              ],
+              "accept": [],
+              "explanation": "Ziggurat çok amaçlı bir şehir merkeziydi."
+            },
+            {
+              "type": "order",
+              "question": "Sümerli bir rahip-gökbilimcinin takvim çalışmasını sırala.",
+              "items": [
+                "Zigguratın en üst katına çık",
+                "Ay’ın evrelerini geceler boyunca gözlemle",
+                "Değişimleri kil tablete kaydet",
+                "Ekim ve hasat günlerini ilan et"
+              ],
+              "explanation": "Gözlem ve kayıt, tarımsal takvim oluşturmanın temel adımlarıydı."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ziggurat ile Mısır piramidi arasındaki temel fark nedir?",
+              "back": "Piramitler **firavun mezarıydı**; zigguratlar ise **depo, okul, tapınak ve gözlemevi** olarak kullanılırdı."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Hammurabi Yasaları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Taşa kazınan kurallar",
+              "body": "Babil Kralı **Hammurabi** (MÖ 18. yüzyıl), imparatorluğundaki kuralları tek bir yerde topladı ve siyah bazalt bir taş sütuna yazdırdı. Böylece herkes yasaların ne olduğunu görebiliyordu.\n\nTarihte yaygın bilinen \"kısasa kısas\" ilkesinin en ünlü örnekleri bu yasalarda yer alır.",
+              "example": "Yasalar herkesin görebileceği meydanlara dikilirdi."
+            },
+            {
+              "type": "choice",
+              "question": "Hammurabi Yasaları’nın tarihsel açıdan en büyük önemi nedir?",
+              "answer": "Kuralları yazılı ve herkesçe bilinir hâle getirmesi",
+              "distractors": [
+                "İnsanlık tarihindeki ilk demokrasi seçimini yapması",
+                "İlk kâğıt parayı basması",
+                "Tüm vergileri kaldırması"
+              ],
+              "explanation": "Yazılı yasalar, yöneticinin keyfine göre değil ortak kurallara göre yargılama fikrini güçlendirdi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hammurabi Yasaları, Mezopotamya’daki Babil uygarlığına aittir.",
+              "answer": true,
+              "explanation": "Hammurabi, Babil Devleti’nin en ünlü hükümdarlarından biridir."
+            },
+            {
+              "type": "type",
+              "question": "Babil’de yasalarını büyük bir taş sütuna yazdıran kralın adı nedir?",
+              "answer": "Hammurabi",
+              "accept": [],
+              "explanation": "**Hammurabi**, yazılı hukuk tarihinin en tanınmış isimlerindendir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Hammurabi yasalarını herkesin görebilmesi için {{taş}} bir sütuna kazıtmıştır.",
+              "distractors": [
+                "papirüs",
+                "ahşap"
+              ],
+              "explanation": "Dayanıklı bazalt taş steli sayesinde metin günümüze kadar ulaşmıştır."
+            },
+            {
+              "type": "multi",
+              "question": "Mezopotamya uygarlıkları için hangileri doğrudur?",
+              "answers": [
+                "Çivi yazısını geliştirdiler",
+                "Ziggurat adı verilen tapınaklar yaptılar"
+              ],
+              "distractors": [
+                "İlk parayı Lidya’da bastılar",
+                "Nil Nehri kıyısında piramit diktiler"
+              ],
+              "explanation": "Çivi yazısı ve ziggurat Mezopotamya’nın; para Lidya’nın; Nil ve piramitler Mısır’ındır."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı uygarlık veya özelliğiyle eşleştir.",
+              "pairs": [
+                [
+                  "Sümerler",
+                  "Çivi yazısı ve 60’lık sistem"
+                ],
+                [
+                  "Babil",
+                  "Hammurabi Yasaları"
+                ],
+                [
+                  "Göbeklitepe",
+                  "Dikilitaşlı Neolitik alan"
+                ]
+              ],
+              "explanation": "Her bölge insanlık tarihine farklı bir yapı taşı ekledi."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Sümerler yazıyı hangi malzeme üzerine yazıyordu?",
+              "answer": "Islak kil tablet",
+              "distractors": [
+                "Papirüs kâğıdı",
+                "İpek kumaş",
+                "Cam levha"
+              ],
+              "explanation": "Mezopotamya’da bol bulunan kil, tablet yapımı için en uygun malzemeydi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Antik Mısır ve Nil’in Armağanı",
+      "description": "Nil’in düzenli taşkınlarından piramitlere ve hiyerogliflerin sırrına uzan.",
+      "emoji": "🏺",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Nil Nehri ve Güneş Takvimi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çölün ortasındaki can damarı",
+              "body": "Tarihçi Herodot, Mısır’a **\"Nil’in armağanı\"** demiştir. Nil Nehri her yıl düzenli olarak taşar, çekildiğinde geride tarıma çok elverişli **verimli çamur (alüvyon)** bırakırdı.\n\nMısırlılar taşkın zamanını önceden bilmek için **365 günlük Güneş takvimini** geliştirdiler.",
+              "example": "Bugün kullandığımız takvimin kökeni de Mısır’ın güneş takvimine dayanır."
+            },
+            {
+              "type": "choice",
+              "question": "Antik Mısırlıları 365 günlük Güneş takvimini geliştirmeye iten en pratik ihtiyaç neydi?",
+              "answer": "Nil’in yıllık taşkın ve ekim zamanını doğru hesaplamak",
+              "distractors": [
+                "Piramitlerin rengini seçmek",
+                "Olimpiyat oyunlarının sırasını belirlemek",
+                "Sikke basmak"
+              ],
+              "explanation": "Taşkın tarihini bilmek, tüm yılın ekin ve besin planını belirlerdi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Nil Nehri’nin taşkınları Mısır tarımına zarar veren düzensiz felaketlerdi.",
+              "answer": false,
+              "explanation": "Fırat ve Dicle’ye kıyasla Nil’in taşkınları çok daha düzenliydi ve toprağı doğal olarak gübrelerdi."
+            },
+            {
+              "type": "number",
+              "question": "Mısırlıların Güneş takvimine göre bir yıl yaklaşık kaç gündü?",
+              "answer": 365,
+              "tolerance": 0,
+              "unit": "gün",
+              "explanation": "12 ay × 30 gün = 360 güne ek olarak 5 kutlama günü eklenip **365 gün** elde edilirdi."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yunan tarihçi Herodot’a göre Mısır, \"{{Nil}}’in armağanı\"dır.",
+              "distractors": [
+                "Fırat",
+                "Tuna"
+              ],
+              "explanation": "Çöl iklimindeki Mısır, tüm yaşamını Nil Nehri’ne borçluydu."
+            },
+            {
+              "type": "order",
+              "question": "Nil kıyısındaki yıllık tarım döngüsünü sıraya diz.",
+              "items": [
+                "Nil Nehri taşar ve toprak su altında kalır",
+                "Sular çekilir, geride verimli çamur kalır",
+                "Çiftçiler tohumları eker",
+                "Tahıllar büyür ve hasat edilir"
+              ],
+              "explanation": "Mısır’da mevsimler bile \"Taşkın, Ekim ve Hasat\" olarak üçe ayrılırdı."
+            },
+            {
+              "type": "build",
+              "question": "Nil ve Mısır arasındaki bağı anlatan cümleyi kur.",
+              "answer": [
+                "Nil",
+                "taşkınları",
+                "toprağı",
+                "verimli",
+                "kılardı"
+              ],
+              "distractors": [
+                "kuruturdu",
+                "deniz"
+              ],
+              "accept": [],
+              "explanation": "Taşkınların taşıdığı alüvyon, çöl ortasında bereket yaratırdı."
+            },
+            {
+              "type": "flashcard",
+              "front": "Mısırlıların geliştirdiği takvim neye dayalıydı?",
+              "back": "**Güneş yılına** (365 gün) dayalıydı; tarımsal taşkınları hesaplamak için kullanıldı."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Firavunlar ve Piramitler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Taştan anıt mezarlar",
+              "body": "Antik Mısır’ı **firavun** adı verilen hükümdarlar yönetirdi. Eski Krallık döneminde firavunlar için dev anıt mezarlar olan **piramitler** inşa edildi.\n\nEn ünlüsü Gize’deki **Keops (Büyük Piramit)** olup yaklaşık 4.500 yıl önce milyonlarca taş bloktan yapılmıştır.",
+              "example": "Piramitleri sanılanın aksine çoğunlukla taşkın mevsiminde çalışan ücretli işçiler ve zanaatkârlar kurmuştur."
+            },
+            {
+              "type": "choice",
+              "question": "Antik Mısır piramitlerinin yapılış amacı neydi?",
+              "answer": "Firavunlar için anıt mezar olması",
+              "distractors": [
+                "Yel değirmeni olarak enerji üretmesi",
+                "Tahıl öğütme fabrikası olması",
+                "Şehir surlarına gözetleme kulesi olması"
+              ],
+              "explanation": "Mısırlılar ölümden sonra yaşam inancına sahipti; piramitler firavunun ebedi istirahatgâhıydı."
+            },
+            {
+              "type": "type",
+              "question": "Antik Mısır yöneticilerine verilen unvan nedir?",
+              "answer": "Firavun",
+              "accept": [],
+              "explanation": "**Firavun**, Mısır’da hem siyasi lider hem de kutsal kabul edilen hükümdardı."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Gize’deki Büyük Piramit yalnızca 200 yıl önce inşa edilmiştir.",
+              "answer": false,
+              "explanation": "Büyük Piramit yaklaşık MÖ 2560 yılında, yani günümüzden **4.500 yılı aşkın süre** önce yapılmıştır."
+            },
+            {
+              "type": "categorize",
+              "question": "Yapı ve kavramları ait oldukları uygarlığa ayır.",
+              "categories": [
+                {
+                  "name": "Mezopotamya",
+                  "items": [
+                    "Ziggurat",
+                    "Çivi yazısı",
+                    "Hammurabi"
+                  ]
+                },
+                {
+                  "name": "Antik Mısır",
+                  "items": [
+                    "Piramit",
+                    "Firavun",
+                    "Nil takvimi"
+                  ]
+                }
+              ],
+              "explanation": "İki nehir uygarlığı birbirine yakın dönemlerde özgün yapılar bıraktı."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Dünyanın en ünlü piramidi Gize’deki {{Keops}} (Büyük Piramit) yapısıdır.",
+              "distractors": [
+                "Hammurabi",
+                "Göbeklitepe"
+              ],
+              "explanation": "Keops Piramidi, Antik Dünyanın Yedi Harikası içinde günümüze ulaşabilen tek yapıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Antik Mısır piramitleri hakkında hangileri doğrudur?",
+              "answers": [
+                "Anıt mezar olarak yapıldılar",
+                "Büyük taş blokların organize iş gücüyle taşınmasıyla kuruldular"
+              ],
+              "distractors": [
+                "İçlerinde tapınak çarşısı bulunurdu",
+                "Babil şehrinde yer alırlar"
+              ],
+              "explanation": "Piramitler Mısır’da güçlü bir merkezi örgütlenme sayesinde inşa edildi."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Zigguratlar hangi uygarlık bölgesine aittir?",
+              "answer": "Mezopotamya",
+              "distractors": [
+                "Antik Mısır",
+                "Lidya",
+                "Roma"
+              ],
+              "explanation": "Basamaklı tapınak-depolar olan zigguratlar Sümer ve Babil şehirlerindeydi."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Hiyeroglif ve Papirüs",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Resim yazısı ve ilk kâğıt",
+              "body": "Mısırlılar **hiyeroglif** adı verilen, şekil ve sembollerden oluşan bir yazı kullandılar. Yazılarını Nil kıyısında yetişen **papirüs** kamışından yaptıkları yapraklara yazarlardı.\n\nHiyerogliflerin anlamı yüzyıllarca unutuldu; ta ki **Rosetta Taşı** bulunup Fransız bilgin Champollion tarafından 1822’de çözülene kadar!",
+              "example": "Rosetta Taşı’nda aynı metin üç yazıyla (hiyeroglif, halk yazısı, Antik Yunanca) yazılıydı."
+            },
+            {
+              "type": "choice",
+              "question": "Mısırlıların yazı yazmak için Nil kamışlarından ürettiği malzemenin adı nedir?",
+              "answer": "Papirüs",
+              "distractors": [
+                "Kil tablet",
+                "Parşömen",
+                "Mermer"
+              ],
+              "explanation": "Bugünkü İngilizce *paper* sözcüğü de **papirüs** adından türemiştir!"
+            },
+            {
+              "type": "match",
+              "question": "Kavramı açıklamasıyla eşleştir.",
+              "pairs": [
+                [
+                  "Hiyeroglif",
+                  "Mısır’ın sembol ve resim yazısı"
+                ],
+                [
+                  "Papirüs",
+                  "Kamıştan yapılan yazı yüzeyi"
+                ],
+                [
+                  "Rosetta Taşı",
+                  "Hiyeroglifin çözülmesini sağlayan yazıt"
+                ]
+              ],
+              "explanation": "Rosetta Taşı, bilinen bir dil olan Yunanca sayesinde bilinmeyen hiyeroglifi okumayı sağladı."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Rosetta Taşı’nın en önemli özelliği, aynı metni bilinen Antik Yunancayla da içermesiydi.",
+              "answer": true,
+              "explanation": "Bilinen bir dil ile bilinmeyen bir yazının yan yana olması şifreyi çözmenin anahtarı oldu."
+            },
+            {
+              "type": "type",
+              "question": "Antik Mısır’ın resim ve sembollerden oluşan yazısının adı nedir?",
+              "answer": "Hiyeroglif",
+              "accept": [],
+              "explanation": "**Hiyeroglif**, tapınak duvarlarında ve papirüslerde kullanılan Mısır yazısıdır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Mısır yazısının sırrı 19. yüzyılda {{Rosetta Taşı}} sayesinde çözülebildi.",
+              "distractors": [
+                "Kadeş",
+                "Hammurabi"
+              ],
+              "explanation": "Üç dilli yazıt sayesinde Mısır tarihini doğrudan kendi kaynaklarından okuyabildik."
+            },
+            {
+              "type": "build",
+              "question": "Mısır’ın yazı geleneğini özetleyen cümleyi kur.",
+              "answer": [
+                "Mısırlılar",
+                "hiyeroglifi",
+                "papirüse",
+                "yazardı"
+              ],
+              "distractors": [
+                "çivi",
+                "tablete"
+              ],
+              "accept": [],
+              "explanation": "Mısırlılar papirüs rulolarını mürekkep ve kamış kalemle doldururdu."
+            },
+            {
+              "type": "flashcard",
+              "front": "Papirüs nedir?",
+              "back": "Nil kıyısındaki kamışlardan yapılan, Antik Mısır’ın **kâğıt benzeri yazı malzemesi**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Anadolu ve Akdeniz Uygarlıkları",
+      "description": "İlk yazılı barış antlaşmasını, paranın icadını ve alfabenin doğuşunu öğren.",
+      "emoji": "🪙",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Hititler ve Kadeş Antlaşması",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Anadolu’nun büyük gücü: Hititler",
+              "body": "Başkenti bugünkü Çorum yakınlarındaki **Hattuşa** olan **Hititler**, MÖ 2. binyılda Anadolu’da güçlü bir devlet kurdular.\n\nHititler ile Mısır arasındaki savaşın ardından imzalanan **Kadeş Antlaşması** (MÖ 13. yüzyıl), tarihte metni günümüze ulaşan **ilk yazılı barış antlaşması** olarak bilinir.",
+              "example": "Kadeş Antlaşması’nın kil tablet kopyalarından biri İstanbul Arkeoloji Müzeleri’ndedir."
+            },
+            {
+              "type": "choice",
+              "question": "Hititler ile Mısır arasında imzalanan ve tarihin bilinen ilk yazılı barış antlaşması sayılan belge hangisidir?",
+              "answer": "Kadeş Antlaşması",
+              "distractors": [
+                "Hammurabi Yasaları",
+                "Rosetta Taşı",
+                "On İki Levha"
+              ],
+              "explanation": "Kadeş Antlaşması hem Mısır tapınak duvarlarında hem de Hattuşa kil tabletlerinde kayıtlıdır."
+            },
+            {
+              "type": "type",
+              "question": "Hitit İmparatorluğu’nun Anadolu’daki başkentinin adı nedir?",
+              "answer": "Hattuşa",
+              "accept": [
+                "Hattusa",
+                "Hattuşaş"
+              ],
+              "explanation": "**Hattuşa** (Boğazköy), Çorum’daki UNESCO Dünya Mirası alanlarından biridir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hititler, devlet işlerini ve antlaşmaları yalnızca sözlü gelenekle aktarır, hiç yazı kullanmazlardı.",
+              "answer": false,
+              "explanation": "Hattuşa arşivlerinde çivi yazısı ve Anadolu hiyeroglifiyle yazılmış binlerce kil tablet bulunmuştur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Kadeş Antlaşması, Hititler ile {{Mısır}} arasında imzalanmıştır.",
+              "distractors": [
+                "Sümer",
+                "Roma"
+              ],
+              "explanation": "Dönemin iki süper gücü uzun mücadelenin ardından yazılı barışta uzlaştı."
+            },
+            {
+              "type": "multi",
+              "question": "Hititler hakkında hangileri doğrudur?",
+              "answers": [
+                "Başkentleri Hattuşa’dır",
+                "Mısır ile Kadeş Antlaşması’nı imzaladılar"
+              ],
+              "distractors": [
+                "İlk sikke parayı Sardes’te bastılar",
+                "Piramitleri inşa ettiler"
+              ],
+              "explanation": "Hattuşa ve Kadeş Hititlere; para Lidyalılara; piramitler Mısır’a aittir."
+            },
+            {
+              "type": "match",
+              "question": "Uygarlık ve belgesini eşleştir.",
+              "pairs": [
+                [
+                  "Hititler",
+                  "Kadeş Antlaşması"
+                ],
+                [
+                  "Babil",
+                  "Hammurabi Yasaları"
+                ],
+                [
+                  "Mısır",
+                  "Papirüs yazıtları"
+                ]
+              ],
+              "explanation": "Yazılı belgeler bize antik dünyanın diplomasisini ve hukukunu gösterir."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Hiyeroglif yazısının çözülmesinde kilit rol oynayan yazıt hangisidir?",
+              "answer": "Rosetta Taşı",
+              "distractors": [
+                "Kil Tablet",
+                "Kral Yolu",
+                "Kadeş Steli"
+              ],
+              "explanation": "Rosetta Taşı üzerindeki Yunanca çeviri çözümü mümkün kıldı."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Lidyalılar ve Paranın İcadı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Takastan sikkeye",
+              "body": "Paradan önce insanlar **takas** yapardı: bir çuval buğday verip iki çift ayakkabı almak gibi. Ama herkesin elindeki mal karşı tarafın işine yaramayabilirdi.\n\nMÖ 7. yüzyılda Batı Anadolu’da yaşayan **Lidyalılar** (başkent **Sardes**), devlet mühürlü standart metal paraları (**sikke**) basarak ticareti hızlandırdılar.",
+              "example": "İlk sikkeler altın ve gümüş karışımı **elektron** madeninden yapılmıştı."
+            },
+            {
+              "type": "choice",
+              "question": "Lidyalıların parayı (sikkeyi) icat etmesi ticareti nasıl kolaylaştırdı?",
+              "answer": "Ortak ve taşınabilir bir değer ölçüsü sunarak takas zorluğunu ortadan kaldırdı",
+              "distractors": [
+                "Tüm malların bedava dağıtılmasını sağladı",
+                "Gemilerin hızını artırdı",
+                "Yazının unutulmasına yol açtı"
+              ],
+              "explanation": "Sikke sayesinde satıcı malını herkesin kabul ettiği standart bir ödeme aracıyla değiştirebildi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Lidyalılar ticarette büyük kolaylık sağlayan ilk sikkeleri Batı Anadolu’daki Sardes’te basmışlardır.",
+              "answer": true,
+              "explanation": "Sardes (Manisa yakınları), Kral Yolu’nun batı ucunda zengin bir ticaret başkentiydi."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Para icat edilmeden önce insanlar malları doğrudan {{takas}} yoluyla değiştiriyordu.",
+              "distractors": [
+                "anket",
+                "oy"
+              ],
+              "explanation": "Takasta iki tarafın da aynı anda birbirinin malına ihtiyaç duyması gerekirdi."
+            },
+            {
+              "type": "type",
+              "question": "Tarihte ilk kez madeni para (sikke) basan Anadolu uygarlığı hangisidir?",
+              "answer": "Lidyalılar",
+              "accept": [
+                "Lidya",
+                "lidyalilar"
+              ],
+              "explanation": "**Lidyalılar**, sikke parayla ticarette yeni bir çağ açtılar."
+            },
+            {
+              "type": "order",
+              "question": "Ticaretin gelişim aşamalarını kronolojik sıraya koy.",
+              "items": [
+                "Doğrudan mal değişimi (takas)",
+                "Devlet damgalı ilk madeni sikkeler",
+                "Geniş kara ticaret ağları (Kral Yolu)",
+                "Kâğıt ve dijital ödeme araçları"
+              ],
+              "explanation": "Takastan standart sikkeye, oradan uzun mesafeli ticaret yollarına geçildi."
+            },
+            {
+              "type": "build",
+              "question": "Paranın ticaretteki rolünü özetleyen cümleyi kur.",
+              "answer": [
+                "Lidyalılar",
+                "parayı",
+                "bularak",
+                "ticareti",
+                "kolaylaştırdı"
+              ],
+              "distractors": [
+                "takası",
+                "yasakladı"
+              ],
+              "accept": [],
+              "explanation": "Standart sikke, alışverişte güven ve hız sağladı."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sikke nedir?",
+              "back": "Üzerinde ağırlığını ve değerini garanti eden devlet damgası bulunan **ilk madeni para**."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Fenikeliler ve Alfabe",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Denizciler ve ses alfabesi",
+              "body": "Doğu Akdeniz kıyısında yaşayan **Fenikeliler** usta denizci ve tüccarlardı. Yüzlerce karmaşık resim işaretini öğrenmek zor olduğu için, yalnızca **konuşma seslerini** gösteren **22 harflik bir alfabe** yaydılar.\n\nSonra **Antik Yunanlar** bu alfabeye **ünlü (sesli) harfleri** ekledi ve bugünkü Latin alfabesinin yolu açıldı.",
+              "example": "22 işaretle binlerce sözcüğü yazabilmek okuryazarlığı çok hızlandırdı."
+            },
+            {
+              "type": "choice",
+              "question": "Fenike alfabesinin çivi yazısı ve hiyerogliften en büyük farkı neydi?",
+              "answer": "Az sayıda ses harfinden oluşması ve öğrenilmesinin çok kolay olması",
+              "distractors": [
+                "Yalnızca taş binalara yazılabilmesi",
+                "Sadece sayısal hesap yapması",
+                "İçinde binlerce resim bulunması"
+              ],
+              "explanation": "Binlerce sembol yerine yaklaşık 22 ses simgesi kullanmak yazıyı halkın öğrenebileceği kadar basitleştirdi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Antik Yunanlar, Fenike alfabesini alırken içine ünlü (sesli) harfleri de eklemişlerdir.",
+              "answer": true,
+              "explanation": "Fenike alfabesi yalnızca ünsüzleri gösteriyordu; Yunanlar A, E, I, O gibi ünlüleri ekleyerek tam ses yazımına ulaştı."
+            },
+            {
+              "type": "categorize",
+              "question": "Anadolu ve Akdeniz uygarlıklarını ünlü miraslarıyla eşleştir.",
+              "categories": [
+                {
+                  "name": "Hititler",
+                  "items": [
+                    "Hattuşa",
+                    "Kadeş Antlaşması"
+                  ]
+                },
+                {
+                  "name": "Lidyalılar",
+                  "items": [
+                    "Sardes",
+                    "İlk sikke"
+                  ]
+                },
+                {
+                  "name": "Fenikeliler",
+                  "items": [
+                    "Deniz ticareti",
+                    "Ses alfabesi"
+                  ]
+                }
+              ],
+              "explanation": "Ticaret ve diplomasi kültürlerin birbirinden buluşlar öğrenmesini sağladı."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Fenikeliler Akdeniz boyunca {{deniz ticareti}} yaparak alfabelerini de yaydılar.",
+              "distractors": [
+                "uzay yolculuğu",
+                "buzul tarımı"
+              ],
+              "explanation": "Limanlar ve ticaret kolonileri kültürler arası köprü oldu."
+            },
+            {
+              "type": "match",
+              "question": "Yazı sistemini temel özelliğiyle eşleştir.",
+              "pairs": [
+                [
+                  "Çivi yazısı",
+                  "Kil tablete kamış baskısı"
+                ],
+                [
+                  "Hiyeroglif",
+                  "Resim ve sembol sistemi"
+                ],
+                [
+                  "Fenike alfabesi",
+                  "Az sayıda ses işareti"
+                ]
+              ],
+              "explanation": "Yazı binlerce sembolden birkaç düzine harfe doğru sadeleşti."
+            },
+            {
+              "type": "build",
+              "question": "Alfabenin gelişimini anlatan cümleyi kur.",
+              "answer": [
+                "Fenike",
+                "alfabesi",
+                "yazmayı",
+                "herkes",
+                "için",
+                "kolaylaştırdı"
+              ],
+              "distractors": [
+                "zorlaştırdı",
+                "gizledi"
+              ],
+              "accept": [],
+              "explanation": "Az sayıda harf sayesinde yazı dar bir yazman sınıfının tekelinden çıktı."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: İlk sikkeler hangi uygarlık tarafından basılmıştır?",
+              "answer": "Lidyalılar",
+              "distractors": [
+                "Sümerler",
+                "Hititler",
+                "Fenikeliler"
+              ],
+              "explanation": "Sardes merkezli Lidyalılar madeni parayı tarihe kazandırdı."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Antik Yunan, Roma ve İnsanlık Mirası",
+      "description": "Demokrasi, felsefe, hukuk ve mühendislik mirasını zaman çizelgesiyle birleştir.",
+      "emoji": "⚖️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Atina Demokrasisi ve Olimpiyatlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Şehir devletleri: Polis",
+              "body": "Antik Yunanistan tek bir ülke değil, **polis** denen bağımsız şehir devletlerinden oluşuyordu (Atina, Sparta gibi).\n\n**Atina**’da yurttaşların doğrudan toplanıp kararlara oy verdiği **doğrudan demokrasi** doğdu. Ayrıca şehirler arası barışı simgeleyen **Olimpiyat Oyunları** da burada başladı.",
+              "example": "Antik Atina’da yalnızca özgür yetişkin erkek yurttaşlar oy kullanabiliyordu; yine de halk yönetimi fikrinin ilk adımıydı."
+            },
+            {
+              "type": "choice",
+              "question": "Antik Yunan dünyasındaki bağımsız şehir devletlerine ne ad verilirdi?",
+              "answer": "Polis",
+              "distractors": [
+                "Ziggurat",
+                "Satrap",
+                "Piramit"
+              ],
+              "explanation": "Bugünkü \"politika\" sözcüğü de şehir anlamına gelen **polis** kelimesinden gelir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Antik Atina demokrasisinde günümüzdeki gibi kadınlar ve köleler de dâhil herkes oy kullanabiliyordu.",
+              "answer": false,
+              "explanation": "Atina demokrasisi önemli bir ilkti ama oy hakkı yalnızca özgür erkek yurttaşlarla sınırlıydı."
+            },
+            {
+              "type": "multi",
+              "question": "Antik Yunan uygarlığının günümüze ulaşan başlıca mirasları hangileridir?",
+              "answers": [
+                "Demokrasi fikri",
+                "Olimpiyat Oyunları",
+                "Felsefe ve tiyatro"
+              ],
+              "distractors": [
+                "Çivi yazısı",
+                "Elektron sikkenin icadı"
+              ],
+              "explanation": "Sümer çivi yazısını, Lidyalılar sikkeyi; Yunan dünyası ise felsefe, tiyatro ve olimpiyat geleneğini geliştirdi."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Atina’da yurttaşların temsilci seçmeden bizzat oy verdiği sisteme {{doğrudan demokrasi}} denir.",
+              "distractors": [
+                "kısasa kısas",
+                "takas"
+              ],
+              "explanation": "Atina halk meclisinde yurttaşlar kararları doğrudan el kaldırarak oylardı."
+            },
+            {
+              "type": "type",
+              "question": "Antik Yunan’da şehir devletleri arasında düzenlenen ve günümüzde de süren spor şöleninin adı nedir?",
+              "answer": "Olimpiyat",
+              "accept": [
+                "Olimpiyatlar",
+                "Olimpiyat Oyunları"
+              ],
+              "explanation": "**Olimpiyat Oyunları**, Yunanistan’daki Olympia kentinden adını alır."
+            },
+            {
+              "type": "build",
+              "question": "Politika sözcüğünün kökenini anlatan cümleyi kur.",
+              "answer": [
+                "Atina",
+                "demokrasinin",
+                "ilk",
+                "örneklerini",
+                "verdi"
+              ],
+              "distractors": [
+                "hiyeroglifin",
+                "sildi"
+              ],
+              "accept": [],
+              "explanation": "Atina şehir devleti yönetim tartışmalarının merkeziydi."
+            },
+            {
+              "type": "flashcard",
+              "front": "Polis (Antik Yunan) ne demektir?",
+              "back": "Kendi yasaları ve yönetimi olan **Antik Yunan şehir devleti** (ör. Atina, Sparta)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Roma: Yollar, Su Kemerleri ve Hukuk",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mühendislik ve hukuk",
+              "body": "**Roma** önce krallık, ardından **Cumhuriyet** (Senato) ve sonra dev bir **İmparatorluk** oldu. Roma’yı güçlü tutan üç sütun vardı:\n1. **Yollar ve köprüler**: \"Bütün yollar Roma’ya çıkar\"\n2. **Su kemerleri (aqueduct)**: şehirlere kilometrelerce öteden temiz su\n3. **Roma Hukuku**: On İki Levha ile başlayan yazılı sistem",
+              "example": "Roma betonu suyun altında bile sertleşebiliyordu; bazı su kemerleri bugün hâlâ ayaktadır."
+            },
+            {
+              "type": "choice",
+              "question": "Roma mühendislerinin şehirlere uzak kaynaklardan eğimli kanallarla temiz su taşıdığı yapılar hangileridir?",
+              "answer": "Su kemerleri",
+              "distractors": [
+                "Zigguratlar",
+                "Kil tabletler",
+                "Piramitler"
+              ],
+              "explanation": "Roma su kemerleri hamamları, çeşmeleri ve büyük şehir nüfusunu besliyordu."
+            },
+            {
+              "type": "order",
+              "question": "Roma yönetiminin tarihsel dönüşümünü sıraya koy.",
+              "items": [
+                "Roma Krallığı",
+                "Roma Cumhuriyeti",
+                "Roma İmparatorluğu"
+              ],
+              "explanation": "Roma küçük bir krallık olarak başladı, Cumhuriyet ile Akdeniz’e yayıldı ve İmparatorluk dönemine geçti."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Roma’nın ünlü \"On İki Levha Kanunları\" yazılı hukuk geleneğinin temel taşlarından biridir.",
+              "answer": true,
+              "explanation": "Halkın talebiyle hazırlanan On İki Levha Kanunları, yargılamada keyfîliği azaltmak için yazılmıştı."
+            },
+            {
+              "type": "match",
+              "question": "Roma mirasını işleviyle eşleştir.",
+              "pairs": [
+                [
+                  "Taş döşeli yollar",
+                  "Ordu ve ticaret hızını artırdı"
+                ],
+                [
+                  "Su kemeri",
+                  "Şehirlere temiz su taşıdı"
+                ],
+                [
+                  "On İki Levha",
+                  "Yazılı Roma hukukunu başlattı"
+                ]
+              ],
+              "explanation": "Roma mühendislik ve yönetim becerisiyle üç kıtaya yayıldı."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Roma Cumhuriyet döneminde devlet kararlarında etkili olan meclise {{Senato}} denirdi.",
+              "distractors": [
+                "Polis",
+                "Firavun"
+              ],
+              "explanation": "Senato, Roma’nın siyasal geleneğinin kalbiydi."
+            },
+            {
+              "type": "categorize",
+              "question": "Kavramları Antik Yunan ve Roma olarak ayır.",
+              "categories": [
+                {
+                  "name": "Antik Yunan",
+                  "items": [
+                    "Polis şehir devleti",
+                    "Atina demokrasisi",
+                    "Olimpiyat Oyunları"
+                  ]
+                },
+                {
+                  "name": "Antik Roma",
+                  "items": [
+                    "Su kemerleri",
+                    "On İki Levha",
+                    "Senato"
+                  ]
+                }
+              ],
+              "explanation": "Yunan mirası düşünce ve demokraside, Roma mirası ise hukuk ve mühendislikte öne çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Hititler ile Mısır arasındaki ünlü barış antlaşması hangisidir?",
+              "answer": "Kadeş Antlaşması",
+              "distractors": [
+                "On İki Levha",
+                "Rosetta Taşı",
+                "Hammurabi Yasaları"
+              ],
+              "explanation": "Kadeş Antlaşması Anadolu ve Mısır tarihinin en önemli belgelerindendir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Uygarlıkların İzleri ve Zaman",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Büyük zaman çizelgesini okumak",
+              "body": "Antik tarih binlerce yıla yayılır. Aşağıdaki grafik, bu kursta gördüğümüz beş dönüm noktasının günümüzden yaklaşık kaç yıl önce gerçekleştiğini karşılaştırıyor.",
+              "example": "Göbeklitepe’den Roma’ya uzanan çizgide yazı tam ortalarda sahneye çıkar.",
+              "chart": {
+                "type": "bar",
+                "title": "Tarihsel dönüm noktalarının yaşı (yaklaşık yıl)",
+                "labels": [
+                  "Göbeklitepe",
+                  "Çivi yazısı",
+                  "Keops",
+                  "İlk sikke",
+                  "Roma Imp."
+                ],
+                "values": [
+                  11500,
+                  5200,
+                  4580,
+                  2650,
+                  2050
+                ],
+                "y": "Günümüzden yıl önce"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre günümüzden yaklaşık 5.200 yıl öncesine tarihlenen dönüm noktası hangisidir?",
+              "answer": "Çivi yazısı",
+              "distractors": [
+                "Göbeklitepe",
+                "İlk sikke",
+                "Keops"
+              ],
+              "explanation": "Sümer çivi yazısının yaşı grafikte 5.200 yıl olarak gösteriliyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Tarihsel dönüm noktalarının yaşı (yaklaşık yıl)",
+                "labels": [
+                  "Göbeklitepe",
+                  "Çivi yazısı",
+                  "Keops",
+                  "İlk sikke",
+                  "Roma Imp."
+                ],
+                "values": [
+                  11500,
+                  5200,
+                  4580,
+                  2650,
+                  2050
+                ],
+                "y": "Günümüzden yıl önce"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Grafiğe göre ilk sikke, Keops Piramidi’nden daha eskidir.",
+              "answer": false,
+              "explanation": "Keops ~4.580 yaşındayken ilk sikke ~2.650 yaşındadır; yani piramit sikkeden yaklaşık iki bin yıl önce yapılmıştır.",
+              "chart": {
+                "type": "bar",
+                "title": "Tarihsel dönüm noktalarının yaşı (yaklaşık yıl)",
+                "labels": [
+                  "Göbeklitepe",
+                  "Çivi yazısı",
+                  "Keops",
+                  "İlk sikke",
+                  "Roma Imp."
+                ],
+                "values": [
+                  11500,
+                  5200,
+                  4580,
+                  2650,
+                  2050
+                ],
+                "y": "Günümüzden yıl önce"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Okuma parçasına göre hangisi Mezopotamya ve Mısır’ın ortak mirasıdır?",
+              "answer": "Büyük nehirlerin çevresinde gelişip bilgi biriktirmeleri",
+              "distractors": [
+                "Aynı yazı türünü hiç değiştirmeden kullanmaları",
+                "Sadece hayvancılıkla uğraşıp hiç şehir kurmamaları",
+                "Demokrasiyi birlikte icat etmeleri"
+              ],
+              "explanation": "İki uygarlık da nehir tarımını yönetim, takvim ve yazıyla birleştirmiştir.",
+              "context": "**Uygarlıklar Birbirinden Öğrenir**\nAntik dünyada hiçbir uygarlık tek başına ilerlemedi. Mezopotamya yazıyı ve 60’lık zamanı bıraktı; Mısır 365 günlük Güneş takvimini ve papirüsü geliştirdi. Fenikelilerin ses alfabesi Yunanların ünlü harfleriyle buluştu; Lidyalıların sikkesi Akdeniz ticaretini hızlandırdı; Roma ise tüm bu birikimi yollar ve hukukla kıtalara taşıdı."
+            },
+            {
+              "type": "multi",
+              "question": "Metne göre bugünkü yaşamımızda izleri doğrudan süren antik katkılar hangileridir?",
+              "answers": [
+                "60’lık zaman sistemi",
+                "365 günlük Güneş takvimi",
+                "Ünlü ve ünsüz harfli alfabe"
+              ],
+              "distractors": [
+                "Kil tabletlerde telefon rehberi",
+                "Sadece takasa dayalı ticaret"
+              ],
+              "explanation": "Saati bölerken Sümerleri, takvime bakarken Mısır’ı, okurken Fenike-Yunan alfabesini kullanıyoruz.",
+              "context": "**Uygarlıklar Birbirinden Öğrenir**\nAntik dünyada hiçbir uygarlık tek başına ilerlemedi. Mezopotamya yazıyı ve 60’lık zamanı bıraktı; Mısır 365 günlük Güneş takvimini ve papirüsü geliştirdi. Fenikelilerin ses alfabesi Yunanların ünlü harfleriyle buluştu; Lidyalıların sikkesi Akdeniz ticaretini hızlandırdı; Roma ise tüm bu birikimi yollar ve hukukla kıtalara taşıdı."
+            },
+            {
+              "type": "order",
+              "question": "Tarihi buluşları eskiden yeniye doğru sırala.",
+              "items": [
+                "Tarımın ve yerleşik hayatın başlaması",
+                "Sümerlerin çivi yazısını bulması",
+                "Lidyalıların ilk sikkeyi basması",
+                "Roma su kemerlerinin yayılması"
+              ],
+              "explanation": "Tarım → yazı → para → Roma mühendisliği sırası tarih akışını özetler."
+            },
+            {
+              "type": "match",
+              "question": "Uygarlığı insanlığa armağanıyla eşleştir.",
+              "pairs": [
+                [
+                  "Sümerler",
+                  "Yazı ve 60’lık saat"
+                ],
+                [
+                  "Mısır",
+                  "365 günlük takvim"
+                ],
+                [
+                  "Lidyalılar",
+                  "Madeni para (sikke)"
+                ],
+                [
+                  "Fenikeliler",
+                  "Ses alfabesi"
+                ]
+              ],
+              "explanation": "Bugünkü modern dünya bu ortak mirasın üzerinde yükselir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tarih öncesi ile tarih çağlarını hangi icat ayırır?",
+              "back": "**Yazının icadı** (yaklaşık MÖ 3200, Sümerler)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

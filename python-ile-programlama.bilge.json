@@ -1,0 +1,1395 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "python-ile-programlama",
+  "title": "Python ile Programlama",
+  "description": "Değişkenlerden fonksiyonlara: adım adım kod yazmayı ve algoritmik düşünmeyi öğren.",
+  "emoji": "🐍",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "İlk Adımlar ve Değişkenler",
+    "Karar Yapıları",
+    "Döngüler",
+    "Listeler ve Sözlükler",
+    "Fonksiyonlar ve Problem Çözme"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "İlk Adımlar ve Değişkenler",
+      "description": "Bilgisayara ilk komutlarını ver, sayıları ve metinleri kutularda sakla.",
+      "emoji": "💬",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ekrana Yazdırmak",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İlk komut: print()",
+              "body": "Python’da ekrana yazı yazdırmak için `print()` işlevini kullanırız. Parantezin içine yazdırmak istediğin metni **tırnak işareti** içinde yazarsın.\n\nBilgisayar yazdığın satırları yukarıdan aşağıya sırayla çalıştırır.",
+              "example": "`print(\"Merhaba dünya\")` ekrana **Merhaba dünya** yazar."
+            },
+            {
+              "type": "choice",
+              "question": "Python’da ekrana yazı yazdırmak için hangi komut kullanılır?",
+              "answer": "print()",
+              "distractors": [
+                "write()",
+                "show()",
+                "echo()"
+              ],
+              "explanation": "`print()` komutu parantez içindeki değeri ekrana basar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`print()` içindeki metinler tırnak işareti olmadan da yazılabilir.",
+              "answer": false,
+              "explanation": "Metinler mutlaka tek (`'...')` veya çift (`\"...\"`) tırnak içinde yazılmalıdır; aksi hâlde Python onu komut ya da değişken sanır."
+            },
+            {
+              "type": "info",
+              "title": "Yorum satırları",
+              "body": "Kodun içine kendin veya arkadaşların için not bırakmak istersen satırın başına `#` koyarsın. Python `#` işaretinden sonraki kısmı **hiç çalıştırmaz**, görmezden gelir.",
+              "example": "`# Bu satır sadece nottur`\n`print(\"Başla\")`"
+            },
+            {
+              "type": "fill",
+              "question": "Boşluğu doldur.",
+              "text": "Python’da yorum satırı başlatmak için {{ # }} işareti kullanılır.",
+              "distractors": [
+                "$",
+                "//"
+              ],
+              "explanation": "Python’da `#` ile başlayan kısım bilgisayar tarafından çalıştırılmaz, insan okur için not olarak kalır."
+            },
+            {
+              "type": "build",
+              "question": "Ekrana \"Merhaba\" yazdıran Python satırını kur.",
+              "answer": [
+                "print(",
+                "\"Merhaba\"",
+                ")"
+              ],
+              "distractors": [
+                "input(",
+                "123"
+              ],
+              "accept": [],
+              "explanation": "İşlev adı ve açma parantezi `print(`, ardından tırnak içindeki metin `\"Merhaba\"`, sonra kapama parantezi `)`."
+            },
+            {
+              "type": "multi",
+              "question": "Hangileri geçerli bir `print` kullanımıdır?",
+              "answers": [
+                "print(\"Selam\")",
+                "print('Python')"
+              ],
+              "distractors": [
+                "print(Selam)",
+                "print \"Selam\""
+              ],
+              "explanation": "Python 3’te parantez zorunludur ve metin tek ya da çift tırnak içinde olmalıdır."
+            },
+            {
+              "type": "type",
+              "question": "Aşağıdaki kod çalıştığında ekranda ne yazar?\n```python\n# print(\"Gizli\")\nprint(\"Açık\")\n```",
+              "answer": "Açık",
+              "accept": [
+                "acik"
+              ],
+              "explanation": "İlk satır `#` ile başladığı için yorumdur ve çalışmaz. Yalnızca ikinci satır ekrana `Açık` yazar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Değişkenler ve Sayılar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bilgi saklayan kutular",
+              "body": "Bir değeri sonradan tekrar kullanmak için ona bir ad veririz; buna **değişken** denir. `yas = 15` yazdığında adı `yas` olan kutuya `15` koymuş olursun.\n\nDeğişken adında boşluk olmaz ve sayı ile başlamaz.",
+              "example": "`puan = 10`\n`puan = puan + 5` → yeni değer **15** olur."
+            },
+            {
+              "type": "choice",
+              "question": "Hangisi geçerli bir değişken adıdır?",
+              "answer": "toplam_puan",
+              "distractors": [
+                "toplam puan",
+                "2_puan",
+                "toplam-puan"
+              ],
+              "explanation": "Değişken adında boşluk ve tire (`-`) kullanılamaz; sayı ile de başlayamaz. Alt çizgi (`_`) serbesttir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Python’da `x = 5` ifadesi \"x ile 5 eşittir\" sorusunu sorar.",
+              "answer": false,
+              "explanation": "Tek eşittir `=` karşılaştırma değil **atama** yapar: sağdaki değeri soldaki değişkene koyar."
+            },
+            {
+              "type": "info",
+              "title": "Tam sayı ve ondalık sayı",
+              "body": "Python’da kesirsiz sayılara tam sayı (`int`), noktalı sayılara ondalık sayı (`float`) denir. İşlem önceliği matematikteki gibidir: çarpma `*` ve bölme `/`, toplamadan önce yapılır.\n\nİki yıldız `**` ise üs alır.",
+              "example": "`3 + 2 * 4` sonucu **11**’dir. `2 ** 3` ise **8**’dir."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kodun sonunda `sonuc` kaç olur?\n```python\nx = 4\ny = 3\nsonuc = x + y * 2\n```",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Çarpma önce yapılır: `3 * 2 = 6`, sonra `4 + 6 = 10` olur.",
+              "hint": "Matematikteki işlem önceliğini hatırla: çarpma toplamadan önce gelir.",
+              "solution": "1. `y * 2` hesaplanır: `3 * 2 = 6`\n2. `x + 6` hesaplanır: `4 + 6 = 10`"
+            },
+            {
+              "type": "categorize",
+              "question": "Değerleri türlerine göre ayır.",
+              "categories": [
+                {
+                  "name": "Tam sayı (int)",
+                  "items": [
+                    "42",
+                    "-7",
+                    "0"
+                  ]
+                },
+                {
+                  "name": "Ondalık (float)",
+                  "items": [
+                    "3.14",
+                    "2.0",
+                    "-0.5"
+                  ]
+                },
+                {
+                  "name": "Metin (str)",
+                  "items": [
+                    "\"42\"",
+                    "'Python'"
+                  ]
+                }
+              ],
+              "explanation": "Tırnak içindeki `\"42\"` sayı değil metindir; noktalı `2.0` ise ondalık (`float`) sayılır."
+            },
+            {
+              "type": "number",
+              "question": "Hatırlatma ve hesap: Aşağıdaki kod ekrana kaç yazar?\n```python\npuan = 10\n# puan = puan + 50\npuan = puan * 2\nprint(puan)\n```",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Ortadaki satır `#` ile yorum satırı yapıldığı için çalışmaz. `10 * 2 = 20` yazdırılır.",
+              "hint": "Yorum satırının (`#`) çalışmadığına dikkat et."
+            },
+            {
+              "type": "flashcard",
+              "front": "Python’da üs alma işlemi hangi işaretle yapılır?",
+              "back": "İki yıldız (`**`) ile yapılır. Örneğin `5 ** 2` ifadesi `25` sonucunu verir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Metinlerle Oynama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Metin birleştirme ve uzunluk",
+              "body": "İki metni `+` işaretiyle uç uca ekleyebilirsin. Bir metnin kaç karakterden oluştuğunu öğrenmek için ise `len()` işlevini kullanırız.\n\nDikkat: Boşluklar ve noktalama işaretleri de birer karakter sayılır!",
+              "example": "`len(\"Ali\")` → `3`\n`\"Merhaba \" + \"Ece\"` → `\"Merhaba Ece\"`"
+            },
+            {
+              "type": "number",
+              "question": "`len(\"Su iç\")` ifadesinin sonucu kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`S`, `u`, boşluk, `i`, `ç` olmak üzere toplam **5** karakter vardır.",
+              "hint": "Kelimeler arasındaki boşluğu da saymayı unutma."
+            },
+            {
+              "type": "choice",
+              "question": "`\"2\" + \"3\"` işleminin sonucu nedir?",
+              "answer": "\"23\"",
+              "distractors": [
+                "5",
+                "\"5\"",
+                "6"
+              ],
+              "explanation": "İkisi de tırnak içinde olduğu için Python onları sayı gibi toplamaz, metin gibi yan yana yapıştırır."
+            },
+            {
+              "type": "info",
+              "title": "f-string ile düzenli yazım",
+              "body": "Metnin içine değişken değerini kolayca yerleştirmek için tırnağın önüne `f` harfi koyup değişkeni `{ }` içine yazarız. Buna **f-string** denir.",
+              "example": "`ad = \"Deniz\"`\n`print(f\"Selam {ad}!\")` → **Selam Deniz!**"
+            },
+            {
+              "type": "fill",
+              "question": "f-string sözdizimini tamamla.",
+              "text": "Metnin içine `{ }` ile değişken yerleştirmek için tırnağın önüne {{f}} harfi yazılır.",
+              "distractors": [
+                "s",
+                "p"
+              ],
+              "explanation": "`f\"...\"` biçimi, süslü parantez içindeki değişkenleri doğrudan metne gömer."
+            },
+            {
+              "type": "build",
+              "question": "`ad` değişkenini selamlayan f-string satırını kur.",
+              "answer": [
+                "print(",
+                "f\"Merhaba {ad}\"",
+                ")"
+              ],
+              "distractors": [
+                "\"Merhaba ad\"",
+                "+"
+              ],
+              "accept": [],
+              "explanation": "Önüne `f` konulan tırnak içinde `{ad}` yazılırsa değişkenin değeri metne yerleşir."
+            },
+            {
+              "type": "match",
+              "question": "İfadeyi üreteceği sonuçla eşleştir.",
+              "pairs": [
+                [
+                  "\"Py\" + \"thon\"",
+                  "\"Python\""
+                ],
+                [
+                  "len(\"Bilge\")",
+                  "5"
+                ],
+                [
+                  "\"Ha\" * 3",
+                  "\"HaHaHa\""
+                ],
+                [
+                  "2 + 4",
+                  "6"
+                ]
+              ],
+              "explanation": "Metinlerde `+` birleştirir, `*` tekrarlar; sayılarda `+` toplar; `len()` karakter sayar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`\"10\" + 5` işlemi Python’da `15` sonucunu verir.",
+              "answer": false,
+              "explanation": "Python bir metin ile bir sayıyı doğrudan `+` ile toplayamaz ve hata (`TypeError`) verir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Karar Yapıları",
+      "description": "Koşulları test et ve programının duruma göre farklı yollar seçmesini sağla.",
+      "emoji": "🔀",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Doğru mu Yanlış mı?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mantıksal değerler (bool)",
+              "body": "Bilgisayar karar verirken sorulara yalnızca iki cevap verir: `True` (Doğru) veya `False` (Yanlış). Baş harfleri **büyük** yazılır.\n\nİki değerin eşitliğini sormak için çift eşittir `==`, eşit olmadığını sormak için `!=` kullanılır.",
+              "example": "`5 == 5` → `True`\n`5 != 3` → `True`\n`10 < 4` → `False`"
+            },
+            {
+              "type": "choice",
+              "question": "Python’da iki değerin birbirine eşit olup olmadığını kontrol eden işaret hangisidir?",
+              "answer": "==",
+              "distractors": [
+                "=",
+                "!=",
+                ":="
+              ],
+              "explanation": "Tek `=` atama yapar, çift `==` ise iki değerin eşit olup olmadığını sorar."
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri sonuçlarına göre grupla.",
+              "categories": [
+                {
+                  "name": "True (Doğru)",
+                  "items": [
+                    "8 > 3",
+                    "4 == 4",
+                    "7 != 2"
+                  ]
+                },
+                {
+                  "name": "False (Yanlış)",
+                  "items": [
+                    "5 < 2",
+                    "9 == 3",
+                    "6 != 6"
+                  ]
+                }
+              ],
+              "explanation": "Karşılaştırma operatörleri her zaman `True` ya da `False` döndürür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Python’da mantıksal değerler `true` ve `false` şeklinde küçük harfle yazılır.",
+              "answer": false,
+              "explanation": "Python büyük-küçük harfe duyarlıdır; doğrusu `True` ve `False` biçimindedir."
+            },
+            {
+              "type": "match",
+              "question": "Karşılaştırma işaretini anlamıyla eşleştir.",
+              "pairs": [
+                [
+                  "==",
+                  "Eşit mi?"
+                ],
+                [
+                  "!=",
+                  "Eşit değil mi?"
+                ],
+                [
+                  ">=",
+                  "Büyük veya eşit mi?"
+                ],
+                [
+                  "<=",
+                  "Küçük veya eşit mi?"
+                ]
+              ],
+              "explanation": "`!` işareti \"değil\" anlamına gelir; `>=` ve `<=` ise sınır değerini de kapsar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "5 sayısının 5’ten büyük veya eşit olduğunu sınayan `5 {{>=}} 5` ifadesi `True` döndürür.",
+              "distractors": [
+                ">",
+                "<"
+              ],
+              "explanation": "`5 > 5` yanlıştır ama `5 >= 5` eşitlik durumunu da kapsadığı için doğrudur."
+            },
+            {
+              "type": "choice",
+              "question": "`yas = 12` iken `yas >= 12` ifadesinin sonucu nedir?",
+              "answer": "True",
+              "distractors": [
+                "False",
+                "12",
+                "Hata"
+              ],
+              "explanation": "12, 12’ye eşit olduğu için `>=` (büyük veya eşit) koşulu sağlanır ve `True` döner."
+            },
+            {
+              "type": "flashcard",
+              "front": "= ile == arasındaki fark nedir?",
+              "back": "`=` değişkene değer **atar** (`x = 5`). `==` ise iki değeri **karşılaştırır** (`x == 5`)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Eğer Öyleyse: if ve else",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Koşullu dallanma",
+              "body": "Programın bir koşula göre çalışması için `if` kullanırız. Koşulun sonuna iki nokta `:` konur.\n\n`if` bloğunun içinde çalışacak satırlar **4 boşluk içeriden** (girintili) yazılır. Koşul sağlanmazsa `else:` bloğu çalışır.",
+              "example": "```python\nif sicaklik > 25:\n    print(\"Tişört giy\")\nelse:\n    print(\"Ceket al\")\n```"
+            },
+            {
+              "type": "choice",
+              "question": "`if` satırının en sonunda hangi noktalama işareti bulunmalıdır?",
+              "answer": ":",
+              "distractors": [
+                ";",
+                ".",
+                ","
+              ],
+              "explanation": "Python’da `if` ve `else` gibi blok başlatan satırların sonuna iki nokta `:` konur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Python’da `if` bloğuna ait satırları belirtmek için süslü parantez `{ }` kullanılır.",
+              "answer": false,
+              "explanation": "Python blokları süslü parantezle değil **girintiyle** (genellikle 4 boşluk) ayırır."
+            },
+            {
+              "type": "build",
+              "question": "Yaş 18 veya büyükse \"Girebilir\" yazdıran `if` başlığını kur.",
+              "answer": [
+                "if",
+                "yas >= 18",
+                ":"
+              ],
+              "distractors": [
+                "else",
+                ";"
+              ],
+              "accept": [],
+              "explanation": "`if` anahtar sözcüğü, koşul ve sonunda `:` işareti gelir."
+            },
+            {
+              "type": "type",
+              "question": "Aşağıdaki kod ne yazdırır?\n```python\npuan = 45\nif puan >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")\n```",
+              "answer": "Kaldı",
+              "accept": [
+                "kaldi"
+              ],
+              "explanation": "`45 >= 50` koşulu `False` olduğu için `if` bloğu atlanır ve `else` bloğu çalışır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Python’da bir `if` bloğunun içindeki kodlar {{girinti}} ile içeri kaydırılır.",
+              "distractors": [
+                "parantez",
+                "virgül"
+              ],
+              "explanation": "Girinti (indentation), hangi satırların `if` koşuluna bağlı olduğunu belirler."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki kodun çıktısı nedir?\n```python\nx = 10\nif x == 5:\n    print(\"A\")\nprint(\"B\")\n```",
+              "answer": "B",
+              "distractors": [
+                "A",
+                "AB",
+                "Hata verir"
+              ],
+              "explanation": "`x == 5` yanlış olduğundan `\"A\"` yazdırılmaz. `\"B\"` satırı girintisiz olduğu için `if` dışında kalır ve her durumda çalışır.",
+              "hint": "`print(\"B\")` satırının girintisine bak: `if` içinde mi, dışında mı?"
+            },
+            {
+              "type": "order",
+              "question": "Bir şifre kontrol algoritmasının adımlarını mantıklı sıraya diz.",
+              "items": [
+                "Kullanıcıdan şifreyi al",
+                "Girilen şifreyi kayıtlı şifreyle karşılaştır",
+                "Eşleşiyorsa girişe izin ver",
+                "Eşleşmiyorsa hata mesajı göster"
+              ],
+              "explanation": "Önce veri alınır, sonra koşul sınanır ve iki daldan biri yürütülür."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Birden Çok Koşul ve Mantık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "elif, and ve or",
+              "body": "İkiden fazla seçenek varsa arada `elif` (\"değilse eğer\") kullanırız. Koşulları birleştirmek için:\n- `and`: **ikisi de** doğruysa `True`\n- `or`: **en az biri** doğruysa `True`\n- `not`: sonucu tersine çevirir.",
+              "example": "`bilet = True` ve `yas = 20`\n`bilet and yas >= 18` → `True`"
+            },
+            {
+              "type": "match",
+              "question": "Mantıksal bağlacı kuralıyla eşleştir.",
+              "pairs": [
+                [
+                  "and",
+                  "Her iki koşul da doğru olmalı"
+                ],
+                [
+                  "or",
+                  "En az bir koşul doğru olmalı"
+                ],
+                [
+                  "not",
+                  "Doğruyu yanlışa, yanlışı doğruya çevirir"
+                ],
+                [
+                  "elif",
+                  "Önceki koşul tutmazsa yeni koşul sınar"
+                ]
+              ],
+              "explanation": "Bu dört anahtar sözcük karmaşık karar ağaçlarını sadeleştirir."
+            },
+            {
+              "type": "choice",
+              "question": "`a = True` ve `b = False` iken `a and b` ifadesinin sonucu nedir?",
+              "answer": "False",
+              "distractors": [
+                "True",
+                "None",
+                "Hata"
+              ],
+              "explanation": "`and` bağlacının `True` vermesi için iki tarafın da `True` olması gerekir."
+            },
+            {
+              "type": "choice",
+              "question": "`not_ort = 78` için aşağıdaki kod ne yazdırır?\n```python\nif not_ort >= 85:\n    print(\"Takdir\")\nelif not_ort >= 70:\n    print(\"Teşekkür\")\nelse:\n    print(\"Belge yok\")\n```",
+              "answer": "Teşekkür",
+              "distractors": [
+                "Takdir",
+                "Belge yok",
+                "Takdir ve Teşekkür"
+              ],
+              "explanation": "`78 >= 85` yanlıştır, sıradaki `elif 78 >= 70` doğru olduğu için `\"Teşekkür\"` yazdırılır ve zincir biter."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`True or False` ifadesinin sonucu `True` olur.",
+              "answer": true,
+              "explanation": "`or` bağlacında taraflardan yalnızca birinin `True` olması yeterlidir."
+            },
+            {
+              "type": "categorize",
+              "question": "`x = 12` iken koşulları sonucuna göre ayır.",
+              "categories": [
+                {
+                  "name": "True döner",
+                  "items": [
+                    "x > 10 and x < 20",
+                    "x == 10 or x == 12",
+                    "not (x < 5)"
+                  ]
+                },
+                {
+                  "name": "False döner",
+                  "items": [
+                    "x > 15 and x < 20",
+                    "x < 10 or x > 30",
+                    "not (x == 12)"
+                  ]
+                }
+              ],
+              "explanation": "`x = 12` için her iki tarafın ya da en az bir tarafın durumunu adım adım kontrol et."
+            },
+            {
+              "type": "number",
+              "question": "Hatırlatma: `metin = \"Kod\"` iken `len(metin) > 2 and True` ise `1`, değilse `0` yazılacak. Sonuç kaçtır?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`len(\"Kod\")` 3’tür (`3 > 2` doğru) ve `True and True` sonucu `True` olduğundan cevap 1’dir."
+            },
+            {
+              "type": "build",
+              "question": "Sıcaklık 0 ile 100 arasındaysa sıvı durumunu kontrol eden ifadeyi kur.",
+              "answer": [
+                "sicaklik > 0",
+                "and",
+                "sicaklik < 100"
+              ],
+              "distractors": [
+                "or",
+                "not"
+              ],
+              "accept": [],
+              "explanation": "İki sınırın aynı anda sağlanması için `and` bağlacı gerekir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Döngüler",
+      "description": "Aynı kodu yüz kez yazma; bilgisayarın senin yerine tekrar etmesini sağla.",
+      "emoji": "🔁",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "for ve range()",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Belirli sayıda tekrar",
+              "body": "Bir işi belirli sayıda tekrarlamak için `for` döngüsü ve `range()` kullanırız. `range(n)` **0’dan başlar ve n-1’e kadar** gider; yani `n` dahil değildir!\n\n`range(1, 5)` ise `1, 2, 3, 4` sayılarını üretir.",
+              "example": "```python\nfor i in range(3):\n    print(i)\n```\nSırayla `0`, `1`, `2` yazar."
+            },
+            {
+              "type": "choice",
+              "question": "`range(4)` hangi sayıları sırayla üretir?",
+              "answer": "0, 1, 2, 3",
+              "distractors": [
+                "1, 2, 3, 4",
+                "0, 1, 2, 3, 4",
+                "1, 2, 3"
+              ],
+              "explanation": "`range(n)` sıfırdan başlar ve `n` sayısına varmadan durur; toplam 4 sayı üretir."
+            },
+            {
+              "type": "number",
+              "question": "`for i in range(5):` döngüsü içindeki kod bloğu toplam kaç kez çalışır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`0, 1, 2, 3, 4` değerleri için tam 5 kez döner."
+            },
+            {
+              "type": "info",
+              "title": "Döngüde toplama yapmak",
+              "body": "Döngü başlamadan önce bir `toplam = 0` kutusu açıp her adımda yeni sayıyı üzerine ekleyebiliriz.",
+              "example": "```python\ntoplam = 0\nfor i in range(1, 4):\n    toplam = toplam + i\n```"
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kodun sonunda `toplam` kaç olur?\n```python\ntoplam = 0\nfor i in range(1, 5):\n    toplam = toplam + i\n```",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`range(1, 5)` sayıları `1, 2, 3, 4`’tür. Toplamları `1 + 2 + 3 + 4 = 10` eder.",
+              "hint": "`range(1, 5)` ifadesine 5 dahil değildir.",
+              "solution": "1. `i = 1` → `toplam = 1`\n2. `i = 2` → `toplam = 3`\n3. `i = 3` → `toplam = 6`\n4. `i = 4` → `toplam = 10`"
+            },
+            {
+              "type": "truefalse",
+              "statement": "`range(2, 6)` ifadesi `6` sayısını da üretir.",
+              "answer": false,
+              "explanation": "Python’da `range(baslangic, bitis)` yapısında bitiş sayısı hiçbir zaman dahil edilmez; `2, 3, 4, 5` üretilir."
+            },
+            {
+              "type": "build",
+              "question": "Ekrana 3 kez \"Hop\" yazdıracak `for` başlığını kur.",
+              "answer": [
+                "for",
+                "i in",
+                "range(3)",
+                ":"
+              ],
+              "distractors": [
+                "while",
+                "range(4)"
+              ],
+              "accept": [],
+              "explanation": "`for degisken in range(adet):` biçimi döngüyü tam 3 kez döndürür."
+            },
+            {
+              "type": "flashcard",
+              "front": "range(1, 4) hangi sayıları üretir?",
+              "back": "**1, 2, 3** sayılarını üretir (başlangıç dahil, bitiş hariçtir)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Koşullu Döngü: while",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Koşul sürdükçe devam et",
+              "body": "Kaç kez döneceğini önceden bilmediğimiz durumlarda `while` kullanırız. Koşul `True` olduğu sürece blok tekrarlanır.\n\nDöngünün bir noktada durabilmesi için koşuldaki değişken mutlaka içeride **güncellenmelidir**; yoksa sonsuz döngü oluşur!",
+              "example": "```python\nsayac = 3\nwhile sayac > 0:\n    print(sayac)\n    sayac = sayac - 1\n```"
+            },
+            {
+              "type": "choice",
+              "question": "Bir `while` döngüsü ne zaman durur?",
+              "answer": "Koşulu False olduğunda",
+              "distractors": [
+                "Koşulu True olduğunda",
+                "İlk tur bittiğinde",
+                "Değişken oluşturulduğunda"
+              ],
+              "explanation": "`while` koşul doğru olduğu sürece çalışır; koşul yanlışa döndüğü anda biter."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kodda \"Merhaba\" kelimesi ekrana kaç kez yazılır?\n```python\nsayac = 1\nwhile sayac <= 4:\n    print(\"Merhaba\")\n    sayac = sayac + 1\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`sayac` sırasıyla `1, 2, 3, 4` iken koşul sağlanır; `5` olduğunda döngü biter.",
+              "solution": "1. `sayac = 1` (1. baskı)\n2. `sayac = 2` (2. baskı)\n3. `sayac = 3` (3. baskı)\n4. `sayac = 4` (4. baskı)\n5. `sayac = 5` → `5 <= 4` False, durur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`while True:` satırının içinde durdurucu bir komut yoksa program sonsuz döngüye girer.",
+              "answer": true,
+              "explanation": "`True` hiçbir zaman `False` olmayacağı için içeriden durdurulmazsa döngü sonsuza kadar sürer."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Döngü sayacını güncellemezsek program {{sonsuz döngü}} içine girer.",
+              "distractors": [
+                "yorum satırı",
+                "sözlük"
+              ],
+              "explanation": "Sayaç değişmezse koşul hep `True` kalır ve program durmaz."
+            },
+            {
+              "type": "number",
+              "question": "Bu kod çalıştığında son olarak `x` kaç olur?\n```python\nx = 2\nwhile x < 10:\n    x = x * 2\n```",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`x` sırayla `2 → 4 → 8 → 16` olur. `16 < 10` yanlış olduğu için döngü `16` değerinde durur.",
+              "hint": "`x = 8` olduğunda `8 < 10` hâlâ doğrudur; bir tur daha döner!"
+            },
+            {
+              "type": "match",
+              "question": "Duruma göre uygun döngü türünü eşleştir.",
+              "pairs": [
+                [
+                  "Tam 10 kez zar atmak",
+                  "for döngüsü"
+                ],
+                [
+                  "Doğru şifre girilene kadar sormak",
+                  "while döngüsü"
+                ],
+                [
+                  "Her döngüde sayacı artırmak",
+                  "Güncelleme adımı"
+                ]
+              ],
+              "explanation": "Tekrar sayısı belliyse `for`, bir koşulun değişmesini bekliyorsak `while` daha uygundur."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: `not (5 > 8)` ifadesinin değeri nedir?",
+              "answer": "True",
+              "distractors": [
+                "False",
+                "5",
+                "8"
+              ],
+              "explanation": "`5 > 8` yanlıştır (`False`); başındaki `not` onu `True` yapar."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Döngü Yönetimi: break ve continue",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Döngüyü kesmek veya adım atlamak",
+              "body": "Döngü içinde özel bir durumla karşılaştığımızda akışı değiştirebiliriz:\n- `break`: döngüyü **tamamen bitirir** ve dışarı çıkar.\n- `continue`: sadece **o adımı atlar**, bir sonraki tura geçer.",
+              "example": "Aradığın anahtarı 3. kutuda bulduysan kalan kutulara bakmazsın (`break`)."
+            },
+            {
+              "type": "match",
+              "question": "Anahtar sözcüğü göreviyle eşleştir.",
+              "pairs": [
+                [
+                  "break",
+                  "Döngüden hemen çıkar"
+                ],
+                [
+                  "continue",
+                  "Mevcut turu atlayıp sonraki tura geçer"
+                ],
+                [
+                  "range()",
+                  "Sayı dizisi üretir"
+                ]
+              ],
+              "explanation": "`break` kırar ve bitirir, `continue` ise sıradaki adıma geçer."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki kod ekrana hangi sayıları yazar?\n```python\nfor i in range(5):\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    print(i)\n```",
+              "answer": "0, 1, 3",
+              "distractors": [
+                "0, 1, 2, 3",
+                "0, 1, 3, 4",
+                "0, 1"
+              ],
+              "explanation": "`i == 2` olduğunda `continue` o turu atlar; `i == 4` olduğunda `break` döngüyü sonlandırır.",
+              "hint": "`2` atlanır, `4` görülünce döngü tamamen biter."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`continue` komutu çalıştığında döngü tamamen sona erer.",
+              "answer": false,
+              "explanation": "Döngüyü tamamen bitiren `break`tir; `continue` yalnızca içinde bulunduğu turu yarıda kesip sonraki tura geçer."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kodda `print` kaç kez çalışır?\n```python\nfor i in range(1, 7):\n    if i % 2 == 0:\n        continue\n    print(i)\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`%` kalanı verir. Çift sayılar (`2, 4, 6`) atlanır; yalnızca tek sayılar (`1, 3, 5`) yazdırılır.",
+              "solution": "1. `range(1, 7)` → `1, 2, 3, 4, 5, 6`\n2. `i % 2 == 0` çift sayılarda `continue` çalıştırır\n3. Geriye `1, 3, 5` kalır → **3** kez yazdırılır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Aranan eleman bulunduğunda gereksiz aramayı durdurmak için {{break}} komutu kullanılır.",
+              "distractors": [
+                "continue",
+                "else"
+              ],
+              "explanation": "`break` döngüyü anında sonlandırarak zaman kazandırır."
+            },
+            {
+              "type": "build",
+              "question": "`x` sıfır olduğunda döngüden çıkan koşulu kur.",
+              "answer": [
+                "if",
+                "x == 0:",
+                "break"
+              ],
+              "distractors": [
+                "continue",
+                "x = 0:"
+              ],
+              "accept": [],
+              "explanation": "Eşitlik `==` ile kontrol edilir ve `break` ile döngü kırılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Döngüde break ve continue farkı nedir?",
+              "back": "`break` döngüyü **tamamen durdurur**; `continue` sadece **o turu atlayıp** devam eder."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Listeler ve Sözlükler",
+      "description": "Birden çok veriyi düzenli yapılarda topla ve tek tek işle.",
+      "emoji": "📦",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Listeler ve İndeksler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sıralı kutular: list",
+              "body": "Birden fazla değeri tek değişkende saklamak için köşeli parantezle **liste** kurarız: `meyveler = [\"elma\", \"armut\", \"muz\"]`.\n\nDikkat: Python’da sıra numaraları (indeks) **0’dan başlar**! Son elemana ulaşmak için `-1` de yazabilirsin.",
+              "example": "`meyveler[0]` → `\"elma\"`\n`meyveler[-1]` → `\"muz\"`"
+            },
+            {
+              "type": "choice",
+              "question": "`renkler = [\"mavi\", \"yeşil\", \"kırmızı\"]` listesinde `renkler[1]` hangisidir?",
+              "answer": "\"yeşil\"",
+              "distractors": [
+                "\"mavi\"",
+                "\"kırmızı\"",
+                "Hata"
+              ],
+              "explanation": "İndeks 0’dan başlar: `0 → \"mavi\"`, `1 → \"yeşil\"`, `2 → \"kırmızı\"`."
+            },
+            {
+              "type": "info",
+              "title": "Listeye eleman ekleme",
+              "body": "Var olan bir listenin sonuna yeni öğe eklemek için `.append()` yöntemini kullanırız.",
+              "example": "`notlar = [80, 90]`\n`notlar.append(100)` → `[80, 90, 100]`"
+            },
+            {
+              "type": "type",
+              "question": "`sayilar = [10, 20, 30, 40]` listesinde `sayilar[-1]` değeri kaçtır?",
+              "answer": "40",
+              "accept": [],
+              "explanation": "Negatif indeks `-1` listenin en son elemanını verir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir listenin ilk elemanının indeksi `1`dir.",
+              "answer": false,
+              "explanation": "Python’da indeksleme her zaman `0` ile başlar."
+            },
+            {
+              "type": "build",
+              "question": "`sepet` listesinin sonuna `\"ekmek\"` ekleyen satırı kur.",
+              "answer": [
+                "sepet",
+                ".append(",
+                "\"ekmek\"",
+                ")"
+              ],
+              "distractors": [
+                ".add(",
+                "[0]"
+              ],
+              "accept": [],
+              "explanation": "Listeye eleman eklemek için `liste.append(deger)` yazılır."
+            },
+            {
+              "type": "number",
+              "question": "Kodun sonunda `len(takim)` kaç olur?\n```python\ntakim = [\"Ali\", \"Ece\"]\ntakim.append(\"Can\")\ntakim.append(\"Ela\")\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Başlangıçta 2 eleman vardı; `.append()` ile 2 eleman daha eklenince uzunluk 4 olur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Python’da bir listenin ilk elemanına {{0}} indeksiyle ulaşılır.",
+              "distractors": [
+                "1",
+                "-1"
+              ],
+              "explanation": "İlk öğe her zaman `liste[0]`, son öğe ise `liste[-1]`dir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Listelerde Gezinme ve Dilimleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dilimleme ve döngüyle gezme",
+              "body": "Bir listenin bir parçasını almak için `liste[baslangic:bitis]` yazarız; `range` gibi burada da **bitiş indeksi dahil değildir**.\n\nAyrıca `for` döngüsü doğrudan listenin içindeki öğeleri tek tek dolaşabilir.",
+              "example": "`harfler = [\"a\", \"b\", \"c\", \"d\"]`\n`harfler[1:3]` → `[\"b\", \"c\"]`"
+            },
+            {
+              "type": "choice",
+              "question": "`a = [10, 20, 30, 40, 50]` için `a[1:4]` sonucu hangisidir?",
+              "answer": "[20, 30, 40]",
+              "distractors": [
+                "[10, 20, 30, 40]",
+                "[20, 30, 40, 50]",
+                "[10, 20, 30]"
+              ],
+              "explanation": "1. indeks `20` ile başlar, 4. indeks `50` dahil edilmeden `40`ta durur."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kod ekrana kaç yazar?\n```python\nfiyatlar = [15, 25, 10]\ntoplam = 0\nfor f in fiyatlar:\n    toplam = toplam + f\nprint(toplam)\n```",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Döngü sırayla `15`, `25` ve `10` değerlerini toplar: `15 + 25 + 10 = 50`.",
+              "solution": "1. `f = 15` → `toplam = 15`\n2. `f = 25` → `toplam = 40`\n3. `f = 10` → `toplam = 50`"
+            },
+            {
+              "type": "truefalse",
+              "statement": "`for oge in liste:` döngüsü her adımda `oge` değişkenine listedeki sıradaki elemanı koyar.",
+              "answer": true,
+              "explanation": "Python’da `for` doğrudan listeler üzerinde gezebilir; ayrıca indeks sayacı tutmaya gerek kalmaz."
+            },
+            {
+              "type": "match",
+              "question": "`x = [5, 6, 7, 8]` listesi için ifadeleri sonuçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "x[0]",
+                  "5"
+                ],
+                [
+                  "x[-1]",
+                  "8"
+                ],
+                [
+                  "x[0:2]",
+                  "[5, 6]"
+                ],
+                [
+                  "len(x)",
+                  "4"
+                ]
+              ],
+              "explanation": "İndeks 0 ilk öğe, `-1` son öğe, `0:2` ilk iki öğe, `len(x)` ise eleman sayısıdır."
+            },
+            {
+              "type": "multi",
+              "question": "`nums = [3, 6, 9, 12]` listesinde değeri `9` veren ifadeler hangileridir?",
+              "answers": [
+                "nums[2]",
+                "nums[-2]"
+              ],
+              "distractors": [
+                "nums[3]",
+                "nums[-1]"
+              ],
+              "explanation": "Baştan sayarken `0, 1, 2`, sondan sayarken `-1, -2` aynı öğeyi (`9`) gösterir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Listede bir öğenin var olup olmadığını sormak için `{{in}}` anahtar sözcüğü kullanılır (ör. `\"elma\" in sepet`).",
+              "distractors": [
+                "and",
+                "for"
+              ],
+              "explanation": "`\"elma\" in sepet` ifadesi öğe listedeyse `True`, değilse `False` döndürür."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Bir `for` döngüsünde o turu atlayıp sonrakine geçmek için ne kullanılır?",
+              "answer": "continue",
+              "distractors": [
+                "break",
+                "append",
+                "else"
+              ],
+              "explanation": "`continue` geçerli turu atlar; `break` döngüyü bitirir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Anahtar ve Değer: Sözlükler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Etiketli veri: dict",
+              "body": "**Sözlük (dict)** verileri sıra numarasıyla değil **anahtar (etiket)** ile saklar. Süslü parantez içinde `anahtar: değer` çiftleri yazılır.\n\nYeni bir alan eklemek veya güncellemek için `sozluk[\"anahtar\"] = deger` yazman yeterlidir.",
+              "example": "`kisi = {\"ad\": \"Ada\", \"yas\": 28}`\n`kisi[\"ad\"]` → `\"Ada\"`"
+            },
+            {
+              "type": "choice",
+              "question": "Sözlükte bir değere ulaşmak için indeks yerine ne kullanılır?",
+              "answer": "Anahtar (key)",
+              "distractors": [
+                "Satır numarası",
+                "Yorum işareti",
+                "Parantez sırası"
+              ],
+              "explanation": "Sözlükler değerleri sıra numarasıyla değil, kendilerine verilen anahtar adıyla tutar."
+            },
+            {
+              "type": "type",
+              "question": "`stok = {\"kalem\": 12, \"silgi\": 5}` sözlüğünde `stok[\"silgi\"]` kaçtır?",
+              "answer": "5",
+              "accept": [],
+              "explanation": "Köşeli parantez içinde verilen `\"silgi\"` anahtarının karşılığı `5`tir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir sözlüğe sonradan yeni anahtar–değer çifti eklenemez.",
+              "answer": false,
+              "explanation": "`stok[\"defter\"] = 8` yazarak sözlüğe kolayca yeni anahtar ve değer ekleyebilirsin."
+            },
+            {
+              "type": "categorize",
+              "question": "Veri yapılarını parantez ve özelliklerine göre ayır.",
+              "categories": [
+                {
+                  "name": "Liste (list)",
+                  "items": [
+                    "Köşeli parantez [ ]",
+                    "Sıra numarasıyla erişim",
+                    ".append() ile ekleme"
+                  ]
+                },
+                {
+                  "name": "Sözlük (dict)",
+                  "items": [
+                    "Süslü parantez { }",
+                    "Anahtar–değer çifti",
+                    "sozluk[\"ad\"] ile erişim"
+                  ]
+                }
+              ],
+              "explanation": "Listeler sıralı öğeler için, sözlükler etiketli bilgiler için idealdir."
+            },
+            {
+              "type": "number",
+              "question": "Bu kodun sonunda `puan[\"Ali\"]` kaç olur?\n```python\npuan = {\"Ali\": 10, \"Ece\": 20}\npuan[\"Ali\"] = puan[\"Ali\"] + 5\n```",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Mevcut `10` değerinin üzerine `5` eklenip yeniden `\"Ali\"` anahtarına yazılır."
+            },
+            {
+              "type": "build",
+              "question": "`ayar` sözlüğünde `\"ses\"` anahtarının değerini `80` yapan satırı kur.",
+              "answer": [
+                "ayar",
+                "[\"ses\"]",
+                "=",
+                "80"
+              ],
+              "distractors": [
+                ".append(",
+                "(80)"
+              ],
+              "accept": [],
+              "explanation": "Sözlükte atama `sozluk[anahtar] = deger` biçiminde yapılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Liste ile sözlük arasındaki temel fark nedir?",
+              "back": "Listede öğelere **0, 1, 2** gibi sıra numarasıyla; sözlükte ise **\"ad\", \"puan\"** gibi anahtarlarla erişilir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Fonksiyonlar ve Problem Çözme",
+      "description": "Tekrar eden mantığı fonksiyonlarda topla ve küçük kod parçalarını birleştir.",
+      "emoji": "🧩",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kendi Komutunu Yaz: def",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Fonksiyon tanımlamak",
+              "body": "Bir işi sık sık yapıyorsan ona kendi adını verebilirsin: buna **fonksiyon** denir. `def` ile tanımlanır.\n\nParantez içine yazılan değişkenlere **parametre** denir; fonksiyonu çağırırken farklı değerler gönderebilirsin.",
+              "example": "```python\ndef selamla(ad):\n    print(f\"Merhaba {ad}\")\n\nselamla(\"Efe\")\n```"
+            },
+            {
+              "type": "choice",
+              "question": "Python’da yeni bir fonksiyon tanımlarken satır hangi anahtar sözcükle başlar?",
+              "answer": "def",
+              "distractors": [
+                "func",
+                "function",
+                "make"
+              ],
+              "explanation": "`def` (\"define\" kısaltması) Python’da fonksiyon tanımlama sözcüğüdür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir fonksiyonu `def` ile tanımladığımız anda içindeki kodlar hemen otomatik çalışır.",
+              "answer": false,
+              "explanation": "`def` yalnızca fonksiyonu belleğe kaydeder. Çalışması için adıyla çağırmak (`selamla(\"Efe\")`) gerekir."
+            },
+            {
+              "type": "build",
+              "question": "`kare` adında ve `x` parametreli fonksiyon başlığını kur.",
+              "answer": [
+                "def",
+                "kare(x)",
+                ":"
+              ],
+              "distractors": [
+                "return",
+                "print("
+              ],
+              "accept": [],
+              "explanation": "Sıra: `def`, ardından fonksiyon adı ve parametresi `kare(x)`, sonunda `:` işareti."
+            },
+            {
+              "type": "type",
+              "question": "Bu kod ekrana ne yazar?\n```python\ndef iki_kati(n):\n    print(n * 2)\n\niki_kati(7)\n```",
+              "answer": "14",
+              "accept": [],
+              "explanation": "Çağrıda `n` yerine `7` geçer ve `7 * 2 = 14` yazdırılır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Fonksiyonun dışarıdan aldığı girdi değişkenine {{parametre}} denir.",
+              "distractors": [
+                "indeks",
+                "yorum"
+              ],
+              "explanation": "Parametreler fonksiyonu aynı mantıkla farklı veriler üzerinde çalıştırmamızı sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Fonksiyon parçalarını anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "def topla(a, b):",
+                  "Fonksiyon tanımı"
+                ],
+                [
+                  "topla(3, 5)",
+                  "Fonksiyon çağrısı"
+                ],
+                [
+                  "a, b",
+                  "Parametreler"
+                ]
+              ],
+              "explanation": "Tanım işi tarif eder, çağrı çalıştırır, parametreler veriyi taşır."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: `{\"a\": 1, \"b\": 2}` yapısı Python’da hangi türdür?",
+              "answer": "Sözlük (dict)",
+              "distractors": [
+                "Liste (list)",
+                "Tam sayı (int)",
+                "Yorum satırı"
+              ],
+              "explanation": "Süslü parantez ve `anahtar: değer` yapısı sözlüktür."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Değer Döndürmek: return",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "return ile print farkı",
+              "body": "`print()` yalnızca ekrana yazı basar; sonucu başka bir hesapta kullanamazsın. `return` ise fonksiyonun ürettiği değeri **çağıran yere geri verir** ve fonksiyonu orada bitirir.",
+              "example": "```python\ndef kare(x):\n    return x * x\n\nsonuc = kare(4) + 1  # 17\n```"
+            },
+            {
+              "type": "choice",
+              "question": "Fonksiyonun ürettiği sayıyı bir değişkende saklamak istiyorsan fonksiyon içinde hangisini kullanmalısın?",
+              "answer": "return",
+              "distractors": [
+                "print",
+                "break",
+                "continue"
+              ],
+              "explanation": "`return` değeri çağrıldığı noktaya geri döndürür; böylece değişkene atanabilir."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki kodun sonunda `cevap` kaç olur?\n```python\ndef artir(x):\n    return x + 3\n\ncevap = artir(5) * 2\n```",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`artir(5)` fonksiyonu `8` değerini döndürür. Ardından `8 * 2 = 16` hesaplanır.",
+              "hint": "Önce fonksiyonun döndürdüğü değeri bul, sonra 2 ile çarp.",
+              "solution": "1. `artir(5)` → `5 + 3 = 8` döndürür\n2. `cevap = 8 * 2 = 16`"
+            },
+            {
+              "type": "truefalse",
+              "statement": "`return` komutu çalıştıktan sonra aynı fonksiyonun altındaki satırlar çalışmaya devam eder.",
+              "answer": false,
+              "explanation": "`return` hem değeri geri verir hem de fonksiyonun çalışmasını o anda sonlandırır."
+            },
+            {
+              "type": "choice",
+              "question": "Bu kodda `y` değişkeninin değeri ne olur?\n```python\ndef goster(x):\n    print(x + 1)\n\ny = goster(5)\n```",
+              "answer": "None",
+              "distractors": [
+                "6",
+                "5",
+                "1"
+              ],
+              "explanation": "`goster` içinde `return` olmadığı için ekrana 6 yazar ama geri `None` (hiçbir şey) döndürür.",
+              "hint": "`print()` ekrana yazar ama fonksiyonun dönüş değeri `return` ile belirlenir."
+            },
+            {
+              "type": "build",
+              "question": "`a` ve `b` toplamını geri döndüren satırı kur.",
+              "answer": [
+                "return",
+                "a + b"
+              ],
+              "distractors": [
+                "print(",
+                ":"
+              ],
+              "accept": [],
+              "explanation": "`return` ifadesi parantezsiz olarak geri verilecek sonucu yazar."
+            },
+            {
+              "type": "multi",
+              "question": "`return` hakkında hangileri doğrudur?",
+              "answers": [
+                "Sonucu başka hesapta kullanmayı sağlar",
+                "Çalıştığı anda fonksiyondan çıkar"
+              ],
+              "distractors": [
+                "Sadece ekrana yazı basar",
+                "Döngülerdeki append gibidir"
+              ],
+              "explanation": "`return` değeri programa geri taşır ve fonksiyonu sonlandırır."
+            },
+            {
+              "type": "flashcard",
+              "front": "print() ve return arasındaki en önemli fark nedir?",
+              "back": "`print()` sadece **ekrana gösterir**; `return` değeri **programa geri verir** (hesaplarda kullanılabilir)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kod Okuma ve Mini Proje",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Parçaları birleştirme zamanı",
+              "body": "Gerçek programlarda değişkenler, koşullar, döngüler, listeler ve fonksiyonlar birlikte çalışır. Bir kodu okurken tıpkı bilgisayar gibi **satır satır iz sürmek** en iyi yöntemdir.",
+              "example": "Her satırda değişkenlerin son değerini aklında ya da kâğıtta güncelle."
+            },
+            {
+              "type": "number",
+              "question": "İz sür: Ekrana kaç yazılır?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Döngü yalnızca `4`ten büyük olan `5` ve `7` değerlerini toplar: `5 + 7 = 12`.",
+              "hint": "`2` ve `1` değerleri `s > 4` koşulunu geçemez.",
+              "solution": "1. `s = 2`: `2 > 4` False\n2. `s = 5`: `5 > 4` True → `toplam = 5`\n3. `s = 1`: `1 > 4` False\n4. `s = 7`: `7 > 4` True → `toplam = 12`",
+              "context": "```python\nsayilar = [2, 5, 1, 7]\ntoplam = 0\nfor s in sayilar:\n    if s > 4:\n        toplam = toplam + s\nprint(toplam)\n```"
+            },
+            {
+              "type": "number",
+              "question": "Bu fonksiyon çağrısı kaç döndürür?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Listede `50`den büyük olan iki not vardır (`75` ve `90`), sayaç 2 olur.",
+              "hint": "`49 >= 50` koşuluna dikkat et.",
+              "context": "```python\ndef gecen_sayisi(notlar):\n    sayac = 0\n    for n in notlar:\n        if n >= 50:\n            sayac = sayac + 1\n    return sayac\n\nprint(gecen_sayisi([40, 75, 49, 90]))\n```"
+            },
+            {
+              "type": "choice",
+              "question": "Bu kod ekrana ne yazar?",
+              "answer": "30",
+              "distractors": [
+                "10",
+                "20",
+                "3"
+              ],
+              "explanation": "Liste 3 elemanlıdır; `en_buyuk` sırayla `10 → 30` olur ve `20` daha büyük olmadığı için `30` kalır.",
+              "context": "```python\nveriler = [10, 30, 20]\nen_buyuk = veriler[0]\nfor v in veriler:\n    if v > en_buyuk:\n        en_buyuk = v\nprint(en_buyuk)\n```"
+            },
+            {
+              "type": "order",
+              "question": "Bir listedeki sayıların ortalamasını bulan algoritmayı sıraya diz.",
+              "items": [
+                "Toplamı 0 olarak başlat",
+                "Döngüyle listedeki tüm sayıları toplama ekle",
+                "Toplamı listenin uzunluğuna böl",
+                "Bulunan ortalamayı geri döndür"
+              ],
+              "explanation": "Ortalama = tüm öğelerin toplamı / öğe sayısı (`len(liste)`)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "`gecen_sayisi([])` gibi boş bir liste verildiğinde yukarıdaki `for` döngüsü hata verir.",
+              "answer": false,
+              "explanation": "Boş listede `for` döngüsü hiç dönmez ve `sayac` başlangıç değeri olan `0` olarak geri döner."
+            },
+            {
+              "type": "type",
+              "question": "Bu kodun çıktısı nedir?",
+              "answer": "Bilge",
+              "accept": [
+                "bilge"
+              ],
+              "explanation": "`kelime` baş harfi büyük `\"B\"` ile eşleştiği için döngü hemen durur ve `\"Bilge\"` yazdırılır.",
+              "context": "```python\nsozcukler = [\"Kod\", \"Bilge\", \"Veri\"]\nfor s in sozcukler:\n    if len(s) == 5:\n        print(s)\n        break\n```"
+            },
+            {
+              "type": "categorize",
+              "question": "Programlama kavramlarını görevine göre grupla.",
+              "categories": [
+                {
+                  "name": "Veri saklama",
+                  "items": [
+                    "Değişken",
+                    "Liste",
+                    "Sözlük"
+                  ]
+                },
+                {
+                  "name": "Akış kontrolü",
+                  "items": [
+                    "if / else",
+                    "for döngüsü",
+                    "break"
+                  ]
+                }
+              ],
+              "explanation": "Veri yapıları bilgiyi tutar; koşul ve döngüler akışı yönlendirir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

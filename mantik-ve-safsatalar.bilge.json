@@ -1,0 +1,1586 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "mantik-ve-safsatalar",
+  "title": "Eleştirel Düşünme ve Mantık",
+  "description": "Argüman kurmadan mantık hatalarını yakalamaya, korelasyondan kanıt değerlendirmeye: sağlam akıl yürütme sanatı.",
+  "emoji": "🧭",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Argümanların Yapısı",
+    "Tümdengelim ve Tümevarım",
+    "Kişi ve Kitle Safsataları",
+    "Akıl Yürütme Tuzakları",
+    "Kanıt, Veri ve Korelasyon"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Argümanların Yapısı",
+      "description": "İddia ile kanıtı ayır, geçerlilik ile doğruluğu çöz ve gizli varsayımları ortaya çıkar.",
+      "emoji": "🧱",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İddia, Öncül ve Sonuç",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Görüş beyan etmek argüman kurmak değildir",
+              "body": "“Bu film çok kötü” sadece bir **iddia (kanaat)** belirtmektir; altında destek yoksa argüman sayılmaz.\n\nMantıkta sağlam bir **argüman** iki parçadan oluşur:\n- **Öncüller:** Sonucu desteklemek için sunulan gerekçe ve kanıtlar (*“çünkü, zira, şundan dolayı”*).\n- **Sonuç:** Öncüllerden çıkarılan ana hüküm (*“bu yüzden, dolayısıyla, o hâlde”*).",
+              "example": "“Bugün yağmur yağıyor (**öncül**) ve şemsiyesiz dışarı çıkacağız (**öncül**); o hâlde ıslanacağız (**sonuç**).”"
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri bir argümandaki mantıksal görevlerine göre ayır.",
+              "categories": [
+                {
+                  "name": "Öncül (Gerekçe)",
+                  "items": [
+                    "Bütün insanlar ölümlüdür",
+                    "Sokrates bir insandır",
+                    "Çünkü son üç ayda yakıt fiyatı %30 arttı"
+                  ]
+                },
+                {
+                  "name": "Sonuç (Çıkarım)",
+                  "items": [
+                    "O hâlde Sokrates ölümlüdür",
+                    "Dolayısıyla otobüs biletlerine zam kaçınılmaz görünüyor"
+                  ]
+                }
+              ],
+              "explanation": "“Çünkü, zira, -diği için” öncülü; “bu yüzden, o hâlde, dolayısıyla” sonucu işaret eder."
+            },
+            {
+              "type": "choice",
+              "question": "“Kütüphaneler gece 23.00’e kadar açık olmalı; çünkü akşam çalışan öğrenciler sessiz yer bulamıyor ve evde internetleri kesintiye uğruyor.” Bu cümlenin **sonucu** hangisidir?",
+              "answer": "Kütüphaneler gece 23.00’e kadar açık olmalı",
+              "distractors": [
+                "Akşam çalışan öğrenciler sessiz yer bulamıyor",
+                "Evde internetleri kesintiye uğruyor",
+                "Cümlede sonuç yoktur"
+              ],
+              "explanation": "Önerilen ana karar baştaki hükümdür; “çünkü” kelimesinden sonra gelenler onu destekleyen öncüllerdir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir argümanda sonuç cümlesi her zaman metnin en sonunda yer almak zorunda değildir; bazen ilk cümlede verilip gerekçeler ardından gelebilir.",
+              "answer": true,
+              "explanation": "Konuşma dilinde önce yargıyı söyleyip sonra “çünkü…” ile öncülleri eklemek çok yaygındır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir argümanda destekleyici gerekçelere {{öncül}}, onlardan ulaşılan ana yargıya ise sonuç denir.",
+              "distractors": [
+                "safsata",
+                "önyargı"
+              ],
+              "explanation": "Bağlaçlara dikkat etmek (çünkü vs dolayısıyla) uzun metinlerde bile argüman iskeletini ortaya çıkarır."
+            },
+            {
+              "type": "match",
+              "question": "Mantıksal belirteç kelimeleri işaret ettikleri role eşleştir.",
+              "pairs": [
+                [
+                  "“Çünkü / Zira”",
+                  "Ardından bir öncül (gerekçe) gelir"
+                ],
+                [
+                  "“O hâlde / Dolayısıyla”",
+                  "Ardından bir sonuç gelir"
+                ],
+                [
+                  "“Ancak / Buna rağmen”",
+                  "Karşıt bir itiraz veya sınır belirtir"
+                ],
+                [
+                  "“Eğer … ise”",
+                  "Koşullu bir önerme kurar"
+                ]
+              ],
+              "explanation": "Bağlaç okumak, süslü cümlelerin içindeki mantıksal omurgayı röntgen gibi görmeyi sağlar."
+            },
+            {
+              "type": "order",
+              "question": "Dağınık bir tartışma metnini **argüman haritası çıkarma** sırasına göre diz.",
+              "items": [
+                "Söylemin savunduğu ana sonucu (“ne iddia ediyor?”) tespit et",
+                "Bu sonucu destekleyen tüm öncülleri sırala",
+                "Söylenmeden bırakılmış gizli bağlantıları kontrol et",
+                "Öncüllerin gerçekten doğru olup olmadığını ve sonuca götürüp götürmediğini test et"
+              ],
+              "explanation": "Karşı fikri eleştirmeden önce argümanı en net hâliyle şemaya dökmek gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kanaat ile argüman arasındaki fark nedir?",
+              "back": "**Kanaat** yalnızca desteksiz bir iddia veya tercihtir; **argüman** ise o iddiayı destekleyen **öncüllerle** kurulan mantıksal zincirdir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Geçerlilik vs Doğruluk",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yapı sağlam ama öncül yanlış olabilir!",
+              "body": "Mantık iki ayrı ölçütü kesinlikle birbirinden ayırır:\n\n- **Geçerlilik (Validity):** Öncüller doğru *sayıldığında* sonucun mantıken zorunlu olarak çıkmasıdır (yapı sağlamlığı).\n- **Doğruluk / Sağlamlık (Soundness):** Argümanın hem **geçerli** olması hem de öncüllerinin **gerçek dünyada doğru** olmasıdır.",
+              "example": "“Tüm kuşlar uçar. Penguen bir kuştur. O hâlde penguen uçar.” Bu argüman **geçerlidir** (formül kusursuz), ama ilk öncül yanlış olduğu için **sağlam (doğru) değildir**!"
+            },
+            {
+              "type": "categorize",
+              "question": "Örnek argümanları mantıksal niteliklerine göre ayır.",
+              "categories": [
+                {
+                  "name": "Geçerli ama Sağlam Değil (Yanlış öncül)",
+                  "items": [
+                    "Tüm balıklar kanatlıdır; hamsi balıktır; o hâlde hamsi kanatlıdır",
+                    "Bütün gezegenler altındandır; Mars gezegendir; o hâlde Mars altındandır"
+                  ]
+                },
+                {
+                  "name": "Hem Geçerli hem Sağlam",
+                  "items": [
+                    "Tüm memeliler omurgalıdır; yunus memelidir; o hâlde yunus omurgalıdır",
+                    "Tüm üçgenlerin 3 kenarı vardır; ikizkenar bir üçgendir; o hâlde 3 kenarı vardır"
+                  ]
+                }
+              ],
+              "explanation": "İlk iki örnekte çıkarımın mantıksal kalıbı kusursuz olsa da başlangıç varsayımı gerçek dünyaya uymaz."
+            },
+            {
+              "type": "choice",
+              "question": "“Tüm kediler memelidir. Pamuk bir memelidir. O hâlde Pamuk bir kedidir.” Bu argüman için hangisi doğrudur?",
+              "answer": "Geçersiz bir argümandır (Pamuk köpek veya balina da olabilir)",
+              "distractors": [
+                "Geçerli ve sağlam bir argümandır",
+                "Yalnızca birinci öncül yanlıştır",
+                "Öncüller sonucu mantıken zorunlu kılar"
+              ],
+              "explanation": "Öncüller gerçek dünyada doğru olsa bile “memelidir” kümesinin tamamı “kedi” değildir; çıkarım yapısı bozuktur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sonucu gerçek hayatta doğru olan bir cümle, onu savunan argümanın mutlaka geçerli olduğu anlamına gelir.",
+              "answer": false,
+              "explanation": "Doğru bir sonuca tamamen hatalı ve alakasız bir akıl yürütmeyle tesadüfen ulaşmak mümkündür; buna geçersiz çıkarım denir."
+            },
+            {
+              "type": "match",
+              "question": "Mantıksal terimleri net tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Doğruluk (Truth)",
+                  "Tek bir önermenin gerçek dünyadaki olgularla uyumu"
+                ],
+                [
+                  "Geçerlilik (Validity)",
+                  "Öncüller doğruysa sonucun kaçınılmaz olarak çıkması"
+                ],
+                [
+                  "Sağlamlık (Soundness)",
+                  "Hem geçerli yapı hem de fiilen doğru öncüller"
+                ],
+                [
+                  "Geçersizlik",
+                  "Öncüller doğru olsa bile sonucun çıkmayabilmesi"
+                ]
+              ],
+              "explanation": "Eleştirel okurken iki ayrı soru sorarız: 1) Öncüller doğru mu? 2) Bu öncüllerden gerçekten bu sonuç çıkar mı?"
+            },
+            {
+              "type": "build",
+              "question": "Sağlam argümanın iki şartını kur.",
+              "answer": [
+                "Sağlam",
+                "argüman",
+                "hem",
+                "geçerli",
+                "hem",
+                "doğrudur"
+              ],
+              "distractors": [
+                "yalnızca",
+                "kısadır"
+              ],
+              "accept": [],
+              "explanation": "Sadece biçimi sağlam olmak yetmez; dayandığı verilerin de gerçekte doğru olması gerekir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir arkadaşın sana bir tartışmada kusursuz görünen bir mantık kalıbı sunduğunda, argümanı çürütmek için seçebileceğin iki meşru yol hangisidir?",
+              "answers": [
+                "Öncüllerden en az birinin gerçek dünyada yanlış olduğunu göstermek",
+                "Öncüller doğru kabul edilse bile sonucun zorunlu çıkmadığını (geçersizlik) göstermek"
+              ],
+              "distractors": [
+                "Karşı tarafın ses tonuyla dalga geçmek",
+                "Tartışılan konuyu tamamen değiştirip başka hatayı öne sürmek"
+              ],
+              "explanation": "Argüman eleştirisi ya olgusal öncüle ya da çıkarım bağlantısına yönelir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Geçerli ama sağlam olmayan argümana örnek nedir?",
+              "back": "“Bütün gezegenler peynirdendir. Mars bir gezegendir. O hâlde Mars peynirdendir.” Çıkarım **geçerlidir**, fakat ilk öncül yanlış olduğu için **sağlam değildir**."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gizli Varsayımlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Söylenmeyen ama yükü taşıyan köprüler",
+              "body": "Günlük tartışmalarda neredeyse hiç kimse bütün öncülleri tek tek saymaz; aradaki bir varsayımı dinleyicinin otomatik tamamlamasını bekler. Mantıkta buna **örtük öncül (gizli varsayım / entimem)** denir.\n\n**Örnek:** “Bu ürün tamamen doğal; o hâlde kesinlikle sağlıklıdır.”\nBurada söylenmeyen **gizli varsayım** şudur: *“Doğal olan her şey sağlıklıdır.”* Oysa zehirli mantar veya arsenik de doğaldır!",
+              "example": "Safsataların ve ikna reklamlarının çoğu tam olarak bu sessiz bırakılan varsayımların içine gizlenir."
+            },
+            {
+              "type": "choice",
+              "question": "“Bu ilaç yüzyıllardır geleneksel olarak kullanılıyor; dolayısıyla modern alternatiflerinden daha etkilidir.” Bu cümleyi geçerli kılmak için gereken gizli varsayım hangisidir?",
+              "answer": "Eski ve geleneksel olan her yöntem, daha yeni yöntemlerden daha etkilidir",
+              "distractors": [
+                "İlaçlar eczanelerde satılmaktadır",
+                "Bazı bitkiler doğada yetişir",
+                "Modern alternatifler ucuzdur"
+              ],
+              "explanation": "Öncülün tek söylediği “eski olduğu”, sonucun söylediği ise “daha etkili olduğu”dur; köprüyü kuran ancak “eski olan daha etkilidir” varsayımıdır (antikite safsatası)."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir argümanda açıkça söylenmediği hâlde öncülden sonuca geçişi mümkün kılan sessiz kabule {{gizli varsayım}} (örtük öncül) denir.",
+              "distractors": [
+                "sonuç cümlesi",
+                "sayısal kanıt"
+              ],
+              "explanation": "Tartışmayı derinleştirmek için karşı tarafın gizli varsayımını nazikçe görünür kılmak çok etkilidir."
+            },
+            {
+              "type": "match",
+              "question": "Kısa iddiaları arkalarındaki gizli varsayımla eşleştir.",
+              "pairs": [
+                [
+                  "“Çok pahalı, demek ki çok kaliteli.”",
+                  "Fiyat her zaman kaliteyle doğru orantılıdır"
+                ],
+                [
+                  "“Herkes o telefonu alıyor, en iyisi o olmalı.”",
+                  "Çoğunluğun tercihi daima en iyiyi gösterir"
+                ],
+                [
+                  "“Doğal katkısız, zarar vermez.”",
+                  "Doğada bulunan hiçbir madde zararlı değildir"
+                ],
+                [
+                  "“Yıllardır böyle yapıyoruz, değiştirmeyelim.”",
+                  "Mevcut alışkanlık daima daha verimlidir"
+                ]
+              ],
+              "explanation": "Gizli varsayımı yüksek sesle söylediğiniz anda çoğu dayanaksız genellemenin çürüdüğü kendiliğinden görülür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir tartışmada karşı tarafın gizli varsayımını açıkça ortaya koyup o varsayımın neden her zaman geçerli olmadığını göstermek en yapıcı eleştiri yollarından biridir.",
+              "answer": true,
+              "explanation": "Karşılıklı tartışmada söylenmemiş kabulleri ortaya çıkarmak yanlış anlamaları çözer."
+            },
+            {
+              "type": "type",
+              "question": "İçindeki öncüllerden biri veya sonucu dinleyici tarafından tamamlanmak üzere söylenmeden bırakılan eksik akıl yürütmeye mantıkta ne ad verilir? (Örn. “entimem / örtük öncül”)",
+              "answer": "entimem",
+              "accept": [
+                "örtük öncül",
+                "ortuk oncul",
+                "gizli varsayım"
+              ],
+              "explanation": "Aristoteles’ten beri gündelik ikna konuşmalarında sık görülen bu eksik kıyas biçimine entimem denir."
+            },
+            {
+              "type": "order",
+              "question": "Bir reklamdaki gizli varsayımı yakalama adımlarını sırala.",
+              "items": [
+                "Reklamın sunduğu görünen öncülü (örneğin “ünlü sporcu içiyor”) ayır",
+                "Reklamın istediği sonucu (“sen de bunu almalısın”) yaz",
+                "İkisini bağlamak için eksik kalan cümleyi (“ünlünün seçtiği her şey sana da yararlıdır”) ekle",
+                "Bu ek cümlenin gerçekçi olup olmadığını test et"
+              ],
+              "explanation": "Pazarlama mesajlarının büyüsü, aradaki mantıksız köprüyü seyircinin sorgulamadan doldurmasına güvenir."
+            },
+            {
+              "type": "flashcard",
+              "front": "“Doğal olan her şey sağlıklıdır” düşüncesi neden gizli bir varsayım hatasıdır?",
+              "back": "Doğal olma ile zarar vermeme arasında zorunlu bağ yoktur: doğadaki zehirli sarmaşık, küf toksinleri ve yılan zehri tamamen doğal ama ölümcüldür (**doğaya başvuru safsatası**)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Tümdengelim ve Tümevarım",
+      "description": "Kesin çıkarım kurallarını, örneklemeden genelleme riskini ve yanlışlamanın gücünü keşfet.",
+      "emoji": "🔍",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Tümdengelim (Dedüksiyon)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Genelden özele kesin çıkarım",
+              "body": "**Tümdengelim**, genel ve doğru öncüllerden mantıksal olarak **zorunlu** bir tekil sonuca inmektir. En ünlü iki sağlam kuralı:\n\n- **Önbileşeni Onaylama (Modus Ponens):** $P \\implies Q$ ve $P$ doğruysa, $Q$ **kesin** doğrudur.\n- **Ardılı Yadsıma (Modus Tollens):** $P \\implies Q$ ve $Q$ yanlışsa, $P$ **kesin** yanlıştır.\n\n**Dikkat Tuzak:** $P \\implies Q$ iken $Q$ doğru diye $P$ de doğrudur demek (**ardılı onaylama**) **geçersizdir**!",
+              "example": "“Yağmur yağarsa ($P$) sokak ıslanır ($Q$). Sokak ıslak ($Q$)” diye mutlaka yağmur yağdığı çıkmaz — belediye aracı da yıkamış olabilir!"
+            },
+            {
+              "type": "choice",
+              "question": "Kuralımız: **“Alarm çalarsa, bina boşaltılır.”** Şu an binanın boşaltıldığını görüyoruz. Mantıksal olarak **kesinlikle** çıkan sonuç nedir?",
+              "answer": "Kesin bir şey söylenemez; bina yangın tatbikatı veya başka bir nedenle de boşaltılmış olabilir (Ardılı onaylama tuzağı)",
+              "distractors": [
+                "Alarm kesinlikle çalmıştır",
+                "Alarm kesinlikle bozuktur",
+                "Bina boş değildir"
+              ],
+              "explanation": "$P \\implies Q$ kuralında $Q$’nun gerçekleşmesi $P$’yi garantilemez; ancak bina boşaltılmasaydı ($\\neg Q$) alarmın çalmadığını ($\\neg P$) kesin bilirdik!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "“Eğer şifre doğru girildiyse ($P$), kapı açılır ($Q$). Kapı açılmadı ($\\neg Q$).” Bu bilgiden şifrenin doğru girilmediği ($\\neg P$) mantıken **kesin** çıkar.",
+              "answer": true,
+              "explanation": "Bu **Modus Tollens** (ardılı yadsıma) kuralıdır ve %100 geçerli bir tümdengelim biçimidir."
+            },
+            {
+              "type": "match",
+              "question": "Kural: “Elektrik giderse ($P$) modem kapanır ($Q$).” Durumları mantıksal geçerlilikle eşleştir.",
+              "pairs": [
+                [
+                  "Elektrik gitti -> Modem kapanır",
+                  "Geçerli (Modus Ponens)"
+                ],
+                [
+                  "Modem açık -> Elektrik gitmedi",
+                  "Geçerli (Modus Tollens)"
+                ],
+                [
+                  "Modem kapalı -> Elektrik kesin gitti",
+                  "Geçersiz (Fişi de çekilmiş olabilir)"
+                ],
+                [
+                  "Elektrik var -> Modem kesin açık",
+                  "Geçersiz (Önbileşeni yadsıma hatası)"
+                ]
+              ],
+              "explanation": "Bir koşul cümlesinde ok tek yönlü işler: $P \\implies Q$ hiçbir zaman $Q \\implies P$ demek değildir."
+            },
+            {
+              "type": "build",
+              "question": "Geçerli Modus Tollens çıkarımını kur.",
+              "answer": [
+                "Sonuç",
+                "gerçekleşmediyse",
+                "koşul",
+                "da",
+                "gerçekleşmemiştir"
+              ],
+              "distractors": [
+                "gerçekleşmişse",
+                "daima"
+              ],
+              "accept": [],
+              "explanation": "$P \\implies Q$ veriliyken $\\neg Q$ gözlendiğinde $\\neg P$ zorunludur."
+            },
+            {
+              "type": "categorize",
+              "question": "“Düzenli egzersiz yapanların kalp sağlığı güçlenir” benzeri “Eğer P ise Q” çıkarımlarını geçerli ve geçersiz olarak ayır.",
+              "categories": [
+                {
+                  "name": "Geçerli çıkarım",
+                  "items": [
+                    "Eğer P ise Q; şu an P var -> demek ki Q olur",
+                    "Eğer P ise Q; şu an Q yok -> demek ki P yok"
+                  ]
+                },
+                {
+                  "name": "Geçersiz çıkarım",
+                  "items": [
+                    "Eğer P ise Q; şu an Q var -> demek ki P oldu",
+                    "Eğer P ise Q; şu an P yok -> demek ki Q yok"
+                  ]
+                }
+              ],
+              "explanation": "İki klasik hata olan “ardılı onaylama” ve “önbileşeni yadsıma”, alternatif nedenleri unuttuğumuzda doğar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "“P ise Q” kuralından hareketle Q gerçekleştiği için P’nin kesin yaşandığını iddia etmeye {{ardılı onaylama}} safsatası denir.",
+              "distractors": [
+                "tümdengelim",
+                "modus tollens"
+              ],
+              "explanation": "Örneğin “Hasta nezle olduysa ateşi çıkar; ateşi var demek ki kesin nezledir” demek başka enfeksiyonları göz ardı eden aynı hatadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tümdengelimde “P ise Q” neden tersten “Q ise P” anlamına gelmez?",
+              "back": "$P$, $Q$’yu tetikleyen yollardan yalnızca biridir; $Q$ başka bir sebeple de gerçekleşmiş olabilir (örneğin sokak yağmurla da ıslanır, sulama aracıyla da)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tümevarım ve Siyah Kuğu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gözlemlerden genel kurala sıçramak",
+              "body": "**Tümevarım (Endüksiyon)**, çok sayıda tekil gözlemden genel bir sonuca ulaşmaktır: *“Şimdiye kadar gördüğüm bin kuğunun hepsi beyazdı; o hâlde bütün kuğular beyazdır.”*\n\nTümdengelimin aksine tümevarım **kesinlik** vermez, **olasılık** verir! Yüzyıllarca “bütün kuğular beyazdır” genellemesi 1697’de Avustralya’da **siyah kuğular** görülünce tek seferde yıkılmıştır.",
+              "example": "Küçük veya yanlı bir örneklemden aceleyle genel yargıya sıçramaya **aceleci genelleme** denir."
+            },
+            {
+              "type": "choice",
+              "question": "“İki kez o restorana gittim, ikisinde de yemek soğuktu; bu şehirdeki bütün restoranlar kalitesiz!” Bu cümlede hangi mantık hatası vardır?",
+              "answer": "Aceleci genelleme (yetersiz ve temsili olmayan örneklem)",
+              "distractors": [
+                "Geçerli tümdengelim",
+                "Döngüsel kanıt",
+                "Sahte ikilem"
+              ],
+              "explanation": "Tek bir mekândaki iki deneyimden tüm şehre genelleme yapmak temsili olmayan küçük örnekleme dayanmaktır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İyi kurulmuş bir tümevarım argümanında öncüller doğru olsa bile sonuç %100 mantıksal zorunluluk değil, yüksek olasılık taşır.",
+              "answer": true,
+              "explanation": "Güneşin yarın doğacağına inanmamız milyarlarca günlük gözleme dayanan çok güçlü bir tümevarımdır; yine de mantıksal çelişki olmadan aksi hayal edilebilir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir anketin veya bilimsel gözlemin tümevarım gücünü (temsiliyetini) artıran iki özellik hangisidir?",
+              "answers": [
+                "Örneklemin yalnızca tek mahalleden değil, hedef grubun tamamından rastgele seçilmesi",
+                "Örneklem büyüklüğünün küçük tesadüfi dalgalanmaları eleyecek kadar yeterli olması"
+              ],
+              "distractors": [
+                "Sadece ankete gönüllü yorum bırakan çok öfkeli müşterileri ölçmek",
+                "Tahmini desteklemeyen katılımcıları listeden silmek"
+              ],
+              "explanation": "Yanlı örneklem 100.000 kişiyle bile yanlış sonuç verir; rastgele ve temsili örneklem temeldir."
+            },
+            {
+              "type": "order",
+              "question": "Güvenilir bir tümevarımsal bilimsel çıkarım sürecini sıraya koy.",
+              "items": [
+                "Temsili ve yanlılıktan arındırılmış çok sayıda gözlem/örnek topla",
+                "Örnekler arasında tutarlı bir örüntü olup olmadığını istatistikle incele",
+                "Gözleme dayalı olasılıksal bir genelleme hipotezi kur",
+                "Yeni veriler ve karşı örnek aramalarıyla hipotezi sürekli sına"
+              ],
+              "explanation": "Tümevarım kesin mühür vurmaz; yeni kanıt geldikçe olasılığını günceller."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sadece 2–3 tekil vakaya bakıp koca bir grup hakkında kesin hüküm vermeye {{aceleci genelleme}} safsatası denir.",
+              "distractors": [
+                "sahte ikilem",
+                "yanlışlama"
+              ],
+              "explanation": "Sosyal medyada birkaç yorum okuyup “herkes böyle düşünüyor” demek aceleci genellemenin modern örneğidir."
+            },
+            {
+              "type": "match",
+              "question": "Tümdengelim ve tümevarım özelliklerini eşleştir.",
+              "pairs": [
+                [
+                  "Tümdengelim",
+                  "Genel ilkeden kesin tekil sonuca iner"
+                ],
+                [
+                  "Tümevarım",
+                  "Çok sayıda gözlemden olasılıklı genel kural kurar"
+                ],
+                [
+                  "Siyah kuğu olayı",
+                  "Binlerce beyaz örneğin tek karşı gözlemle çürümesi"
+                ],
+                [
+                  "Örneklem yanlılığı",
+                  "Yalnızca erişimi kolay dar bir kesimi ölçüp genele yormak"
+                ]
+              ],
+              "explanation": "Her iki yöntem de düşünme araç çantamızın yarısıdır; biri yapıyı korur, diğeri dünyadan veri toplar."
+            },
+            {
+              "type": "flashcard",
+              "front": "“Siyah Kuğu” metaforu akıl yürütme hakkında ne öğretir?",
+              "back": "Yüz binlerce doğrulayıcı örnek bile bir genellemeyi %100 kesin yapmaz; ancak **tek bir siyah kuğu** (karşı örnek) o mutlak genellemeyi devirebilir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Karşı Örnek ve Yanlışlanabilirlik",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bir iddiayı deviren tek atış",
+              "body": "Evrensel bir genellemeyi (“Bütün X’ler Y’dir”) savunmak için sonsuz örnek gerekir ama onu **çürütmek** için yalnızca **tek bir geçerli karşı örnek** yeterlidir!\n\nFilozof Karl Popper’a göre bir teoriyi bilimsel kılan özellik, onu **yanlışlayabilecek olası bir gözlem testinin** tanımlanabilir olmasıdır (**yanlışlanabilirlik**).",
+              "example": "“Görünmez ve hiçbir cihazla ölçülemeyen bir ejderha garajımda yaşıyor” iddiası test edilip yanlışlanamadığı için bilimsel bir iddia değildir."
+            },
+            {
+              "type": "choice",
+              "question": "Birisi “Asal sayıların hepsi tek sayıdır!” iddiasını ortaya attı. Bu evrensel genellemeyi kesinlikle çürütmek için ne yeterlidir?",
+              "answer": "Tek bir çift asal sayı olan 2’yi göstermek",
+              "distractors": [
+                "3, 5, 7, 11 ve 13’ün tek olduğunu saymak",
+                "Sayıları bin basamağa kadar kontrol edip 2’yi görmezden gelmek",
+                "Asal sayıların sonsuz olduğunu söylemek"
+              ],
+              "explanation": "$2$ sayısı yalnızca $1$’e ve kendisine bölündüğü için asaldır ve çifttir; tek karşı örnek “hepsi tektir” iddiasını kesin yıkar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hiçbir olası deney veya gözlemle yanlışlanma ihtimali bulunmayan bir teori bilimsel olarak en sağlam teoridir.",
+              "answer": false,
+              "explanation": "Hiçbir testte risk almayan (“ne olursa olsun haklı çıkan”) iddialar aslında dünya hakkında sınanabilir bir öngörü üretmez."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri **yanlışlanabilir (test edilebilir)** bilimsel nitelikte iddialardır?",
+              "answers": [
+                "“Bu yeni ilaç grubundaki hastaların iyileşme süresi plaseboya göre en az 2 gün kısadır”",
+                "“Saf su deniz seviyesinde 100 °C’de kaynar”"
+              ],
+              "distractors": [
+                "“Görünmez peri güçleri yalnızca inananların hissedebildiği ölçümsüz enerji yayar”",
+                "“Yarın gökyüzünde ya yağmur yağar ya da yağmaz”"
+              ],
+              "explanation": "Plasebo deneyi başarısız çıkabilir, su farklı sıcaklıkta kaynayabilir — tam da yanlış çıkma riski taşıdıkları için test edilip kanıtlanabilirler."
+            },
+            {
+              "type": "categorize",
+              "question": "İddiaları genelleme biçimlerine göre “Tek karşı örnekle yıkılır” veya “İstatistiksel eğilim” olarak ayır.",
+              "categories": [
+                {
+                  "name": "Mutlak evrensel iddia (1 karşı örnek yıkar)",
+                  "items": [
+                    "“Bütün memeliler doğurur” (Ornitorenk yıkar!)",
+                    "“Hiçbir kuş yüzemez” (Penguen yıkar!)"
+                  ]
+                },
+                {
+                  "name": "Olasılıklı / İstatistiksel eğilim",
+                  "items": [
+                    "“Çoğu memeli karada yaşar”",
+                    "“Düzenli uyku hafıza skorlarını ortalama olarak artırır”"
+                  ]
+                }
+              ],
+              "explanation": "İstisnalara yer bırakan “çoğu, genellikle” ifadeleri tek bir istisnayla çökmez; “hepsi, asla, daima” kelimeleri ise tek karşı örneğe karşı savunmasızdır."
+            },
+            {
+              "type": "type",
+              "question": "Bir iddianın bilimsel sayılabilmesi için olası bir gözlem veya deneyle çürütülebilme şartına Karl Popper’ın verdiği ad nedir?",
+              "answer": "yanlışlanabilirlik",
+              "accept": [
+                "yanlislanabilirlik",
+                "yanlışlanabilir olması",
+                "çürütülebilirlik"
+              ],
+              "explanation": "Yanlışlanabilirlik ölçütü, sahte bilim ile test edilebilir bilimi ayıran temel sınır çizgisidir."
+            },
+            {
+              "type": "build",
+              "question": "Karşı örnek kuralını özetleyen cümleyi kur.",
+              "answer": [
+                "Tüm",
+                "genellemeyi",
+                "tek",
+                "karşı",
+                "örnek",
+                "yıkar"
+              ],
+              "distractors": [
+                "yüz",
+                "doğrulama"
+              ],
+              "accept": [],
+              "explanation": "Sınırsız sayıda doğrulama yetmezken tek bir güvenilir karşı örnek “bütün” kelimesini iptal eder."
+            },
+            {
+              "type": "flashcard",
+              "front": "“Her zaman / Asla” kelimeleri tartışmalarda neden tehlikelidir?",
+              "back": "Bir iddiayı mutlak evrensel hâle getirdiklerinde karşı tarafın **tek bir istisna (karşı örnek)** bulması bütün savunmanı çökertmek için yeterli olur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Kişi ve Kitle Safsataları",
+      "description": "Argüman yerine kişiye saldıran, fikri çarpıtan veya kalabalığa sığınan safsataları yakala.",
+      "emoji": "🎭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ad Hominem (Kişiye Saldırı)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Topa değil oyuncuya vurmak",
+              "body": "**Ad hominem (kişiye saldırı)**, ileri sürülen argümanın mantığına veya kanıtına cevap vermek yerine konuşan kişinin karakterine, geçmişine, dış görünüşüne veya kişisel davranışına saldırmaktır.\n\nÖzel bir türü olan **Tu Quoque (“Sen de!”)** ise “Sen de sigara içiyorsun, o hâlde sigaranın zararlı olduğunu söyleyemezsin” diyerek fikrin doğruluğunu kişinin tutarsızlığıyla geçersiz saymaya çalışır.",
+              "example": "Bir doktor sigara içiyor olsa bile “sigara akciğer kanseri riskini artırır” şeklindeki bilimsel kanıtı hâlâ doğrudur!"
+            },
+            {
+              "type": "choice",
+              "question": "Toplantıda yeni toplu taşıma planının bütçe maliyetini eleştiren bir katılımcıya “Sen zaten işe spor arabayla geliyorsun, bunu konuşmaya hakkın yok!” yanıtı verilmesi hangi safsatadır?",
+              "answer": "Tu Quoque (Sen de!) tipi Ad Hominem safsatası",
+              "distractors": [
+                "Geçerli Modus Tollens",
+                "Siyah Kuğu çıkarımı",
+                "Sahte ikilem"
+              ],
+              "explanation": "Katılımcının kendi ulaşım tercihi, planın maliyet hesaplamasının doğru veya yanlış olup olmadığını değiştirmez."
+            },
+            {
+              "type": "categorize",
+              "question": "Yanıtları “Geçerli argüman eleştirisi” ve “Ad Hominem saldırısı” olarak ayır.",
+              "categories": [
+                {
+                  "name": "Argümanı eleştirir",
+                  "items": [
+                    "“Sunduğun raporda 2019 verisi güncel artışı hesaba katmamış”",
+                    "“Bu çıkarımda maliyet kalemi eksik hesaplanmış”"
+                  ]
+                },
+                {
+                  "name": "Kişiye saldırır (Ad Hominem)",
+                  "items": [
+                    "“Sen henüz bu alanda 1 yıllık çalışan bile değilsin, sus!”",
+                    "“Geçen yıl başka bir konuda yanılmıştın, demek ki bu hesabın da çöp”"
+                  ]
+                }
+              ],
+              "explanation": "Kişinin çıkar çatışmasını (örneğin bir çalışmanın üretici firmaca finanse edilmesini) kanıt güvenilirliği bağlamında sormak yerindedir; ancak kişiliğe saldırı argümanı çürütmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir kişinin geçmişte kişisel hatalar yapmış olması, bugün sunduğu matematiksel veya bilimsel kanıtın kendiliğinden yanlış olduğu anlamına gelir.",
+              "answer": false,
+              "explanation": "Doğruluk ve geçerlilik iddia sahibinin kimliğinden değil, kanıtın ve çıkarımın kendi sağlamlığından gelir."
+            },
+            {
+              "type": "match",
+              "question": "Ad Hominem alt türlerini tipik ifadelerle eşleştir.",
+              "pairs": [
+                [
+                  "Doğrudan hakaret",
+                  "“Zaten senin gibi kararsız birinin fikri ciddiye alınmaz”"
+                ],
+                [
+                  "Tu Quoque (Sen de!)",
+                  "“Bana sağlıklı beslen diyorsun ama dün kek yedin”"
+                ],
+                [
+                  "Kuyu zehirleme",
+                  "Karşı taraf daha sözünü açmadan niyetini kötülemek"
+                ],
+                [
+                  "Çıkar çatışması notu (İstisna)",
+                  "“Veri setini inceleyelim çünkü araştırmayı ürün satıcısı finanse etmiş”"
+                ]
+              ],
+              "explanation": "Çıkar çatışmasına dikkat çekmek safsata değildir; yine de son sözü verinin bağımsız incelenmesi söyler."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Tartışmada ileri sürülen kanıtlara değil de iddiayı söyleyen kişinin karakterine saldırmaya {{Ad Hominem}} safsatası denir.",
+              "distractors": [
+                "Korkuluk",
+                "Kaygan zemin"
+              ],
+              "explanation": "Latince “insana yönelik” anlamına gelen Ad Hominem, fikir tartışmasını kişisel çekişmeye sürükler."
+            },
+            {
+              "type": "build",
+              "question": "Safsataya karşı net savunma ilkesini kur.",
+              "answer": [
+                "Kişiyi",
+                "değil",
+                "sunduğu",
+                "kanıta",
+                "bakarak",
+                "tartış"
+              ],
+              "distractors": [
+                "karakterine",
+                "saldır"
+              ],
+              "accept": [],
+              "explanation": "Sağlıklı tartışma kimin söylediğinden önce neyin hangi gerekçeyle söylendiğini inceler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tu Quoque (“Sen de yapıyorsun!”) neden safsatadır?",
+              "back": "Bir insanın kendi öğüdüne uymaması **ikiyüzlülük** olabilir ama söylediği önermenin doğruluğunu **çürütmez** (doktorun sigara içmesi tütünün zararını değiştirmez)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Korkuluk (Straw Man) Safsatası",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gerçek rakip yerine saman bebek dikmek",
+              "body": "**Korkuluk (Straw Man) safsatası**, karşı tarafın gerçekte savunduğu ölçülü fikri çarpıtıp aşırı, saçma veya kolay devrilen bir karikatüre dönüştürdükten sonra o karikatüre saldırarak tartışmayı kazanmış gibi davranmaktır.\n\n**Örnek:**\n- A: *“Okul kantinlerinde şekerli gazlı içecek yerine su ve süt seçeneğini artırmalıyız.”*\n- B: *“Yani çocukların hayatındaki bütün tatlı ve eğlenceyi yasaklayıp sıkıcı bir kışla kurmak istiyorsun!”*",
+              "example": "Tam tersine erdemli tartışma tekniği **Çelik Adam (Steel Man)**dır: karşı fikri olabilecek **en güçlü ve en tutarlı** biçimiyle özetleyip öyle yanıtlamak!"
+            },
+            {
+              "type": "choice",
+              "question": "A: “Şehir merkezindeki iki caddede trafik yoğunluğunu azaltmak için yayalaştırma yapalım.” B: “Demek ki şehirde otomobili tamamen yasaklayıp ambulansların bile geçmesini engellemek istiyorsun!” B’nin yanıtı hangi safsatadır?",
+              "answer": "Korkuluk (Straw Man) safsatası",
+              "distractors": [
+                "Ad Hominem (Tu Quoque)",
+                "Karşı örnek yöntemi",
+                "Modus Ponens"
+              ],
+              "explanation": "B, iki caddelik sınırlı öneriyi “ambulans dahil tüm otomobilleri yasaklamak” şeklindeki kolay yıkılacak bir saman korkuluğa dönüştürmüştür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir tartışmada rakibin fikrini çarpıtmadan kendi cümlelerinle en mantıklı ve güçlü hâliyle özetleyip onayını almak (“Çelik Adam” yöntemi) korkuluk safsatasını önler.",
+              "answer": true,
+              "explanation": "“Seni doğru anladıysam savunduğun şey şu…” diye başlamak hem karşı tarafın savunmacılığını kırar hem tartışmayı gerçeğe taşır."
+            },
+            {
+              "type": "order",
+              "question": "Korkuluk safsatası kurulurken izlenen tipik çarpıtma adımlarını sırala.",
+              "items": [
+                "Konuşmacı belirli sınırları olan ölçülü bir görüş ortaya koyar",
+                "Dinleyici fikrin en uç ve savunulamaz karikatür bir versiyonunu üretir",
+                "Bu abartılı karikatüre kolayca saldırıp onu çürütür",
+                "Sanki ilk gerçek görüşü çürütmüş gibi zafer ilan eder"
+              ],
+              "explanation": "Fark ettiğiniz anda yapılması gereken tek hamle nettir: “Ben öyle demedim; söylediğim tam olarak şuydu…” diyerek gerçek çizgiye dönmektir."
+            },
+            {
+              "type": "match",
+              "question": "Tartışma taktiklerini açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Korkuluk (Straw Man)",
+                  "Karşı fikri zayıf karikatüre çevirip kolayca devirmek"
+                ],
+                [
+                  "Çelik Adam (Steel Man)",
+                  "Karşı fikrin en tutarlı, güçlü yorumunu ele almak"
+                ],
+                [
+                  "Abartılı genelleme",
+                  "“Bazen azaltalım” sözünü “Tamamen yasaklayalım” diye çevirmek"
+                ],
+                [
+                  "Netleştirme sorusu",
+                  "“Tam olarak nerede sınır çizdiğini açıklayabilir misin?”"
+                ]
+              ],
+              "explanation": "Çelik Adam kurabilen bir tartışmacı hem daha ikna edici olur hem kendi fikrindeki kör noktaları görür."
+            },
+            {
+              "type": "type",
+              "question": "Karşı tarafın gerçek iddiasını çarpıtıp aşırı uç bir karikatüre dönüştürdükten sonra ona saldırma safsatasının adı nedir? (Örn. “korkuluk”)",
+              "answer": "korkuluk",
+              "accept": [
+                "korkuluk safsatası",
+                "straw man",
+                "saman adam"
+              ],
+              "explanation": "Korkuluk (Straw Man), medya ve sosyal ağ tartışmalarında en sık görülen çarpıtma taktiğidir."
+            },
+            {
+              "type": "multi",
+              "question": "Tartışmada birinin sizin sözünüze karşı **korkuluk safsatası** yaptığını fark ettiğinizde en etkili iki tepki hangisidir?",
+              "answers": [
+                "Sakin kalarak çarpıtılan kısmı ayırt etmek ve gerçek önerinizi 1 kısa cümlede yinelemek",
+                "“Ben o uç noktayı savunmuyorum; tartıştığımız nokta yalnızca şu sınır…” demek"
+              ],
+              "distractors": [
+                "Siz de onun fikrini daha uç bir karikatüre çevirip karşılık vermek",
+                "Konuyu bırakıp kişisel geçmişini eleştirmek"
+              ],
+              "explanation": "Safsataya safsatayla karşılık vermek tartışmayı çıkmaza sokar; çerçeveyi düzeltmek kontrolü geri verir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çelik Adam (Steel Man) ilkesi nedir?",
+              "back": "Korkuluk safsatasının tam tersidir: karşı tarafın argümanını **çarpıtmadan en güçlü, en makul biçimiyle** ifade edip doğrudan o güçlü çekirdeğe yanıt vermektir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Çoğunluk ve Sahte Otorite",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kalabalık ve beyaz önlük her zaman haklı mıdır?",
+              "body": "- **Çoğunluğa Başvurma (Ad Populum / Bandwagon):** “Milyonlarca insan bunu alıyor/inanıyor, demek ki doğru!” Kalabalıklar pek çok tarihî dönemde ortak yanılgılar paylaşmıştır (örneğin Dünya’nın evrenin merkezi sanılması).\n- **Sahte Otoriteye Başvurma:** Bir kişinin alanındaki saygınlığını ilgisiz başka bir alana kanıt diye sunmaktır (ünlü bir futbolcunun ekonomi tavsiyesi veya oyuncunun diş macunu önermesi).",
+              "example": "Uzmana danışmak normaldir; ancak otoritenin **kendi uzmanlık alanı** ve **sunduğu verinin bağımsızlığı** şarttır."
+            },
+            {
+              "type": "choice",
+              "question": "Çok sevilen bir aksiyon filmi yıldızının televizyon reklamında beyaz önlük giymeden bile “Bu vitamin bağışıklığı kesin korur” demesini temel alıp ürün almak hangi hataya yaklaşır?",
+              "answer": "Alan dışı (sahte) otoriteye başvurma",
+              "distractors": [
+                "Tümdengelimci doğrulama",
+                "Kontrollü klinik deney",
+                "Nedensel çıkarım"
+              ],
+              "explanation": "Oyunculuk başarısı immünoloji veya beslenme bilimi uzmanlığı vermez; bilimsel iddialar klinik verilerle değerlendirilmelidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Dayanakları “Güvenilir uzman görüşü” ve “Otorite / Çoğunluk safsatası” olarak ayır.",
+              "categories": [
+                {
+                  "name": "Güvenilir uzman desteği",
+                  "items": [
+                    "İklim modellerini açıklayan atmosfer fizikçisinin hakemli makalesi",
+                    "Köprü statik hesabını imzalayan inşaat mühendisi"
+                  ]
+                },
+                {
+                  "name": "Safsata niteliğinde başvuru",
+                  "items": [
+                    "“Bu kitabı 2 milyon kişi aldı, demek ki bilimsel olarak hatasız!”",
+                    "“Nobel ödüllü fizikçinin hiç çalışmadığı beslenme diyetine kesin inanmalıyız”"
+                  ]
+                }
+              ],
+              "explanation": "Otorite başka alanda Nobel almış bile olsa uzmanlığı dışındaki bir iddiası kanıtla desteklenmedikçe kesin geçerli sayılmaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ürünün pazarda en çok satan ürün olması, o ürünün teknik olarak en kaliteli veya en sağlıklı ürün olduğunu mantıksal olarak kanıtlar.",
+              "answer": false,
+              "explanation": "Yüksek satış bazen agresif reklam, düşük fiyat veya alışkanlıktan gelir; popülarite teknik üstünlüğün kesin kanıtı değildir."
+            },
+            {
+              "type": "match",
+              "question": "Kitle ve otorite etkilerini kavramlarla eşleştir.",
+              "pairs": [
+                [
+                  "Ad Populum (Sürü psikolojisi)",
+                  "“Herkes bu hisseye giriyor, kesin kazandırır”"
+                ],
+                [
+                  "Alan dışı otorite",
+                  "Ünlü müzisyenin yatırım fonu tavsiyesi"
+                ],
+                [
+                  "Gelenekçiliğe başvuru",
+                  "“Dedelerimiz hep böyle yapardı, en iyisi budur”"
+                ],
+                [
+                  "Bilimsel konsensüs",
+                  "İlgili uzmanların büyük çoğunluğunun bağımsız verilere dayalı ortak bulgusu"
+                ]
+              ],
+              "explanation": "Bilimsel konsensüs yalnızca oy çokluğu değildir; dünyanın her yanındaki bağımsız laboratuvarların aynı deneyi tekrarlayıp doğrulamasına dayanır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir fikrin doğruluğunu mantıksal kanıt yerine sadece kalabalığın onayına bağlamaya {{çoğunluğa}} başvurma (Ad Populum) safsatası denir.",
+              "distractors": [
+                "korkuluk",
+                "ardılı onaylama"
+              ],
+              "explanation": "Sürü psikolojisi karar verirken “kimse sorgulamıyorsa doğrudur” kolaycılığına iter."
+            },
+            {
+              "type": "multi",
+              "question": "Bir uzman görüşünü kanıt olarak dinlerken sormamız gereken iki eleştirel soru hangisidir?",
+              "answers": [
+                "Bu kişi iddiayı gerçekten kendi doktora/uzmanlık alanı içinde mi yapıyor?",
+                "Bu alandaki diğer bağımsız uzmanların ve verilerin genel bulgusu ne yönde?"
+              ],
+              "distractors": [
+                "Sosyal medya takipçi sayısı 1 milyondan fazla mı?",
+                "Konuşurken takım elbise veya beyaz önlük giymiş mi?"
+              ],
+              "explanation": "Görsel otorite sinyalleri (beyaz önlük, büyük takipçi sayısı) ikna edicidir ama bilimsel geçerlilik kazandırmaz."
+            },
+            {
+              "type": "flashcard",
+              "front": "“Uzman görüşü” ne zaman safsataya dönüşür?",
+              "back": "Uzmanlık **ilgisiz bir alandan** taşındığında (futbolcudan tıp tavsiyesi) veya kanıt sunmak yerine “Ben dedim, sus!” baskısı kurulduğunda."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Akıl Yürütme Tuzakları",
+      "description": "Sahte ikilemleri, kaygan zeminleri, döngüsel kanıtları ve tartışma analizini çöz.",
+      "emoji": "🕳️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sahte İkilem ve Kaygan Zemin",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gri tonları silen tuzaklar",
+              "body": "- **Sahte İkilem (Siyah-Beyaz Safsatası):** Aslında pek çok ara veya alternatif seçenek varken yalnızca iki uç seçenek varmış gibi dayatmaktır (*“Ya benim planımı tamamen onaylarsın ya da şirketin batmasını istiyorsun!”*).\n- **Kaygan Zemin (Slippery Slope):** İlk küçük adımdan sonra hiçbir kanıt sunmadan zincirleme felaketlerin kaçınılmaz olacağını iddia etmektir.",
+              "example": "Gerçekte bir adım atıldığında ara frenler, düzenlemeler ve orta yol seçenekleri çoğu zaman devrededir."
+            },
+            {
+              "type": "categorize",
+              "question": "Safsata cümlelerini “Sahte İkilem” ve “Kaygan Zemin” olarak ayır.",
+              "categories": [
+                {
+                  "name": "Sahte İkilem",
+                  "items": [
+                    "“Ya haftada 60 saat çalışırsın ya da ömür boyu başarısız olursun”",
+                    "“Ya bu yolu sıfırdan yapacağız ya da trafikte çürüyeceğiz”"
+                  ]
+                },
+                {
+                  "name": "Kaygan Zemin",
+                  "items": [
+                    "“Öğrencilere bugün ödev süresinde 1 gün esneklik verirsek seneye kimse okula uğramaz, eğitim çöker”",
+                    "“Kafede kulaklık izin verirsek yarın kimse işini yapmaz, ekonomi durur”"
+                  ]
+                }
+              ],
+              "explanation": "Sahte ikilem ara seçenekleri gizler; kaygan zemin ise ara basamaklar arasındaki nedensel bağı kanıtlamadan felakete atlar."
+            },
+            {
+              "type": "choice",
+              "question": "“Apartman bahçesine bank koyarsak herkes gece orada toplanır, sonra gürültü çıkar, polis gelir ve sonunda bütün dairelerin değeri sıfıra düşer!” Bu akıl yürütmedeki hata nedir?",
+              "answer": "Kaygan zemin safsatası (aradaki adımların kaçınılmazlığı kanıtlanmamıştır)",
+              "distractors": [
+                "Geçerli Modus Ponens",
+                "Temel oran doğruluğu",
+                "Emülsiyon hatası"
+              ],
+              "explanation": "Bank koymanın belirli saat kuralıyla düzenlenmesi mümkündür; felaket senaryosu ara bağlantısız bir korku zinciridir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "“Bir sayı ya çifttir ya da tektir” ifadesi (tam sayılar için) sahte ikilem safsatası değil, gerçek ve kapsayıcı bir ikilemdir.",
+              "answer": true,
+              "explanation": "Matematiksel olarak gerçekten başka seçenek bırakmayan bölünmeler (örneğin bir tamsayının tek veya çift oluşu) gerçek ikilemdir; safsata olan gizli 3. seçenekler varken 2’ye sıkıştırmaktır."
+            },
+            {
+              "type": "match",
+              "question": "Tuzaklara karşı uygulanacak eleştirel soruları eşleştir.",
+              "pairs": [
+                [
+                  "Sahte ikilem panzehiri",
+                  "“Bu iki uç arasında başka hangi orta veya karma seçenekler var?”"
+                ],
+                [
+                  "Kaygan zemin panzehiri",
+                  "“İlk adımla son felaket arasındaki basamakları durduracak sınır konamaz mı?”"
+                ],
+                [
+                  "Gerçek ikilem örneği",
+                  "“Bu anahtar şu an ya açıktır ya kapalı”"
+                ],
+                [
+                  "Orta nokta safsatası",
+                  "“A 100 diyor, B 0 diyor; demek ki doğru mutlaka 50’dir” sanmak"
+                ]
+              ],
+              "explanation": "“Orta nokta safsatası” da ayrı bir tuzaktır: biri Dünya düz, diğeri küre diyorsa gerçek ortada (yarım küre) değildir!"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "İki uç nokta dışında makul orta veya alternatif çözümler olduğu hâlde tartışmayı yalnızca iki seçeneğe hapsetmeye {{sahte ikilem}} safsatası denir.",
+              "distractors": [
+                "kaygan zemin",
+                "tümdengelim"
+              ],
+              "explanation": "Üçüncü yolu sormak sahte ikilem büyüsünü anında bozar."
+            },
+            {
+              "type": "build",
+              "question": "Sahte ikilemi kıran düşünme refleksini kur.",
+              "answer": [
+                "İki",
+                "uç",
+                "dışında",
+                "üçüncü",
+                "seçenek",
+                "ara"
+              ],
+              "distractors": [
+                "daima",
+                "seç"
+              ],
+              "accept": [],
+              "explanation": "Siyah ile beyaz arasında neredeyse her karmaşık insan kararında geniş bir gri çözüm alanı bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "“Orta Nokta Safsatası” (Middle Ground Fallacy) nedir?",
+              "back": "İki uç görüşün tam ortasındaki uzlaşmanın **sırf ortada olduğu için** otomatik olarak doğru sayılması hatasıdır; gerçek bazen taraflardan birinin konumuna çok daha yakın olabilir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Döngüsel Kanıt ve Konu Saptırma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kendi kuyruğunu kovalayan mantık",
+              "body": "- **Döngüsel Akıl Yürütme (Petitio Principii):** Kanıtlanması gereken sonucun kendisini, kelime oyunuyla değiştirip öncül (kanıt) diye sunmaktır (*“Uyku ilacı insanı uyutur çünkü uyutucu özelliğe sahiptir.”*).\n- **Konu Saptırma (Red Herring):** Zor bir soruya cevap veremeyince dinleyicinin dikkatini duygusal veya ilgisiz başka bir konuya çekmektir.",
+              "example": "Bir tartışmada muhatabınız sorulan soruyu yanıtlamak yerine bambaşka bir konu açıyorsa nazikçe ana soruya geri çağırın."
+            },
+            {
+              "type": "choice",
+              "question": "“Bu yazılım en güvenilir programdır çünkü yapımcıları asla hata yapmayan kusursuz bir sistem kurmuştur.” Bu cümlenin hatası nedir?",
+              "answer": "Döngüsel akıl yürütme (sonucu başka kelimelerle tekrar edip kanıt sanmak)",
+              "distractors": [
+                "Korelasyon nedensellik analizi",
+                "İstatistiksel örnekleme",
+                "Modus Tollens"
+              ],
+              "explanation": "“En güvenilirdir” ile “hata yapmayan kusursuz sistemdir” aynı iddianın farklı sözcüklerle tekrarından ibarettir; bağımsız test veya veri sunmaz."
+            },
+            {
+              "type": "match",
+              "question": "Döngüsel ve saptırmacı safsataları örneklerle eşleştir.",
+              "pairs": [
+                [
+                  "Döngüsel akıl yürütme",
+                  "“Kitap çok değerli çünkü çok kıymetli bilgiler içeriyor”"
+                ],
+                [
+                  "Red Herring (Konu saptırma)",
+                  "“Bütçe açığını boş verin, rakibimizin toplantıya geç kaldığını duydunuz mu?”"
+                ],
+                [
+                  "Whataboutism (“Peki ya şu?”)",
+                  "Eleştiriyi cevaplamak yerine başka bir tarafın eski hatasını öne sürmek"
+                ],
+                [
+                  "Kanıt yükünü ters çevirme",
+                  "“İddiamı sen çürütemediğine göre ben kesin haklıyım” demek"
+                ]
+              ],
+              "explanation": "**Kanıt yükü** her zaman yeni ve olağanüstü iddiayı ortaya atan kişidedir; dinleyici “aksini kanıtlayamadı” diye iddia doğru sayılmaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir iddiayı ortaya atan kişi kanıt sunamadığında “Aksinin yanlış olduğunu sen ispatlayamazsın, demek ki haklıyım” diyorsa geçerli bir kanıt sunmuş olur.",
+              "answer": false,
+              "explanation": "Buna **cehalete başvurma (Ad Ignorantiam)** safsatası denir; bir şeyin henüz çürütülmemiş olması onun kanıtlandığı anlamına gelmez."
+            },
+            {
+              "type": "multi",
+              "question": "Bir tartışmada **Red Herring (Konu Saptırma)** tuzağına düşmemek için uygulanacak iki yöntem hangisidir?",
+              "answers": [
+                "Yeni açılan yan konuyu kısaca not edip “Önce az önceki soruyu bitirelim” diyerek çerçeveye dönmek",
+                "Tartışmanın en başındaki temel soruyu yazılı veya sesli net tutmak"
+              ],
+              "distractors": [
+                "Açılan ilgisiz yeni konunun peşinden gidip saatlerce onu tartışmak",
+                "Söz sırası kapmak için daha yüksek sesle konuşmak"
+              ],
+              "explanation": "Adı tilki avında tazıların kokuyu kaybetmesi için yollarına bırakılan keskin kokulu ringa balığından gelir!"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Henüz bilimsel olarak çürütülmediği için bir iddianın doğru sayılmasına {{cehalete}} başvurma (Ad Ignorantiam) safsatası denir.",
+              "distractors": [
+                "çoğunluğa",
+                "korkuluk"
+              ],
+              "explanation": "Örneğin başka gezegende yaşam olup olmadığını henüz kesin bilmemek, orada kesin var olduğunu da kesin olmadığını da kanıtlamaz."
+            },
+            {
+              "type": "type",
+              "question": "Bir soruyu yanıtlamak yerine dikkati ilgisiz ama çarpıcı başka bir konuya çekerek izi kaybettiren safsataya İngilizceden geçen adıyla “Red _____” (Kırmızı ringa) denir.",
+              "answer": "Herring",
+              "accept": [
+                "herring",
+                "konu saptırma",
+                "kırmızı ringa"
+              ],
+              "explanation": "Red Herring (Konu Saptırma), politik ve ticari tartışmalarda zor sorulardan kaçmanın klasik yoludur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kanıt yükü (burden of proof) kime aittir?",
+              "back": "Var olan bir iddiayı veya olağanüstü bir savı **ileri süren kişiye**; dinleyicinin aksini ispat edememesi o iddiayı doğru yapmaz."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Tartışma Analizi Atölyesi",
+          "context": "Mahalle toplantısında tartışılan konu: Parkın küçük bir köşesinin otopark cep alanı yapılması. Selim: “Ya bütün parkı otopark yapacağız ya da arabalar kaldırımları yutacak!” Deniz: “Bugün tek cep verirsek seneye park kalmaz, mahalle beton çöle döner!” Kaya: “Senin araban bile yok, trafik hakkında konuşma!” Ela: “Yani arabası olmayanların mahallede söz hakkını sıfırlayalım diyorsun!”",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Mahalle parkı oturumu",
+              "body": "Yukarıdaki kısa mahalle toplantısı metninde dört kişi peş peşe konuşuyor. Bu derste her konuşmacının argümanındaki **gizli mantık hatasını** tespit edeceksin.",
+              "example": "Gerçek hayatta safsatalar etiketli gelmez; cümlelerin içinde akışa karışır!"
+            },
+            {
+              "type": "choice",
+              "question": "Selim’in “Ya bütün parkı otopark yapacağız ya da mahallemizde arabalar kaldırımları işgal edecek!” cümlesi hangi safsatadır?",
+              "answer": "Sahte İkilem",
+              "distractors": [
+                "Döngüsel akıl yürütme",
+                "Tu Quoque",
+                "Korelasyon hatası"
+              ],
+              "explanation": "Otopark katı veya mahalle içi düzenleme gibi alternatifleri yok sayıp tartışmayı yalnızca iki uç seçeneğe sıkıştırmıştır."
+            },
+            {
+              "type": "match",
+              "question": "Toplantıdaki konuşmacıları kullandıkları safsata ile eşleştir.",
+              "pairs": [
+                [
+                  "Selim (“Ya tam otopark ya kaos”)",
+                  "Sahte İkilem"
+                ],
+                [
+                  "Deniz (“Çay kahve koyarsak herkes evleri bırakır, mahalleye sığmayız”)",
+                  "Kaygan Zemin"
+                ],
+                [
+                  "Kaya (“Zaten arabası olmayan biri park işine hiç karışmasın”)",
+                  "Ad Hominem"
+                ],
+                [
+                  "Ela (“Demek çocukların güvenliğini önemsemiyorsun!”)",
+                  "Korkuluk (Straw Man)"
+                ]
+              ],
+              "explanation": "Tek bir 4 cümlelik tartışmada bile dört ayrı safsatanın nasıl iç içe geçebildiğini net biçimde görüyoruz."
+            },
+            {
+              "type": "multi",
+              "question": "Toplantıda **gerçek bir çözüme** ulaşmak için grubun hangi iki adımı atması gerekir?",
+              "answers": [
+                "Park ve otopark ihtiyacına dair somut araç sayısı ve yeşil alan verisi toplamak",
+                "Yer altı otoparkı, ortak bisiklet parkı ve kısmi cep park gibi ara çözümleri masaya koymak"
+              ],
+              "distractors": [
+                "En yüksek sesle bağıran konuşmacının sözünü oylamadan kabul etmek",
+                "Araba sahiplerinin tamamının söz hakkını kalıcı olarak kaldırmak"
+              ],
+              "explanation": "Veri ve alternatif seçenekler tartışmayı safsatadan çıkarıp akılcı planlamaya taşır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kaya’nın “Senin zaten araban yok” itirazı, karşısındaki kişinin sunduğu şehir planlama ve yaya güvenliği gerekçesini mantıksal olarak çürütür.",
+              "answer": false,
+              "explanation": "Yaya ve mahalle sakini olarak da kamusal alan hakkında sunulan somut gerekçeler veriler üzerinden değerlendirilmelidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Cümleleri toplantıdaki “Safsata içeren” ve “Yapıcı akılcı öneri” olarak ayır.",
+              "categories": [
+                {
+                  "name": "Safsata içeren ifade",
+                  "items": [
+                    "“Bank koyarsak ertesi yıl bütün mahalle batar”",
+                    "“Ya otopark yapacağız ya kaldırımlar bitecek”"
+                  ]
+                },
+                {
+                  "name": "Yapıcı akılcı ifade",
+                  "items": [
+                    "“Son 6 ayın akşam saatlik park açığını sayıp ara çözümleri deneyelim”",
+                    "“Parkın yüzde 15’ine zarar vermeyen çevre sokak tek yön modelini ölçelim”"
+                  ]
+                }
+              ],
+              "explanation": "Ölçülebilir veri ve sınırlı pilot deneme önerileri her zaman safsatayı silahsızlandırır."
+            },
+            {
+              "type": "order",
+              "question": "Böyle kilitlenmiş bir toplantıyı mantık rayına oturtma adımlarını sırala.",
+              "items": [
+                "Konuşmacıların her birinin hedeflediği ortak sonucu (güvenlik + ulaşım) netleştir",
+                "Karşı tarafı karikatürize eden korkuluk ve kişisel saldırıları durdur",
+                "İki uç arasındaki üçüncü seçenekleri (kısmi cep park, toplu taşıma) listele",
+                "Maliyet ve faydayı somut mahalle verileriyle değerlendirip karar ver"
+              ],
+              "explanation": "Ortak hedefi hatırlatmak kutuplaşmayı azaltır ve problem çözmeyi başlatır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Safsatalı bir tartışmada kontrolü ele almanın altın anahtarı nedir?",
+              "back": "Kişisel saldırıya ve karikatüre kapılmadan nazikçe **“Gel, hangi veriye ve hangi üçüncü seçeneklere sahibiz ona bakalım”** diyerek ana konuya dönmektir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Kanıt, Veri ve Korelasyon",
+      "description": "Korelasyonu nedensellikten ayır, hayatta kalma önyargısını fark et ve kaynakları tart.",
+      "emoji": "📊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Korelasyon Nedensellik Değildir",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Birlikte hareket eden iki sayı neden-sonuç mudur?",
+              "body": "İki değişkenin aynı anda artıp azalmasına **korelasyon (birlikte değişim)** denir. Ancak **korelasyon tek başına nedensellik demek değildir!**\n\nÖrneğin yaz aylarında hem **dondurma satışları** hem de **boğulma vakaları** birlikte artar. Dondurma yemek boğulmaya yol açmaz; ikisini de artıran üçüncü gizli bir neden (**karıştırıcı değişken**) vardır: **Sıcak yaz havası**!",
+              "example": "Aşağıdaki dağılım grafiğinde sıcaklıkla dondurma satışının güçlü pozitif korelasyonu görülüyor.",
+              "chart": {
+                "type": "scatter",
+                "title": "Hava Sıcaklığı vs Dondurma Satışı",
+                "series": [
+                  {
+                    "name": "Günlük gözlemler",
+                    "points": [
+                      [
+                        18,
+                        12
+                      ],
+                      [
+                        22,
+                        18
+                      ],
+                      [
+                        26,
+                        29
+                      ],
+                      [
+                        30,
+                        38
+                      ],
+                      [
+                        34,
+                        49
+                      ],
+                      [
+                        38,
+                        61
+                      ]
+                    ]
+                  }
+                ],
+                "x": "Sıcaklık (°C)",
+                "y": "Dondurma (kutu)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki pozitif ilişkiye benzer şekilde aynı yaz günlerinde boğulma vakalarının da yükseldiğini gören biri “Dondurma satışı boğulmaya neden oluyor!” derse hangi hatayı yapmış olur?",
+              "answer": "Ortak üçüncü değişkeni (yaz sıcağını) gözden kaçırıp korelasyonu nedensellik sanmak",
+              "distractors": [
+                "Hesaplama hatası yapmak",
+                "Dondurmanın sıcaklığını yanlış ölçmek",
+                "Doğru tümdengelim kurmak"
+              ],
+              "explanation": "Sıcak hava hem dondurma yeme isteğini hem de denize/havuza girme sıklığını artırır (**karıştırıcı değişken / confounder**).",
+              "chart": {
+                "type": "scatter",
+                "title": "Hava Sıcaklığı vs Dondurma Satışı",
+                "series": [
+                  {
+                    "name": "Günlük gözlemler",
+                    "points": [
+                      [
+                        18,
+                        12
+                      ],
+                      [
+                        22,
+                        18
+                      ],
+                      [
+                        26,
+                        29
+                      ],
+                      [
+                        30,
+                        38
+                      ],
+                      [
+                        34,
+                        49
+                      ],
+                      [
+                        38,
+                        61
+                      ]
+                    ]
+                  }
+                ],
+                "x": "Sıcaklık (°C)",
+                "y": "Dondurma (kutu)"
+              }
+            },
+            {
+              "type": "multi",
+              "question": "İki olay (A ve B) istatistiksel olarak güçlü biçimde birlikte değişiyorsa (korelasyon varsa), gerçek nedensel yapı için hangi ihtimallerin tamamı masada olabilir?",
+              "answers": [
+                "A, B’ye neden oluyordur veya tam tersi B, A’ya neden oluyordur",
+                "Üçüncü bir C faktörü hem A’ya hem B’ye neden oluyordur (ya da tamamen tesadüftür)"
+              ],
+              "distractors": [
+                "A’nın kesinlikle %100 B’yi ürettiği başka inceleme olmadan kanıtlanmıştır",
+                "Sayısal veri her zaman nedenselliği kendiliğinden ispatlar"
+              ],
+              "explanation": "Ters nedensellik (“Yoksulluk mu stres yaratır, stres mi gelir kaybı?”) ve üçüncü değişken her zaman kontrol edilmelidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir şehirde şemsiye taşıyan insan sayısı arttığında trafik kazalarının da arttığı gözlemleniyorsa şemsiyeler araba kazasına yol açıyor demektir.",
+              "answer": false,
+              "explanation": "Her ikisini de artıran ortak gizli neden yağmur ve kaygan yollardır."
+            },
+            {
+              "type": "categorize",
+              "question": "Olay çiftlerini gerçek nedensellik veya sahte/üçüncü değişken ilişkisine göre ayır.",
+              "categories": [
+                {
+                  "name": "Doğrudan nedensellik (Kontrollü mekanizma)",
+                  "items": [
+                    "Aşırı tuzlu suyu içmek hücreleri susuz bırakır",
+                    "Pedala basmak fren diskini sıkıştırıp bisikleti durdurur"
+                  ]
+                },
+                {
+                  "name": "Üçüncü değişken / Sahte korelasyon",
+                  "items": [
+                    "Kışın sıcak çorba içilmesiyle grip vakalarının artması (Soğuk mevsim)",
+                    "Çocukların ayakkabı numarası büyüdükçe okuma hızının artması (Yaş)"
+                  ]
+                }
+              ],
+              "explanation": "Bir çocuğun ayakkabı numarası okuma öğretmez; büyüyen yaş hem ayağı hem okuma becerisini artırır!"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "İki değişken arasında görülen korelasyona aslında arkadan her ikisini birden tetikleyerek yol açan üçüncü faktöre {{karıştırıcı}} (confounder) değişken denir.",
+              "distractors": [
+                "bağımsız",
+                "rasgele"
+              ],
+              "explanation": "Rastgele kontrollü deneylerin gücü, karıştırıcı değişkenleri iki gruba eşit dağıtarak gerçek etkiyi ayırmasıdır."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte hava sıcaklığı **18 °C** iken 12 kutu, **38 °C** iken 61 kutu dondurma satılmıştır. Bu aralıktaki satış artışı kaç kutudur?",
+              "answer": 49,
+              "tolerance": 0,
+              "unit": "kutu",
+              "explanation": "$61 - 12 = 49$ kutu artış gözlenmiştir.",
+              "solution": "1. 38 °C satışı: 61 kutu\n2. 18 °C satışı: 12 kutu\n3. Fark: $61 - 12 = 49$ kutu"
+            },
+            {
+              "type": "flashcard",
+              "front": "Korelasyon ve nedensellik ayrımında “karıştırıcı değişken” ne işe yarar?",
+              "back": "Birlikte artıp azalan iki olayın (örneğin dondurma satışı ve deniz boğulmaları) arkasındaki **ortak gizli nedeni** (sıcak yaz havası) açıklar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Hayatta Kalma Önyargısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sadece geri dönen uçaklara bakmak!",
+              "body": "II. Dünya Savaşı’nda müttefik uçakları görevden döndüğünde en çok **kanat uçları ve gövde ortasında** mermi deliği görülüyordu. Başta herkes o bölgelere ekstra zırh eklemek istedi.\n\nAncak istatistikçi **Abraham Wald** kritik soruyu sordu: *“Geri dönemeyip düşen uçaklar nerede?”* Mermi izi olmayan **motor ve kokpit** bölgelerinden vurulan uçaklar zaten üsse hiç dönememişti! Bu yüzden ekstra zırh **delik görünmeyen motor kısmına** kondu.",
+              "example": "Görünmeyen elenmiş örnekleri unutup yalnızca başarılı/hayatta kalanları incelemeye **hayatta kalma önyargısı (survivorship bias)** denir."
+            },
+            {
+              "type": "choice",
+              "question": "“Üniversiteyi yarıda bırakan birkaç milyarder teknoloji kurucusuna bakınca okul bırakmak zengin olma sırrıdır” demek neden hatalıdır?",
+              "answer": "Okulu bırakıp başarısız olan milyonlarca görünmez örnek hesaba katılmadığı için hayatta kalma önyargısıdır",
+              "distractors": [
+                "Teknoloji şirketlerinin hiç mühendise ihtiyaç duymaması",
+                "Doğru bir rastgele örneklem kurulduğu için",
+                "Siyah kuğu teorisini tam uyguladığı için"
+              ],
+              "explanation": "Sahnede yalnızca binde birlik kazanan azınlık görünür; verinin tamamına baktığında üniversite mezuniyeti ortalama başarı olasılığını hâlâ belirgin biçimde artırır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Eski tarihi binaların günümüzdekilerden “her zaman çok daha sağlam yapıldığını” düşünmek, zamanında yıkılmış zayıf eski yapıların artık ayakta kalmamış olmasını gözden kaçıran bir hayatta kalma önyargısı örneği olabilir.",
+              "answer": true,
+              "explanation": "Günümüze yalnızca olağanüstü sağlam veya şanslı küçük bir yüzde ulaşabildiği için geçmişin bütünü olduğundan dayanıklı görünür."
+            },
+            {
+              "type": "order",
+              "question": "Abraham Wald’ın uçak zırhlama problemini akıl yürütme sırasıyla diz.",
+              "items": [
+                "Üsse dönebilen uçaklardaki mermi delikleri haritalanır (kanatlarda yoğunluk görülür)",
+                "Herkes ilk bakışta en çok delik görülen kanatlara zırh önerir",
+                "Wald, eksik veri grubunun üsse dönemeyen düşmüş uçaklar olduğunu fark eder",
+                "Kanatlardan vurulunca uçak yine dönebildiği için zırhın hiç delik görünmeyen motorlara eklenmesine karar verilir"
+              ],
+              "explanation": "Eksik veriyi (“sessiz mezarlık verisi”) aramak veri analizinin en değerli becerisidir."
+            },
+            {
+              "type": "match",
+              "question": "Hayatta kalma önyargısı örneklerini görünmez kalan eksik verilerle eşleştir.",
+              "pairs": [
+                [
+                  "Geri dönen uçak delikleri",
+                  "Motordan vurulup düşen uçaklar"
+                ],
+                [
+                  "“Okulu bırakıp şirket kurdu” hikâyeleri",
+                  "Aynı riski alıp batan binlerce girişimci"
+                ],
+                [
+                  "Eski dayanıklı Roma köprüleri",
+                  "Yüzyıllar önce çökmüş dayanıksız eski yapılar"
+                ],
+                [
+                  "Borsa dergisi “En iyi 10 aktif fon” listesi",
+                  "Kötü gidip kapatıldığı için listeden silinen fonlar"
+                ]
+              ],
+              "explanation": "Yatırım dünyasında kapanan kötü fonların veri tabanından düşmesine de doğrudan “survivorship bias” denir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yalnızca elemeyi geçip ayakta kalabilmiş örneklere bakarak tüm grup hakkında yanıltıcı sonuca varmaya {{hayatta kalma}} önyargısı denir.",
+              "distractors": [
+                "doğrulama",
+                "sahte ikilem"
+              ],
+              "explanation": "Kendimize her veri setinde şu soruyu sormalıyız: “Buradaki analizde hiç göremediğim elenmiş grup kim?”"
+            },
+            {
+              "type": "number",
+              "question": "100 yeni restoran açılıyor; ilk 3 yılda **80’i kapanıyor** ve yalnızca **20’si** açık kalıyor. Eğer yalnızca açık kalan bu 20 mekanla röportaj yaparsan, başlangıçtaki tüm girişimcilerin yüzde kaçını tamamen görmezden gelmiş olursun?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "100 restoranın 80’i kapandığı için toplam popülasyonun %80’lik başarısızlık verisini analiz dışı bırakmış olursun.",
+              "solution": "1. Başlayan toplam: 100\n2. Kapanan (görünmeyen) sayı: 80\n3. Göz ardı edilen oran: $80 / 100 = \\%80$"
+            },
+            {
+              "type": "flashcard",
+              "front": "Hayatta kalma önyargısına karşı veri sorusu nedir?",
+              "back": "“Elimdeki veride yalnızca **başarıya ulaşıp görünür kalanları mı** görüyorum; peki sürecin ortasında **elenip görünmez olanlar** nerede?”"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Medya ve Kaynak Değerlendirme",
+          "context": "Sosyal medyada viral olan bir haber: “%100 Doğal Mucize Çay yorgunluğu bitiriyor!” Alt yazıyı okuyunca şu detaylar çıkıyor: Çayı üreten firmanın kendi yaptığı 10 kişilik ankette 7 kişi “kendini daha enerjik hissettiğini” söylemiş. Kontrol/plasebo grubu yok; ayrıca katılımcıların aynı hafta kaç saat uyuduğu sorulmamış.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Viral çay haberi",
+              "body": "Yukarıdaki viral haber metnini bu kurstaki tüm eleştirel düşünme ve veri okuryazarlığı araçlarıyla inceleyeceğiz.",
+              "example": "Manşetler ne kadar iddialıysa alttaki yöntem, örneklem büyüklüğü ve çıkar çatışması o kadar dikkatli okunmalıdır!"
+            },
+            {
+              "type": "choice",
+              "question": "“Mucize Çay” haberindeki bulguların güvenilirliğini sarsan en kritik **üçlü kırmızı bayrak** bir arada hangi seçenekte doğru özetlenmiştir?",
+              "answer": "Çok küçük örneklem (10 kişi), kontrol/plasebo grubu yokluğu ve çay firması sponsorluğu",
+              "distractors": [
+                "Haberin renkli yazı tipi ve öğle saati paylaşılması",
+                "Çayın sıcak suyla demlenmesi ve 1 hafta sürmesi",
+                "Araştırmada hiç ünlü oyuncu olmaması"
+              ],
+              "explanation": "10 kişilik kontrolsüz bir anket tesadüften ayırt edilemez; üstelik sponsorun çıkar çatışması sonuçları yanlı sunma riskini artırır."
+            },
+            {
+              "type": "multi",
+              "question": "Bu haberdeki “10 kişiden 7’si kendini daha enerjik hissetti (%70!)” ifadesini bilimsel olarak sağlam sınamak için eksik olan iki temel yöntem nedir?",
+              "answers": [
+                "Gerçek çay içenlerle tamamen aynı görünümde zararsız plasebo içen ikinci bir **kontrol grubu** kurmak",
+                "Kimin gerçek çay içtiğini katılımcı ve araştırmacının bilmediği **çift kör** tasarımla daha büyük örneklem seçmek"
+              ],
+              "distractors": [
+                "Ankete sadece ürünü beğenen 5 arkadaş eklemek",
+                "Plasebo grubuna hiç içecek vermeden sonucu tahmin etmek"
+              ],
+              "explanation": "Çift kör plasebo kontrolü olmadan beklenti etkisi (**plasebo etkisi**) gerçek madde etkisinden ayrılamaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Haberde başlıkta “%100 Doğal = Sıfır Yan Etki!” yazılması, doğadaki her bileşiğin insan vücudu için mutlaka zararsız olduğu yönündeki gizli varsayıma dayanır.",
+              "answer": true,
+              "explanation": "Doğal bitkiler bile ilaçlarla tehlikeli etkileşime girebilir veya yüksek dozda karaciğer-böbrek yan etkisi yaratabilir."
+            },
+            {
+              "type": "number",
+              "question": "Haber “%70 başarı” diye manşet atıyor ama verinin tamamı yalnızca 10 kişinin katıldığı bir mini anket! Eğer aslında gruptaki 30 kişiden 20’si hiç fark görmeyip bıraktıysa ve yalnızca kalan 10 kişiden 7’si olumlu yanıt verdiyse gerçek başarı oranı başlangıçtaki **30 kişi içinde** yüzde kaç olur (ondalığı at, yaklaşık tam sayı yaz)?",
+              "answer": 23,
+              "tolerance": 1,
+              "unit": "%",
+              "explanation": "30 başlangıç katılımcısının yalnızca 7’si olumlu bildirdiyse oran $7 \\div 30 \\approx 0.233$, yani yaklaşık %23’tür — manşetteki %70 ise bariz hayatta kalma/ayıklama etkisidir!",
+              "solution": "1. Olumlu bildiren: 7 kişi\n2. Gerçek başlangıç toplamı: 30 kişi\n3. Oran: $(7 / 30) \\times 100 \\approx 23.3\\%$"
+            },
+            {
+              "type": "categorize",
+              "question": "Kaynak değerlendirme ipuçlarını “Kırmızı Bayrak” ve “Güvenilir Bilim İşareti” olarak grupla.",
+              "categories": [
+                {
+                  "name": "Kırmızı Bayrak (Şüpheyle yaklaş)",
+                  "items": [
+                    "“%100 kesin sonuç, yan etkisiz mucize!”",
+                    "Yalnızca satıcı firmaya ait 10 kişilik kontrolsüz anket"
+                  ]
+                },
+                {
+                  "name": "Güvenilir Bilim İşareti",
+                  "items": [
+                    "Bağımsız hakemli dergi yayını ve çıkar çatışması beyanı",
+                    "Çift kör plasebo kontrol grubu ve geniş örneklem"
+                  ]
+                }
+              ],
+              "explanation": "Gerçek bilim sınırlılıklarını (“şu yaş grubunda henüz test edilmedi”) açıkça yazar; tek kelimelik “mucize” iddialarından kaçınır."
+            },
+            {
+              "type": "order",
+              "question": "Karşına çıkan çarpıcı bir sağlık/teknoloji haberini kontrol etme (SIFT/Eleştirel doğrulama) sırasını diz.",
+              "items": [
+                "Dur ve duygunu kontrol et: başlık aşırı korku veya “mucize” coşkusu mu tetikliyor?",
+                "Kaynağı ve çıkar çatışmasını incele: haberi/çalışmayı kim finanse etmiş?",
+                "Birincil veriye in: örneklem kaç kişi, kontrol grubu var mı, korelasyon mu nedensellik mi?",
+                "Bağımsız çapraz kontrol yap: diğer güvenilir kurumlar ve uzmanlar da aynı şeyi doğruluyor mu?"
+              ],
+              "explanation": "Paylaşmadan önce 60 saniyelik bu kontrol döngüsü hem kendi kararlarını korur hem yanlış bilginin yayılmasını durdurur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir haberi doğrulamanın 4 temel sorusu nedir?",
+              "back": "**1.** Kim söylüyor ve çıkarı ne? **2.** Örneklem ve kontrol grubu nasıl? **3.** Korelasyon nedensellik gibi mi sunulmuş? **4.** Bağımsız kaynaklar doğruluyor mu?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1611 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "zihin-ve-psikoloji",
+  "title": "Beyin, Hafıza ve Karar Verme",
+  "description": "Algı tuzaklarından unutma eğrisine, iki düşünme sisteminden alışkanlık döngüsüne: zihninin çalışma kurallarını keşfet.",
+  "emoji": "🧠",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Algı ve Dikkat",
+    "Hafıza Nasıl Çalışır?",
+    "İki Düşünme Sistemi",
+    "Bilişsel Önyargılar",
+    "Alışkanlıklar ve Karar Senaryoları"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Algı ve Dikkat",
+      "description": "Zihnin dünyayı nasıl filtrelediğini, seçici dikkati ve çoklu görev yanılgısını gör.",
+      "emoji": "👁️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Seçici Dikkat",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Görmediğimiz ama tam önümüzde olan şeyler",
+              "body": "Beyin her saniye milyonlarca bitlik görsel ve işitsel veri alır ama bilincine bunun yalnızca küçük bir kısmını taşır. Buna **seçici dikkat** denir.\n\n**İstem dışı körlük (inattentional blindness)** deneyinde, beyaz tişörtlülerin paslarını saymaya odaklanan katılımcıların yaklaşık yarısı kadrajın ortasından yürüyen goril kostümlü kişiyi hiç fark etmemiştir.",
+              "example": "Kalabalık ve gürültülü bir kafede kendi ismin söylendiğinde bir anda o yöne dönmen ise dikkatin seçici filtresinin (kokteyl partisi etkisi) çalışmasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Beyaz tişörtlülerin pasını sayarken ortadan yürüyen gorilin fark edilmemesi hangi psikolojik olguyu gösterir?",
+              "answer": "İstem dışı körlük (inattentional blindness)",
+              "distractors": [
+                "Uzun süreli bellek kaybı",
+                "Kısa süreli körlük hastalığı",
+                "Renk algısı bozukluğu"
+              ],
+              "explanation": "Dikkat tek bir göreve daraldığında, doğrudan görüş alanımızdaki beklenmedik nesneler bile bilinçli algıya ulaşmayabilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir olay veya değişiklik gözümüzün tam önündeyse dikkatimizi vermesek bile beynimiz bunu mutlaka ayrıntılarıyla kaydeder.",
+              "answer": false,
+              "explanation": "Değişim körlüğü ve istem dışı körlük deneyleri, dikkat yöneltilmeyen ayrıntıların çoğunun hiç fark edilmediğini kanıtlamıştır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Kalabalık bir ortamda başkalarının konuşmalarını süzüp kendi adımızı duymamıza {{kokteyl}} partisi etkisi denir.",
+              "distractors": [
+                "ayna",
+                "çığ"
+              ],
+              "explanation": "İşitsel dikkatimiz ilgisiz sesi bastırır ama kişisel açıdan kritik uyaranlar (adımız, alarm) süzgeçten geçer."
+            },
+            {
+              "type": "match",
+              "question": "Dikkat olgularını günlük hayat örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Seçici dikkat",
+                  "Kütüphanede yalnızca kendi satırına odaklanmak"
+                ],
+                [
+                  "İstem dışı körlük",
+                  "Harita okurken yanından geçen tanıdığı görmemek"
+                ],
+                [
+                  "Değişim körlüğü",
+                  "Bir sahnede arka plan renginin değişmesini fark etmemek"
+                ],
+                [
+                  "Kokteyl partisi etkisi",
+                  "Gürültüde fısıltıyla söylenen adını duymak"
+                ]
+              ],
+              "explanation": "Dikkat bir spot ışığı gibidir; aydınlattığı yer netleşirken dışarıda kalan alan karanlıkta kalır."
+            },
+            {
+              "type": "multi",
+              "question": "Seçici dikkatin trafik ve güvenlik açısından yarattığı riskler hangileridir?",
+              "answers": [
+                "Araç kullanırken mesaj yazan sürücünün önündeki yaya geçidini geç fark etmesi",
+                "Ekran bildirimine odaklanan kişinin çevresel tehlikeleri atlaması"
+              ],
+              "distractors": [
+                "Göz kaslarının tamamen felç olması",
+                "Uzun süreli hafızadaki eski anıların silinmesi"
+              ],
+              "explanation": "Bilişsel dikkat telefon gibi ikincil bir göreve kilitlendiğinde sürücünün gözleri açık olsa bile yol verisini işlemez."
+            },
+            {
+              "type": "build",
+              "question": "Dikkatin odaklanma mekanizmasını özetle.",
+              "answer": [
+                "Dikkat",
+                "daraldıkça",
+                "çevresel",
+                "farkındalık",
+                "azalır"
+              ],
+              "distractors": [
+                "genişler",
+                "daima"
+              ],
+              "accept": [],
+              "explanation": "Bir hedefe aşırı yoğunlaşmak çevreden gelen beklenmedik ipuçlarını kaçırma ihtimalini yükseltir."
+            },
+            {
+              "type": "flashcard",
+              "front": "İstem dışı körlük nedir?",
+              "back": "Dikkatimizi belirli bir göreve verdiğimizde, doğrudan görüş alanımızda olsa bile beklenmedik bir nesne veya olayı hiç fark etmememiz."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Çoklu Görev Efsanesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Beyin aynı anda iki iş mi yapar, yoksa hızla zıplar mı?",
+              "body": "İki karmaşık bilişsel işi (örneğin ders çalışırken mesajlaşmayı) gerçekten aynı anda yürüttüğümüzü sanırız. Oysa beyin çoğu durumda iki görev arasında **hızla görev değiştirme (task switching)** yapar.\n\nHer geçişte önceki bağlamı kapatıp yenisini yüklemek zaman ve odak kaybı olan **geçiş maliyeti** doğurur.",
+              "example": "Sık bölünmeler yalnızca toplam süreyi uzatmaz, hata oranını da belirgin biçimde artırır.",
+              "chart": {
+                "type": "bar",
+                "title": "Görev Değiştirmede Ortalama Süre ve Verim",
+                "labels": [
+                  "Tek odak",
+                  "Seyrek bölünme",
+                  "Sürekli mesajlaşma"
+                ],
+                "values": [
+                  100,
+                  78,
+                  55
+                ],
+                "x": "Çalışma Biçimi",
+                "y": "Etkin Verim Skoru"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki ikililerden hangisi beyinde yüksek geçiş maliyeti yaratmadan birlikte en rahat yürütülür?",
+              "answer": "Düz parkurda yürümek ve tanıdık bir şarkı dinlemek",
+              "distractors": [
+                "Karmaşık matematik sorusu çözerken sohbet mesajı yazmak",
+                "Yabancı dil makalesi okurken başka podcasti takip etmek",
+                "Kod hatası ayıklarken yoğun toplantı dinlemek"
+              ],
+              "explanation": "Yürümek büyük ölçüde otomatik motor bir süreçtir; buna karşılık iki ayrı dilsel/bilişsel görev aynı zihinsel kaynak için yarışır."
+            },
+            {
+              "type": "number",
+              "question": "Bir öğrenci odaklanmış şekilde 40 dakikada bitireceği ödevi, her birkaç dakikada bir telefonuna bakarak görev değiştirme maliyeti yüzünden %50 daha uzun sürede tamamlıyor. Ödev toplam kaç dakika sürmüştür?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "dk",
+              "explanation": "40 dakikanın %50’si 20 dakikadır; toplam süre $40 + 20 = 60$ dakika olur.",
+              "solution": "1. Odaklı süre: 40 dk\n2. Yüzde 50 ek geçiş kaybı: $40 \\times 0.50 = 20$ dk\n3. Toplam süre: $40 + 20 = 60$ dk"
+            },
+            {
+              "type": "categorize",
+              "question": "Çalışma ikililerini bilişsel çakışma düzeyine göre ayır.",
+              "categories": [
+                {
+                  "name": "Düşük çakışma (Biri otomatik)",
+                  "items": [
+                    "Bulaşık yıkarken sesli kitap dinlemek",
+                    "Koşu bandında yürürken müzik dinlemek"
+                  ]
+                },
+                {
+                  "name": "Yüksek çakışma (İkisi dikkat ister)",
+                  "items": [
+                    "Ders dinlerken arkadaşa mesaj yazmak",
+                    "Kitap özetlerken video izlemek"
+                  ]
+                }
+              ],
+              "explanation": "İki iş de dikkat ve dil işleme kanalı gerektiriyorsa performans keskin biçimde düşer."
+            },
+            {
+              "type": "order",
+              "question": "Tek bir çalışma bloğunda dikkatin bölündüğünde beynin yaşadığı geçiş maliyeti zincirini sırala.",
+              "items": [
+                "Ana görev (örneğin okuma) üzerinde derin bağlam kurulur",
+                "Bildirim sesi dikkati çeker ve ana bağlam askıya alınır",
+                "Mesajı okuyup yanıtlarken kısa süreli bellek yeni içerikle dolar",
+                "Ana göreve dönünce nerede kaldığını ve fikri yeniden yüklemek zaman alır"
+              ],
+              "explanation": "Yeniden bağlama oturma süresi (dikkat artığı), bölünmenin kendi süresinden bile uzun olabilir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir görevden başka göreve geçtikten sonra zihnimizin bir kısmının hâlâ önceki işte takılı kalmasına {{dikkat}} artığı denir.",
+              "distractors": [
+                "kas",
+                "uyku"
+              ],
+              "explanation": "Araştırmalar, yarım kalan bir işe ait zihinsel artığın bir sonraki görevdeki performansı düşürdüğünü gösterir."
+            },
+            {
+              "type": "type",
+              "question": "Beynin aslında iki karmaşık işi paralel yürütmeyip birinden diğerine hızla atlamasına ne ad verilir? (“Görev _____”)",
+              "answer": "değiştirme",
+              "accept": [
+                "degistirme",
+                "görev değiştirme",
+                "task switching"
+              ],
+              "explanation": "Görev değiştirme (task switching), çoklu görev yanılgısının arkasındaki gerçek mekanizmadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Geçiş maliyeti (switching cost) nedir?",
+              "back": "Dikkatini iki karmaşık iş arasında sürekli gidip getirdiğinde beyninin bağlamı yeniden yüklemek için harcadığı ekstra zaman ve hata payıdır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Algı Yanılmaları ve Bağlam",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Beyin gördüğünü değil, tahmin ettiğini kurar",
+              "body": "Algı, kameradan gelen ham fotoğraf gibi pasif değildir; beyin önceki deneyimleri ve **bağlamı** kullanarak hızlı bir yorum üretir.\n\nBu yüzden aynı gri kare, gölge altında duruyormuş gibi çizildiğinde koyu komşularına kıyasla bambaşka bir tonda algılanabilir (**kontrast yanılsaması**).",
+              "example": "Üst-aşağı (top-down) işleme hız kazandırır ama beklentilerimiz güçlüyse ortada olmayan bir ayrıntıyı “gördüğümüzü” sanabiliriz."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kelimenin ortasındaki harf silik yazıldığı hâlde cümle akışına bakıp doğru kelimeyi hemen okumamız hangi algı sürecidir?",
+              "answer": "Üst-aşağı (top-down) işleme",
+              "distractors": [
+                "Yalnızca aşağı-yukarı ham piksel taraması",
+                "İstem dışı körlük",
+                "Renk uyumu"
+              ],
+              "explanation": "Önceki dil bilgimiz ve bağlam beklentimiz eksik görsel veriyi otomatik tamamlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Görsel yanılmalar yalnızca göz kusuru olan kişilerde ortaya çıkar; sağlıklı gören kişiler yanılmaları fark edince hemen düzeltir.",
+              "answer": false,
+              "explanation": "Birçok görsel yanılmada (örneğin Müller-Lyer çizgileri) iki çizginin eşit olduğunu cetvelle ölçüp bilsen bile gözün hâlâ birini uzun görmeye devam eder."
+            },
+            {
+              "type": "match",
+              "question": "Algı ilkelerini tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Aşağı-yukarı işleme",
+                  "Duyulardan gelen ham verinin birleştirilmesi"
+                ],
+                [
+                  "Üst-aşağı işleme",
+                  "Beklenti ve bilginin algıyı şekillendirmesi"
+                ],
+                [
+                  "Gestalt tamamlama",
+                  "Kesik çizgileri bütün bir şekil gibi görmek"
+                ],
+                [
+                  "Kontrast etkisi",
+                  "Ilık suyu buzdan sonra sıcak, sıcaktan sonra soğuk hissetmek"
+                ]
+              ],
+              "explanation": "Algımız mutlak ölçümlerden çok çevresel karşılaştırmalara (kontrasta) dayanır."
+            },
+            {
+              "type": "multi",
+              "question": "Algının beklentilerden etkilendiğini gösteren gerçekçi örnekler hangileridir?",
+              "answers": [
+                "Aynı şarabın pahalı fiyat etiketiyle sunulduğunda daha lezzetli algılanması",
+                "Gecenin karanlığında ağaç gölgesinin insan silüeti sanılması"
+              ],
+              "distractors": [
+                "Termometrenin oda sıcaklığını 22 derece ölçmesi",
+                "Hesap makinesinin $3 \\times 5$ işlemini 15 bulması"
+              ],
+              "explanation": "Beklenti ve ortam ipuçları tat, ses ve görüntü deneyimini doğrudan değiştirebilir."
+            },
+            {
+              "type": "order",
+              "question": "Görsel algının oluşumundaki bilgi akışını uyaranın girişinden bilinçli yoruma sırala.",
+              "items": [
+                "Işık fotonları retinaya düşer",
+                "Ham kenar, hareket ve kontrast sinyalleri çıkarılır",
+                "Beyin bağlam ve geçmiş deneyimlerle en olası sahneyi tahmin eder",
+                "Bilinçli olarak anlamlı bir nesne algılarız"
+              ],
+              "explanation": "Algı ham sinyallerle (aşağı-yukarı) beklentilerin (üst-aşağı) birleşimidir."
+            },
+            {
+              "type": "build",
+              "question": "Algının bağlamsal doğasını özetleyen cümleyi kur.",
+              "answer": [
+                "Beyin",
+                "duyuları",
+                "bağlamla",
+                "birleştirip",
+                "yorumlar"
+              ],
+              "distractors": [
+                "aynen",
+                "kopyalar"
+              ],
+              "accept": [],
+              "explanation": "Göz fotoğraf makinesi gibi pasif kayıt almaz; aktif bir tahmin makinesi gibi çalışır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Üst-aşağı (top-down) algı nedir?",
+              "back": "Geçmiş bilgilerimizin, beklentilerimizin ve ortam bağlamının şu an duyumsadığımız görüntüyü veya sesi şekillendirmesidir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Hafıza Nasıl Çalışır?",
+      "description": "Çalışma belleğinin sınırlarından Ebbinghaus unutma eğrisine ve kalıcı öğrenmeye.",
+      "emoji": "🗂️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Üç Aşamalı Bellek Modeli",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bilgi beynimizde hangi kapılardan geçer?",
+              "body": "Klasik bellek modelinde bilgi üç aşamadan geçer:\n\n1. **Duyusal bellek:** Saniyenin kesri kadar sürer; dikkat verilmezse kaybolur.\n2. **Kısa süreli / Çalışma belleği:** Bilinçli zihin masamızdır; kapasitesi çok sınırlıdır (**yaklaşık 4 ila 7±2 birim**).\n3. **Uzun süreli bellek:** Kapasitesi çok geniştir; anlamlandırma ve pekiştirme ile kalıcı izler burada depolanır.",
+              "example": "11 haneli telefon numarasını tek tek rakam olarak tutmak zordur ama 3–4 öbek (**kümeleme / chunking**) hâline getirince kolaylaşır."
+            },
+            {
+              "type": "choice",
+              "question": "`05324819204` sayısını tek tek 11 rakam yerine `0532 - 481 - 92 - 04` biçiminde 4 parça hâlinde hatırlamaya çalışmak hangi bellek tekniğidir?",
+              "answer": "Kümeleme (chunking)",
+              "distractors": [
+                "Bilinçaltı bastırma",
+                "İstem dışı körlük",
+                "Aralıklı unutma"
+              ],
+              "explanation": "Çalışma belleğinin birim sınırı yaklaşık 4 küme civarındadır; öğeleri anlamlı gruplara ayırmak kapasiteyi verimli kullanır."
+            },
+            {
+              "type": "order",
+              "question": "Bir bilginin kalıcı öğrenmeye dönüşme sırasını ilk adımdan son adıma diz.",
+              "items": [
+                "Duyusal bellekte ilk karşılaşma",
+                "Dikkatle çalışma belleğine alma",
+                "Anlamlandırarak uzun süreli belleğe kodlama",
+                "Gerektiğinde uzun süreli bellekten geri çağırma"
+              ],
+              "explanation": "Dikkat kapısı açılmadan bilgi çalışma belleğine, kodlama olmadan uzun süreli belleğe geçemez."
+            },
+            {
+              "type": "number",
+              "question": "Çalışma belleğimizin tek seferde ortalama **4 bağımsız küme** tutabildiğini varsayalım. Her kümeye 3 harflik anlamlı bir kod sığdırabilirsek bu teknikle tek seferde kaç harfi aklımızda tutabiliriz?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "harf",
+              "explanation": "4 kümenin her birinde 3 harf varsa $4 \\times 3 = 12$ harf rahatça çalışma belleğinde tutulur.",
+              "solution": "1. Küme kapasitesi: 4 küme\n2. Küme başına öğe: 3 harf\n3. Toplam: $4 \\times 3 = 12$ harf"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yeni öğrendiğin bir kavramı zaten bildiğin konularla ilişkilendirerek kaydetmeye {{derin}} (anlamlı) kodlama denir.",
+              "distractors": [
+                "yüzeysel",
+                "mekanik"
+              ],
+              "explanation": "Sadece sesini tekrarlamak (ezber) yerine anlam bağı kurmak uzun süreli depolamayı güçlendirir."
+            },
+            {
+              "type": "match",
+              "question": "Bellek sistemlerini özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Duyusal bellek",
+                  "Çok kısa ömürlü ilk iz (birkaç yüz milisaniye)"
+                ],
+                [
+                  "Çalışma belleği",
+                  "Zihinden çarpma yaparken sayıları tuttuğun geçici masa"
+                ],
+                [
+                  "Anlamsal bellek",
+                  "Genel dünya bilgileri ve kavram sözlüğü"
+                ],
+                [
+                  "İşlemsel bellek",
+                  "Yıllar sonra bile bisiklet sürmeyi unutmamak"
+                ]
+              ],
+              "explanation": "Bilgi türleri farklı nöral ağlarda tutulur; beceriler (işlemsel) olgular kadar kolay silinmez."
+            },
+            {
+              "type": "categorize",
+              "question": "Bellek örneklerini kısa süreli / çalışma belleği ve uzun süreli bellek olarak ayır.",
+              "categories": [
+                {
+                  "name": "Çalışma belleği",
+                  "items": [
+                    "Az önce duyduğun tek kullanımlık onay kodunu girmek",
+                    "Zihinden 47 + 38 hesabı yapmak"
+                  ]
+                },
+                {
+                  "name": "Uzun süreli bellek",
+                  "items": [
+                    "Çocukluk evinin adresini hatırlamak",
+                    "Bisiklete binme dengesini korumak"
+                  ]
+                }
+              ],
+              "explanation": "Çalışma belleği o an eldeki geçici veriyi işlerken uzun süreli bellek kalıcı depodur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kümeleme (chunking) çalışma belleğine nasıl yardım eder?",
+              "back": "Çok sayıda dağınık parçayı **az sayıda anlamlı gruba** dönüştürerek çalışma belleğinin 4–7 birimlik sınırlı yuvasına daha çok bilgi sığdırır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Unutma Eğrisi ve Aralıklı Tekrar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden ertesi gün yarısını unuturuz?",
+              "body": "Hermann Ebbinghaus’un **unutma eğrisi**, tek seferde öğrenilen bilginin ilk saatler ve günler içinde hızla silindiğini gösterir.\n\nAncak bilgi tam unutulmaya yakınken yapılan **aralıklı tekrar (spaced repetition)** unutma eğrisini her seferinde daha yatay hâle getirir.",
+              "example": "Aşağıdaki grafikte tekrar yapılmayan eğri 30. günde dibe düşerken aralıklı tekrarla bilginin büyük bölümü korunuyor.",
+              "chart": {
+                "type": "line",
+                "title": "Hatırlama Oranı (%): Tek Sefer vs Aralıklı Tekrar",
+                "labels": [
+                  "1. Gün",
+                  "2. Gün",
+                  "7. Gün",
+                  "14. Gün",
+                  "30. Gün"
+                ],
+                "series": [
+                  {
+                    "name": "Tek seferlik çalışma",
+                    "values": [
+                      95,
+                      52,
+                      28,
+                      21,
+                      15
+                    ]
+                  },
+                  {
+                    "name": "Aralıklı tekrar",
+                    "values": [
+                      95,
+                      86,
+                      84,
+                      82,
+                      80
+                    ]
+                  }
+                ],
+                "x": "Süre",
+                "y": "Hatırlama (%)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre 1. günde %95 olan hatırlama oranı, hiç tekrar yapılmazsa 7. güne gelindiğinde yüzde kaça düşmektedir?",
+              "answer": "%28",
+              "distractors": [
+                "%84",
+                "%52",
+                "%15"
+              ],
+              "explanation": "Tek seferlik çalışma serisinde 7. gün değeri yalnızca %28’e gerilerken aralıklı tekrarda %84 düzeyinde kalmıştır.",
+              "chart": {
+                "type": "line",
+                "title": "Hatırlama Oranı (%): Tek Sefer vs Aralıklı Tekrar",
+                "labels": [
+                  "1. Gün",
+                  "2. Gün",
+                  "7. Gün",
+                  "14. Gün",
+                  "30. Gün"
+                ],
+                "series": [
+                  {
+                    "name": "Tek seferlik çalışma",
+                    "values": [
+                      95,
+                      52,
+                      28,
+                      21,
+                      15
+                    ]
+                  },
+                  {
+                    "name": "Aralıklı tekrar",
+                    "values": [
+                      95,
+                      86,
+                      84,
+                      82,
+                      80
+                    ]
+                  }
+                ],
+                "x": "Süre",
+                "y": "Hatırlama (%)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir konuyu sınavdan önceki gece tek seferde 4 saat aralıksız okumak, aynı 4 saati 4 farklı güne yaymaktan uzun vadede daha kalıcıdır.",
+              "answer": false,
+              "explanation": "Sıkıştırılmış çalışma (cramming) ertesi güne geçici iz bırakabilir ama birkaç gün sonra hızla unutulur; dağıtılmış pratik her zaman uzun vadeli hafızayı kazanır."
+            },
+            {
+              "type": "multi",
+              "question": "Aralıklı tekrarın (spaced repetition) etkili olmasının nedenleri nelerdir?",
+              "answers": [
+                "Beyin bilgiyi tam kaybetmek üzereyken tekrar geri çağırmaya zorlanır ve bağlantıyı güçlendirir",
+                "Tekrar araları uykudaki bellek pekiştirme süreçlerine zaman tanır"
+              ],
+              "distractors": [
+                "Tekrar aralarında hiç düşünmeye gerek kalmaz",
+                "Bilgi tek bir günde hiç uyku olmadan beyne kazınır"
+              ],
+              "explanation": "Zorlanarak geri çağırma ve uyku döngüleri sinaptik bağları sağlamlaştırır."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte 30. günde aralıklı tekrar yapan grubun hatırlama oranı (%80) ile tek sefer çalışan grubun oranı (%15) arasındaki fark kaç yüzde puandır?",
+              "answer": 65,
+              "tolerance": 0,
+              "unit": "puan",
+              "explanation": "$80 - 15 = 65$ yüzde puanlık bir kalıcılık farkı vardır.",
+              "solution": "1. Aralıklı tekrar (30. gün): %80\n2. Tek seferlik (30. gün): %15\n3. Fark: $80 - 15 = 65$"
+            },
+            {
+              "type": "type",
+              "question": "Zaman içinde bilgi kaybını gösteren eğriyi literatüre kazandıran Alman psikoloğun soyadı nedir?",
+              "answer": "Ebbinghaus",
+              "accept": [
+                "ebbinghaus",
+                "hermann ebbinghaus"
+              ],
+              "explanation": "Hermann Ebbinghaus, anlamsız heceler üzerinde yaptığı kendi deneyleriyle unutma eğrisini keşfetmiştir."
+            },
+            {
+              "type": "order",
+              "question": "Yeni öğrenilen bir kelime seti için ideal artan aralıklı tekrar takvimini en kısadan en uzuna sırala.",
+              "items": [
+                "Öğrenmeden 1 gün sonra tekrar",
+                "3 gün sonra tekrar",
+                "1 hafta sonra tekrar",
+                "1 ay sonra tekrar"
+              ],
+              "explanation": "Her başarılı hatırlamadan sonra aralık giderek büyütülerek aynı sürede çok daha fazla bilgi canlı tutulur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aralıklı tekrar neden aynı gün arka arkaya 5 kez okumaktan iyidir?",
+              "back": "Çünkü her seferinde biraz unutmaya yaklaşmış bilgiyi geri çağırmak nöral yolu güçlendirir ve aradaki uyku belleği pekiştirir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Aktif Hatırlama ve Öğrenme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Okumak kolay gelir, test etmek öğretir",
+              "body": "Çoğu kişi altını fosforlu kalemle çizip metni tekrar okumayı verimli sanır. Oysa bu **akıcılık yanılsaması** yaratır: metin gözüne tanıdık gelir ama sınavda boş kâğıda yazamazsın.\n\n**Aktif hatırlama (retrieval practice)**, kitabı kapatıp zihninden zorla bilgi çekmektir — tıpkı Bilge’deki kartlar ve sorular gibi!",
+              "example": "Bir bölümü bitirdikten sonra defteri kapatıp ana fikri 3 cümlede yazmak, aynı bölümü iki kez daha okumaktan daha kalıcı öğrenme sağlar."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ders notunu 3 kez baştan sona okuyunca konuyu bildiğini hissetmek ama soru sorulunca hatırlayamamak hangi tuzaktır?",
+              "answer": "Akıcılık (aşinalık) yanılsaması",
+              "distractors": [
+                "Batık maliyet yanılgısı",
+                "Duyusal bellek taşması",
+                "Çerçeveleme etkisi"
+              ],
+              "explanation": "Metni gözle tanımak (aşinalık), bilgiyi ipucu olmadan üretebilmek (geri çağırma) değildir."
+            },
+            {
+              "type": "categorize",
+              "question": "Çalışma alışkanlıklarını etkinlik derecesine göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Yüksek verimli (Aktif)",
+                  "items": [
+                    "Kendi kendine küçük testler çözmek",
+                    "Kitabı kapatıp konuyu başkasına anlatmak"
+                  ]
+                },
+                {
+                  "name": "Düşük verimli (Pasif)",
+                  "items": [
+                    "Aynı sayfayı fosforlu kalemle boyayıp tekrar okumak",
+                    "Özeti cümle cümle bakarak temize çekmek"
+                  ]
+                }
+              ],
+              "explanation": "Pasif tekrar kolay hissettirir ama aktif geri çağırma kalıcı sinaptik bağlar kurar."
+            },
+            {
+              "type": "match",
+              "question": "Öğrenme stratejilerini bilimsel karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Aktif hatırlama",
+                  "İpucu olmadan zihninden bilgiyi çekip çıkarmak"
+                ],
+                [
+                  "Karışık pratik (interleaving)",
+                  "Tek tipten 20 soru yerine karma tip sorular çözmek"
+                ],
+                [
+                  "Feynman tekniği",
+                  "Konuyu bir çocuğa anlatır gibi sade ifade etmek"
+                ],
+                [
+                  "Uyku pekiştirmesi",
+                  "Gün içinde öğrenilen izlerin gece kalıcılaşması"
+                ]
+              ],
+              "explanation": "Konu sonlarında yalnızca tek formül kalıbı yerine farklı türdeki problemleri karıştırmak ayırt etme becerisini artırır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Notları yalnızca gözden geçirmek yerine kendine sorular sorarak bellekten çekmeye {{aktif}} hatırlama denir.",
+              "distractors": [
+                "pasif",
+                "duyusal"
+              ],
+              "explanation": "Sınama etkisi (testing effect), test olmanın yalnızca ölçüm değil bizzat öğrenme aracı olduğunu gösterir."
+            },
+            {
+              "type": "build",
+              "question": "Kalıcı öğrenmenin altın kuralını kur.",
+              "answer": [
+                "Okumaktan",
+                "çok",
+                "kendini",
+                "test",
+                "et"
+              ],
+              "distractors": [
+                "önce",
+                "boyamayı"
+              ],
+              "accept": [],
+              "explanation": "Geri çağırma çabası ne kadar gerçekse bellek izi o kadar güçlenir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çalışırken biraz zorlanmak (“arzu edilen güçlük”) öğrenmenin bozulduğuna değil, uzun vadeli pekişmenin çalıştığına işaret eder.",
+              "answer": true,
+              "explanation": "Hiç zahmetsiz hissettiren tekrarlar genellikle çalışma belleğini çalıştırır ve çabuk silinir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Akıcılık yanılsaması (illusion of competence) nedir?",
+              "back": "Açık olan bir metni tekrar okurken cümleleri tanıdığımız için konuyu tamamen öğrendiğimizi sanıp aktif geri çağırmayı ihmal etme hatasıdır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "İki Düşünme Sistemi",
+      "description": "Hızlı sezgisel Sistem 1 ile analitik Sistem 2 arasındaki dengeyi ve kestirme yolları tanı.",
+      "emoji": "⚡",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sistem 1 vs Sistem 2",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Zihnindeki iki mod",
+              "body": "Psikolog Daniel Kahneman insan düşüncesini iki metaforik sisteme ayırır:\n\n- **Sistem 1 (Hızlı):** Otomatik, sezgisel, zahmetsiz, duygusal. (Örn. öfkeli bir yüzü anında tanımak, $2 + 2$’yi bilmek).\n- **Sistem 2 (Yavaş):** Çaba gerektiren, analitik, kural izleyen, çabuk yorulan. (Örn. $17 \\times 24$ çarpmak, paralel park etmek).",
+              "example": "Sistem 1 sürekli direksiyondadır; Sistem 2 ise ancak bir tuhaflık fark ettiğinde veya bilinçli odaklandığında devreye girer."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdakilerden hangisi ağırlıklı olarak Sistem 2’yi devreye sokar?",
+              "answer": "Vergi mevzuatındaki iki istisna maddesini kıyaslamak",
+              "distractors": [
+                "Kendi adını işittiğinde başını çevirmek",
+                "Gülen bir yüz fotoğrafında kişinin mutlu olduğunu anlamak",
+                "$1 + 1$ işleminin sonucunu söylemek"
+              ],
+              "explanation": "Adını tanımak ve yüz ifadesi okumak otomatik Sistem 1 işleridir; karmaşık mantıksal karşılaştırma Sistem 2 enerjisi gerektirir."
+            },
+            {
+              "type": "categorize",
+              "question": "Zihinsel eylemleri çalıştırdıkları düşünme moduna göre ayır.",
+              "categories": [
+                {
+                  "name": "Sistem 1 (Otomatik / Hızlı)",
+                  "items": [
+                    "Tanıdık kelimeleri zahmetsiz okumak",
+                    "Yüksek seste irkilmek"
+                  ]
+                },
+                {
+                  "name": "Sistem 2 (Analitik / Yavaş)",
+                  "items": [
+                    "İki kredi teklifinin gerçek maliyetini hesaplamak",
+                    "Kalabalıkta beyaz şapkalı kişiyi aramak"
+                  ]
+                }
+              ],
+              "explanation": "Sistem 1 enerji tasarrufu için refleks gibi çalışır; Sistem 2 bilinçli dikkat ve çaba ister."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sistem 2 her zaman uyanık bekleyip Sistem 1’in her hızlı tahminini tek tek matematiksel olarak kontrol eder.",
+              "answer": false,
+              "explanation": "Beyin enerji tasarrufu sever; Sistem 2 genellikle tembeldir ve bariz bir alarm olmadıkça Sistem 1’in sunduğu cevabı onaylar."
+            },
+            {
+              "type": "number",
+              "question": "Klasik Sistem 1 tuzağı sorusu: Bir raket ve bir topun toplam fiyatı 110 TL’dir. Raket, toptan 100 TL daha pahalıdır. Top kaç TL’dir?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Sezgi hemen “10” diye fısıldar ama $10 + 110 = 120$ ederdi! Doğrusu top 5 TL, raket $5 + 100 = 105$ TL (toplam 110 TL).",
+              "hint": "Aklına ilk gelen 10 TL cevabını denklemde yerine koyup kontrol et!",
+              "solution": "1. Top fiyatına $x$ de, raket $x + 100$ olur\n2. $x + (x + 100) = 110$\n3. $2x = 10 \\implies x = 5$ TL"
+            },
+            {
+              "type": "match",
+              "question": "Sistem 1 ve Sistem 2 özelliklerini eşleştir.",
+              "pairs": [
+                [
+                  "Hız",
+                  "Sistem 1 milisaniyeler içinde yargı üretir"
+                ],
+                [
+                  "Çaba",
+                  "Sistem 2 bilinçli odak ve enerji tüketir"
+                ],
+                [
+                  "Paralellik",
+                  "Sistem 1 duygularla izlenimleri aynı anda işler"
+                ],
+                [
+                  "Denetim",
+                  "Sistem 2 karmaşık hesaplarla hatayı düzeltir"
+                ]
+              ],
+              "explanation": "Sorun hızlı düşünmekte değil, karmaşık istatistik ve maliyet sorularında Sistem 2’yi uyandırmamaktadır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Raket ve top sorusunda aklımıza ilk gelen 10 TL cevabı hızlı ve sezgisel çalışan {{Sistem 1}} tarafından üretilir.",
+              "distractors": [
+                "duyusal bellek",
+                "motor korteks"
+              ],
+              "explanation": "110 ve 100 sayılarını görünce zihin otomatik çıkarma kısayoluna atlar; Sistem 2 kontrol edince hata yakalanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sistem 1 ve Sistem 2 nasıl iş bölümü yapar?",
+              "back": "**Sistem 1** zahmetsiz ve hızlı izlenimler üretir; **Sistem 2** genellikle arka planda dinlenir ve yalnızca zor, şaşırtıcı veya kural gerektiren durumlarda yönetimi devralır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Zihinsel Kısayollar (Heuristics)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Beynin kestirme yolları neden hata yapabilir?",
+              "body": "Günlük binlerce küçük kararın her birini hesaplamak imkânsızdır; bu yüzden Sistem 1 **zihinsel kısayollar (heuristics)** kullanır:\n\n- **Bilinirlik/Bulunabilirlik kısayolu:** Aklımıza kolay gelen örnekleri daha sık sanırız (uçak kazası haberleri arabadan daha tehlikeli gibi hissettirir).\n- **Temsiliyet kısayolu:** Kalıplara benzeyen birini istatistiksel temel oranı yok sayarak o sınıfa koyarız.",
+              "example": "Köpekbalığı haberlerinden hemen sonra denize girmekten korkmak, istatistiği değil aklımızdaki canlı görüntüyü temel almaktır."
+            },
+            {
+              "type": "choice",
+              "question": "Haberlerde sıkça uçak kazası belgeseli izledikten sonra uçak yolculuğunun otomobilden daha tehlikeli olduğunu düşünmek hangi kısayoldur?",
+              "answer": "Bulunabilirlik kısayolu (availability heuristic)",
+              "distractors": [
+                "Batık maliyet yanılgısı",
+                "Temel oran doğruluğu",
+                "Aralıklı tekrar"
+              ],
+              "explanation": "Hafızadan kolay ve duygusal biçimde çağrılan olayların olasılığını olduğundan yüksek değerlendiririz."
+            },
+            {
+              "type": "match",
+              "question": "Zihinsel kısayolları örnek durumlarla eşleştir.",
+              "pairs": [
+                [
+                  "Bulunabilirlik kısayolu",
+                  "Son haberdeki nadir vakayı çok yaygın sanmak"
+                ],
+                [
+                  "Temsiliyet kısayolu",
+                  "Şiir seven utangaç birini istatistiğe rağmen kütüphaneci sanmak"
+                ],
+                [
+                  "Duygusal kısayol",
+                  "Sırf hoşumuza gitmediği için riski büyük sanmak"
+                ],
+                [
+                  "Temel oran ihmali",
+                  "Gruptaki meslek sayılarını hesaba katmamak"
+                ]
+              ],
+              "explanation": "Temsiliyet kısayolunda tipik bir profile benzemek, o grupta gerçekte kaç kişi olduğu bilgisinin önüne geçer."
+            },
+            {
+              "type": "multi",
+              "question": "Zihinsel kısayolların (heuristics) yaşamımızdaki iki yönü hangi seçeneklerde doğru verilmiştir?",
+              "answers": [
+                "Günlük sıradan kararlarda bize büyük hız ve enerji tasarrufu sağlar",
+                "Olasılık, para ve risk kararlarında sistematik hatalara yol açabilir"
+              ],
+              "distractors": [
+                "Her zaman yüzde yüz doğru istatistik üretir",
+                "Yalnızca matematik bilmeyen kişilerde görülür"
+              ],
+              "explanation": "Kısayollar olmasaydı markette bir sabun seçmek bile saatler sürerdi; sorun yalnızca yüksek riskli kararlarda onlara körü körüne güvenmektir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir şehirde 1.000 muhasebeci ve yalnızca 10 sanat tarihçisi varsa, “sanat müzelerini gezen sakin biri” tanımına uysa bile rastgele seçilen bu kişinin muhasebeci çıkma olasılığı temel oran nedeniyle hâlâ çok yüksek olabilir.",
+              "answer": true,
+              "explanation": "Kişilik tarifi temsiliyeti tetikler ama sayıca 100 kat büyük grubun temel oranı (base rate) olasılığı belirgin şekilde etkiler."
+            },
+            {
+              "type": "type",
+              "question": "Zihnimizin tam hesap yapmak yerine hızlı ama bazen hatalı kestirme kurallar kullanmasına literatürde verilen ad (Türkçesi: “kestirme / kısayol”) nedir?",
+              "answer": "heuristik",
+              "accept": [
+                "zihinsel kısayol",
+                "kısayol",
+                "heuristic",
+                "kestirme"
+              ],
+              "explanation": "Heuristikler (zihinsel kısayollar), belirsizlik altında hızlı karar almayı sağlayan pratik kurallardır."
+            },
+            {
+              "type": "build",
+              "question": "Temel oran ilkesini özetleyen cümleyi kur.",
+              "answer": [
+                "Kişilik",
+                "hikâyesinden",
+                "önce",
+                "genel",
+                "sayılara",
+                "bak"
+              ],
+              "distractors": [
+                "sadece",
+                "sezgiye"
+              ],
+              "accept": [],
+              "explanation": "Özellikle olasılık kararlarında “gerçekte ne kadarı bu grupta?” sorusu temsil kalıplarından daha güvenilirdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bulunabilirlik (availability) kısayolu nedir?",
+              "back": "Bir olayın gerçek olasılığını istatistikle değil, aklımıza ne kadar **kolay, taze veya dramatik** örnekler geldiğine bakarak tahmin etme eğilimi."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Bilişsel Yük ve Karar Yorgunluğu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden akşamüstü yanlış kararlar artar?",
+              "body": "**Bilişsel yük**, aynı anda çalışma belleğimizde tuttuğumuz zihinsel iş miktarıdır. **Karar yorgunluğu** ise gün boyu art arda seçim yaptıkça Sistem 2’nin zayıflaması ve beynin ya kestirme (“varsayılan”) seçeneğe sığınması ya da dürtüsel karar vermesidir.",
+              "example": "Önemli finans veya çalışma kararlarını zihnin dinçken sabah almak ve rutin giyim-yemek seçimlerini önceden sabitlemek karar enerjisini korur."
+            },
+            {
+              "type": "choice",
+              "question": "Kasa sırasının hemen yanına ucuz çikolata ve atıştırmalıkların konmasının psikolojik mantığı hangisidir?",
+              "answer": "Alışveriş boyunca onlarca seçim yapan müşterinin karar yorgunluğuyla dürtüsel Sistem 1’e yenilmesi",
+              "distractors": [
+                "Müşterilerin akşamüstü matematik yeteneğinin zirveye çıkması",
+                "Kasa önünde uzun süreli belleğin tamamen sıfırlanması",
+                "Fiyatların kasada her saniye değişmesi"
+              ],
+              "explanation": "Uzun bir alışveriş listesini karşılaştırıp karar veren beyin kasada yorgun düşer ve anlık ödüllere hayır demesi zorlaşır."
+            },
+            {
+              "type": "order",
+              "question": "Bir sunumu veya öğrenme arayüzünü tasarlarken gereksiz bilişsel yükü azaltma sırasını kur.",
+              "items": [
+                "Tek ekranda yalnızca bir ana fikir ve gerekli veri bırak",
+                "İlgili grafiği açıklamanın hemen yanında göster",
+                "Karmaşık işlemi küçük adımlara böl",
+                "Öğrenene aktif pratik alanı bırak"
+              ],
+              "explanation": "Gereksiz görsel gürültüyü (**dışsal bilişsel yükü**) azaltmak çalışma belleğini asıl kavramı öğrenmeye ayırır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Gereksiz biçimde karmaşık anlatım ve sayfa gürültüsünün öğrenciye yüklediği baskıya {{dışsal}} bilişsel yük denir.",
+              "distractors": [
+                "kalıcı",
+                "içgüdüsel"
+              ],
+              "explanation": "Konunun kendi zorluğu içsel yük, anlatımın dağınıklığı ise temizlenmesi gereken dışsal yüktür."
+            },
+            {
+              "type": "categorize",
+              "question": "Yöntemleri zihinsel enerjiyi tüketme veya koruma etkisine göre ayır.",
+              "categories": [
+                {
+                  "name": "Karar enerjisini korur",
+                  "items": [
+                    "Haftalık yemek planını önceden yazmak",
+                    "Önemli kararları sabah dinçken almak"
+                  ]
+                },
+                {
+                  "name": "Karar yorgunluğunu artırır",
+                  "items": [
+                    "Her öğünde sıfırdan 30 seçenek taramak",
+                    "Yorgun gece yarısında büyük alışveriş yapmak"
+                  ]
+                }
+              ],
+              "explanation": "Rutin kararları otomatikleştirmek kritik seçimlere Sistem 2 yakıtı ayırır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Karar yorgunluğu yaşadığımızda yeni bir seçeneği araştırmak yerine hiçbir şey değiştirmemeyi (“varsayılan seçeneği”) tercih etme eğilimimiz artar.",
+              "answer": true,
+              "explanation": "Varsayılanı korumak sıfır ek bilişsel çaba gerektirir; bu yüzden yorgun zihin statükoyu seçer."
+            },
+            {
+              "type": "match",
+              "question": "Bilişsel yük kavramlarını açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "İçsel yük",
+                  "Konunun kendi doğal zorluğu ve öge sayısı"
+                ],
+                [
+                  "Dışsal yük",
+                  "Kötü tasarım, dikkati dağıtan görseller ve karmaşa"
+                ],
+                [
+                  "Yapısal yük",
+                  "Şema kurma ve bilgiyi kalıplamaya harcanan verimli çaba"
+                ],
+                [
+                  "Karar yorgunluğu",
+                  "Peş peşe seçimlerin ardından analiz kalitesinin düşmesi"
+                ]
+              ],
+              "explanation": "İyi eğitim tasarımı dışsal yükü sıfıra yaklaştırıp yapısal öğrenme yüküne alan açar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Karar yorgunluğuna karşı en pratik iki önlem nedir?",
+              "back": "Önemsiz günlük tercihleri **rutinleştirmek** ve yüksek riskli analitik kararları zihnin en dinç olduğu saatlere bırakmak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bilişsel Önyargılar",
+      "description": "Doğrulama önyargısı, çıpalama, çerçeveleme ve batık maliyet tuzağını fark et.",
+      "emoji": "🪞",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Doğrulama Önyargısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sadece haklı çıktığımız kanıtları görmek",
+              "body": "**Doğrulama önyargısı (confirmation bias)**, hâlihazırda inandığımız fikri destekleyen bilgiyi aktif biçimde aramak, ona karşıt verileri ise görmezden gelmek veya küçümsemektir.\n\nBilim insanı bile hipotezini sevdiği için değil, **çürütmeye çalışarak** test ettiğinde gerçeğe yaklaşır.",
+              "example": "Sosyal medya algoritmaları beğendiğin türde içerikleri öne çıkardıkça bu önyargıyı doğal olarak besleyen **yankı odaları** oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir şirket hissesini aldıktan sonra sadece o şirketi öven yorumları okuyup olumsuz bilanço analizlerini “taraflı” diyerek kapatmak hangi önyargıdır?",
+              "answer": "Doğrulama önyargısı",
+              "distractors": [
+                "İstem dışı körlük",
+                "Aralıklı tekrar etkisi",
+                "Temsiliyet başarısı"
+              ],
+              "explanation": "Aldığımız kararın doğru çıkmasını istediğimiz için beynimiz otomatik olarak tezimizin savunucusu gibi bilgi süzer."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Zeki ve eğitimli insanlar doğrulama önyargısından tamamen bağışıktır; bilgi arttıkça kendi inançlarını çürütmek kolaylaşır.",
+              "answer": false,
+              "explanation": "Araştırmalar, yüksek zekânın kendi başına önyargıyı kaldırmadığını; hatta kişinin savunduğu fikre daha karmaşık gerekçeler bulmasına hizmet edebildiğini gösterir."
+            },
+            {
+              "type": "multi",
+              "question": "Doğrulama önyargısını kırmak için bilinçli hangi alışkanlıkları kullanabiliriz?",
+              "answers": [
+                "“Ben yanılıyorsam bunun ilk kanıtı ne olurdu?” diye karşıt senaryo sormak",
+                "Karşıt görüşün en zayıf değil en güçlü argümanını (“çelik adam”) incelemek"
+              ],
+              "distractors": [
+                "Yalnızca aynı fikirdeki arkadaş grubuna danışmak",
+                "Verileri önceden bilinen sonuca uyacak şekilde seçip ayıklamak"
+              ],
+              "explanation": "Güçlü karşı kanıt aramak (yanlışlama arayışı), zihni avukattan bilim insanı moduna çevirir."
+            },
+            {
+              "type": "match",
+              "question": "Doğrulama önyargısı mekanizmalarını günlük örneklerle eşleştir.",
+              "pairs": [
+                [
+                  "Seçici maruz kalma",
+                  "Yalnızca aynı fikirdeki kaynakları takip etmek"
+                ],
+                [
+                  "Seçici yorumlama",
+                  "Aynı istatistiği sadece kendi lehine yormak"
+                ],
+                [
+                  "Seçici hatırlama",
+                  "Tahminin tuttuğu 2 günü hatırlayıp yanıldığı 8 günü unutmak"
+                ],
+                [
+                  "Ön ölüm (Pre-mortem)",
+                  "Proje başlamadan “Neden başarısız olabilir?” diye sormak"
+                ]
+              ],
+              "explanation": "Tahminleri yazılı kaydetmek seçici hatırlama hilesini ortadan kaldırır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir projeye başlamadan önce “Bir yıl sonra başarısız olsaydık sebebi ne olurdu?” diye sorma tekniğine {{ön ölüm}} (pre-mortem) analizi denir.",
+              "distractors": [
+                "geriye sarma",
+                "kısayol"
+              ],
+              "explanation": "Ön ölüm tekniği, iyimserlik ve doğrulama önyargısını kırmak için takımlara eleştiri yapma izni verir."
+            },
+            {
+              "type": "build",
+              "question": "Bilimsel düşünce disiplinini kuran cümleyi oluştur.",
+              "answer": [
+                "Fikrini",
+                "kanıtlamaya",
+                "değil",
+                "yanlışlamaya",
+                "çalış"
+              ],
+              "distractors": [
+                "saklamaya",
+                "sadece"
+              ],
+              "accept": [],
+              "explanation": "Tek bir karşı örnek bile genellemeyi çürütür; bu yüzden karşıt kanıt aramak gerçeğe götürür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Doğrulama önyargısına karşı en güçlü karşı soru nedir?",
+              "back": "“Bu fikrim **yanlış olsaydı**, dünyadaki veriler nasıl görünürdü ve karşıt görüşün **en güçlü** gerekçesi nedir?”"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Çıpalama ve Çerçeveleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İlk gördüğümüz sayı nasıl pusula olur?",
+              "body": "- **Çıpalama (anchoring):** Hiç ilgisiz olsa bile ilk duyduğumuz yüksek ya da düşük sayı, sonraki tahminlerimizi kendine doğru çeker.\n- **Çerçeveleme (framing):** Matematiksel olarak tamamen aynı bilgi, kazanç veya kayıp diline göre sunulunca farklı karar verdirir.",
+              "example": "Aşağıdaki klasik çerçeveleme örneğinde aynı ürünün içeriği iki farklı etiketle bambaşka tercih oranları üretir.",
+              "chart": {
+                "type": "bar",
+                "title": "Aynı İçeriğe Sahip Ürünü Satın Alma Tercihi (%)",
+                "labels": [
+                  "%90 Yağsız Etiketi",
+                  "%10 Yağ İçerir Etiketi"
+                ],
+                "values": [
+                  78,
+                  22
+                ],
+                "x": "Çerçeve",
+                "y": "Tercih Oranı (%)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Mağazada etiket fiyatı 4.000 TL iken üzeri çizilip “1.800 TL” yazıldığında ürünün gerçek değerini araştırmadan ucuz hissetmemiz hangi önyargının sonucudur?",
+              "answer": "Çıpalama (anchoring)",
+              "distractors": [
+                "Batık maliyet yanılgısı",
+                "Aralıklı tekrar",
+                "Seçici körlük"
+              ],
+              "explanation": "Üstü çizili 4.000 TL aklımıza yüksek bir çıpa atar; 1.800 TL’yi bu yapay referansa göre “büyük fırsat” sanırız.",
+              "chart": {
+                "type": "bar",
+                "title": "Aynı İçeriğe Sahip Ürünü Satın Alma Tercihi (%)",
+                "labels": [
+                  "%90 Yağsız Etiketi",
+                  "%10 Yağ İçerir Etiketi"
+                ],
+                "values": [
+                  78,
+                  22
+                ],
+                "x": "Çerçeve",
+                "y": "Tercih Oranı (%)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Grafikte tamamen aynı besine “%90 Yağsız” dendiğinde tercih %78, “%10 Yağ İçerir” dendiğinde %22 çıkıyor. İki çerçeve arasındaki tercih oranı farkı kaç yüzde puandır?",
+              "answer": 56,
+              "tolerance": 0,
+              "unit": "puan",
+              "explanation": "$78 - 22 = 56$ yüzde puanlık fark tamamen sunum dilinden kaynaklanmıştır.",
+              "solution": "1. Olumlu çerçeve: %78\n2. Olumsuz çerçeve: %22\n3. Fark: $78 - 22 = 56$ puan"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Pazarlıkta ilk makul olmayan yüksek bir teklif duyduğunda ona hiç inanmasan bile kendi karşı teklifin yine o sayıya doğru kayabilir.",
+              "answer": true,
+              "explanation": "Çıpalama bilinçli onay beklemeden işler; bu yüzden pazarlıkta aşırı uç çıpalara karşı rakamı sıfırdan objektif veriye göre yeniden kurmak gerekir."
+            },
+            {
+              "type": "categorize",
+              "question": "Etki örneklerini “Çıpalama” veya “Çerçeveleme” olarak sınıflandır.",
+              "categories": [
+                {
+                  "name": "Çıpalama etkisi",
+                  "items": [
+                    "Üstü çizili yüksek ilk fiyat etiketi",
+                    "Maaş görüşmesinde ilk söylenen rakam"
+                  ]
+                },
+                {
+                  "name": "Çerçeveleme etkisi",
+                  "items": [
+                    "Ameliyatın “%90 başarı” vs “%10 risk” diye anlatılması",
+                    "Ürünün “günde sadece 20 TL” diye sunulması"
+                  ]
+                }
+              ],
+              "explanation": "Çıpalama ilk sayıyı referans alır; çerçeveleme ise aynı gerçeğin paketlenme dilini değiştirir."
+            },
+            {
+              "type": "type",
+              "question": "Aynı istatistiksel bilginin “%85 kurtulma oranı” ya da “%15 ölüm oranı” şeklinde sunularak farklı karar verdirmesine ne etki denir?",
+              "answer": "çerçeveleme",
+              "accept": [
+                "cerceveleme",
+                "çerçeveleme etkisi",
+                "framing"
+              ],
+              "explanation": "Çerçeveleme (framing) etkisi, rasyonel seçimin sunum biçiminden bağımsız olması gerektiği varsayımını yıkar."
+            },
+            {
+              "type": "match",
+              "question": "Satış ve karar psikolojisi taktiklerini savunma yollarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Yüksek ilk etiket çıpası",
+                  "Başka mağazalardaki gerçek piyasa fiyatına bakmak"
+                ],
+                [
+                  "Kayıp çerçeveli acele mesajı",
+                  "Kararı 24 saat erteleyip serinkanlı tartmak"
+                ],
+                [
+                  "Günlük küçük tutar çerçevesi",
+                  "Yıllık toplam maliyeti çarpıp değerlendirmek"
+                ],
+                [
+                  "Süre sınırı baskısı",
+                  "“Bu teklif yarın olmasa da ihtiyacım var mı?” diye sormak"
+                ]
+              ],
+              "explanation": "Sunumu tersten yeniden yazmak (örn. yıllık toplam maliyete çevirmek) çerçeve sisini dağıtır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çerçeveleme etkisine karşı hızlı panzehir nedir?",
+              "back": "Sunulan bilgiyi **tam tersi çerçeveye** çevirmek: “%90 başarı” deniyorsa “%10 başarısızlık”, “günde 30 TL” deniyorsa “yılda 10.950 TL” olarak yeniden ifade et."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Batık Maliyet Yanılgısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Geri gelmeyecek olanı kurtarmaya çalışmak",
+              "body": "**Batık maliyet (sunk cost)**, geçmişte harcanmış ve ne yaparsan yap geri alınamayacak para, zaman veya emektir.\n\nİktisadi ve psikolojik olarak doğru karar **gelecekteki fayda ve maliyete** göre verilir. “O kadar para verdim, sevmesem de sonuna kadar oturayım” demek **batık maliyet yanılgısıdır**.",
+              "example": "Bileti peşin aldığın sıkıcı bir filmin ilk 30 dakikasından sonra salondan çıkmazsan hem parayı kaybetmiş olur hem de kalan 90 dakikanı boşa yakarsın."
+            },
+            {
+              "type": "choice",
+              "question": "2.000 TL’ye aldığın ve iade edilemeyen ayakkabı ayağını sürekli vurup acıtıyor. Rasyonel karar hangisidir?",
+              "answer": "Ayakkabıyı giymeyi bırakmak çünkü 2.000 TL artık geri gelmeyecek batık maliyettir",
+              "distractors": [
+                "Parası ziyan olmasın diye ayak sağlığın bozulsa da her gün giymek",
+                "Üzerine 1.000 TL daha harcayıp zorla alışmaya çalışmak",
+                "Sırf pahalı olduğu için uzun yürüyüşlere çıkmak"
+              ],
+              "explanation": "Ödediğin 2.000 TL ayakkabıyı giysen de çıkarsan da gitmiştir; bundan sonraki tercihin gelecek acı ile konfor arasında olmalıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri batık maliyet yanılgısına örnektir?",
+              "answers": [
+                "Zevk vermeyen 700 sayfalık romanı “yarısına kadar geldim” diye bitirmeye zorlamak",
+                "Verimsiz olduğu kanıtlanmış bir projeye sırf önceden bütçe harcandı diye para aktarmaya devam etmek"
+              ],
+              "distractors": [
+                "İkinci bölümü çok iyi olacağına inanarak kursu bitirmek",
+                "Kötü bir yatırımı zarar daha da büyümeden durdurmak"
+              ],
+              "explanation": "Karar gerekçemiz gelecekteki değer yerine “şu ana kadar ne harcadım” sorusuysa tuzağa düşmüşüzdür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Doğru karar verirken geriye doğru harcanmış tutarlara değil, bundan {{sonraki}} ek fayda ve ek maliyete bakılmalıdır.",
+              "distractors": [
+                "önceki",
+                "geçmişteki"
+              ],
+              "explanation": "Geçmişteki gider değiştirilemez; yalnızca bugünden sonraki seçenekleri kontrol edebilirsin."
+            },
+            {
+              "type": "order",
+              "question": "Bir projede batık maliyet tuzağına düşüp düşmediğini anlamak için “temiz sayfa” testini uygula.",
+              "items": [
+                "Şu ana kadar harcanan zaman ve parayı zihninden sil",
+                "“Bugün bu noktadan sıfır yatırım yapıyor olsaydım yine başlar mıydım?” diye sor",
+                "Cevap hayırsa gelecekteki ek kayıpları durdur",
+                "Kaynağı gelecekte getirisi yüksek yeni alana kaydır"
+              ],
+              "explanation": "Temiz sayfa testi (Clean Sheet Test) kayıptan kaçınma duygusunu devreden çıkarıp rasyonel perspektif sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Karar hatalarını doğru reflekslerle eşleştir.",
+              "pairs": [
+                [
+                  "Batık maliyet yanılgısı",
+                  "“Bu kadar yıl bekledim, bırakamam” cümlesi"
+                ],
+                [
+                  "Kayıptan kaçınma (Loss aversion)",
+                  "100 TL kaybetme acısının 100 TL kazanma sevincinden büyük olması"
+                ],
+                [
+                  "Temiz sayfa sorusu",
+                  "“Bugün sıfırdan yine bu seçimi yapar mıydım?”"
+                ],
+                [
+                  "Durdurma eşiği (Stop-loss)",
+                  "Kriter karşılanmazsa projeden çıkış kuralı koymak"
+                ]
+              ],
+              "explanation": "İnsan beyninde kayıp acısı aynı tutardaki kazanç sevincinden yaklaşık iki kat güçlüdür; bu yüzden vazgeçmek zor gelir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bozulan eski bir cihazın tamiri, sıfır ve garantili yeni modelin fiyatına yaklaşmışsa sırf önceki tamirlere para harcandı diye tekrar tamir ettirmek genellikle batık maliyet hatasıdır.",
+              "answer": true,
+              "explanation": "Önceki tamir faturaları batık maliyettir; karar yeni cihaz maliyeti ile gelecek tamir/risk toplamına göre verilmelidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Batık maliyet tuzağından kurtaran tek cümlelik test nedir?",
+              "back": "“Önceden hiç zaman veya para harcamamış olsaydım, **bugünkü şartlarda** bu işe yeniden girer miydim?”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Alışkanlıklar ve Karar Senaryoları",
+      "description": "Alışkanlık döngüsünü kur, motivasyonu yönet ve gerçekçi vaka senaryolarını çöz.",
+      "emoji": "🔄",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Alışkanlık Döngüsü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Otomatik pilot nasıl kurulur?",
+              "body": "Nörobilim ve davranış psikolojisine göre her alışkanlık dört aşamalı bir döngüyle işler:\n\n1. **İpucu (Cue):** Beyni tetikleyen işaret (saat, yer, bildirim).\n2. **İstek (Craving):** İpucunun uyandırdığı beklenti.\n3. **Tepki (Response):** Gerçekleştirdiğin davranış.\n4. **Ödül (Reward):** Döngüyü pekiştirip beyne “bunu tekrar yap” dedirten rahatlama veya kazanç.",
+              "example": "İyi alışkanlığı **görünür ve kolay**, kötü alışkanlığı ise **görünmez ve zahmetli** (sürtünmeli) kılmak iradeden çok daha etkilidir."
+            },
+            {
+              "type": "order",
+              "question": "Alışkanlık döngüsünün dört aşamasını oluşum sırasına koy.",
+              "items": [
+                "İpucu (tetikleyici uyaran)",
+                "İstek (beklenti ve motivasyon)",
+                "Tepki (davranış veya eylem)",
+                "Ödül (pekiştirici sonuç)"
+              ],
+              "explanation": "Tetikleyici olmadan döngü başlamaz; ödül olmadan ise tekrarlanmaz."
+            },
+            {
+              "type": "match",
+              "question": "Alışkanlık değiştirme stratejilerini hedefleriyle eşleştir.",
+              "pairs": [
+                [
+                  "İpucuyu görünür kılmak",
+                  "Kitabı akşam yastığın üstüne bırakmak"
+                ],
+                [
+                  "Sürtünme (zorluk) eklemek",
+                  "Sosyal medya uygulamasını klasörün en arkasına atıp çıkış yapmak"
+                ],
+                [
+                  "2 dakika kuralı",
+                  "“Her gün 1 saat koşacağım” yerine “ayakkabıyı giyip 2 dk yürüyeceğim”"
+                ],
+                [
+                  "Alışkanlık yığma",
+                  "“Sabah kahvemi içerken 5 dk kelime kartı çalışacağım”"
+                ]
+              ],
+              "explanation": "Çevre tasarımı ve küçük başlangıç, tükenen irade gücüne güvenmekten çok daha güvenilirdir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yeni bir davranışı zaten yerleşmiş günlük bir rutinin hemen arkasına ekleme tekniğine {{alışkanlık}} yığma (habit stacking) denir.",
+              "distractors": [
+                "bilişsel",
+                "rastgele"
+              ],
+              "explanation": "Örneğin “Dişimi fırçaladıktan sonra 1 bardak su içeceğim” mevcut güçlü bir ipucunu kullanır."
+            },
+            {
+              "type": "choice",
+              "question": "Akşamları sürekli abur cubur yemekten vazgeçmek isteyen biri için en kalıcı davranışsal değişiklik hangisidir?",
+              "answer": "Atıştırmalıkları evde görünmeyen/erişilmesi zor yere kaldırmak veya almamak ve yerine hazır meyve tabağı koymak",
+              "distractors": [
+                "Televizyon sehpasının üstüne cips koyup her akşam iradesiyle bakışmak",
+                "Sadece “bir daha yemeyeceğim” diye kendine söz vermek",
+                "Gündüz hiç yemek yemeyip akşam kendini test etmek"
+              ],
+              "explanation": "Görsel ipucuyu kaldırmak ve davranışa fiziksel sürtünme eklemek Sistem 1 dürtüsünü baştan engeller."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yeni bir alışkanlık kurarken önce süreyi değil, düzenli olarak her gün başlamayı oturtmak (2 dakika kuralı) daha yüksek başarı sağlar.",
+              "answer": true,
+              "explanation": "Başlama eşiği ne kadar düşükse beyin o davranışı kimliğinin doğal parçası hâline getirmekte o kadar az direnç gösterir."
+            },
+            {
+              "type": "build",
+              "question": "Kötü bir alışkanlığı zayıflatma formülünü kur.",
+              "answer": [
+                "Tetikleyiciyi",
+                "gizle,",
+                "davranışı",
+                "zorlaştır"
+              ],
+              "distractors": [
+                "büyüt,",
+                "kolaylaştır"
+              ],
+              "accept": [],
+              "explanation": "İyi alışkanlıkların önündeki engeli azalt, kötü alışkanlıkların önüne ise fazladan adımlar koy."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çevre tasarımı neden iradeden güçlüdür?",
+              "back": "İrade gün içinde karar yorgunluğuyla azalır; oysa **çevre** her an otomatik ipuçları vererek davranışı çabasız yönlendirir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "İçsel ve Dışsal Motivasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ödül her zaman motivasyonu artırır mı?",
+              "body": "Motivasyon iki kaynaktan beslenir:\n\n- **Dışsal motivasyon:** Not, para ödülü, ceza korkusu, alkış.\n- **İçsel motivasyon:** Merak, ustalaşma keyfi, anlam duygusu.\n\n**Öz-belirleme kuramına** göre kalıcı içsel motivasyon için üç temel ihtiyaç beslenmelidir: **Özerklik** (seçim hakkı), **Yetkinlik** (geliştiğini görmek) ve **İlişkililik** (aidiyet).",
+              "example": "Zaten severek resim yapan çocuklara her resim için dışsal ödül verilip sonra ödül kesildiğinde resim yapma ilgisinin düştüğü (**aşırı gerekçelendirme etkisi**) gözlenmiştir."
+            },
+            {
+              "type": "categorize",
+              "question": "Motivasyon kaynaklarını içsel ve dışsal olarak grupla.",
+              "categories": [
+                {
+                  "name": "İçsel motivasyon",
+                  "items": [
+                    "Bir bulmacayı merak edip çözmekten keyif almak",
+                    "Yeni bir müzik aletinde ilerleme hissetmek"
+                  ]
+                },
+                {
+                  "name": "Dışsal motivasyon",
+                  "items": [
+                    "Sırf para cezası yememek için kurala uymak",
+                    "Yalnızca rozet kazanmak için görev tamamlamak"
+                  ]
+                }
+              ],
+              "explanation": "Dışsal ödüller kısa vadede başlatabilir ama uzun vadede işin anlamı ve yetkinlik hissi taşır."
+            },
+            {
+              "type": "multi",
+              "question": "Öz-belirleme kuramına (Self-Determination Theory) göre içsel motivasyonu besleyen üç psikolojik ihtiyaç hangileridir?",
+              "answers": [
+                "Özerklik (kendi yolunu seçme hissi)",
+                "Yetkinlik (ustalaşma ve ilerleme hissi)",
+                "İlişkililik (başkalarıyla anlamlı bağ)"
+              ],
+              "distractors": [
+                "Sürekli gözetim altında tutulma",
+                "Hiç hata yapmama baskısı"
+              ],
+              "explanation": "İnsan yaptığı iş üzerinde söz sahibi olduğunda ve geliştiğini gördüğünde dışsal zorlama olmadan devam eder."
+            },
+            {
+              "type": "choice",
+              "question": "Çok severek ücretsiz kod projeleri geliştiren bir gencin, yalnızca saat başı ödenen sıkıcı küçük görevler aldıktan sonra kendi hobisinden de soğuması hangi psikolojik etkiye işaret eder?",
+              "answer": "Aşırı gerekçelendirme etkisi (overjustification effect)",
+              "distractors": [
+                "Batık maliyet yanılgısı",
+                "Çıpalama etkisi",
+                "Seçici körlük"
+              ],
+              "explanation": "İçsel keyifle yapılan bir işe kontrol edici dışsal ödül bağlandığında kişi nedeni “para için yapıyorum” diye yeniden yorumlar ve ödül bitince ilgi söner."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çok zor veya çok kolay görevler yerine becerinin biraz üstünde ama başarılabilir zorluktaki işler “akış” (flow) deneyimini yaratır.",
+              "answer": true,
+              "explanation": "Çok kolay görev sıkıcılık, aşırı zor görev kaygı doğurur; tam dengedeki mücadele odaklanmış akış hâli sağlar."
+            },
+            {
+              "type": "type",
+              "question": "Beceri seviyesi ile görevin zorluk derecesinin tam dengede buluştuğu, zamanın nasıl geçtiğini unutturan derin odak hâline psikolojide ne ad verilir?",
+              "answer": "akış",
+              "accept": [
+                "akis",
+                "flow",
+                "akış hâli"
+              ],
+              "explanation": "Mihaly Csikszentmihalyi’nin tanımladığı akış (flow) hâli, en yüksek içsel tatmin ve odak deneyimidir."
+            },
+            {
+              "type": "match",
+              "question": "Motivasyon psikolojisi kavramlarını açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Özerklik",
+                  "Nasıl ve ne zaman çalışacağına karar verebilmek"
+                ],
+                [
+                  "Yetkinlik",
+                  "Geri bildirimle becerinin arttığını hissetmek"
+                ],
+                [
+                  "İlişkililik",
+                  "Öğrenme topluluğunun parçası olmak"
+                ],
+                [
+                  "Akış hâli",
+                  "Zorluk ve becerinin mükemmel dengesi"
+                ]
+              ],
+              "explanation": "Bilge gibi kısa derslerle küçük zaferler yaşamak doğrudan yetkinlik duygusunu besler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kalıcı içsel motivasyonun üç direği nedir?",
+              "back": "**Özerklik** (seçim özgürlüğü), **Yetkinlik** (gelişme ve başarma hissi) ve **İlişkililik** (anlamlı sosyal bağ)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gerçekçi Zihin ve Çalışma Vakası",
+          "context": "Kerem üniversite sınavına hazırlanıyor. Günde 4 saat masada oturmasına rağmen verim alamamaktan şikâyetçi: bir yandan arkadaşlarının mesajlarına cevap verip diğer yandan tarih notlarını fosforlu kalemle çizerek 3 kez baştan sona okuyor. Ayrıca “bütün haftayı bozmayayım” diyerek çalışmadığı bir konuyu Pazar gecesi tek seferde 3 saatte bitirmeye çalışıyor; ertesi hafta sorulunca çoğunu hatırlamıyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Kerem’in çalışma masası",
+              "body": "Bu son derste yukarıdaki **vaka metnindeki** sorunları bu kursta öğrendiğin tüm psikoloji ilkeleriyle teşhis edip çözeceksin.",
+              "example": "İyi niyetli ama bilimsel ilkelere aykırı çalışma planları neden çöker? Gel, Kerem’e birlikte çözüm üretelim."
+            },
+            {
+              "type": "choice",
+              "question": "Kerem’in “3 kez okudum ama sınavda kalem oynatamadım” şikâyeti hangi hatadan kaynaklanmaktadır?",
+              "answer": "Pasif okumayla akıcılık yanılsamasına kapılıp aktif hatırlama yapmamak",
+              "distractors": [
+                "Çalışma belleğinin tamamen bozulması",
+                "Batık maliyet kuralına tam uyması",
+                "İçsel motivasyonunun aşırı yüksek olması"
+              ],
+              "explanation": "Metnin altını çizmek göz aşinalığı yaratır ama bilgiyi bellekten çekme pratiği vermediği için sınav anında çağrılmaz."
+            },
+            {
+              "type": "multi",
+              "question": "Kerem’in aynı anda bildirim açık telefonla ders çalışıp “zaman kazanıyorum” sanması hangi iki soruna yol açar?",
+              "answers": [
+                "Görev değiştirme maliyeti yüzünden çalışma süresinin uzaması",
+                "Dikkat artığı nedeniyle okuduğu kavramları çalışma belleğinde tutamaması"
+              ],
+              "distractors": [
+                "Uzun süreli belleğin iki kat hızlanması",
+                "Unutma eğrisinin kendiliğinden sıfırlanması"
+              ],
+              "explanation": "Telefon bildirimleri odak zincirini her kopardığında zihni yeniden derin bağlama kurmaya zorlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kerem’in ders notlarının hepsini tek bir Pazar gecesine yığmak yerine haftaya yayması Ebbinghaus unutma eğrisini belirgin şekilde düzleştirir.",
+              "answer": true,
+              "explanation": "Aralıklı tekrar ve aradaki uyku geceleri bilgilerin kalıcı uzun süreli belleğe aktarılmasını sağlar."
+            },
+            {
+              "type": "number",
+              "question": "Odaklıyken 45 dakikada biten özet, bildirimlerle bölününce 75 dakika sürüyor. Kaybedilen ek süre kaç dakikadır?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "dk",
+              "explanation": "$75 - 45 = 30$ dakika tamamen görev değiştirme ve yeniden odaklanma maliyetiyle kaybolmuştur.",
+              "solution": "1. Bölünmeli süre: 75 dk\n2. Odaklı süre: 45 dk\n3. Zaman kaybı: $75 - 45 = 30$ dk"
+            },
+            {
+              "type": "categorize",
+              "question": "Kerem’in eski alışkanlıkları ile yeni bilim temelli planını ayır.",
+              "categories": [
+                {
+                  "name": "Eski hatalı yöntemler",
+                  "items": [
+                    "Konuyu fosforlu kalemle 3 kez okumak",
+                    "Masada bildirimleri açık bırakmak"
+                  ]
+                },
+                {
+                  "name": "Yeni bilimsel plan",
+                  "items": [
+                    "Kitabı kapatıp kendine 5 soru sormak",
+                    "Telefonu başka odaya koyup 1., 3. ve 7. gün tekrar etmek"
+                  ]
+                }
+              ],
+              "explanation": "Aktif hatırlama, dikkat koruması ve aralıklı tekrar birlikte uygulandığında çok daha kısa sürede yüksek kalıcılık sağlar."
+            },
+            {
+              "type": "order",
+              "question": "Kerem’in akşam 20.00 çalışma seansını alışkanlık döngüsüne göre sıfırdan tasarla.",
+              "items": [
+                "İpucu: Saat 20.00 alarmı çalar ve masa üzerinde yalnızca defter açıktır",
+                "Basit başlangıç: 2 dakika kuralıyla ilk kolay pratik sorusunu açar",
+                "Derin odak: Telefon başka odadayken 25 dakika aktif hatırlama yapar",
+                "Ödül: İlerleme çizelgesine işaret koyup sevdiği 10 dakikalık molayı alır"
+              ],
+              "explanation": "Görünür ipucu, düşük başlama eşiği ve net ödül döngüsü irade zorlaması olmadan düzeni sürdürür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bilimsel verimli öğrenmenin altın üçlüsü nedir?",
+              "back": "**Dikkatini koru** (çoklu görevden kaçın), **aktif hatırla** (kendini test et) ve **aralıklı tekrarla** (zamana yay)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

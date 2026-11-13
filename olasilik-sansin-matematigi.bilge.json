@@ -1,0 +1,2544 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "olasilik-sansin-matematigi",
+  "title": "Olasılık: Şansın Matematiği",
+  "description": "Zardan piyangoya, hava durumundan test sonuçlarına: şansı sayıya dökmeyi öğren.",
+  "emoji": "🎲",
+  "language": "tr",
+  "author": "",
+  "outline": [
+    "Şans Nedir?",
+    "Olayları Birleştirmek",
+    "Koşullu Olasılık",
+    "Sayma Sanatı",
+    "Uzun Vadede Şans"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Şans Nedir?",
+      "description": "Olasılığın ne olduğunu ve en basit hâliyle nasıl hesaplandığını öğren.",
+      "emoji": "🎲",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Belirsizliği Ölçmek",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Olasılık nedir?",
+              "body": "Yarın yağmur yağacak mı? Zar kaç gelecek? Bunları kesin bilemeyiz ama *ne kadar olası* olduklarını ölçebiliriz. **Olasılık**, bir şeyin gerçekleşme ihtimalini sayıya döken ölçüdür.",
+              "example": "“Yarın yağmur ihtimali %70” demek, olasılığı sayıyla söylemektir."
+            },
+            {
+              "type": "choice",
+              "question": "Olasılık en kısa hâliyle neyi ölçer?",
+              "answer": "Bir şeyin ne kadar olası olduğunu",
+              "distractors": [
+                "Bir şeyin ne kadar sürdüğünü",
+                "Bir şeyin ne kadar ağır olduğunu",
+                "Bir şeyin ne kadar pahalı olduğunu"
+              ],
+              "explanation": "Olasılık, belirsiz bir şeyin gerçekleşme ihtimalinin ölçüsüdür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Olasılık, geleceği kesin olarak bilmemizi sağlar.",
+              "answer": false,
+              "explanation": "Olasılık kesinlik vermez; belirsizliğin *büyüklüğünü* söyler. Yine de bu, karar verirken çok işe yarar."
+            },
+            {
+              "type": "info",
+              "title": "0 ile 1 arası",
+              "body": "Olasılık her zaman **0 ile 1** arasında bir sayıdır. **0**: imkânsız, asla olmaz. **1**: kesin, mutlaka olur. Arada kalan her şey “belki”dir; sayı 1'e yaklaştıkça ihtimal artar.",
+              "example": "Standart bir zarın 7 gelmesi: 0. Zarın 7'den küçük gelmesi: 1."
+            },
+            {
+              "type": "match",
+              "question": "Olayı olasılığıyla eşleştir",
+              "pairs": [
+                [
+                  "Zarın 7 gelmesi",
+                  "0 (imkânsız)"
+                ],
+                [
+                  "Paranın yazı gelmesi",
+                  "Tam ortada"
+                ],
+                [
+                  "Zarın 7'den küçük gelmesi",
+                  "1 (kesin)"
+                ]
+              ],
+              "explanation": "Zarda 7 yoktur; zarın bütün yüzleri 7'den küçüktür; paranın iki yüzü eşit şanslıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Olayları doğru gruba gönder",
+              "categories": [
+                {
+                  "name": "İmkânsız (0)",
+                  "items": [
+                    "Zarın 9 gelmesi",
+                    "Zarın 0 gelmesi"
+                  ]
+                },
+                {
+                  "name": "Belki",
+                  "items": [
+                    "Zarın çift gelmesi",
+                    "Paranın tura gelmesi"
+                  ]
+                },
+                {
+                  "name": "Kesin (1)",
+                  "items": [
+                    "Zarın 1–6 arası gelmesi",
+                    "Zarın 10'dan küçük gelmesi"
+                  ]
+                }
+              ],
+              "explanation": "Standart zarda yalnızca 1–6 vardır: 0 ve 9 gelemez, 1–6 arası ise mutlaka gelir. Diğerleri olabilir de olmayabilir de."
+            },
+            {
+              "type": "choice",
+              "question": "Hangi sayı bir olasılık OLAMAZ?",
+              "answer": "1,5",
+              "distractors": [
+                "0",
+                "0,25",
+                "1"
+              ],
+              "explanation": "Olasılık 0'dan küçük ya da 1'den büyük olamaz. 1 zaten “kesin” demektir; ondan daha kesini yok!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Olasılığı 0,9 olan bir olay, olasılığı 0,2 olan bir olaydan daha olasıdır.",
+              "answer": true,
+              "explanation": "Sayı 1'e ne kadar yakınsa olay o kadar olasıdır."
+            },
+            {
+              "type": "order",
+              "question": "Olayları en az olasıdan en çok olasıya sırala",
+              "items": [
+                "Zarın 7 gelmesi",
+                "Zarın 6 gelmesi",
+                "Paranın yazı gelmesi",
+                "Zarın 7'den küçük gelmesi"
+              ],
+              "explanation": "İmkânsızdan kesine doğru: 7 gelemez; 6, altı yüzden yalnızca biridir; yazı, iki yüzden biridir; 7'den küçük gelmesi ise kesindir.",
+              "hint": "Kaç yüzden kaçının işine yaradığını düşün."
+            },
+            {
+              "type": "fill",
+              "text": "Olasılığı {{0}} olan olay imkânsız, {{1}} olan olay kesindir.",
+              "distractors": [
+                "2",
+                "10"
+              ],
+              "explanation": "Olasılık ölçeğinin iki ucu: 0 (asla) ve 1 (mutlaka)."
+            },
+            {
+              "type": "type",
+              "question": "Olasılığı 1 olan olaya ne denir? (tek kelime)",
+              "answer": "kesin",
+              "accept": [
+                "kesin olay"
+              ],
+              "explanation": "Olasılığı 1 olan olay mutlaka gerçekleşir: kesindir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Deney, Çıktı, Olay",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Üç temel kelime",
+              "body": "Zar atmak bir **deney**dir: sonucunu önceden bilemeyiz. Görebileceğimiz her sonuç bir **çıktı**dır: 1, 2, 3, 4, 5, 6. İlgilendiğimiz çıktıların kümesi ise **olay**dır.",
+              "example": "“Zarın çift gelmesi” olayı 2, 4 ve 6 çıktılarından oluşur."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı örneğiyle eşleştir",
+              "pairs": [
+                [
+                  "Deney",
+                  "Bir zar atmak"
+                ],
+                [
+                  "Çıktı",
+                  "Zarın 4 gelmesi"
+                ],
+                [
+                  "Olay",
+                  "Zarın çift gelmesi"
+                ]
+              ],
+              "explanation": "Deney yaptığımız iştir, çıktı tek bir sonuçtur, olay ise ilgilendiğimiz çıktıların kümesidir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir madeni para atıldığında kaç farklı çıktı vardır?",
+              "answer": "2",
+              "distractors": [
+                "1",
+                "4",
+                "6"
+              ],
+              "explanation": "Yazı ve tura: iki çıktı."
+            },
+            {
+              "type": "truefalse",
+              "statement": "“Zarın 3'ten büyük gelmesi” olayı 4, 5 ve 6 çıktılarından oluşur.",
+              "answer": true,
+              "explanation": "3'ten büyük olan yüzler 4, 5 ve 6'dır; 3 dâhil değildir."
+            },
+            {
+              "type": "info",
+              "title": "Örnek uzay",
+              "body": "Bir deneyin **tüm** olası çıktılarının listesine **örnek uzay** denir. Zar için: {1, 2, 3, 4, 5, 6}. Para için: {yazı, tura}. Olasılık hesabının ilk adımı hep aynıdır: örnek uzayı eksiksiz yaz.",
+              "example": "İki para atılırsa: YY, YT, TY, TT. Dört çıktı!"
+            },
+            {
+              "type": "choice",
+              "question": "İki madeni para birlikte atılıyor. Örnek uzayda kaç çıktı vardır?",
+              "answer": "4",
+              "distractors": [
+                "2",
+                "3",
+                "6"
+              ],
+              "explanation": "YY, YT, TY, TT. YT ile TY farklı çıktılardır: hangi paranın ne geldiği önemlidir."
+            },
+            {
+              "type": "multi",
+              "question": "“Zarın tek sayı gelmesi” olayına hangi çıktılar girer?",
+              "answers": [
+                "1",
+                "3",
+                "5"
+              ],
+              "distractors": [
+                "2",
+                "4",
+                "6"
+              ],
+              "explanation": "Tek sayılar 1, 3 ve 5'tir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir olayın olasılığı 1'den büyük olabilir.",
+              "answer": false,
+              "explanation": "Hatırla: olasılık hep 0 ile 1 arasındadır."
+            },
+            {
+              "type": "categorize",
+              "question": "Çıktıyı ait olduğu olaya gönder (tek zar)",
+              "categories": [
+                {
+                  "name": "3'ten küçük",
+                  "items": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "name": "3'ten büyük",
+                  "items": [
+                    "4",
+                    "5",
+                    "6"
+                  ]
+                }
+              ],
+              "explanation": "3'ün kendisi iki olaya da girmez; bu yüzden listede yok."
+            },
+            {
+              "type": "number",
+              "question": "Bir zar ve bir madeni para birlikte atılıyor. Örnek uzayda kaç çıktı vardır?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Zarın 6 çıktısının her biri paranın 2 çıktısıyla eşleşir: 6 × 2 = 12.",
+              "hint": "Zarın her yüzü için para iki farklı şekilde gelebilir.",
+              "solution": "Zar: 6 çıktı\nPara: 2 çıktı\nHer zar yüzü iki para sonucuyla eşleşir\n6 × 2 = 12"
+            },
+            {
+              "type": "type",
+              "question": "Bir deneyin tüm olası çıktılarının listesine ne denir?",
+              "answer": "örnek uzay",
+              "accept": [
+                "ornek uzay",
+                "örnek uzayı"
+              ],
+              "explanation": "Tüm çıktıların listesi örnek uzaydır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "İlk Hesap: Uygun / Tüm",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Altın kural",
+              "body": "Çıktılar **eşit olası** ise hesap çok basittir:\n\n**Olasılık = uygun çıktı sayısı ÷ tüm çıktı sayısı**\n\n“Uygun” demek, olayımıza giren çıktılar demektir.",
+              "example": "Zarın 4 gelmesi: 1 uygun, 6 tüm çıktı → $\\frac{1}{6}$"
+            },
+            {
+              "type": "choice",
+              "question": "Adil bir zarın 5 gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{6}$",
+              "distractors": [
+                "$\\frac{1}{5}$",
+                "$\\frac{5}{6}$",
+                "$\\frac{1}{2}$"
+              ],
+              "explanation": "Uygun çıktı yalnızca 5: 1 tane. Tüm çıktılar 6 tane. Olasılık 1/6."
+            },
+            {
+              "type": "choice",
+              "question": "Adil bir zarın çift sayı gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{2}$",
+              "distractors": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{3}$",
+                "$\\frac{2}{3}$"
+              ],
+              "explanation": "Uygun çıktılar 2, 4, 6: 3 tane. 3 ÷ 6 = 1/2."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir torbada 3 kırmızı, 1 mavi top var. Rastgele çekilen topun kırmızı olma olasılığı 3/4'tür.",
+              "answer": true,
+              "explanation": "Toplam 4 top var, 3'ü kırmızı: 3/4."
+            },
+            {
+              "type": "info",
+              "title": "Eşit olası mı?",
+              "body": "Kural yalnızca çıktılar **eşit olası** olduğunda çalışır. Adil zar, adil para, iyi karıştırılmış torba böyledir. Ama “Yarın ya yağmur yağar ya yağmaz, öyleyse ihtimal yarı yarıya” demek hatadır: iki çıktı olması, eşit olası oldukları anlamına gelmez.",
+              "example": "Piyangoda “ya çıkar ya çıkmaz” demek kimseyi zengin etmedi. 🙂"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir olayın yalnızca iki olası sonucu varsa, her birinin olasılığı mutlaka 1/2'dir.",
+              "answer": false,
+              "explanation": "İki sonuç olması eşit olası oldukları anlamına gelmez. Piyangoyu kazanmak ya da kazanmamak buna iyi bir örnektir."
+            },
+            {
+              "type": "choice",
+              "question": "Elif'in kalemliğinde 2 kırmızı, 3 mavi, 5 siyah kalem var. Bakmadan bir kalem çekiyor. Mavi çekme olasılığı kaçtır?",
+              "answer": "$\\frac{3}{10}$",
+              "distractors": [
+                "$\\frac{3}{7}$",
+                "$\\frac{1}{3}$",
+                "$\\frac{3}{5}$"
+              ],
+              "explanation": "Tüm kalemler: 2 + 3 + 5 = 10. Mavi: 3. Paydaya mavi *olmayanları* değil, kalemlerin *tümünü* yazarız."
+            },
+            {
+              "type": "choice",
+              "question": "“Zarın 2'den büyük gelmesi” olayı hangi çıktılardan oluşur?",
+              "answer": "3, 4, 5, 6",
+              "distractors": [
+                "2, 3, 4, 5, 6",
+                "1, 2",
+                "4, 5, 6"
+              ],
+              "explanation": "2'den büyük yüzler 3, 4, 5 ve 6'dır; 2'nin kendisi dâhil değildir."
+            },
+            {
+              "type": "build",
+              "question": "Olasılık kuralını kur",
+              "answer": [
+                "uygun çıktı sayısı",
+                "÷",
+                "tüm çıktı sayısı"
+              ],
+              "distractors": [
+                "×",
+                "olay sayısı"
+              ],
+              "explanation": "Uygun çıktıların sayısı, tüm çıktıların sayısına bölünür."
+            },
+            {
+              "type": "number",
+              "question": "Adil bir zar atılıyor. “3'ten küçük gelme” olayının kaç uygun çıktısı vardır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "3'ten küçük yüzler 1 ve 2'dir."
+            },
+            {
+              "type": "fill",
+              "text": "Adil bir zarın 3'ten küçük gelme olasılığı için: uygun {{2}} çıktı, tüm {{6}} çıktı.",
+              "distractors": [
+                "3",
+                "4",
+                "1"
+              ],
+              "explanation": "Uygun çıktılar 1 ve 2. Olasılık 2/6, yani 1/3."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Kesir, Ondalık, Yüzde",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı şey, üç kılık",
+              "body": "Bir olasılığı üç biçimde yazabiliriz: **kesir** ($\\frac{1}{4}$), **ondalık** (0,25) ve **yüzde** (%25). Kesri ondalığa çevirmek için payı paydaya böl; yüzdeye çevirmek için sonucu 100 ile çarp.",
+              "example": "$\\frac{1}{2}$ = 0,5 = %50"
+            },
+            {
+              "type": "match",
+              "question": "Kesri yüzdesiyle eşleştir",
+              "pairs": [
+                [
+                  "$\\frac{1}{2}$",
+                  "%50"
+                ],
+                [
+                  "$\\frac{1}{4}$",
+                  "%25"
+                ],
+                [
+                  "$\\frac{1}{10}$",
+                  "%10"
+                ],
+                [
+                  "$\\frac{3}{4}$",
+                  "%75"
+                ]
+              ],
+              "explanation": "Payı paydaya böl, 100 ile çarp: 3 ÷ 4 = 0,75 → %75."
+            },
+            {
+              "type": "choice",
+              "question": "0,2 olasılığı yüzde olarak kaçtır?",
+              "answer": "%20",
+              "distractors": [
+                "%2",
+                "%0,2",
+                "%200"
+              ],
+              "explanation": "0,2 × 100 = 20. Virgül iki basamak sağa kayar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "%100 olasılık, olayın kesin olduğu anlamına gelir.",
+              "answer": true,
+              "explanation": "%100 = 1, yani kesin olay."
+            },
+            {
+              "type": "info",
+              "title": "Hangisi büyük?",
+              "body": "Olasılıkları karşılaştırmak için hepsini **aynı biçime** çevir. Paydalar farklıyken kesirleri kıyaslamak yanıltır: 1/3 mü büyük, 3/10 mu? Ondalığa çevir: 0,33… ve 0,30. Demek ki 1/3 daha büyük.",
+              "example": "Paydası büyük olan kesir daha büyük sanılır; çoğu zaman tersidir!"
+            },
+            {
+              "type": "choice",
+              "question": "Hangisi en olasıdır?",
+              "answer": "%40",
+              "distractors": [
+                "$\\frac{1}{3}$",
+                "0,35",
+                "$\\frac{3}{10}$"
+              ],
+              "explanation": "Hepsini ondalığa çevir: 0,40 · 0,33… · 0,35 · 0,30. En büyüğü 0,40."
+            },
+            {
+              "type": "choice",
+              "question": "Bir torbada 1 kırmızı, 4 beyaz top var. Kırmızı çekme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{5}$",
+              "distractors": [
+                "$\\frac{1}{4}$",
+                "$\\frac{4}{5}$",
+                "$\\frac{1}{2}$"
+              ],
+              "explanation": "Toplam 5 top var; 1'i kırmızı. 1/4 yazmak, paydaya yalnızca beyazları koymak olurdu."
+            },
+            {
+              "type": "order",
+              "question": "Olasılıkları küçükten büyüğe sırala",
+              "items": [
+                "%5",
+                "0,2",
+                "$\\frac{1}{4}$",
+                "0,6",
+                "%90"
+              ],
+              "explanation": "Ondalık olarak: 0,05 · 0,20 · 0,25 · 0,60 · 0,90.",
+              "hint": "Hepsini ondalık sayıya çevir."
+            },
+            {
+              "type": "number",
+              "question": "$\\frac{3}{5}$ olasılığı yüzde kaçtır?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "3 ÷ 5 = 0,6 ve 0,6 × 100 = 60.",
+              "solution": "3 ÷ 5 = 0,6\n0,6 × 100 = 60\nCevap: %60"
+            },
+            {
+              "type": "number",
+              "question": "Bir torbada 4 sarı, 6 yeşil bilye var. Sarı çekme olasılığı yüzde kaçtır?",
+              "answer": 40,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Toplam 10 bilye, 4'ü sarı: 4 ÷ 10 = 0,4 = %40.",
+              "hint": "Önce toplam bilye sayısını bul.",
+              "solution": "Toplam: 4 + 6 = 10\nSarı: 4\n4 ÷ 10 = 0,4\n0,4 × 100 = 40"
+            },
+            {
+              "type": "fill",
+              "text": "$\\frac{1}{4}$ olasılığı ondalık olarak {{0,25}}, yüzde olarak %{{25}} yazılır.",
+              "distractors": [
+                "0,4",
+                "14",
+                "2,5"
+              ],
+              "explanation": "1 ÷ 4 = 0,25 ve 0,25 × 100 = 25."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Olayları Birleştirmek",
+      "description": "“Değil”, “veya” ve “ve” ile kurulan olayların olasılığını hesapla.",
+      "emoji": "➕",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Olmama Olasılığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tümleyen",
+              "body": "Bir olayın **olmaması** da bir olaydır; buna **tümleyen** denir. Olay ya olur ya olmaz; bu yüzden ikisinin olasılıkları toplamı hep 1'dir:\n\n**Olmama olasılığı = 1 − olma olasılığı**",
+              "example": "Yağmur ihtimali %30 ise yağmama ihtimali %70'tir."
+            },
+            {
+              "type": "choice",
+              "question": "Yağmur yağma olasılığı 0,3 ise yağmama olasılığı kaçtır?",
+              "answer": "0,7",
+              "distractors": [
+                "0,3",
+                "1,3",
+                "0,03"
+              ],
+              "explanation": "1 − 0,3 = 0,7."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir olayın olma ve olmama olasılıklarının toplamı her zaman 1'dir.",
+              "answer": true,
+              "explanation": "İkisinden biri mutlaka gerçekleşir; “mutlaka”nın olasılığı 1'dir."
+            },
+            {
+              "type": "match",
+              "question": "Olayı tümleyeniyle eşleştir",
+              "pairs": [
+                [
+                  "Zarın çift gelmesi",
+                  "Zarın tek gelmesi"
+                ],
+                [
+                  "Paranın yazı gelmesi",
+                  "Paranın tura gelmesi"
+                ],
+                [
+                  "Zarın 6 gelmesi",
+                  "Zarın 6 gelmemesi"
+                ],
+                [
+                  "Maçı kazanmak",
+                  "Maçı kazanamamak"
+                ]
+              ],
+              "explanation": "Tümleyen, olayın gerçekleşmediği bütün durumları kapsar."
+            },
+            {
+              "type": "choice",
+              "question": "Zarın 6 gelme olasılığı $\\frac{1}{6}$'dır. 6 **gelmeme** olasılığı kaçtır?",
+              "answer": "$\\frac{5}{6}$",
+              "distractors": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{5}$",
+                "$\\frac{6}{5}$"
+              ],
+              "explanation": "1 − 1/6 = 5/6. Gerçekten de 6 olmayan 5 yüz var."
+            },
+            {
+              "type": "info",
+              "title": "Kısa yol",
+              "body": "Bazen bir olayı doğrudan saymak zordur ama tümleyenini saymak kolaydır. “**En az bir**” diye başlayan soruların sihirli anahtarı budur: önce “hiç olmaması”nı hesapla, sonra 1'den çıkar.",
+              "example": "“En az bir tura” = 1 − “hiç tura yok”"
+            },
+            {
+              "type": "choice",
+              "question": "İki para atılıyor. Çıktılar: YY, YT, TY, TT. “En az bir tura” gelme olasılığı kaçtır?",
+              "answer": "$\\frac{3}{4}$",
+              "distractors": [
+                "$\\frac{1}{4}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{2}{3}$"
+              ],
+              "explanation": "Hiç tura olmayan tek çıktı YY: 1/4. Tümleyeni: 1 − 1/4 = 3/4."
+            },
+            {
+              "type": "truefalse",
+              "statement": "%25 ile 0,25 aynı olasılığı gösterir.",
+              "answer": true,
+              "explanation": "0,25 × 100 = 25. Yalnızca yazım biçimi farklı."
+            },
+            {
+              "type": "number",
+              "question": "Bir sınavı geçme olasılığın %85. Geçememe olasılığın yüzde kaçtır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "100 − 85 = 15."
+            },
+            {
+              "type": "fill",
+              "text": "“En az bir” sorularında önce {{hiç olmama}} olasılığını bulur, sonra {{1}}'den çıkarırız.",
+              "distractors": [
+                "hep olma",
+                "0",
+                "100"
+              ],
+              "explanation": "“En az bir”in tümleyeni “hiç”tir."
+            },
+            {
+              "type": "number",
+              "question": "Bir kutudaki 20 ampulden 3'ü bozuk. Rastgele seçilen ampulün **sağlam** olma olasılığı yüzde kaçtır?",
+              "answer": 85,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Sağlam ampul: 20 − 3 = 17. 17 ÷ 20 = 0,85 = %85.",
+              "solution": "Sağlam: 20 − 3 = 17\n17 ÷ 20 = 0,85\n0,85 × 100 = 85"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "“Veya”: Ayrık Olaylar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ayrık olaylar",
+              "body": "Aynı anda gerçekleşemeyen olaylara **ayrık** olaylar denir. Tek zar atışında hem 2 hem 5 gelemez. Ayrık olaylarda “**veya**” demek **toplamak** demektir:\n\nA veya B olasılığı = A olasılığı + B olasılığı",
+              "example": "Zarın 2 veya 5 gelmesi: $\\frac{1}{6} + \\frac{1}{6} = \\frac{2}{6}$"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek bir zar atışında “1 gelmesi” ile “6 gelmesi” ayrık olaylardır.",
+              "answer": true,
+              "explanation": "Zar aynı anda iki farklı yüz gösteremez."
+            },
+            {
+              "type": "categorize",
+              "question": "Olay çiftlerini ayır (tek zar atışı)",
+              "categories": [
+                {
+                  "name": "Ayrık",
+                  "items": [
+                    "2 gelmesi / 3 gelmesi",
+                    "Tek gelmesi / çift gelmesi"
+                  ]
+                },
+                {
+                  "name": "Ayrık değil",
+                  "items": [
+                    "Çift gelmesi / 4 gelmesi",
+                    "3'ten büyük gelmesi / 5 gelmesi"
+                  ]
+                }
+              ],
+              "explanation": "4 hem çifttir hem “4”tür; 5 hem 3'ten büyüktür hem “5”tir. Ortak çıktısı olan olaylar ayrık değildir."
+            },
+            {
+              "type": "choice",
+              "question": "Zarın 1 **veya** 2 gelme olasılığı kaçtır?",
+              "answer": "$\\frac{2}{6}$",
+              "distractors": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{36}$",
+                "$\\frac{2}{12}$"
+              ],
+              "explanation": "Ayrık olaylar: 1/6 + 1/6 = 2/6. Dikkat: paylar toplanır, paydalar toplanmaz!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir torbada 5 kırmızı, 3 mavi, 2 yeşil top var. Çekilen topun mavi **veya** yeşil olma olasılığı kaçtır?",
+              "answer": "$\\frac{5}{10}$",
+              "distractors": [
+                "$\\frac{3}{10}$",
+                "$\\frac{6}{100}$",
+                "$\\frac{5}{20}$"
+              ],
+              "explanation": "3/10 + 2/10 = 5/10. Bir top hem mavi hem yeşil olamaz; olaylar ayrıktır."
+            },
+            {
+              "type": "info",
+              "title": "Hepsini toplarsan",
+              "body": "Bir deneyin **tüm** ayrık çıktılarının olasılıklarını toplarsan sonuç hep **1** olur; çünkü bir şeyin mutlaka gerçekleşmesi gerekir. Bu, hesabını denetlemenin güzel bir yoludur: toplam 1 etmiyorsa bir şey eksik ya da fazladır.",
+              "example": "Hava: güneşli %50 + bulutlu %30 + yağmurlu %20 = %100 ✔"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Üç dilimli bir çarkta dilimlerin olasılıkları 0,5, 0,3 ve 0,3 olabilir.",
+              "answer": false,
+              "explanation": "Toplamları 1,1 ediyor. Tüm çıktıların olasılıkları toplamı tam 1 olmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Kazanma olasılığı 0,35 olan bir oyunda kazanamama olasılığı kaçtır?",
+              "answer": "0,65",
+              "distractors": [
+                "0,35",
+                "0,75",
+                "1,35"
+              ],
+              "explanation": "Tümleyen: 1 − 0,35 = 0,65."
+            },
+            {
+              "type": "number",
+              "question": "Çark bir kez çevriliyor. Sarı **veya** yeşil gelme olasılığı yüzde kaçtır?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Dilimler ayrıktır: %20 + %10 = %30.",
+              "chart": {
+                "type": "pie",
+                "title": "Çarkın dilimleri (%)",
+                "labels": [
+                  "Kırmızı",
+                  "Mavi",
+                  "Sarı",
+                  "Yeşil"
+                ],
+                "values": [
+                  40,
+                  30,
+                  20,
+                  10
+                ]
+              }
+            },
+            {
+              "type": "number",
+              "question": "Bir oyunda kazanma olasılığı 0,45, berabere kalma olasılığı 0,25. Kaybetme olasılığı yüzde kaçtır?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Üç sonucun toplamı 1 olmalı: 1 − 0,45 − 0,25 = 0,30.",
+              "solution": "Kazanma + beraberlik: 0,45 + 0,25 = 0,70\nKaybetme: 1 − 0,70 = 0,30\n0,30 × 100 = 30"
+            },
+            {
+              "type": "fill",
+              "text": "Ayrık olaylarda “veya” için olasılıklar {{toplanır}}; tüm çıktıların olasılıkları toplamı {{1}} eder.",
+              "distractors": [
+                "çarpılır",
+                "0",
+                "bölünür"
+              ],
+              "explanation": "“Veya” seçenekleri çoğaltır; bu yüzden toplarız."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "“Veya”: Kesişen Olaylar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çifte sayma tuzağı",
+              "body": "Olaylar aynı anda olabiliyorsa düz toplama **fazla sayar**. Zarda “çift” (2, 4, 6) ve “3'ten büyük” (4, 5, 6) olaylarında 4 ve 6 iki listede de var! Onları iki kez saymamak için ortak kısmı bir kez çıkarırız:\n\n**A veya B = A + B − (A ve B)**",
+              "example": "$\\frac{3}{6} + \\frac{3}{6} - \\frac{2}{6} = \\frac{4}{6}$"
+            },
+            {
+              "type": "multi",
+              "question": "Zarda hangi çıktılar hem “çift” hem “3'ten büyük” olayına girer?",
+              "answers": [
+                "4",
+                "6"
+              ],
+              "distractors": [
+                "2",
+                "5",
+                "3"
+              ],
+              "explanation": "Çiftler: 2, 4, 6. 3'ten büyükler: 4, 5, 6. Ortak olanlar 4 ve 6."
+            },
+            {
+              "type": "choice",
+              "question": "Zarın çift **veya** 3'ten büyük gelmesi olayında kaç farklı uygun çıktı vardır?",
+              "answer": "4",
+              "distractors": [
+                "6",
+                "5",
+                "3"
+              ],
+              "explanation": "2, 4, 5 ve 6. Düz toplasaydık 3 + 3 = 6 bulur, 4 ile 6'yı iki kez saymış olurduk."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Olaylar ayrıksa ortak kısım boştur ve formülde çıkarılan terim 0 olur.",
+              "answer": true,
+              "explanation": "Ortak çıktı yoksa çıkarılacak bir şey de yoktur; kural düz toplamaya döner."
+            },
+            {
+              "type": "choice",
+              "question": "30 kişilik sınıfta 18 kişi futbol, 12 kişi basketbol oynuyor; 6 kişi ikisini de oynuyor. Rastgele seçilen birinin futbol **veya** basketbol oynama olasılığı kaçtır?",
+              "answer": "$\\frac{24}{30}$",
+              "distractors": [
+                "$\\frac{30}{30}$",
+                "$\\frac{18}{30}$",
+                "$\\frac{6}{30}$"
+              ],
+              "explanation": "18 + 12 − 6 = 24 kişi en az birini oynuyor. İkisini de oynayan 6 kişi iki kez sayılmamalı.",
+              "solution": "Futbol: 18\nBasketbol: 12\nİkisi de: 6 (iki kez sayıldı)\n18 + 12 − 6 = 24\nOlasılık: 24/30"
+            },
+            {
+              "type": "info",
+              "title": "52'lik deste",
+              "body": "Standart bir iskambil destesinde **52** kart vardır: 4 tür (kupa ♥, karo ♦, sinek ♣, maça ♠), her türden **13** kart. Kupa ve karo kırmızı, sinek ve maça siyahtır. Her türde bir **as** bulunur; yani destede 4 as vardır.",
+              "example": "Olasılık sorularının en sevdiği oyuncak budur. 🃏"
+            },
+            {
+              "type": "choice",
+              "question": "Desteden rastgele çekilen kartın **kupa** olma olasılığı kaçtır?",
+              "answer": "$\\frac{13}{52}$",
+              "distractors": [
+                "$\\frac{4}{52}$",
+                "$\\frac{1}{52}$",
+                "$\\frac{26}{52}$"
+              ],
+              "explanation": "52 kartın 13'ü kupadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek zar atışında “2 gelmesi” ve “çift gelmesi” ayrık olaylardır.",
+              "answer": false,
+              "explanation": "2 zaten çift bir sayıdır; iki olay aynı anda gerçekleşebilir."
+            },
+            {
+              "type": "number",
+              "question": "Desteden bir kart çekiliyor. Kartın **kupa veya as** olması için kaç uygun kart vardır?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "13 kupa + 4 as − 1 (kupa ası iki kez sayıldı) = 16.",
+              "hint": "Kupa asını iki kez sayma.",
+              "solution": "Kupalar: 13\nAslar: 4\nKupa ası ikisinde de var: 1\n13 + 4 − 1 = 16"
+            },
+            {
+              "type": "build",
+              "question": "Kesişen olaylar için “veya” kuralını kur",
+              "answer": [
+                "A",
+                "+",
+                "B",
+                "−",
+                "(A ve B)"
+              ],
+              "distractors": [
+                "×",
+                "(A veya B)"
+              ],
+              "explanation": "Önce topla, sonra iki kez sayılan ortak kısmı bir kez çıkar.",
+              "accept": [
+                "B + A − (A ve B)"
+              ]
+            },
+            {
+              "type": "number",
+              "question": "Bir anketteki 100 kişiden 60'ı çay, 50'si kahve içiyor; 25 kişi ikisini de içiyor. Rastgele seçilen kişinin çay veya kahve içme olasılığı yüzde kaçtır?",
+              "answer": 85,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "60 + 50 − 25 = 85 kişi en az birini içiyor: 85/100 = %85.",
+              "solution": "60 + 50 = 110 (25 kişi iki kez sayıldı)\n110 − 25 = 85\n85 ÷ 100 = 0,85 → %85"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "“Ve”: Bağımsız Olaylar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bağımsızlık",
+              "body": "Bir olayın sonucu diğerini **etkilemiyorsa** bu olaylar **bağımsız**dır. Paranın yazı gelmesi zarın kaç geleceğini değiştirmez. Bağımsız olaylarda “**ve**” demek **çarpmak** demektir:\n\nA ve B olasılığı = A olasılığı × B olasılığı",
+              "example": "Para yazı **ve** zar 6: $\\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}$"
+            },
+            {
+              "type": "categorize",
+              "question": "Olay çiftlerini ayır",
+              "categories": [
+                {
+                  "name": "Bağımsız",
+                  "items": [
+                    "İki ayrı zarın sonuçları",
+                    "Para atışı ve zar atışı"
+                  ]
+                },
+                {
+                  "name": "Bağımsız değil",
+                  "items": [
+                    "Bulutlu hava ve yağmur",
+                    "Çok çalışmak ve sınavı geçmek"
+                  ]
+                }
+              ],
+              "explanation": "Bulut yağmur ihtimalini, çalışmak geçme ihtimalini değiştirir. Zarlar ve paralar ise birbirinden habersizdir."
+            },
+            {
+              "type": "choice",
+              "question": "İki para atılıyor. İkisinin de tura gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{4}$",
+              "distractors": [
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{3}$",
+                "1"
+              ],
+              "explanation": "1/2 × 1/2 = 1/4. Dört çıktıdan (YY, YT, TY, TT) yalnızca biri TT'dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bağımsız iki olayın birlikte olma olasılığı, her birinin tek başına olasılığından büyük olamaz.",
+              "answer": true,
+              "explanation": "0 ile 1 arasındaki sayıları çarpınca sonuç küçülür: iki koşulu birden sağlamak daha zordur."
+            },
+            {
+              "type": "choice",
+              "question": "İki zar atılıyor. İkisinin de 6 gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{36}$",
+              "distractors": [
+                "$\\frac{2}{6}$",
+                "$\\frac{1}{12}$",
+                "$\\frac{2}{36}$"
+              ],
+              "explanation": "1/6 × 1/6 = 1/36. Toplamak (2/6) “veya”nın işidir."
+            },
+            {
+              "type": "info",
+              "title": "“Ve” mi, “veya” mı?",
+              "body": "**Veya** seçenekleri çoğaltır, olasılığı **büyütür**: topla. **Ve** koşulları çoğaltır, olasılığı **küçültür**: çarp. Emin değilsen sor: “Sonuç, parçalardan daha mı olası olmalı, daha mı az?”",
+              "example": "6 **veya** 5 gelmesi kolaylaşır; 6 **ve** sonra yine 6 gelmesi zorlaşır."
+            },
+            {
+              "type": "match",
+              "question": "İfadeyi işlemiyle eşleştir",
+              "pairs": [
+                [
+                  "Ayrık olaylarda “veya”",
+                  "Topla"
+                ],
+                [
+                  "Bağımsız olaylarda “ve”",
+                  "Çarp"
+                ],
+                [
+                  "“Olmaması”",
+                  "1'den çıkar"
+                ]
+              ],
+              "explanation": "Üç temel araç: toplama, çarpma ve tümleyen."
+            },
+            {
+              "type": "choice",
+              "question": "Desteden çekilen kartın as olma olasılığı kaçtır?",
+              "answer": "$\\frac{4}{52}$",
+              "distractors": [
+                "$\\frac{1}{52}$",
+                "$\\frac{13}{52}$",
+                "$\\frac{4}{13}$"
+              ],
+              "explanation": "52 kartın 4'ü astır."
+            },
+            {
+              "type": "number",
+              "question": "Bir basketbolcu serbest atışlarının %80'ini sokuyor. Atışlar bağımsızsa art arda iki atışı da sokma olasılığı yüzde kaçtır?",
+              "answer": 64,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "0,8 × 0,8 = 0,64.",
+              "solution": "İlk atış: 0,8\nİkinci atış: 0,8\n“Ve” → çarp: 0,8 × 0,8 = 0,64\n0,64 × 100 = 64"
+            },
+            {
+              "type": "number",
+              "question": "Bir para üç kez atılıyor. Üçünün de yazı gelme olasılığı yüzde kaçtır?",
+              "answer": 12.5,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "1/2 × 1/2 × 1/2 = 1/8 = 0,125.",
+              "solution": "Her atış: 1/2\n1/2 × 1/2 × 1/2 = 1/8\n1 ÷ 8 = 0,125\n0,125 × 100 = 12,5"
+            },
+            {
+              "type": "fill",
+              "text": "Bağımsız olaylarda “ve” için olasılıklar {{çarpılır}}; sonuç parçalardan daha {{küçük}} olur.",
+              "distractors": [
+                "toplanır",
+                "büyük",
+                "çıkarılır"
+              ],
+              "explanation": "Her yeni koşul, olayı gerçekleştirmeyi zorlaştırır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Koşullu Olasılık",
+      "description": "Yeni bir bilgi geldiğinde olasılığın nasıl değiştiğini gör.",
+      "emoji": "🧩",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Torbadan Çekiliş",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Geri koymadan",
+              "body": "Torbadan bir top çekip **geri koymazsan** torba değişir: top sayısı azalır, oranlar kayar. İkinci çekilişin olasılığı birincinin sonucuna **bağlıdır**. Böyle olaylara **bağımlı** olaylar denir.",
+              "example": "5 toptan birini aldın; artık torbada 4 top var."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çekilen top geri konursa, ikinci çekilişteki olasılıklar birinciyle aynı kalır.",
+              "answer": true,
+              "explanation": "Torba eski hâline döner; ikinci çekiliş birinciden bağımsız olur."
+            },
+            {
+              "type": "choice",
+              "question": "Torbada 3 kırmızı, 2 mavi top var. Bir kırmızı çekip geri koymadın. Şimdi torbada ne var?",
+              "answer": "2 kırmızı, 2 mavi",
+              "distractors": [
+                "3 kırmızı, 2 mavi",
+                "3 kırmızı, 1 mavi",
+                "2 kırmızı, 1 mavi"
+              ],
+              "explanation": "Bir kırmızı eksildi; maviler yerinde duruyor."
+            },
+            {
+              "type": "choice",
+              "question": "Aynı torbada (2 kırmızı, 2 mavi kaldı) ikinci topun kırmızı olma olasılığı kaçtır?",
+              "answer": "$\\frac{2}{4}$",
+              "distractors": [
+                "$\\frac{3}{5}$",
+                "$\\frac{2}{5}$",
+                "$\\frac{3}{4}$"
+              ],
+              "explanation": "Artık 4 top var ve 2'si kırmızı. Hem pay hem payda güncellenir."
+            },
+            {
+              "type": "info",
+              "title": "Adım adım çarp",
+              "body": "Bağımlı olaylarda da “ve” için **çarparız**; ama ikinci olasılığı **güncellenmiş** torbaya göre yazarız.\n\nİki kırmızı üst üste: (ilk kırmızı) × (ilk kırmızıdan *sonra* ikinci kırmızı)",
+              "example": "3 kırmızı, 2 mavi: $\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20}$"
+            },
+            {
+              "type": "choice",
+              "question": "Torbada 3 kırmızı, 2 mavi top var. Geri koymadan iki top çekiliyor. İkisinin de **mavi** olma olasılığı kaçtır?",
+              "answer": "$\\frac{2}{20}$",
+              "distractors": [
+                "$\\frac{4}{25}$",
+                "$\\frac{2}{10}$",
+                "$\\frac{4}{20}$"
+              ],
+              "explanation": "2/5 × 1/4 = 2/20. İlk maviden sonra 4 top ve yalnızca 1 mavi kalır. 4/25, topu geri koysaydık çıkardı.",
+              "solution": "İlk mavi: 2/5\nKalan: 3 kırmızı, 1 mavi (4 top)\nİkinci mavi: 1/4\n2/5 × 1/4 = 2/20"
+            },
+            {
+              "type": "categorize",
+              "question": "Durumları ayır",
+              "categories": [
+                {
+                  "name": "Bağımsız",
+                  "items": [
+                    "Zarı iki kez atmak",
+                    "Topu çekip geri koymak"
+                  ]
+                },
+                {
+                  "name": "Bağımlı",
+                  "items": [
+                    "Topu çekip geri koymamak",
+                    "Desteden art arda kart çekmek"
+                  ]
+                }
+              ],
+              "explanation": "Bir şey eksiliyorsa sonraki olasılıklar değişir. Zar ise her atışta aynı zardır."
+            },
+            {
+              "type": "choice",
+              "question": "İki zar atılıyor. İkisinin de çift gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{4}$",
+              "distractors": [
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{36}$",
+                "$\\frac{2}{6}$"
+              ],
+              "explanation": "Bağımsız olaylar: 1/2 × 1/2 = 1/4."
+            },
+            {
+              "type": "order",
+              "question": "Geri koymadan iki kırmızı çekme olasılığını bulmanın adımlarını sırala",
+              "items": [
+                "İlk topun kırmızı olma olasılığını yaz",
+                "Torbayı güncelle: bir kırmızı eksilt",
+                "İkinci topun kırmızı olma olasılığını yaz",
+                "İki olasılığı çarp"
+              ],
+              "explanation": "Önce ilk çekiliş, sonra değişen torba, sonra ikinci çekiliş; en sonda çarpma."
+            },
+            {
+              "type": "number",
+              "question": "Destede 4 as var. Geri koymadan iki kart çekiliyor ve ilk kart as geliyor. İkinci kartın da as olması için kaç uygun kart kalmıştır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "4 astan biri çekildi; geriye 3 as (ve 51 kart) kaldı."
+            },
+            {
+              "type": "number",
+              "question": "Bir kutuda 4 sağlam, 1 bozuk pil var. Geri koymadan iki pil alınıyor. İkisinin de sağlam olma olasılığı yüzde kaçtır?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "4/5 × 3/4 = 12/20 = 0,6.",
+              "hint": "İlk sağlam pilden sonra kutuda kaç pil, kaç sağlam pil kalır?",
+              "solution": "İlk pil sağlam: 4/5\nKalan: 3 sağlam, 1 bozuk (4 pil)\nİkinci pil sağlam: 3/4\n4/5 × 3/4 = 12/20 = 0,6 → %60"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Koşullu Olasılık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "“…olduğu bilindiğine göre”",
+              "body": "Yeni bir bilgi, olası dünyayı **daraltır**. Zar atıldı ve biri sana “çift geldi” dedi. Artık olası çıktılar yalnızca 2, 4, 6. Bu daralmış dünyada hesaplanan olasılığa **koşullu olasılık** denir.",
+              "example": "Çift geldiği bilindiğine göre 6 olma olasılığı: $\\frac{1}{3}$ (artık $\\frac{1}{6}$ değil!)"
+            },
+            {
+              "type": "choice",
+              "question": "Zar atıldı ve sonucun 3'ten büyük olduğu söylendi. Artık olası çıktılar hangileridir?",
+              "answer": "4, 5, 6",
+              "distractors": [
+                "3, 4, 5, 6",
+                "1, 2, 3",
+                "1, 2, 3, 4, 5, 6"
+              ],
+              "explanation": "Bilgiye uymayan çıktılar (1, 2, 3) elenir."
+            },
+            {
+              "type": "choice",
+              "question": "Zarın 3'ten büyük geldiği bilindiğine göre, 6 olma olasılığı kaçtır?",
+              "answer": "$\\frac{1}{3}$",
+              "distractors": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{4}$"
+              ],
+              "explanation": "Geriye 3 çıktı kaldı (4, 5, 6); biri 6."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yeni bilgi bir olayın olasılığını hem artırabilir hem azaltabilir.",
+              "answer": true,
+              "explanation": "“Çift geldi” bilgisi 6'nın olasılığını artırır (1/6 → 1/3), 5'in olasılığını ise sıfıra indirir."
+            },
+            {
+              "type": "info",
+              "title": "Yeni payda",
+              "body": "Koşullu olasılıkta kural yine “uygun ÷ tüm”dür; yalnızca **tüm** artık *bilgiye uyan* çıktılardır.\n\n**Koşullu olasılık = hem bilgiye hem olaya uyanlar ÷ bilgiye uyanlar**",
+              "example": "Bilgi: “kart kırmızı” (26 kart). Olay: “kupa” (13 kart). Sonuç: 13 ÷ 26."
+            },
+            {
+              "type": "choice",
+              "question": "Rastgele seçilen öğrencinin **kız olduğu bilindiğine göre** gözlüklü olma olasılığı kaçtır?",
+              "answer": "$\\frac{4}{12}$",
+              "distractors": [
+                "$\\frac{4}{30}$",
+                "$\\frac{10}{30}$",
+                "$\\frac{4}{10}$"
+              ],
+              "explanation": "Artık yalnızca 12 kızın içindeyiz; 4'ü gözlüklü.",
+              "context": "30 kişilik sınıf:\n• 12 kız, 18 erkek\n• Gözlüklü 10 kişi: 4 kız, 6 erkek"
+            },
+            {
+              "type": "choice",
+              "question": "Seçilen öğrencinin **gözlüklü olduğu bilindiğine göre** kız olma olasılığı kaçtır?",
+              "answer": "$\\frac{4}{10}$",
+              "distractors": [
+                "$\\frac{4}{12}$",
+                "$\\frac{12}{30}$",
+                "$\\frac{4}{30}$"
+              ],
+              "explanation": "Payda değişti: artık 10 gözlüklü öğrencinin içindeyiz. “Kızsa gözlüklü” ile “gözlüklüyse kız” farklı sorulardır!",
+              "context": "30 kişilik sınıf:\n• 12 kız, 18 erkek\n• Gözlüklü 10 kişi: 4 kız, 6 erkek"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Topu çekip geri koymazsak, ikinci çekiliş birincinin sonucuna bağlıdır.",
+              "answer": true,
+              "explanation": "Torba değiştiği için olasılıklar da değişir."
+            },
+            {
+              "type": "number",
+              "question": "Desteden çekilen kartın **kırmızı** olduğu biliniyor. Kartın **karo** olma olasılığı yüzde kaçtır?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "26 kırmızı kartın 13'ü karodur: 13/26 = %50.",
+              "hint": "Kırmızı kartlar kupa ve karodur."
+            },
+            {
+              "type": "fill",
+              "text": "Koşullu olasılıkta payda, {{bilgiye uyan}} çıktıların sayısıdır.",
+              "distractors": [
+                "bütün",
+                "olaya uymayan"
+              ],
+              "explanation": "Bilgi dünyayı daraltır; payda da onunla birlikte küçülür."
+            },
+            {
+              "type": "number",
+              "question": "Zarın **tek** geldiği biliniyor. Bu bilgiye uyan çıktılardan kaç tanesi 3'ten büyüktür?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Tek çıktılar: 1, 3, 5. 3'ten büyük olan yalnızca 5. Demek ki olasılık 1/3."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Dallanan Yollar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ağaç gibi düşün",
+              "body": "Art arda gelen olayları bir **ağaç** gibi düşün: her aşamada yollar **dallanır**. Bir yolun olasılığını bulmak için o yoldaki dalları **çarp**. Aynı sonuca götüren birden çok yol varsa yolların olasılıklarını **topla**.",
+              "example": "İki para: 4 yol (YY, YT, TY, TT), her biri 1/2 × 1/2 = 1/4."
+            },
+            {
+              "type": "match",
+              "question": "Durumu yapılacak işlemle eşleştir",
+              "pairs": [
+                [
+                  "Bir yol boyunca ilerlerken",
+                  "Dalları çarp"
+                ],
+                [
+                  "Aynı sonuca giden farklı yollar için",
+                  "Yolları topla"
+                ],
+                [
+                  "Bütün yolların toplamı",
+                  "1 eder"
+                ]
+              ],
+              "explanation": "Yol içinde “ve” (çarp), yollar arasında “veya” (topla)."
+            },
+            {
+              "type": "choice",
+              "question": "İki para atılıyor. “Tam bir yazı” sonucuna kaç farklı yol götürür?",
+              "answer": "2",
+              "distractors": [
+                "1",
+                "3",
+                "4"
+              ],
+              "explanation": "YT ve TY: iki yol."
+            },
+            {
+              "type": "choice",
+              "question": "İki para atılıyor. Tam bir yazı gelme olasılığı kaçtır?",
+              "answer": "$\\frac{2}{4}$",
+              "distractors": [
+                "$\\frac{1}{4}$",
+                "$\\frac{1}{3}$",
+                "$\\frac{3}{4}$"
+              ],
+              "explanation": "İki yolun her biri 1/4: 1/4 + 1/4 = 2/4."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ağaçtaki bütün yolların olasılıkları toplamı 1'dir.",
+              "answer": true,
+              "explanation": "Yollardan biri mutlaka gerçekleşir."
+            },
+            {
+              "type": "info",
+              "title": "Yağmur ve şemsiye",
+              "body": "Gerçek hayatın ağaçları eşit dallı değildir. Yağmur olasılığı 0,3. Deniz yağmurlu günde 0,9, yağmursuz günde 0,2 olasılıkla şemsiye alıyor. “Yağmur **ve** şemsiye” yolu: 0,3 × 0,9 = 0,27.",
+              "example": "Dört yol var: yağmur–şemsiye, yağmur–şemsiyesiz, kuru–şemsiye, kuru–şemsiyesiz."
+            },
+            {
+              "type": "choice",
+              "question": "“Yağmur yok **ve** şemsiye var” yolunun olasılığı kaçtır?",
+              "answer": "0,14",
+              "distractors": [
+                "0,2",
+                "0,06",
+                "0,9"
+              ],
+              "explanation": "Yağmur yağmama olasılığı 1 − 0,3 = 0,7. Yol: 0,7 × 0,2 = 0,14.",
+              "context": "Yağmur olasılığı: 0,3\nDeniz şemsiye alır: yağmurluysa 0,9 · yağmursuzsa 0,2"
+            },
+            {
+              "type": "number",
+              "question": "Deniz'in şemsiye alma olasılığı toplam yüzde kaçtır?",
+              "answer": 41,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Şemsiyeye götüren iki yol var: 0,27 + 0,14 = 0,41.",
+              "hint": "Şemsiyeye götüren iki ayrı yol var; ikisini de hesapla.",
+              "solution": "Yağmur ve şemsiye: 0,3 × 0,9 = 0,27\nKuru ve şemsiye: 0,7 × 0,2 = 0,14\nToplam: 0,27 + 0,14 = 0,41 → %41",
+              "context": "Yağmur olasılığı: 0,3\nDeniz şemsiye alır: yağmurluysa 0,9 · yağmursuzsa 0,2"
+            },
+            {
+              "type": "choice",
+              "question": "Zarın çift geldiği bilindiğine göre 2 olma olasılığı kaçtır?",
+              "answer": "$\\frac{1}{3}$",
+              "distractors": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{2}{3}$"
+              ],
+              "explanation": "Bilgiye uyan çıktılar 2, 4, 6; biri 2."
+            },
+            {
+              "type": "order",
+              "question": "Bir sonucun olasılığını ağaçla bulmanın adımlarını sırala",
+              "items": [
+                "Aşamaları ve dalları belirle",
+                "Her dala olasılığını yaz",
+                "Sonuca giden her yolun dallarını çarp",
+                "Bu yolların olasılıklarını topla"
+              ],
+              "explanation": "Önce ağacı kur, sonra yol içinde çarp, yollar arasında topla."
+            },
+            {
+              "type": "number",
+              "question": "Bir kavanozda 2 çikolatalı, 3 vanilyalı kurabiye var. Geri koymadan iki kurabiye alınıyor. **Farklı çeşitten** iki kurabiye gelme olasılığı yüzde kaçtır?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "İki yol var: 2/5 × 3/4 = 6/20 ve 3/5 × 2/4 = 6/20. Toplam 12/20 = %60.",
+              "hint": "İki yol var: önce çikolatalı ya da önce vanilyalı.",
+              "solution": "Çikolatalı → vanilyalı: 2/5 × 3/4 = 6/20\nVanilyalı → çikolatalı: 3/5 × 2/4 = 6/20\nToplam: 12/20 = 0,6 → %60"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Yanıltan Testler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Nadir şeylerin tuzağı",
+              "body": "Bir test “%90 doğru” olsa bile, aranan şey **nadirse** pozitif sonuçların çoğu **yanlış alarm** olabilir. Çünkü çok sayıdaki sağlıklı insanın küçük bir yüzdesi bile, az sayıdaki hastadan fazla eder. Buna **taban oranı** etkisi denir.",
+              "example": "Önce “bu durum ne kadar yaygın?” diye sor, sonra teste bak."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir testin %90 doğru olması, pozitif çıkan herkesin %90 olasılıkla hasta olduğu anlamına gelir.",
+              "answer": false,
+              "explanation": "Bu, hastalığın ne kadar yaygın olduğuna bağlıdır. Nadir hastalıklarda pozitiflerin çoğu yanlış alarmdır."
+            },
+            {
+              "type": "info",
+              "title": "Kişi sayarak düşün",
+              "body": "Yüzdeler kafa karıştırır; **kişi say**. 1000 kişi düşün. Hastalık 100'de 1 görülüyor: 10 hasta, 990 sağlıklı. Test hastaların %90'ını yakalıyor: 9 kişi. Sağlıklıların %10'una da yanlışlıkla pozitif diyor: 99 kişi.",
+              "example": "Pozitif çıkanlar: 9 gerçek + 99 yanlış alarm = 108 kişi."
+            },
+            {
+              "type": "choice",
+              "question": "Testi pozitif çıkan toplam kaç kişi vardır?",
+              "answer": "108",
+              "distractors": [
+                "9",
+                "99",
+                "900"
+              ],
+              "explanation": "9 gerçek hasta + 99 yanlış alarm = 108.",
+              "context": "1000 kişi · hastalık 100'de 1 görülüyor\n• 10 hasta → 9'u pozitif\n• 990 sağlıklı → 99'u pozitif (yanlış alarm)"
+            },
+            {
+              "type": "choice",
+              "question": "Pozitif çıkan birinin gerçekten hasta olma olasılığı yaklaşık kaçtır?",
+              "answer": "%8",
+              "distractors": [
+                "%90",
+                "%50",
+                "%1"
+              ],
+              "explanation": "108 pozitifin yalnızca 9'u hasta: 9 ÷ 108 ≈ 0,08.",
+              "solution": "Pozitifler: 9 + 99 = 108\nGerçekten hasta: 9\n9 ÷ 108 ≈ 0,083 → yaklaşık %8",
+              "context": "1000 kişi · hastalık 100'de 1 görülüyor\n• 10 hasta → 9'u pozitif\n• 990 sağlıklı → 99'u pozitif (yanlış alarm)"
+            },
+            {
+              "type": "match",
+              "question": "Sayıyı anlamıyla eşleştir (1000 kişi örneği)",
+              "pairs": [
+                [
+                  "10",
+                  "Hasta sayısı"
+                ],
+                [
+                  "9",
+                  "Doğru pozitif"
+                ],
+                [
+                  "99",
+                  "Yanlış alarm"
+                ],
+                [
+                  "108",
+                  "Tüm pozitifler"
+                ]
+              ],
+              "explanation": "10 hastanın 9'u yakalanır; 990 sağlıklının 99'u yanlışlıkla pozitif çıkar.",
+              "context": "1000 kişi · hastalık 100'de 1 görülüyor\n• 10 hasta → 9'u pozitif\n• 990 sağlıklı → 99'u pozitif (yanlış alarm)"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bu örnekte pozitif çıkanların çoğu aslında sağlıklıdır.",
+              "answer": true,
+              "explanation": "108 pozitifin 99'u sağlıklı. Şaşırtıcı ama doğru!",
+              "context": "1000 kişi · hastalık 100'de 1 görülüyor\n• 10 hasta → 9'u pozitif\n• 990 sağlıklı → 99'u pozitif (yanlış alarm)"
+            },
+            {
+              "type": "choice",
+              "question": "Koşullu olasılıkta payda neyi sayar?",
+              "answer": "Bilgiye uyan çıktıları",
+              "distractors": [
+                "Bütün çıktıları",
+                "Olaya uyan çıktıları",
+                "Olaya uymayan çıktıları"
+              ],
+              "explanation": "Burada bilgi “test pozitif”; payda bu yüzden 1000 değil 108."
+            },
+            {
+              "type": "categorize",
+              "question": "1000 kişilik örnekte kişileri ayır",
+              "categories": [
+                {
+                  "name": "Testi pozitif çıkanlar",
+                  "items": [
+                    "9 hasta",
+                    "99 sağlıklı"
+                  ]
+                },
+                {
+                  "name": "Testi negatif çıkanlar",
+                  "items": [
+                    "1 hasta",
+                    "891 sağlıklı"
+                  ]
+                }
+              ],
+              "explanation": "10 hastanın 1'i gözden kaçar; 990 sağlıklının 990 − 99 = 891'i doğru biçimde negatif çıkar.",
+              "context": "1000 kişi · hastalık 100'de 1 görülüyor\n• 10 hasta → 9'u pozitif\n• 990 sağlıklı → 99'u pozitif (yanlış alarm)"
+            },
+            {
+              "type": "number",
+              "question": "Filtre toplam kaç e-postayı spam olarak işaretler?",
+              "answer": 220,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Yakalanan spam: 200'ün %90'ı = 180. Yanlış alarm: 800'ün %5'i = 40. Toplam 220.",
+              "hint": "İki grup var: yakalanan spamler ve yanlışlıkla işaretlenen normal e-postalar.",
+              "solution": "Spam: 200 → %90'ı = 180\nNormal: 1000 − 200 = 800 → %5'i = 40\n180 + 40 = 220",
+              "context": "1000 e-postanın 200'ü spam.\n• Filtre spamlerin %90'ını yakalıyor\n• Normal e-postaların %5'ini yanlışlıkla spam sayıyor"
+            },
+            {
+              "type": "number",
+              "question": "Spam olarak işaretlenen bir e-postanın gerçekten spam olma olasılığı yüzde kaçtır? (Tam sayıya yuvarla.)",
+              "answer": 82,
+              "tolerance": 1,
+              "unit": "%",
+              "explanation": "220 işaretli e-postanın 180'i gerçekten spam: 180 ÷ 220 ≈ 0,82.",
+              "solution": "İşaretlenenler: 180 + 40 = 220\nGerçek spam: 180\n180 ÷ 220 ≈ 0,818 → yaklaşık %82",
+              "context": "1000 e-postanın 200'ü spam.\n• Filtre spamlerin %90'ını yakalıyor\n• Normal e-postaların %5'ini yanlışlıkla spam sayıyor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Sayma Sanatı",
+      "description": "Çıktıları tek tek yazmadan saymanın yollarını öğren.",
+      "emoji": "🧮",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Çarparak Saymak",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çarpma kuralı",
+              "body": "Bir iş **aşamalardan** oluşuyorsa, toplam seçenek sayısını bulmak için her aşamadaki seçenek sayılarını **çarp**. 3 tişört ve 2 pantolonla 3 × 2 = 6 farklı kombin yapılır; hepsini tek tek yazmana gerek yok.",
+              "example": "3 tişört × 2 pantolon × 2 ayakkabı = 12 kombin"
+            },
+            {
+              "type": "choice",
+              "question": "4 çeşit dondurma ve 3 çeşit sos var. Bir top dondurma ile bir sos kaç farklı şekilde seçilir?",
+              "answer": "12",
+              "distractors": [
+                "7",
+                "4",
+                "3"
+              ],
+              "explanation": "4 × 3 = 12. Toplamak (7) seçenekleri eşleştirmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki zar atıldığında örnek uzayda 6 + 6 = 12 çıktı vardır.",
+              "answer": false,
+              "explanation": "İlk zarın her yüzü ikinci zarın 6 yüzüyle eşleşir: 6 × 6 = 36."
+            },
+            {
+              "type": "choice",
+              "question": "Bir para 3 kez atılırsa kaç farklı sonuç dizisi oluşur?",
+              "answer": "8",
+              "distractors": [
+                "6",
+                "3",
+                "9"
+              ],
+              "explanation": "Her atışta 2 seçenek: 2 × 2 × 2 = 8."
+            },
+            {
+              "type": "info",
+              "title": "Şifreler",
+              "body": "Her hane bir aşamadır. 4 haneli bir PIN'de her hane için 10 rakam vardır: 10 × 10 × 10 × 10 = **10 000** olası şifre. Bir hane eklemek küçük görünür ama çarpım hızla büyür.",
+              "example": "Rastgele denenen tek bir PIN'in tutma olasılığı: 1/10 000"
+            },
+            {
+              "type": "choice",
+              "question": "Rakamlardan oluşan 3 haneli bir kilidin kaç farklı şifresi olabilir?",
+              "answer": "1000",
+              "distractors": [
+                "30",
+                "300",
+                "999"
+              ],
+              "explanation": "10 × 10 × 10 = 1000 (000'dan 999'a)."
+            },
+            {
+              "type": "match",
+              "question": "Durumu seçenek sayısıyla eşleştir",
+              "pairs": [
+                [
+                  "2 para atışı",
+                  "4"
+                ],
+                [
+                  "2 zar atışı",
+                  "36"
+                ],
+                [
+                  "1 zar ve 1 para",
+                  "12"
+                ],
+                [
+                  "3 para atışı",
+                  "8"
+                ]
+              ],
+              "explanation": "Hepsi çarpma kuralı: 2×2, 6×6, 6×2 ve 2×2×2."
+            },
+            {
+              "type": "choice",
+              "question": "Pozitif çıkan bir test sonucunu yorumlarken ilk sorulacak soru hangisidir?",
+              "answer": "Bu durum ne kadar yaygın?",
+              "distractors": [
+                "Test ne kadar pahalı?",
+                "Test ne kadar hızlı?",
+                "Testi kim yaptı?"
+              ],
+              "explanation": "Taban oranını bilmeden test sonucu yorumlanamaz."
+            },
+            {
+              "type": "number",
+              "question": "Bir menüde 3 çorba, 5 ana yemek, 2 tatlı var. Birer tane seçerek kaç farklı menü oluşturulur?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "3 × 5 × 2 = 30."
+            },
+            {
+              "type": "number",
+              "question": "4 haneli bir PIN'i tek denemede rastgele tutturma olasılığı 1/x ise x kaçtır?",
+              "answer": 10000,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "10 × 10 × 10 × 10 = 10 000 olası PIN vardır; yalnızca biri doğrudur.",
+              "solution": "Her hane: 10 seçenek\n10 × 10 × 10 × 10 = 10 000\nOlasılık: 1/10 000"
+            },
+            {
+              "type": "fill",
+              "text": "Aşamalı bir işte toplam seçenek sayısı, aşamalardaki seçenek sayılarının {{çarpımıdır}}.",
+              "distractors": [
+                "toplamıdır",
+                "farkıdır"
+              ],
+              "explanation": "Her aşamanın her seçeneği, sonraki aşamanın bütün seçenekleriyle eşleşir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sıralama ve Faktöriyel",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kaç farklı sıra?",
+              "body": "3 kitabı rafa kaç farklı sırayla dizersin? İlk yer için 3 seçenek, ikinci için 2, sonuncu için 1: 3 × 2 × 1 = **6**. Her adımda bir seçenek **eksilir**, çünkü kullandığın kitabı yeniden koyamazsın.",
+              "example": "A, B, C: ABC, ACB, BAC, BCA, CAB, CBA"
+            },
+            {
+              "type": "choice",
+              "question": "4 arkadaş bir sıraya kaç farklı şekilde dizilebilir?",
+              "answer": "24",
+              "distractors": [
+                "4",
+                "16",
+                "10"
+              ],
+              "explanation": "4 × 3 × 2 × 1 = 24."
+            },
+            {
+              "type": "info",
+              "title": "Faktöriyel",
+              "body": "Bu çarpımın kısa adı **faktöriyel**dir ve ünlemle yazılır: $n! = n \\times (n-1) \\times \\dots \\times 1$. Yani $4! = 24$, $5! = 120$. Faktöriyel inanılmaz hızlı büyür: $10!$ üç milyonu geçer.",
+              "example": "$5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$",
+              "chart": {
+                "type": "bar",
+                "title": "Faktöriyel ne kadar hızlı büyür?",
+                "labels": [
+                  "1!",
+                  "2!",
+                  "3!",
+                  "4!",
+                  "5!",
+                  "6!"
+                ],
+                "values": [
+                  1,
+                  2,
+                  6,
+                  24,
+                  120,
+                  720
+                ],
+                "y": "Değer"
+              }
+            },
+            {
+              "type": "match",
+              "question": "Faktöriyeli değeriyle eşleştir",
+              "pairs": [
+                [
+                  "$2!$",
+                  "2"
+                ],
+                [
+                  "$3!$",
+                  "6"
+                ],
+                [
+                  "$4!$",
+                  "24"
+                ],
+                [
+                  "$5!$",
+                  "120"
+                ]
+              ],
+              "explanation": "Her biri bir öncekinin üzerine yeni bir çarpan ekler: 2 → 6 → 24 → 120."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$5!$, $4!$'in tam 5 katıdır.",
+              "answer": true,
+              "explanation": "5! = 5 × (4 × 3 × 2 × 1) = 5 × 4!."
+            },
+            {
+              "type": "choice",
+              "question": "Bir yarışta 5 koşucu var. İlk üç sıra (altın, gümüş, bronz) kaç farklı şekilde oluşabilir?",
+              "answer": "60",
+              "distractors": [
+                "15",
+                "125",
+                "120"
+              ],
+              "explanation": "Altın için 5, gümüş için 4, bronz için 3 seçenek: 5 × 4 × 3 = 60."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıralamada bir öğe kullanıldıktan sonra, sonraki yer için seçenek sayısı bir azalır.",
+              "answer": true,
+              "explanation": "Aynı kişi iki yerde birden duramaz."
+            },
+            {
+              "type": "choice",
+              "question": "4 haneli bir PIN için kaç olasılık vardır?",
+              "answer": "10 000",
+              "distractors": [
+                "40",
+                "1000",
+                "5040"
+              ],
+              "explanation": "10 × 10 × 10 × 10. Rakamlar tekrar edebildiği için seçenek eksilmez."
+            },
+            {
+              "type": "order",
+              "question": "5 kişi sıraya dizilecek. Baştan sona her yerin seçenek sayısını sırala",
+              "items": [
+                "5",
+                "4",
+                "3",
+                "2",
+                "1"
+              ],
+              "explanation": "Her yerleştirmeden sonra bir kişi eksilir."
+            },
+            {
+              "type": "number",
+              "question": "6 farklı kitap rafa kaç farklı sırayla dizilebilir?",
+              "answer": 720,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
+              "solution": "6 × 5 = 30\n30 × 4 = 120\n120 × 3 = 360\n360 × 2 = 720"
+            },
+            {
+              "type": "number",
+              "question": "Karıştırılmış 3 kartın (A, B, C) tam olarak A-B-C sırasıyla açılma olasılığı 1/x ise x kaçtır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "3! = 6 farklı sıra vardır; yalnızca biri A-B-C'dir."
+            },
+            {
+              "type": "fill",
+              "text": "Sıralama sayısını veren çarpımın adı {{faktöriyel}}; işareti {{!}}.",
+              "distractors": [
+                "kombinasyon",
+                "?",
+                "üs"
+              ],
+              "explanation": "n! = n × (n−1) × … × 1."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Seçme: Kombinasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sıra önemli değilse",
+              "body": "Takım kurarken kimin önce seçildiği fark etmez: “Ali, Ece” ile “Ece, Ali” **aynı** ikilidir. Sıranın önemli olmadığı seçimlere **kombinasyon** denir. Önce sıralıymış gibi say, sonra aynı grubun tekrarlarına **böl**.",
+              "example": "4 kişiden 2'li ekip: sıralı 4 × 3 = 12; her ikili 2 kez sayıldı → 12 ÷ 2 = 6"
+            },
+            {
+              "type": "categorize",
+              "question": "Sıra önemli mi?",
+              "categories": [
+                {
+                  "name": "Sıra önemli",
+                  "items": [
+                    "Kasa şifresi",
+                    "Yarışta ilk üç"
+                  ]
+                },
+                {
+                  "name": "Sıra önemsiz",
+                  "items": [
+                    "Pizzaya 3 malzeme seçmek",
+                    "5 kişiden 2 kişilik ekip"
+                  ]
+                }
+              ],
+              "explanation": "Şifrede 1-2-3 ile 3-2-1 farklıdır; pizzada mantar-zeytin ile zeytin-mantar aynıdır."
+            },
+            {
+              "type": "choice",
+              "question": "A, B, C, D arasından 2 kişilik kaç farklı ekip kurulabilir?",
+              "answer": "6",
+              "distractors": [
+                "12",
+                "8",
+                "4"
+              ],
+              "explanation": "AB, AC, AD, BC, BD, CD. 12, sırayı önemli saysaydık çıkardı."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı öğelerden yapılan kombinasyonların sayısı, sıralı seçimlerin sayısından büyük olamaz.",
+              "answer": true,
+              "explanation": "Kombinasyonda birçok sıralı seçim tek bir gruba iner."
+            },
+            {
+              "type": "info",
+              "title": "Kısa formül",
+              "body": "$n$ öğeden $k$ tanesini seçmenin yolu sayısı şöyle yazılır ve hesaplanır:\n\n$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$\n\nPratikte: $n$'den başlayıp aşağı doğru $k$ çarpan al, sonucu $k!$'e böl.",
+              "example": "$\\binom{5}{2} = \\frac{5 \\times 4}{2 \\times 1} = 10$"
+            },
+            {
+              "type": "choice",
+              "question": "$\\binom{5}{2}$ kaçtır?",
+              "answer": "10",
+              "distractors": [
+                "20",
+                "7",
+                "25"
+              ],
+              "explanation": "(5 × 4) ÷ (2 × 1) = 10. 20, bölmeyi unutunca çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Seçimi sayısıyla eşleştir",
+              "pairs": [
+                [
+                  "$\\binom{4}{2}$",
+                  "6"
+                ],
+                [
+                  "$\\binom{5}{2}$",
+                  "10"
+                ],
+                [
+                  "$\\binom{6}{2}$",
+                  "15"
+                ],
+                [
+                  "$\\binom{5}{1}$",
+                  "5"
+                ]
+              ],
+              "explanation": "İkili seçimlerde: (n × (n−1)) ÷ 2. Tek öğe seçmenin n yolu vardır."
+            },
+            {
+              "type": "choice",
+              "question": "$4!$ kaçtır?",
+              "answer": "24",
+              "distractors": [
+                "16",
+                "8",
+                "12"
+              ],
+              "explanation": "4 × 3 × 2 × 1 = 24."
+            },
+            {
+              "type": "number",
+              "question": "6 çeşit malzemeden 3'ü seçilerek kaç farklı pizza yapılabilir?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "(6 × 5 × 4) ÷ (3 × 2 × 1) = 120 ÷ 6 = 20.",
+              "hint": "Üstte 3 çarpan (6'dan aşağı), altta 3!.",
+              "solution": "Sıralı seçim: 6 × 5 × 4 = 120\nAynı üçlünün sıralanışları: 3! = 6\n120 ÷ 6 = 20"
+            },
+            {
+              "type": "build",
+              "question": "5 kişiden 3 kişilik ekip sayısını veren işlemi kur",
+              "answer": [
+                "5 × 4 × 3",
+                "÷",
+                "3 × 2 × 1"
+              ],
+              "distractors": [
+                "5 × 5 × 5",
+                "+"
+              ],
+              "explanation": "60 ÷ 6 = 10 farklı ekip."
+            },
+            {
+              "type": "number",
+              "question": "8 kişilik bir gruptan 2 kişi seçilecek. Kaç farklı ikili oluşur?",
+              "answer": 28,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "(8 × 7) ÷ 2 = 28.",
+              "solution": "Sıralı seçim: 8 × 7 = 56\nHer ikili 2 kez sayıldı\n56 ÷ 2 = 28"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Piyango Neden Zor?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Büyük ikramiye",
+              "body": "49 sayıdan 6'sının çekildiği bir piyango düşün. Sıra önemsiz olduğundan olası kupon sayısı bir kombinasyondur:\n\n$\\binom{49}{6}$ = **13 983 816**\n\nTek kuponla büyük ikramiye olasılığı yaklaşık **14 milyonda 1**.",
+              "example": "Her hafta bir kupon doldursan, ortalama bir kez tutturman için yaklaşık 270 000 yıl gerekir."
+            },
+            {
+              "type": "choice",
+              "question": "49 sayıdan 6'sı çekilen piyangoda kaç farklı kupon vardır?",
+              "answer": "Yaklaşık 14 milyon",
+              "distractors": [
+                "Yaklaşık 14 bin",
+                "Yaklaşık 300",
+                "Yaklaşık 1 milyar"
+              ],
+              "explanation": "49'un 6'lı kombinasyonu 13 983 816'dır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bu piyangoda 1-2-3-4-5-6 kuponunun çıkma olasılığı, “rastgele görünen” bir kuponunkiyle aynıdır.",
+              "answer": true,
+              "explanation": "Her altılı tek bir kombinasyondur. Sıralı sayılar bize tuhaf görünür ama toplar bunu bilmez."
+            },
+            {
+              "type": "choice",
+              "question": "Bu haftaki çekilişte 7 çıktı. Gelecek hafta 7'nin çıkma olasılığı nasıl değişir?",
+              "answer": "Değişmez",
+              "distractors": [
+                "Azalır",
+                "Artar",
+                "Sıfır olur"
+              ],
+              "explanation": "Çekilişler bağımsızdır; toplar geçen haftayı hatırlamaz."
+            },
+            {
+              "type": "info",
+              "title": "İki kupon?",
+              "body": "İki farklı kupon alırsan şansın **iki katına** çıkar: 14 milyonda 2. Kulağa iyi geliyor ama bu hâlâ yaklaşık 7 milyonda 1! Çok küçük bir sayıyı ikiyle çarpmak onu büyük yapmaz.",
+              "example": "Şansını %50'ye çıkarmak için yaklaşık 7 milyon farklı kupon gerekir."
+            },
+            {
+              "type": "choice",
+              "question": "Aynı piyangoda 10 farklı kupon alan birinin büyük ikramiye olasılığı yaklaşık kaçtır?",
+              "answer": "1,4 milyonda 1",
+              "distractors": [
+                "140 milyonda 1",
+                "14 milyonda 1",
+                "10'da 1"
+              ],
+              "explanation": "14 milyonda 10, yani yaklaşık 1,4 milyonda 1."
+            },
+            {
+              "type": "match",
+              "question": "Olayı olasılığıyla eşleştir",
+              "pairs": [
+                [
+                  "Paranın tura gelmesi",
+                  "2'de 1"
+                ],
+                [
+                  "Zarın 6 gelmesi",
+                  "6'da 1"
+                ],
+                [
+                  "İki zarın da 6 gelmesi",
+                  "36'da 1"
+                ],
+                [
+                  "49'da 6 piyangosu",
+                  "14 milyonda 1"
+                ]
+              ],
+              "explanation": "Çarpma ve sayma kuralları, şansın ne kadar hızlı küçüldüğünü gösterir."
+            },
+            {
+              "type": "choice",
+              "question": "Piyango kuponlarını sayarken neden kombinasyon kullanılır?",
+              "answer": "Sayıların sırası önemsiz olduğu için",
+              "distractors": [
+                "Sayılar tekrar edebildiği için",
+                "Sayılar çok büyük olduğu için",
+                "Çekiliş haftalık olduğu için"
+              ],
+              "explanation": "Kuponda sayıların hangi sırayla çekildiğinin önemi yoktur."
+            },
+            {
+              "type": "order",
+              "question": "Olayları en olasıdan en az olasıya sırala",
+              "items": [
+                "Paranın tura gelmesi",
+                "Zarın 6 gelmesi",
+                "İki zarın da 6 gelmesi",
+                "4 haneli PIN'i ilk denemede bilmek",
+                "49'da 6 piyangosunu tutturmak"
+              ],
+              "explanation": "1/2 · 1/6 · 1/36 · 1/10 000 · yaklaşık 1/14 000 000."
+            },
+            {
+              "type": "number",
+              "question": "10 sayıdan 2'sinin çekildiği mini bir piyangoda kaç farklı kupon vardır?",
+              "answer": 45,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "(10 × 9) ÷ 2 = 45.",
+              "solution": "Sıralı seçim: 10 × 9 = 90\nHer ikili 2 kez sayıldı\n90 ÷ 2 = 45"
+            },
+            {
+              "type": "number",
+              "question": "Aynı mini piyangoda (45 farklı kupon) 9 farklı kupon alan birinin kazanma olasılığı yüzde kaçtır?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "9 ÷ 45 = 0,2 = %20."
+            },
+            {
+              "type": "fill",
+              "text": "Çok küçük bir olasılığı 2 ile çarpmak şansı {{iki katına}} çıkarır ama onu hâlâ {{küçük}} bırakır.",
+              "distractors": [
+                "yarıya",
+                "büyük",
+                "yüzde elliye"
+              ],
+              "explanation": "14 milyonda 2, hâlâ 7 milyonda 1 demektir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Uzun Vadede Şans",
+      "description": "Beklenen değeri, büyük sayılar yasasını ve şans oyunlarının gerçek matematiğini keşfet.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Beklenen Değer",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ortalamada ne kazanırım?",
+              "body": "Bir oyunu çok kez oynasan **ortalama** kazancın ne olurdu? Buna **beklenen değer** denir. Her sonucun değerini olasılığıyla çarp, hepsini topla.",
+              "example": "Yazı gelirse 10 TL alıyorsun, turada 0: 0,5 × 10 + 0,5 × 0 = 5 TL"
+            },
+            {
+              "type": "choice",
+              "question": "Yazı gelirse 10 TL kazandığın, tura gelirse hiçbir şey almadığın oyunun beklenen değeri kaçtır?",
+              "answer": "5 TL",
+              "distractors": [
+                "10 TL",
+                "0 TL",
+                "20 TL"
+              ],
+              "explanation": "0,5 × 10 + 0,5 × 0 = 5."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Beklenen değer, tek bir oyunda mutlaka kazanacağın tutardır.",
+              "answer": false,
+              "explanation": "Bu oyunda tek seferde ya 10 ya 0 alırsın; 5 TL, çok sayıda oyunun *ortalamasıdır*."
+            },
+            {
+              "type": "choice",
+              "question": "Zar atılıyor: 6 gelirse 12 TL kazanıyorsun, yoksa hiçbir şey. Beklenen kazanç kaçtır?",
+              "answer": "2 TL",
+              "distractors": [
+                "12 TL",
+                "6 TL",
+                "1 TL"
+              ],
+              "explanation": "1/6 × 12 = 2. Kalan beş yüz 0 kazandırır."
+            },
+            {
+              "type": "info",
+              "title": "Bilet ücreti",
+              "body": "Oyuna girmek paralıysa bedeli beklenen kazançtan **çıkar**. Sonuç eksiyse oyun uzun vadede sana **kaybettirir**; artıysa kazandırır; sıfırsa oyun **adil**dir.",
+              "example": "Beklenen kazanç 2 TL, bilet 3 TL → oyun başına ortalama 1 TL kayıp"
+            },
+            {
+              "type": "categorize",
+              "question": "Oyunları ayır (bilet ücreti düşüldükten sonra)",
+              "categories": [
+                {
+                  "name": "Oyuncuya kazandırır",
+                  "items": [
+                    "Beklenen kazanç 8 TL, bilet 5 TL",
+                    "Beklenen kazanç 2 TL, bilet 1 TL"
+                  ]
+                },
+                {
+                  "name": "Oyuncuya kaybettirir",
+                  "items": [
+                    "Beklenen kazanç 2 TL, bilet 3 TL",
+                    "Beklenen kazanç 4 TL, bilet 10 TL"
+                  ]
+                }
+              ],
+              "explanation": "Beklenen kazanç biletten büyükse artıdasın, küçükse eksidesin."
+            },
+            {
+              "type": "choice",
+              "question": "Bir çekilişte 100 bilet var ve tek ödül 500 TL. Bir biletin beklenen kazancı kaçtır?",
+              "answer": "5 TL",
+              "distractors": [
+                "500 TL",
+                "50 TL",
+                "1 TL"
+              ],
+              "explanation": "1/100 × 500 = 5."
+            },
+            {
+              "type": "choice",
+              "question": "49'da 6 piyangosunda tek kuponun büyük ikramiye olasılığı yaklaşık kaçtır?",
+              "answer": "14 milyonda 1",
+              "distractors": [
+                "14 binde 1",
+                "1 milyonda 1",
+                "49'da 6"
+              ],
+              "explanation": "49'un 6'lı kombinasyonu yaklaşık 14 milyondur."
+            },
+            {
+              "type": "number",
+              "question": "Bir çarkın %25'i “40 TL”, kalanı “0 TL”. Bir çevirişin beklenen kazancı kaç TL'dir?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "0,25 × 40 + 0,75 × 0 = 10."
+            },
+            {
+              "type": "order",
+              "question": "Beklenen değeri hesaplamanın adımlarını sırala",
+              "items": [
+                "Her sonucun değerini yaz",
+                "Her değeri olasılığıyla çarp",
+                "Çarpımları topla",
+                "Varsa giriş ücretini çıkar"
+              ],
+              "explanation": "Değer × olasılık, sonra toplam; en sonda bedel."
+            },
+            {
+              "type": "number",
+              "question": "Zar oyunu: 1 gelirse 30 TL, 2 gelirse 18 TL kazanıyorsun; diğer yüzlerde 0. Beklenen kazanç kaç TL'dir?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "1/6 × 30 + 1/6 × 18 = 5 + 3 = 8.",
+              "solution": "1 gelirse: 1/6 × 30 = 5\n2 gelirse: 1/6 × 18 = 3\nDiğerleri: 0\nToplam: 5 + 3 = 8 TL"
+            },
+            {
+              "type": "number",
+              "question": "Aynı oyuna (beklenen kazanç 8 TL) giriş 10 TL. Oyun başına ortalama kaç TL **kaybedersin**?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "8 − 10 = −2: oyun başına ortalama 2 TL kayıp."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Büyük Sayılar Yasası",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Az atış, çok sürpriz",
+              "body": "10 para atışında 7 yazı gelmesi şaşırtıcı değildir. Ama 10 000 atışta 7000 yazı gelmesi neredeyse imkânsızdır. Deney **ne kadar çok** tekrarlanırsa, gözlenen oran gerçek olasılığa **o kadar yaklaşır**. Bunun adı **büyük sayılar yasası**dır.",
+              "example": "Kısa vadede şans, uzun vadede matematik konuşur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "10 para atışında tam 5 yazı gelmek zorundadır.",
+              "answer": false,
+              "explanation": "Kısa serilerde oran epey oynar; 3, 6 ya da 7 yazı gelmesi gayet olağandır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre atış sayısı arttıkça yazı oranına ne oluyor?",
+              "answer": "%50'ye yaklaşıyor",
+              "distractors": [
+                "%70'te kalıyor",
+                "Sürekli artıyor",
+                "%0'a yaklaşıyor"
+              ],
+              "explanation": "Oran baştaki %70'ten adım adım %50'ye iniyor.",
+              "chart": {
+                "type": "line",
+                "title": "Atış sayısına göre yazı oranı",
+                "labels": [
+                  "10",
+                  "50",
+                  "100",
+                  "500",
+                  "1000",
+                  "5000"
+                ],
+                "values": [
+                  70,
+                  58,
+                  54,
+                  51.2,
+                  50.6,
+                  50.1
+                ],
+                "y": "Yazı oranı (%)",
+                "x": "Atış sayısı"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre 100 atıştan sonra yazı oranı yüzde kaçtır?",
+              "answer": 54,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Grafikte 100 atışın karşısındaki değer %54.",
+              "chart": {
+                "type": "line",
+                "title": "Atış sayısına göre yazı oranı",
+                "labels": [
+                  "10",
+                  "50",
+                  "100",
+                  "500",
+                  "1000",
+                  "5000"
+                ],
+                "values": [
+                  70,
+                  58,
+                  54,
+                  51.2,
+                  50.6,
+                  50.1
+                ],
+                "y": "Yazı oranı (%)",
+                "x": "Atış sayısı"
+              }
+            },
+            {
+              "type": "info",
+              "title": "Yasanın söylemediği",
+              "body": "Yasa, **oranın** yaklaşacağını söyler; farkın kapanacağını değil. 100 atışta 60 yazı geldiyse sonraki atışlar bunu “telafi etmek” için turaya meyletmez. Yeni atışlar çoğaldıkça eski fazlalık oranın içinde **erir**, o kadar.",
+              "example": "60/100 = %60 → sonraki 900 atış yarı yarıya gelirse 510/1000 = %51"
+            },
+            {
+              "type": "choice",
+              "question": "100 atışta 60 yazı geldi. Sonraki 900 atışta 450 yazı gelirse toplam yazı oranı kaç olur?",
+              "answer": "%51",
+              "distractors": [
+                "%50",
+                "%60",
+                "%45"
+              ],
+              "explanation": "60 + 450 = 510 yazı; 510 ÷ 1000 = %51. Fazlalık yok olmadı, yalnızca seyreldi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Büyük sayılar yasasına göre, çok yazı geldikten sonra tura gelme olasılığı artar.",
+              "answer": false,
+              "explanation": "Para geçmişi hatırlamaz; her atışta olasılık yine 1/2'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Beklenen değer neyi anlatır?",
+              "answer": "Çok sayıda oyunun ortalama sonucunu",
+              "distractors": [
+                "Tek oyunun kesin sonucunu",
+                "Kazanılabilecek en büyük ödülü",
+                "En sık görülen tek sonucu"
+              ],
+              "explanation": "Beklenen değer, uzun vadeli ortalamadır."
+            },
+            {
+              "type": "match",
+              "question": "Atış sayısını beklenen durumla eşleştir",
+              "pairs": [
+                [
+                  "10 atış",
+                  "Oran çok oynak"
+                ],
+                [
+                  "1000 atış",
+                  "Oran %50'ye yakın"
+                ],
+                [
+                  "1 000 000 atış",
+                  "Oran %50'ye çok yakın"
+                ]
+              ],
+              "explanation": "Tekrar arttıkça oran gerçek olasılığa yaklaşır."
+            },
+            {
+              "type": "fill",
+              "text": "Deney çok kez tekrarlandıkça gözlenen {{oran}}, gerçek {{olasılığa}} yaklaşır.",
+              "distractors": [
+                "fark",
+                "şansa",
+                "sayı"
+              ],
+              "explanation": "Büyük sayılar yasasının özü budur."
+            },
+            {
+              "type": "number",
+              "question": "Adil bir zar 600 kez atılırsa yaklaşık kaç kez 6 gelmesi beklenir?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "600 × 1/6 = 100. Tam 100 olmayabilir ama ona yakın olur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kumarbaz Yanılgısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Paranın hafızası yok",
+              "body": "Art arda 5 kez yazı geldi. Sıradaki atışta tura “gelmek zorunda” mı? Hayır! Para önceki atışları **hatırlamaz**; her atış bağımsızdır ve olasılık yine **1/2**'dir. “Artık sırası geldi” düşüncesine **kumarbaz yanılgısı** denir.",
+              "example": "Rulette 10 kez kırmızı geldi diye siyahın şansı artmaz."
+            },
+            {
+              "type": "choice",
+              "question": "Adil bir para art arda 5 kez yazı geldi. 6. atışta tura gelme olasılığı kaçtır?",
+              "answer": "$\\frac{1}{2}$",
+              "distractors": [
+                "$\\frac{5}{6}$",
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{32}$"
+              ],
+              "explanation": "Her atış bağımsızdır; geçmiş sonuçlar olasılığı değiştirmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir zar uzun süredir 6 gelmediyse, bir sonraki atışta 6 gelme olasılığı 1/6'dan büyüktür.",
+              "answer": false,
+              "explanation": "Zarın da hafızası yoktur: olasılık her atışta 1/6'dır."
+            },
+            {
+              "type": "info",
+              "title": "İki farklı soru",
+              "body": "Şunları karıştırma: **(1)** “Baştan 6 yazı üst üste gelir mi?” Bu zordur: $\\frac{1}{64}$. **(2)** “5 yazı *geldi*; altıncısı da yazı olur mu?” Bu sıradan bir atıştır: $\\frac{1}{2}$. Olmuş olan artık kesindir; belirsizlik yalnızca gelecektedir.",
+              "example": "Geçmiş, olasılık hesabında “bilinen bilgi”dir."
+            },
+            {
+              "type": "match",
+              "question": "Soruyu olasılığıyla eşleştir (adil para)",
+              "pairs": [
+                [
+                  "Tek atışta yazı",
+                  "$\\frac{1}{2}$"
+                ],
+                [
+                  "Baştan 2 yazı üst üste",
+                  "$\\frac{1}{4}$"
+                ],
+                [
+                  "Baştan 3 yazı üst üste",
+                  "$\\frac{1}{8}$"
+                ],
+                [
+                  "Baştan 6 yazı üst üste",
+                  "$\\frac{1}{64}$"
+                ]
+              ],
+              "explanation": "Her yeni atış olasılığı yarıya indirir: 1/2, 1/4, 1/8 … 1/64."
+            },
+            {
+              "type": "truefalse",
+              "statement": "5 atışta YYYYY dizisi ile YTTYT dizisi eşit olasıdır.",
+              "answer": true,
+              "explanation": "Her *belirli* 5'li dizinin olasılığı 1/32'dir. Karışık olanlar bize daha “rastgele” görünür, o kadar."
+            },
+            {
+              "type": "choice",
+              "question": "Can rulette üst üste 4 kez kaybetti ve “artık kazanma sıram geldi” diyor. Can'ın hatası nedir?",
+              "answer": "Bağımsız turları bağlı sanıyor",
+              "distractors": [
+                "Olasılıkları toplamayı unutuyor",
+                "Beklenen değeri yanlış bölüyor",
+                "Örnek uzayı eksik yazıyor"
+              ],
+              "explanation": "Her tur bağımsızdır; kaybetmiş olmak kazanma olasılığını artırmaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Büyük sayılar yasası, uzun vadede oranın gerçek olasılığa yaklaştığını söyler.",
+              "answer": true,
+              "explanation": "Ama bunu telafiyle değil, yeni atışların çokluğuyla yapar."
+            },
+            {
+              "type": "categorize",
+              "question": "Düşünceleri ayır",
+              "categories": [
+                {
+                  "name": "Doğru akıl yürütme",
+                  "items": [
+                    "Her atış bağımsızdır",
+                    "Geçmiş atışlar sonucu etkilemez"
+                  ]
+                },
+                {
+                  "name": "Kumarbaz yanılgısı",
+                  "items": [
+                    "Çok kaybettim, sıra bende",
+                    "Kırmızı çok geldi, artık siyah gelir"
+                  ]
+                }
+              ],
+              "explanation": "Bağımsız olaylarda “sıra” diye bir şey yoktur."
+            },
+            {
+              "type": "number",
+              "question": "Adil bir para 3 kez yazı geldi. 4. atışın yazı gelme olasılığı yüzde kaçtır?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "%",
+              "explanation": "Yine 1/2. Önceki üç atış bunu değiştirmez."
+            },
+            {
+              "type": "fill",
+              "text": "Geçmiş sonuçların gelecekteki bağımsız olayları etkilediğini sanmaya {{kumarbaz yanılgısı}} denir.",
+              "distractors": [
+                "büyük sayılar yasası",
+                "beklenen değer"
+              ],
+              "explanation": "“Artık sırası geldi” düşüncesinin adı budur."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Kasa Neden Kazanır?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Avrupa ruleti",
+              "body": "Avrupa ruletinde **37** göz vardır: 1–36 (yarısı kırmızı, yarısı siyah) ve yeşil **0**. Tek sayıya 1 TL koyup tutturursan 35 TL kazanırsın. Tutma olasılığı 1/37; oysa adil ödeme 36 TL olmalıydı. Aradaki fark **kasanın payı**dır.",
+              "example": "Yeşil 0, kasanın sessiz ortağıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Avrupa ruletinde kaç göz vardır?",
+              "answer": "37",
+              "distractors": [
+                "36",
+                "38",
+                "35"
+              ],
+              "explanation": "1'den 36'ya kadar sayılar ve bir de yeşil 0."
+            },
+            {
+              "type": "choice",
+              "question": "Rulette **kırmızı** gelme olasılığı kaçtır?",
+              "answer": "$\\frac{18}{37}$",
+              "distractors": [
+                "$\\frac{18}{36}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{19}{37}$"
+              ],
+              "explanation": "37 gözün 18'i kırmızıdır. Yeşil 0 yüzünden olasılık yarının biraz altında kalır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Rulette kırmızıya oynamak tam olarak yarı yarıya bir bahistir.",
+              "answer": false,
+              "explanation": "18/37 ≈ %48,6. Yeşil 0 dengeyi kasadan yana bozar."
+            },
+            {
+              "type": "info",
+              "title": "Küçük pay, kesin kâr",
+              "body": "Tek sayıya 1 TL'lik bahsin beklenen değeri: $\\frac{1}{37} \\times 35 - \\frac{36}{37} \\times 1 = -\\frac{1}{37}$, yani her 1 TL'de yaklaşık **2,7 kuruş** kayıp. Küçük görünür; ama büyük sayılar yasası sayesinde binlerce bahiste bu pay kasaya **neredeyse kesin** kâr olur.",
+              "example": "Oyuncu için şans, kasa için matematik."
+            },
+            {
+              "type": "choice",
+              "question": "Kasa uzun vadede neden kazanır?",
+              "answer": "Bahislerin beklenen değeri eksi olduğu için",
+              "distractors": [
+                "Krupiye topu istediği göze attığı için",
+                "Oyuncular hep aynı sayıya oynadığı için",
+                "Çark kırmızıda daha sık durduğu için"
+              ],
+              "explanation": "Her bahiste küçük bir eksi beklenen değer vardır; çok sayıda bahis bunu kesin kâra çevirir."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı anlamıyla eşleştir",
+              "pairs": [
+                [
+                  "Beklenen değer",
+                  "Uzun vadeli ortalama sonuç"
+                ],
+                [
+                  "Büyük sayılar yasası",
+                  "Oran olasılığa yaklaşır"
+                ],
+                [
+                  "Kumarbaz yanılgısı",
+                  "“Artık sıra bende” sanmak"
+                ],
+                [
+                  "Kasanın payı",
+                  "Ödemedeki küçük eksik"
+                ]
+              ],
+              "explanation": "Bu dört fikir birlikte, şans oyunlarının neden kasaya çalıştığını açıklar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Rulette üst üste 5 kez siyah geldiyse kırmızının gelme olasılığı artar.",
+              "answer": false,
+              "explanation": "Kumarbaz yanılgısı! Her çevirişte kırmızının olasılığı yine 18/37'dir."
+            },
+            {
+              "type": "number",
+              "question": "Bir oyuncu tek sayıya 1 TL'lik 3700 bahis oynuyor. Ortalamada yaklaşık kaç TL kaybetmesi beklenir?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Her bahiste beklenen kayıp 1/37 TL: 3700 × 1/37 = 100 TL.",
+              "hint": "Bir bahsin beklenen değeri −1/37 TL.",
+              "solution": "Bahis başına beklenen kayıp: 1/37 TL\nBahis sayısı: 3700\n3700 ÷ 37 = 100 TL"
+            },
+            {
+              "type": "number",
+              "question": "Rulette kırmızı gelme olasılığı yüzde kaçtır? (Bir ondalık basamağa yuvarla.)",
+              "answer": 48.6,
+              "tolerance": 0.1,
+              "unit": "%",
+              "explanation": "18 ÷ 37 ≈ 0,486.",
+              "solution": "Kırmızı göz: 18\nTüm gözler: 37\n18 ÷ 37 ≈ 0,4865 → yaklaşık %48,6"
+            },
+            {
+              "type": "order",
+              "question": "Bir şans oyununa girmeden önceki düşünme adımlarını sırala",
+              "items": [
+                "Olası sonuçları ve olasılıklarını yaz",
+                "Her sonucun kazancını olasılığıyla çarp",
+                "Çarpımları toplayıp bedeli çıkar",
+                "Sonuç eksiyse oyundan uzak dur"
+              ],
+              "explanation": "Önce olasılıklar, sonra beklenen değer, en sonda karar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bu kursun tek cümlelik özeti?",
+              "back": "Kısa vadede şans konuşur, uzun vadede matematik. Olasılığı bilen, şansa değil hesaba güvenir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

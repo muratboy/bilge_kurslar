@@ -1,0 +1,2853 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "everyday-turkish",
+  "title": "Everyday Turkish",
+  "description": "From greetings and tea orders to directions and shopping: practice practical Turkish by listening and building sentences.",
+  "emoji": "🗣️",
+  "language": "en",
+  "sayLang": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Greetings and Introductions",
+    "At the Café and Restaurant",
+    "Getting Around the City",
+    "Numbers, Shopping, and Time",
+    "Real-Life Conversations"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Greetings and Introductions",
+      "description": "Greet people warmly, introduce yourself, and master essential Turkish politeness phrases.",
+      "emoji": "👋",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Hello and Goodbye",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Warm Hellos Any Time",
+              "body": "In Turkish, **Merhaba** (*Hello*) works politely at any hour with strangers or friends. Among close friends, **Selam** (*Hi*) sounds relaxed and casual.\n\nIn the morning, greet people with **Günaydın** (*Good morning*), and during daytime errands say **İyi günler** (*Good day*).",
+              "example": "Merhaba! Günaydın! = Hello! Good morning!",
+              "say": "Merhaba. Selam. Günaydın. İyi günler."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish greeting to its English meaning.",
+              "pairs": [
+                [
+                  "Merhaba",
+                  "Hello"
+                ],
+                [
+                  "Selam",
+                  "Hi"
+                ],
+                [
+                  "Günaydın",
+                  "Good morning"
+                ],
+                [
+                  "İyi günler",
+                  "Good day"
+                ]
+              ],
+              "explanation": "These four everyday openings cover both casual chats with friends and polite shop visits."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to Leo greeting his neighbor. What does this phrase mean?",
+              "answer": "Good morning",
+              "distractors": [
+                "Good evening",
+                "Good night",
+                "See you soon"
+              ],
+              "explanation": "**Günaydın** is used throughout the morning to wish someone a good morning.",
+              "say": "Günaydın!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Selam** is the best greeting for a formal job interview with a stranger.",
+              "answer": false,
+              "explanation": "**Selam** is casual and friendly (like *Hi*). In formal situations, **Merhaba** or **İyi günler** is much better."
+            },
+            {
+              "type": "info",
+              "title": "Evening, Night, and Parting",
+              "body": "As the sun sets, switch to **İyi akşamlar** (*Good evening*) when arriving or leaving. Use **İyi geceler** (*Good night*) only late at night or before sleep.\n\nWhen parting ways, **Hoşça kal** means *Goodbye* and **Görüşürüz** means *See you!*",
+              "example": "İyi akşamlar! Görüşürüz!",
+              "say": "İyi akşamlar. İyi geceler. Hoşça kal. Görüşürüz."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to Maya leaving her friend's apartment. What is she saying?",
+              "answer": "See you!",
+              "distractors": [
+                "Good day!",
+                "Good night!",
+                "Hello there!"
+              ],
+              "explanation": "**Görüşürüz** literally means *We will see each other*, making it the go-to phrase for *See you!*",
+              "say": "Görüşürüz!"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "When entering a bakery at 8:00 AM, say \"{{Günaydın}}\", and when stepping out in the evening, say \"{{İyi akşamlar}}\".",
+              "distractors": [
+                "İyi geceler",
+                "Hoşça kal"
+              ],
+              "explanation": "**Günaydın** fits morning arrivals, while **İyi akşamlar** works politely when meeting or leaving in the evening."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish greeting you hear.",
+              "answer": "Merhaba",
+              "accept": [
+                "merhaba",
+                "Merhaba!",
+                "merhaba!"
+              ],
+              "hint": "This universal polite greeting works at any time of day.",
+              "explanation": "**Merhaba** is the most useful all-purpose *Hello* in Turkish.",
+              "say": "Merhaba"
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each Turkish phrase into Hello or Goodbye.",
+              "categories": [
+                {
+                  "name": "Greeting / Hello",
+                  "items": [
+                    "Merhaba",
+                    "Selam",
+                    "Günaydın"
+                  ]
+                },
+                {
+                  "name": "Parting / Goodbye",
+                  "items": [
+                    "Hoşça kal",
+                    "Görüşürüz",
+                    "İyi geceler"
+                  ]
+                }
+              ],
+              "explanation": "**Merhaba**, **Selam**, and **Günaydın** open a conversation, whereas **Hoşça kal**, **Görüşürüz**, and **İyi geceler** wrap it up."
+            },
+            {
+              "type": "build",
+              "question": "Arrange the pieces to say \"Hello, good day!\" as you walk into a shop.",
+              "answer": [
+                "Merhaba,",
+                "iyi",
+                "günler!"
+              ],
+              "distractors": [
+                "geceler",
+                "hoşça"
+              ],
+              "accept": [],
+              "explanation": "**Merhaba** opens warmly and **iyi günler** adds a polite daytime wish."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the difference between İyi akşamlar and İyi geceler?",
+              "back": "**İyi akşamlar** = *Good evening* (meeting or leaving in the evening).\n**İyi geceler** = *Good night* (bedtime or late-night farewell).",
+              "say": "İyi akşamlar. İyi geceler."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Introducing Yourself",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sharing Your Name",
+              "body": "Introduce yourself with **Benim adım …** (*My name is …*) and ask back with **Senin adın ne?** (*What is your name?*).\n\nRight after learning a name, smile and say **Tanıştığımıza memnun oldum** (*Nice to meet you*). Reply **Ben de** (*Me too*)!",
+              "example": "Benim adım Maya. Senin adın ne?",
+              "say": "Benim adım Maya. Senin adın ne? Tanıştığımıza memnun oldum."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to this introduction. What did the speaker just say?",
+              "answer": "Nice to meet you.",
+              "distractors": [
+                "What is your name?",
+                "How are you doing?",
+                "See you later today."
+              ],
+              "explanation": "**Tanıştığımıza memnun oldum** is the classic warm Turkish phrase for *Nice to meet you*.",
+              "say": "Tanıştığımıza memnun oldum."
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Senin adın ne?** is how you tell someone your own name.",
+              "answer": false,
+              "explanation": "**Senin adın ne?** asks *What is your name?* — to share your own name, say **Benim adım …**."
+            },
+            {
+              "type": "match",
+              "question": "Match each introduction phrase with its English equivalent.",
+              "pairs": [
+                [
+                  "Benim adım Sam",
+                  "My name is Sam"
+                ],
+                [
+                  "Senin adın ne?",
+                  "What is your name?"
+                ],
+                [
+                  "Tanıştığımıza memnun oldum",
+                  "Nice to meet you"
+                ],
+                [
+                  "Ben de",
+                  "Me too"
+                ]
+              ],
+              "explanation": "Notice how **benim** (*my*) and **senin** (*your*) pair naturally with **adım** / **adın**."
+            },
+            {
+              "type": "info",
+              "title": "Asking How Someone Is",
+              "body": "To check in with someone, ask **Nasılsın?** (*How are you?*). A friendly, natural reply is **İyiyim, teşekkürler** (*I'm fine, thanks*).\n\nYou can also add **Sen nasılsın?** (*How about you?*) to bounce the question back warmly.",
+              "example": "Nasılsın? — İyiyim, teşekkürler. Sen nasılsın?",
+              "say": "Nasılsın? İyiyim, teşekkürler. Sen nasılsın?"
+            },
+            {
+              "type": "choice",
+              "question": "Quick review: Before asking a shopkeeper a question at 9:00 AM, which greeting fits best?",
+              "answer": "Günaydın",
+              "distractors": [
+                "İyi geceler",
+                "Hoşça kal",
+                "Görüşürüz"
+              ],
+              "explanation": "**Günaydın** (*Good morning*) is the polite morning greeting, whereas the other three are parting phrases."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "When your classmate asks \"Nasılsın?\", reply \"{{İyiyim}}, teşekkürler!\"",
+              "distractors": [
+                "Adım",
+                "Benim"
+              ],
+              "explanation": "**İyiyim** means *I am fine / good*, and **teşekkürler** means *thanks*."
+            },
+            {
+              "type": "order",
+              "question": "Put this first meeting between Deniz and Nora in logical order.",
+              "items": [
+                "Merhaba! Benim adım Deniz.",
+                "Selam Deniz, benim adım Nora.",
+                "Tanıştığımıza memnun oldum, Nora.",
+                "Ben de memnun oldum!"
+              ],
+              "explanation": "Start with greetings and names, express pleasure at meeting, and echo back with **Ben de** (*Me too*)."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"What is your name?\" in Turkish.",
+              "answer": [
+                "Senin",
+                "adın",
+                "ne?"
+              ],
+              "distractors": [
+                "benim",
+                "nasılsın"
+              ],
+              "accept": [],
+              "hint": "Start with the word for *your*, followed by *name* and the question word *what*.",
+              "explanation": "Turkish puts the question word **ne** (*what*) at the end: \"Senin adın ne?\""
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the short Turkish question you hear.",
+              "answer": "Nasılsın",
+              "accept": [
+                "Nasilsin",
+                "Nasılsın?",
+                "Nasilsin?",
+                "nasılsın",
+                "nasilsin"
+              ],
+              "hint": "It means *How are you?* and uses dotless **ı** twice.",
+              "explanation": "**Nasılsın?** is the everyday way to ask *How are you?* to one person.",
+              "say": "Nasılsın?"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you say \"I'm fine, thanks\" in Turkish?",
+              "back": "**İyiyim, teşekkürler.**",
+              "say": "İyiyim, teşekkürler."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Polite Essentials",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Please and Thank You",
+              "body": "Two words unlock warm smiles everywhere in Türkiye: **Lütfen** (*Please*) and **Teşekkürler** (*Thanks*).\n\nFor a slightly fuller, warmer *Thank you*, say **Teşekkür ederim**. And when someone thanks you, reply **Rica ederim** (*You're welcome*).",
+              "example": "Lütfen! — Teşekkür ederim. — Rica ederim.",
+              "say": "Lütfen. Teşekkürler. Teşekkür ederim. Rica ederim."
+            },
+            {
+              "type": "match",
+              "question": "Match each polite Turkish expression to its English meaning.",
+              "pairs": [
+                [
+                  "Lütfen",
+                  "Please"
+                ],
+                [
+                  "Teşekkür ederim",
+                  "Thank you"
+                ],
+                [
+                  "Rica ederim",
+                  "You're welcome"
+                ],
+                [
+                  "Teşekkürler",
+                  "Thanks"
+                ]
+              ],
+              "explanation": "Adding **lütfen** softens any request, and **rica ederim** graciously answers a thank-you."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the reply you hear after holding a door open. What does it mean?",
+              "answer": "Thank you",
+              "distractors": [
+                "You're welcome",
+                "Excuse me",
+                "I'm sorry"
+              ],
+              "explanation": "**Teşekkür ederim** is a warm, polite way to say *Thank you*.",
+              "say": "Teşekkür ederim."
+            },
+            {
+              "type": "truefalse",
+              "statement": "When someone says **Teşekkürler**, a natural reply is **Rica ederim**.",
+              "answer": true,
+              "explanation": "**Rica ederim** (*You're welcome*) is the standard polite response to both **Teşekkürler** and **Teşekkür ederim**."
+            },
+            {
+              "type": "info",
+              "title": "Excuse Me vs. I'm Sorry",
+              "body": "Turkish separates getting attention from apologizing:\n- **Afedersiniz**: *Excuse me* (to call a waiter, ask directions, or pass through a crowd).\n- **Özür dilerim**: *I'm sorry* (when you bump into someone or make a mistake).",
+              "example": "Afedersiniz, iyi günler! · Özür dilerim!",
+              "say": "Afedersiniz. Özür dilerim."
+            },
+            {
+              "type": "multi",
+              "question": "Quick review: Which two phrases would you use when saying goodbye to a coworker at night?",
+              "answers": [
+                "İyi geceler",
+                "Görüşürüz"
+              ],
+              "distractors": [
+                "Günaydın",
+                "Benim adım"
+              ],
+              "explanation": "**İyi geceler** (*Good night*) and **Görüşürüz** (*See you*) are both natural night farewells."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these phrases by whether they show Gratitude or Attention/Apology.",
+              "categories": [
+                {
+                  "name": "Gratitude & Reply",
+                  "items": [
+                    "Teşekkürler",
+                    "Teşekkür ederim",
+                    "Rica ederim"
+                  ]
+                },
+                {
+                  "name": "Attention & Apology",
+                  "items": [
+                    "Afedersiniz",
+                    "Özür dilerim"
+                  ]
+                }
+              ],
+              "explanation": "Use **Teşekkürler / Teşekkür ederim / Rica ederim** for thanking, and **Afedersiniz / Özür dilerim** for getting attention or apologizing."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sam accidentally steps on someone's shoe on the tram and immediately says \"{{Özür}} dilerim!\"",
+              "distractors": [
+                "Rica",
+                "Teşekkür"
+              ],
+              "explanation": "**Özür dilerim** (*I'm sorry*) is for real apologies, whereas **Afedersiniz** is for getting attention or asking politely."
+            },
+            {
+              "type": "build",
+              "question": "Build the polite response \"You're welcome, see you!\"",
+              "answer": [
+                "Rica",
+                "ederim,",
+                "görüşürüz!"
+              ],
+              "distractors": [
+                "özür",
+                "lütfen"
+              ],
+              "accept": [],
+              "explanation": "**Rica ederim** means *You're welcome*, followed by **görüşürüz** (*see you!*)."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Please\".",
+              "answer": "Lütfen",
+              "accept": [
+                "Lutfen",
+                "lütfen",
+                "lutfen"
+              ],
+              "hint": "It begins with **L** and includes the rounded vowel **ü**.",
+              "explanation": "**Lütfen** (*Please*) makes every request sound friendly and polite.",
+              "say": "Lütfen"
+            },
+            {
+              "type": "flashcard",
+              "front": "When should you choose Afedersiniz instead of Özür dilerim?",
+              "back": "Use **Afedersiniz** (*Excuse me*) to get someone's attention or pass by.\nUse **Özür dilerim** (*I'm sorry*) to apologize for a mistake.",
+              "say": "Afedersiniz. Özür dilerim."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Where Are You From? & Reading Turkish Letters",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Six Special Turkish Letters",
+              "body": "Turkish spelling matches pronunciation cleanly once you know six letters:\n- **ç** = *ch* (chat), **ş** = *sh* (shoe)\n- **ğ** = silent, lengthens the vowel before it\n- **ı** (no dot!) = *uh* as in *open* (distinct from **i / İ**)\n- **ö / ü** = rounded *e / u* (like German ö, ü)",
+              "example": "teşekkürler (sh, ü) · adım (ı) · günaydın (ü, ı)",
+              "say": "Teşekkürler. Adım. Günaydın. Görüşürüz."
+            },
+            {
+              "type": "choice",
+              "question": "Which sound does the letter **ş** make in Turkish words like **teşekkürler** and **görüşürüz**?",
+              "answer": "\"sh\" as in \"shoe\"",
+              "distractors": [
+                "\"ch\" as in \"chat\"",
+                "\"s\" as in \"sun\"",
+                "\"z\" as in \"zoo\""
+              ],
+              "explanation": "The letter **ş** always sounds like **sh** in *shoe*, while **ç** sounds like **ch** in *chat*."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In Turkish, the dotless **ı** (capital **I**) and the dotted **i** (capital **İ**) are two separate letters with different sounds.",
+              "answer": true,
+              "explanation": "**ı** sounds like a relaxed *uh* (as in *adım*), while **i** sounds like *ee* (as in *iyi*). Always keep their dots straight!"
+            },
+            {
+              "type": "info",
+              "title": "Saying Where You Are From",
+              "body": "To ask someone's hometown or country, ask **Nerelisin?** (*Where are you from?*).\n\nAnswer with **Ben [place]-lıyım / -liyim / -luyum / -lüyüm**. The vowel shifts slightly to match the place name smoothly.",
+              "example": "Ben Londralıyım. · Ben İstanbulluyum. · Ben Berlinliyim.",
+              "say": "Nerelisin? Ben Londralıyım. Ben İstanbulluyum."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish expression or sound clue with its meaning.",
+              "pairs": [
+                [
+                  "Nerelisin?",
+                  "Where are you from?"
+                ],
+                [
+                  "Ben Ankaralıyım",
+                  "I am from Ankara"
+                ],
+                [
+                  "Ben İstanbulluyum",
+                  "I am from Istanbul"
+                ],
+                [
+                  "ğ (yumuşak g)",
+                  "Lengthens the prior vowel"
+                ]
+              ],
+              "explanation": "Notice how **Ankara** takes **-lıyım**, while **İstanbul** takes **-luyum** to harmonize with the **u** sound."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to Ava introducing herself. Where is she from?",
+              "answer": "London",
+              "distractors": [
+                "Ankara",
+                "Istanbul",
+                "Berlin"
+              ],
+              "explanation": "Ava says **Ben Londralıyım**, which means *I am from London*.",
+              "say": "Ben Londralıyım."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Quick review: \"{{Afedersiniz}}, senin {{adın}} ne?\"",
+              "distractors": [
+                "Özür",
+                "nasılsın"
+              ],
+              "explanation": "**Afedersiniz** politely gets someone's attention, and **senin adın ne?** asks *what is your name?*"
+            },
+            {
+              "type": "multi",
+              "question": "Unit 1 Review: Which three phrases are polite ways to greet or part with someone?",
+              "answers": [
+                "İyi günler",
+                "Hoşça kal",
+                "İyi akşamlar"
+              ],
+              "distractors": [
+                "Nerelisin?",
+                "Özür dilerim"
+              ],
+              "explanation": "**İyi günler**, **Hoşça kal**, and **İyi akşamlar** are greetings or farewells, whereas **Nerelisin?** asks origin and **Özür dilerim** apologizes."
+            },
+            {
+              "type": "build",
+              "question": "Build the reply \"I am from Ankara, nice to meet you.\"",
+              "answer": [
+                "Ben",
+                "Ankaralıyım,",
+                "memnun",
+                "oldum."
+              ],
+              "distractors": [
+                "nerelisin",
+                "hoşça"
+              ],
+              "accept": [],
+              "hint": "Start with *Ben* (*I*) + the Ankara origin word, then finish with *nice to meet you*.",
+              "explanation": "**Ben Ankaralıyım, memnun oldum** combines your hometown with the shorter friendly form of *Nice to meet you*."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish question for \"Where are you from?\".",
+              "answer": "Nerelisin",
+              "accept": [
+                "Nerelisin?",
+                "nerelisin",
+                "nerelisin?"
+              ],
+              "hint": "One word starting with **N** and ending with **-sin**.",
+              "explanation": "**Nerelisin?** comes from **nere** (*where*) + **-li** (*from*) + **-sin** (*you are*).",
+              "say": "Nerelisin?"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you pronounce Tanıştığımıza smoothly?",
+              "back": "**ş** sounds like *sh*, **ı** is a relaxed *uh*, and **ğ** stays silent while lengthening the **ı** before it.",
+              "say": "Tanıştığımıza memnun oldum."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "At the Café and Restaurant",
+      "description": "Order drinks and Turkish classics, express dietary needs, and pay the bill.",
+      "emoji": "☕",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ordering Tea and Coffee",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ordering at a Café",
+              "body": "Tea (**çay**) is served everywhere in tulip-shaped glasses. To order simply, say **Bir çay lütfen** (*One tea, please*) or ask **Bir su alabilir miyim?** (*May I have a water?*).\n\nThree essentials: **çay** (tea), **su** (water), and **Türk kahvesi** (Turkish coffee).",
+              "example": "Bir çay alabilir miyim, lütfen?",
+              "say": "Bir çay lütfen. Türk kahvesi. Su. Alabilir miyim?"
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish drink order with its English meaning.",
+              "pairs": [
+                [
+                  "Bir çay lütfen",
+                  "One tea, please"
+                ],
+                [
+                  "Türk kahvesi",
+                  "Turkish coffee"
+                ],
+                [
+                  "Su",
+                  "Water"
+                ],
+                [
+                  "Alabilir miyim?",
+                  "May I have?"
+                ]
+              ],
+              "explanation": "Pairing any drink with **lütfen** or **alabilir miyim?** creates a natural, polite order."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the café order. What did the customer ask for?",
+              "answer": "One Turkish coffee, please",
+              "distractors": [
+                "One tulip glass of tea, please",
+                "One bottle of water, please",
+                "Two cups of tea, please"
+              ],
+              "explanation": "**Bir Türk kahvesi lütfen** means *One Turkish coffee, please*.",
+              "say": "Bir Türk kahvesi lütfen."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Saying **Bir çay alabilir miyim?** is a polite way to ask for one tea.",
+              "answer": true,
+              "explanation": "**Alabilir miyim?** literally asks *Can I have it?* and is the standard polite café request."
+            },
+            {
+              "type": "info",
+              "title": "How Do You Take Your Coffee?",
+              "body": "When ordering **Türk kahvesi**, the barista asks your sugar level:\n- **Sade**: plain (no sugar)\n- **Orta**: medium sweet\n- **Şekerli**: sweet\n\nWhen handing your order over, servers say **Buyurun** (*Here you are*).",
+              "example": "Orta lütfen. — Buyurun!",
+              "say": "Sade. Orta. Şekerli. Buyurun."
+            },
+            {
+              "type": "choice",
+              "question": "Quick review: Before ordering at a busy counter, how do you politely catch the barista's attention?",
+              "answer": "Afedersiniz",
+              "distractors": [
+                "Rica ederim",
+                "Hoşça kal",
+                "Özür dilerim"
+              ],
+              "explanation": "**Afedersiniz** (*Excuse me*) politely gets someone's attention before you speak."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Leo doesn't want any sugar in his Turkish coffee, so he asks for a \"{{sade}} Türk kahvesi, {{lütfen}}\".",
+              "distractors": [
+                "şekerli",
+                "orta"
+              ],
+              "explanation": "**Sade** means plain with zero sugar, **orta** is medium sweet, and **şekerli** is sweet."
+            },
+            {
+              "type": "build",
+              "question": "Build the polite request \"May I have one water?\"",
+              "answer": [
+                "Bir",
+                "su",
+                "alabilir",
+                "miyim?"
+              ],
+              "distractors": [
+                "çay",
+                "nerelisin"
+              ],
+              "accept": [],
+              "hint": "Start with *Bir* (*one*) + the drink, then end with *alabilir miyim?*",
+              "explanation": "Put the item first (**Bir su**) and finish with **alabilir miyim?**"
+            },
+            {
+              "type": "order",
+              "question": "Put this short café counter interaction in natural order.",
+              "items": [
+                "Günaydın! Bir Türk kahvesi alabilir miyim?",
+                "Günaydın! Sade, orta, şekerli?",
+                "Orta lütfen.",
+                "Buyurun, teşekkürler!"
+              ],
+              "explanation": "First greet and order, then answer the sweetness question (**orta**), and finish politely with **Buyurun**."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Water\".",
+              "answer": "Su",
+              "accept": [
+                "su",
+                "Su.",
+                "su."
+              ],
+              "explanation": "**Su** is the short, two-letter Turkish word for *water*.",
+              "say": "Su"
+            },
+            {
+              "type": "flashcard",
+              "front": "What are the three sugar levels for Türk kahvesi?",
+              "back": "**Sade** (no sugar) · **Orta** (medium) · **Şekerli** (sweet)",
+              "say": "Sade, orta, şekerli."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Meals and Bakery Classics",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bakery and Breakfast Classics",
+              "body": "Step into any Turkish bakery and you will spot:\n- **Simit**: crispy sesame bread ring\n- **Börek**: flaky savory pastry\n- **Çorba**: warm comforting soup\n- **Kahvaltı**: breakfast\n\nCombine items with **ve** (*and*), or ask **Menü lütfen** (*The menu, please*).",
+              "example": "Bir simit ve bir çay lütfen.",
+              "say": "Simit. Börek. Çorba. Kahvaltı. Menü lütfen."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these café items into Food or Drinks.",
+              "categories": [
+                {
+                  "name": "Food",
+                  "items": [
+                    "Simit",
+                    "Börek",
+                    "Çorba"
+                  ]
+                },
+                {
+                  "name": "Drinks",
+                  "items": [
+                    "Çay",
+                    "Su",
+                    "Türk kahvesi"
+                  ]
+                }
+              ],
+              "explanation": "**Simit**, **börek**, and **çorba** are classic foods, while **çay**, **su**, and **Türk kahvesi** are drinks."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the customer at the table. What are they asking for?",
+              "answer": "The menu, please",
+              "distractors": [
+                "Warm soup, please",
+                "Turkish breakfast, please",
+                "Cold water, please"
+              ],
+              "explanation": "**Menü lütfen** asks the server for the menu so you can browse.",
+              "say": "Menü lütfen."
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Simit** is a crispy sesame bread ring often eaten at Turkish **kahvaltı** (breakfast).",
+              "answer": true,
+              "explanation": "**Simit** is Türkiye's iconic sesame-crusted bread ring, and **kahvaltı** means *breakfast*."
+            },
+            {
+              "type": "info",
+              "title": "Hot or Cold?",
+              "body": "Two handy adjectives describe food and drinks:\n- **Sıcak**: hot / warm (pronounced *suh-JAK*)\n- **Soğuk**: cold (the **ğ** stays silent, lengthening the **o**!)\n\nIn Turkish, adjectives come right before the noun, just like in English.",
+              "example": "Sıcak çorba · Soğuk su",
+              "say": "Sıcak çorba. Soğuk su."
+            },
+            {
+              "type": "match",
+              "question": "Quick review and new words: Match each Turkish phrase to its meaning.",
+              "pairs": [
+                [
+                  "Sıcak çay",
+                  "Hot tea"
+                ],
+                [
+                  "Soğuk su",
+                  "Cold water"
+                ],
+                [
+                  "Börek",
+                  "Savory pastry"
+                ],
+                [
+                  "Sade kahve",
+                  "Unsweetened coffee"
+                ]
+              ],
+              "explanation": "Notice how **sıcak** (*hot*) and **soğuk** (*cold*) sit right before the drink or dish."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "On a sunny afternoon in Izmir, Maya orders \"Bir {{soğuk}} su ve bir {{simit}}, lütfen.\"",
+              "distractors": [
+                "sıcak",
+                "menü"
+              ],
+              "explanation": "On a sunny day, **soğuk su** (*cold water*) and a **simit** (*sesame bread ring*) make a light snack."
+            },
+            {
+              "type": "multi",
+              "question": "Which two foods are typical morning items you would find at a **kahvaltı** table?",
+              "answers": [
+                "Simit",
+                "Börek"
+              ],
+              "distractors": [
+                "Menü",
+                "Soğuk"
+              ],
+              "explanation": "**Simit** and **börek** are beloved Turkish breakfast staples, whereas **menü** (*menu*) and **soğuk** (*cold*) are not foods."
+            },
+            {
+              "type": "build",
+              "question": "Build the request \"May I have hot soup?\" in Turkish.",
+              "answer": [
+                "Sıcak",
+                "çorba",
+                "alabilir",
+                "miyim?"
+              ],
+              "distractors": [
+                "soğuk",
+                "simit"
+              ],
+              "accept": [],
+              "hint": "Put *hot* before *soup*, then end with *alabilir miyim?*",
+              "explanation": "**Sıcak çorba alabilir miyim?** combines an adjective + noun with the polite request ending."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Soup\".",
+              "answer": "Çorba",
+              "accept": [
+                "Corba",
+                "çorba",
+                "corba"
+              ],
+              "hint": "Starts with **ç** (*ch*) and rhymes loosely with *for-ba*.",
+              "explanation": "**Çorba** (*soup*) is served hot across Türkiye, especially lentil soup for breakfast or lunch.",
+              "say": "Çorba"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you pronounce soğuk (cold)?",
+              "back": "The **ğ** is silent and lengthens the **o**: roughly **so-ook**.",
+              "say": "Soğuk su."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Yes, No, Have, and Dietary Preferences",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yes, No, Have, and Don't Have",
+              "body": "Two essential pairs keep café conversations clear:\n- **Evet** (*Yes*) / **Hayır** (*No*)\n- **Var** (*There is / We have*) / **Yok** (*There isn't / We don't have*)\n\nServers often reply **Var** or **Yok** when you ask if an item is available.",
+              "example": "Çorba var mı? — Evet, var! · Börek yok.",
+              "say": "Evet. Hayır. Var. Yok."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish word to its English meaning.",
+              "pairs": [
+                [
+                  "Evet",
+                  "Yes"
+                ],
+                [
+                  "Hayır",
+                  "No"
+                ],
+                [
+                  "Var",
+                  "There is / Have"
+                ],
+                [
+                  "Yok",
+                  "There isn't / Don't have"
+                ]
+              ],
+              "explanation": "**Evet / Hayır** answer yes-no questions directly, while **Var / Yok** tell you whether something exists or is available."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the baker's answer about börek. Is there any left?",
+              "answer": "No, there isn't any left",
+              "distractors": [
+                "Yes, there is plenty left",
+                "Yes, it is hot right now",
+                "No, only cold water is left"
+              ],
+              "explanation": "**Hayır, yok** clearly means *No, there isn't any*.",
+              "say": "Hayır, yok."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If a waiter says **Sıcak çorba var**, it means they do NOT have hot soup.",
+              "answer": false,
+              "explanation": "**Var** means *there is / we have*. Saying they don't have it would use **yok**."
+            },
+            {
+              "type": "info",
+              "title": "Saying \"Without\" and Dietary Needs",
+              "body": "Adding **-sız / -siz / -suz / -süz** means *without*:\n- **Şekersiz**: without sugar\n- **Sütsüz**: without milk\n\nFor food restrictions, say **Et yemiyorum** (*I don't eat meat*) or **Alerjim var** (*I have an allergy*).",
+              "example": "Sütsüz ve şekersiz kahve lütfen. · Et yemiyorum.",
+              "say": "Şekersiz. Sütsüz. Et yemiyorum. Alerjim var."
+            },
+            {
+              "type": "categorize",
+              "question": "Quick review and new terms: Sort each phrase into Drinks/Styles or Dietary Needs.",
+              "categories": [
+                {
+                  "name": "Drinks & Styles",
+                  "items": [
+                    "Sade",
+                    "Orta",
+                    "Sıcak çay"
+                  ]
+                },
+                {
+                  "name": "Dietary Needs",
+                  "items": [
+                    "Şekersiz",
+                    "Sütsüz",
+                    "Et yemiyorum",
+                    "Alerjim var"
+                  ]
+                }
+              ],
+              "explanation": "Words ending in **-siz / -süz** mean *without*, while **Et yemiyorum** and **Alerjim var** express allergies or vegetarian preferences."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Nora avoids dairy, so she asks for her drink \"{{sütsüz}}\", and because she is vegetarian, she tells the waiter \"{{Et}} yemiyorum.\"",
+              "distractors": [
+                "şekersiz",
+                "Çorba"
+              ],
+              "explanation": "**Sütsüz** means *without milk* (**süt** = milk), and **Et yemiyorum** means *I don't eat meat*."
+            },
+            {
+              "type": "build",
+              "question": "Build the polite sentence \"I don't eat meat, thank you.\"",
+              "answer": [
+                "Et",
+                "yemiyorum,",
+                "teşekkürler."
+              ],
+              "distractors": [
+                "sütsüz",
+                "alerjim"
+              ],
+              "accept": [],
+              "hint": "Start with what you don't eat, then finish with *thanks*.",
+              "explanation": "**Et yemiyorum, teşekkürler** politely lets your server know you do not eat meat."
+            },
+            {
+              "type": "choice",
+              "question": "Quick review: When someone says **İyiyim, teşekkürler** after you greet them, how should you reply politely?",
+              "answer": "Rica ederim",
+              "distractors": [
+                "Hayır, yok",
+                "Özür dilerim",
+                "Menü lütfen"
+              ],
+              "explanation": "**Rica ederim** (*You're welcome*) is the polite reply whenever someone thanks you."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word meaning \"There isn't / None\".",
+              "answer": "Yok",
+              "accept": [
+                "yok",
+                "Yok.",
+                "yok."
+              ],
+              "explanation": "**Yok** is one of the most frequent words in daily Turkish for *there isn't* or *none*.",
+              "say": "Yok"
+            },
+            {
+              "type": "flashcard",
+              "front": "What do şekersiz and sütsüz mean?",
+              "back": "**Şekersiz** = without sugar\n**Sütsüz** = without milk",
+              "say": "Şekersiz. Sütsüz."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Paying the Bill and Compliments",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Paying the Bill",
+              "body": "Ready to leave the table? Raise a hand slightly and say **Hesap lütfen** (*The bill, please*).\n\nYour server may ask **Kartla mı, nakit mi?** (*By card or cash?*). Reply **Kartla lütfen** (*By card, please*) or **Nakit lütfen** (*Cash, please*).",
+              "example": "Afedersiniz, hesap lütfen! Kartla.",
+              "say": "Hesap lütfen. Kartla mı, nakit mi? Kartla. Nakit."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the waiter at the end of your meal. What are they asking?",
+              "answer": "By card or cash?",
+              "distractors": [
+                "Hot or cold?",
+                "Sweet or plain?",
+                "Tea or coffee?"
+              ],
+              "explanation": "**Kartla mı, nakit mi?** asks whether you want to pay by card (**kartla**) or cash (**nakit**).",
+              "say": "Kartla mı, nakit mi?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Hesap lütfen** is what you say when you want to see the menu before ordering.",
+              "answer": false,
+              "explanation": "**Hesap lütfen** asks for *the bill*. To ask for the menu at the start, say **Menü lütfen**."
+            },
+            {
+              "type": "match",
+              "question": "Match each restaurant phrase to its meaning.",
+              "pairs": [
+                [
+                  "Hesap lütfen",
+                  "The bill, please"
+                ],
+                [
+                  "Kartla",
+                  "By card"
+                ],
+                [
+                  "Nakit",
+                  "Cash"
+                ],
+                [
+                  "Çok lezzetli",
+                  "Very delicious"
+                ]
+              ],
+              "explanation": "Wait until after tasting the food for **Çok lezzetli** (*Very delicious*), and ask **Hesap lütfen** when ready to pay."
+            },
+            {
+              "type": "info",
+              "title": "Warm Mealtime Compliments",
+              "body": "Turkish dining is full of warmth:\n- **Afiyet olsun**: *Enjoy your meal!* (said by the server or anyone dining nearby)\n- **Çok lezzetli**: *Very delicious!*\n- **Elinize sağlık**: literally *Health to your hands!* — the ultimate compliment to the cook or host.",
+              "example": "Çorba çok lezzetli! Elinize sağlık.",
+              "say": "Afiyet olsun. Çok lezzetli. Elinize sağlık."
+            },
+            {
+              "type": "order",
+              "question": "Quick review and dining flow: Order this restaurant interaction from start to finish.",
+              "items": [
+                "Afedersiniz, menü lütfen.",
+                "Bir çorba ve bir simit alabilir miyim?",
+                "Buyurun, afiyet olsun!",
+                "Çok lezzetli! Hesap lütfen."
+              ],
+              "explanation": "First ask for the menu, place your order, hear **Afiyet olsun**, then compliment the food and ask for the bill."
+            },
+            {
+              "type": "number",
+              "question": "At a Kadıköy café, Maya orders **bir çay** (30 TRY), **bir simit** (25 TRY), and **bir börek** (65 TRY). What is her total bill?",
+              "answer": 120,
+              "tolerance": 0,
+              "unit": "TRY",
+              "hint": "Add the three item prices together.",
+              "solution": "1. Tea (çay): 30 TRY\n2. Simit: 25 TRY\n3. Börek: 65 TRY\n4. Total = 30 + 25 + 65 = 120 TRY",
+              "explanation": "Adding 30 + 25 + 65 gives **120 TRY**, which Maya can pay by saying **Kartla lütfen**."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "After finishing homemade **börek** at a friend's home, smile and say \"Çok {{lezzetli}}, {{elinize}} sağlık!\"",
+              "distractors": [
+                "hesap",
+                "afiyet"
+              ],
+              "explanation": "**Çok lezzetli** means *Very delicious*, and **Elinize sağlık** praises the person who made the meal."
+            },
+            {
+              "type": "build",
+              "question": "Build the request \"Excuse me, the bill please.\"",
+              "answer": [
+                "Afedersiniz,",
+                "hesap",
+                "lütfen."
+              ],
+              "distractors": [
+                "menü",
+                "kartla"
+              ],
+              "accept": [],
+              "explanation": "Starting with **Afedersiniz,** catches the waiter's eye politely before **hesap lütfen.**."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish phrase meaning \"Enjoy your meal!\".",
+              "answer": "Afiyet olsun",
+              "accept": [
+                "afiyet olsun",
+                "Afiyet olsun!",
+                "afiyet olsun!"
+              ],
+              "hint": "Two words: the first starts with **A** and the second is **olsun**.",
+              "explanation": "**Afiyet olsun** is heard in every Turkish café and home before or after eating.",
+              "say": "Afiyet olsun"
+            },
+            {
+              "type": "flashcard",
+              "front": "When do you say Elinize sağlık instead of Afiyet olsun?",
+              "back": "Say **Elinize sağlık** (*Health to your hands*) to thank the cook or server.\nSay **Afiyet olsun** (*Enjoy your meal*) to the person eating.",
+              "say": "Elinize sağlık."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Getting Around the City",
+      "description": "Ask where places are, follow directions, and travel by bus, ferry, and taxi.",
+      "emoji": "🗺️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Asking Where Places Are",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Where Is It?",
+              "body": "To ask where any place is, put the place name before **nerede?** (*where is?*):\n- **Tuvalet nerede?** (*Where is the restroom?*)\n- **İstasyon nerede?** (*Where is the station?*)\n- **Eczane nerede?** (*Where is the pharmacy?*)",
+              "example": "Afedersiniz, istasyon nerede?",
+              "say": "Tuvalet nerede? İstasyon nerede? Eczane nerede?"
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish place or question to its English meaning.",
+              "pairs": [
+                [
+                  "Tuvalet",
+                  "Restroom"
+                ],
+                [
+                  "İstasyon",
+                  "Station"
+                ],
+                [
+                  "Eczane",
+                  "Pharmacy"
+                ],
+                [
+                  "Nerede?",
+                  "Where is it?"
+                ]
+              ],
+              "explanation": "Just swap the place name in front of **nerede?** to ask where anything is."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to Sam asking a passerby for help. What is he looking for?",
+              "answer": "The pharmacy",
+              "distractors": [
+                "The restroom",
+                "The train station",
+                "The breakfast café"
+              ],
+              "explanation": "**Eczane nerede?** asks *Where is the pharmacy?* — look for the red **E** sign on Turkish streets!",
+              "say": "Afedersiniz, eczane nerede?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "In Turkish, the word **nerede** comes at the beginning of the question, before the place name.",
+              "answer": false,
+              "explanation": "Turkish puts the place first and **nerede?** at the end, as in \"Tuvalet nerede?\""
+            },
+            {
+              "type": "info",
+              "title": "Here, There, Near, and Far",
+              "body": "When someone answers your question, listen for these four pointers:\n- **Burada**: right here\n- **Şurada**: right over there\n- **Yakın**: near / close\n- **Uzak**: far away",
+              "example": "İstasyon şurada, çok yakın!",
+              "say": "Burada. Şurada. Yakın. Uzak."
+            },
+            {
+              "type": "multi",
+              "question": "Quick review: Which two items would you say inside a café rather than while asking directions?",
+              "answers": [
+                "Menü lütfen",
+                "Hesap lütfen"
+              ],
+              "distractors": [
+                "Eczane nerede?",
+                "İstasyon şurada"
+              ],
+              "explanation": "**Menü lütfen** and **Hesap lütfen** belong inside a café or restaurant."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "The café owner points right next door and tells you: \"Tuvalet {{şurada}}, çok {{yakın}}.\"",
+              "distractors": [
+                "uzak",
+                "nerede"
+              ],
+              "explanation": "**Şurada** points *over there*, and **çok yakın** reassures you it is *very close*."
+            },
+            {
+              "type": "categorize",
+              "question": "Group these words into Places vs. Location / Distance.",
+              "categories": [
+                {
+                  "name": "Places",
+                  "items": [
+                    "Tuvalet",
+                    "İstasyon",
+                    "Eczane"
+                  ]
+                },
+                {
+                  "name": "Location / Distance",
+                  "items": [
+                    "Burada",
+                    "Şurada",
+                    "Yakın",
+                    "Uzak"
+                  ]
+                }
+              ],
+              "explanation": "**Tuvalet**, **İstasyon**, and **Eczane** are places, while **Burada**, **Şurada**, **Yakın**, and **Uzak** describe where they are."
+            },
+            {
+              "type": "build",
+              "question": "Build the polite question \"Excuse me, where is the station?\"",
+              "answer": [
+                "Afedersiniz,",
+                "istasyon",
+                "nerede?"
+              ],
+              "distractors": [
+                "burada",
+                "uzak"
+              ],
+              "accept": [],
+              "explanation": "Open with **Afedersiniz,**, name the place (**istasyon**), and end with **nerede?**"
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Pharmacy\".",
+              "answer": "Eczane",
+              "accept": [
+                "eczane",
+                "Eczane.",
+                "eczane."
+              ],
+              "hint": "Starts with **E**, followed by **cz**.",
+              "explanation": "**Eczane** means *pharmacy* in Turkish.",
+              "say": "Eczane"
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the difference between burada and şurada?",
+              "back": "**Burada** = right here (near the speaker).\n**Şurada** = over there (within sight).",
+              "say": "Burada. Şurada."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Left, Right, and Straight Ahead",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Walking Directions",
+              "body": "Follow these three polite movement commands anywhere in Türkiye:\n- **Düz gidin**: Go straight ahead\n- **Sağa dönün**: Turn right (**ğ** lengthens the **a**: *sa-a*)\n- **Sola dönün**: Turn left",
+              "example": "Düz gidin, sağa dönün!",
+              "say": "Düz gidin. Sağa dönün. Sola dönün."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the directions. Which way should you turn?",
+              "answer": "Turn left",
+              "distractors": [
+                "Turn right",
+                "Go straight ahead",
+                "Stop right here"
+              ],
+              "explanation": "**Sola dönün** means *Turn left*, while **Sağa dönün** means *Turn right*.",
+              "say": "Sola dönün."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish direction command or clue to its meaning.",
+              "pairs": [
+                [
+                  "Düz gidin",
+                  "Go straight ahead"
+                ],
+                [
+                  "Sağa dönün",
+                  "Turn right"
+                ],
+                [
+                  "Sola dönün",
+                  "Turn left"
+                ],
+                [
+                  "Çok yakın",
+                  "Very close"
+                ]
+              ],
+              "explanation": "Listen for **düz** (straight), **sağ** (right), and **sol** (left) when locals guide you."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In **Sağa dönün**, the letter **ğ** stays silent and lengthens the **a** sound before it.",
+              "answer": true,
+              "explanation": "**Sağa dönün** (*Turn right*) is pronounced smoothly as *sa-a dö-nün* because **ğ** lengthens the preceding vowel."
+            },
+            {
+              "type": "info",
+              "title": "Pinpointing Landmarks",
+              "body": "Once you reach the right block, locals use three handy position words:\n- **Köşede**: on the corner\n- **Yanında**: next to it\n- **Karşısında**: across from it",
+              "example": "Eczane köşede, istasyonun karşısında.",
+              "say": "Köşede. Yanında. Karşısında."
+            },
+            {
+              "type": "order",
+              "question": "Put these walking directions from the café to the pharmacy in logical sequence.",
+              "items": [
+                "Düz gidin.",
+                "Köşede sağa dönün.",
+                "İstasyonun yanında sola dönün.",
+                "Eczane şurada, karşısında!"
+              ],
+              "explanation": "You walk straight first, turn right at the corner, turn left beside the station, and spot the pharmacy across from it."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Quick review and directions: \"İstasyon is two minutes away—çok {{yakın}}! Düz gidin, eczane {{köşede}}.\"",
+              "distractors": [
+                "uzak",
+                "nerede"
+              ],
+              "explanation": "**Yakın** means *close*, **düz gidin** means *go straight*, and **köşede** means *on the corner*."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these words into Movement Commands vs. Position Words.",
+              "categories": [
+                {
+                  "name": "Movement Commands",
+                  "items": [
+                    "Düz gidin",
+                    "Sağa dönün",
+                    "Sola dönün"
+                  ]
+                },
+                {
+                  "name": "Position Words",
+                  "items": [
+                    "Köşede",
+                    "Yanında",
+                    "Karşısında"
+                  ]
+                }
+              ],
+              "explanation": "Commands end in action verbs (**gidin**, **dönün**), whereas position words describe where a building sits."
+            },
+            {
+              "type": "build",
+              "question": "Build the directions \"Go straight ahead, turn right.\"",
+              "answer": [
+                "Düz",
+                "gidin,",
+                "sağa",
+                "dönün."
+              ],
+              "distractors": [
+                "sola",
+                "köşede"
+              ],
+              "accept": [],
+              "hint": "Start with *Düz gidin,* and finish with the right-turn command.",
+              "explanation": "**Düz gidin, sağa dönün** is one of the most frequent direction pairs you will hear."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish phrase for \"Go straight ahead\".",
+              "answer": "Düz gidin",
+              "accept": [
+                "Duz gidin",
+                "düz gidin",
+                "duz gidin",
+                "Düz gidin.",
+                "Duz gidin."
+              ],
+              "hint": "Two words: the first has **ü** and the second starts with **g**.",
+              "explanation": "**Düz gidin** uses **düz** (*straight*) + **gidin** (*go*, polite form).",
+              "say": "Düz gidin"
+            },
+            {
+              "type": "flashcard",
+              "front": "What do yanında and karşısında mean?",
+              "back": "**Yanında** = next to it\n**Karşısında** = across from / opposite it",
+              "say": "Yanında. Karşısında."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Public Transport",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Buses, Metro, and Ferries",
+              "body": "Getting around Turkish cities relies on three main rides:\n- **Otobüs**: bus\n- **Metro**: subway / metro\n- **Vapur**: passenger ferry (iconic across Istanbul's Bosphorus!)\n\nWhere do you wait? At a **durak** (*stop*).",
+              "example": "Otobüs durağı şurada, çok yakın.",
+              "say": "Otobüs. Metro. Vapur. Durak."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish transit word to its English meaning.",
+              "pairs": [
+                [
+                  "Otobüs",
+                  "Bus"
+                ],
+                [
+                  "Metro",
+                  "Subway"
+                ],
+                [
+                  "Vapur",
+                  "Ferry"
+                ],
+                [
+                  "Durak",
+                  "Transit stop"
+                ]
+              ],
+              "explanation": "Notice **otobüs** and **metro** look familiar, while **vapur** (ferry) and **durak** (stop) are key local words."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the passenger at the pier. What are they asking?",
+              "answer": "Where does it go?",
+              "distractors": [
+                "Where is the station?",
+                "How is the tea?",
+                "Is there a restroom?"
+              ],
+              "explanation": "**Nereye gidiyor?** asks *Where is it going?* — super useful before boarding a bus or **vapur**!",
+              "say": "Nereye gidiyor?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "A **vapur** is an underground train that runs beneath city streets.",
+              "answer": false,
+              "explanation": "The underground train is the **metro**. A **vapur** is a passenger ferry crossing the water."
+            },
+            {
+              "type": "info",
+              "title": "Tickets and Destinations",
+              "body": "Need to buy a ride? Ask for a **bilet** (*ticket*), just like ordering tea: **Bir bilet lütfen** (*One ticket, please*).\n\nUnsure if you're on the right route? Point at **bu** (*this*) bus or ferry and ask **Nereye gidiyor?** (*Where is it going?*).",
+              "example": "Afedersiniz, bu vapur nereye gidiyor?",
+              "say": "Bir bilet lütfen. Bu vapur nereye gidiyor?"
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these words into Vehicles vs. Stops & Tickets.",
+              "categories": [
+                {
+                  "name": "Vehicles",
+                  "items": [
+                    "Otobüs",
+                    "Metro",
+                    "Vapur"
+                  ]
+                },
+                {
+                  "name": "Stops & Tickets",
+                  "items": [
+                    "Durak",
+                    "Bilet",
+                    "İstasyon"
+                  ]
+                }
+              ],
+              "explanation": "**Otobüs**, **metro**, and **vapur** are the rides, while **durak**, **bilet**, and **istasyon** are stops, stations, and tickets."
+            },
+            {
+              "type": "choice",
+              "question": "Quick review: Someone tells you the metro station is **karşısında** after you turn **sağa**. Where do you look?",
+              "answer": "Turn right, then look across the street",
+              "distractors": [
+                "Turn left, then look on the corner",
+                "Go straight, then look right beside you",
+                "Stay here, the stop is behind you"
+              ],
+              "explanation": "**Sağa** means *to the right*, and **karşısında** means *across from / opposite*."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "At the Kadıköy pier, Maya asks the attendant: \"Bir {{bilet}} lütfen. Bu {{vapur}} nereye gidiyor?\"",
+              "distractors": [
+                "durak",
+                "kartla"
+              ],
+              "explanation": "You buy a **bilet** (*ticket*) and ask where the **vapur** (*ferry*) goes."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"Where is this ferry going?\"",
+              "answer": [
+                "Bu",
+                "vapur",
+                "nereye",
+                "gidiyor?"
+              ],
+              "distractors": [
+                "nerede",
+                "bilet"
+              ],
+              "accept": [],
+              "explanation": "**Bu vapur nereye gidiyor?** lets you confirm a ferry's route before stepping aboard."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Ticket\".",
+              "answer": "Bilet",
+              "accept": [
+                "bilet",
+                "Bilet.",
+                "bilet."
+              ],
+              "hint": "Five letters, very close to the French word for ticket.",
+              "explanation": "**Bilet** (*ticket*) works for ferries, buses, trains, and museums alike.",
+              "say": "Bilet"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you ask \"Where is it going?\" before boarding a bus or ferry?",
+              "back": "**Nereye gidiyor?**",
+              "say": "Nereye gidiyor?"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Taxi & Travel Dialogues",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Riding in a Taxi",
+              "body": "Stepping into a Turkish taxi? Share your destination using **-a / -e / -na** (*to*): **Havalimanına lütfen** (*To the airport, please*).\n\nWant to check travel time? Ask **Ne kadar sürer?** (*How long does it take?*). Ready to hop out? Say **Burada durun lütfen** (*Stop here, please*).",
+              "example": "İyi günler! Havalimanına lütfen. Ne kadar sürer?",
+              "say": "Havalimanına lütfen. Ne kadar sürer? Burada durun lütfen."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the taxi passenger. What are they asking the driver to do?",
+              "answer": "Stop right here, please",
+              "distractors": [
+                "Go straight ahead, please",
+                "Turn left at the corner",
+                "Drive to the airport now"
+              ],
+              "explanation": "**Burada durun lütfen** tells the driver *Stop here, please* (**burada** = here, **durun** = stop).",
+              "say": "Burada durun lütfen."
+            },
+            {
+              "type": "truefalse",
+              "statement": "When stepping into a taxi, **Havalimanına lütfen** politely asks the driver to take you to the airport.",
+              "answer": true,
+              "explanation": "**Havalimanı** means *airport*, and adding **-na** directs the driver *to the airport*."
+            },
+            {
+              "type": "match",
+              "question": "Units 1–3 Review: Match each practical phrase to its English meaning.",
+              "pairs": [
+                [
+                  "Havalimanına lütfen",
+                  "To the airport, please"
+                ],
+                [
+                  "Ne kadar sürer?",
+                  "How long does it take?"
+                ],
+                [
+                  "Elinize sağlık",
+                  "Compliments to the cook"
+                ],
+                [
+                  "Rica ederim",
+                  "You're welcome"
+                ]
+              ],
+              "explanation": "From greeting and dining to riding to the airport, these expressions cover real daily interactions."
+            },
+            {
+              "type": "info",
+              "title": "Putting Units 1–3 Together",
+              "body": "Notice how Turkish phrases snap together cleanly like building blocks:\n- Start politely: **Merhaba** / **Afedersiniz**\n- Ask clearly: **… nerede?** / **Ne kadar sürer?**\n- Wrap up warmly: **Kartla lütfen. Teşekkürler, iyi günler!**",
+              "example": "Burada durun lütfen. Kartla mı, nakit mi?",
+              "say": "Teşekkürler, iyi günler!"
+            },
+            {
+              "type": "order",
+              "question": "Put this taxi ride from pickup to drop-off in natural order.",
+              "items": [
+                "Merhaba! Havalimanına lütfen.",
+                "Ne kadar sürer?",
+                "Burada durun lütfen. Kartla mı, nakit mi?",
+                "Kartla lütfen. Teşekkür ederim, iyi günler!"
+              ],
+              "explanation": "State your destination, ask the travel time, ask to stop at arrival, then pay and say goodbye politely."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Review from Units 2–3: On the way to the station, Sam asks \"{{Ne}} kadar sürer?\", and later pays with \"{{Kartla}} lütfen.\"",
+              "distractors": [
+                "Burada",
+                "Sütsüz"
+              ],
+              "explanation": "**Ne kadar sürer?** checks duration, and **Kartla lütfen** chooses card payment."
+            },
+            {
+              "type": "multi",
+              "question": "Which three expressions could you naturally say to a driver during a taxi trip?",
+              "answers": [
+                "Havalimanına lütfen",
+                "Sağa dönün lütfen",
+                "Burada durun lütfen"
+              ],
+              "distractors": [
+                "Şekersiz kahve",
+                "Afiyet olsun"
+              ],
+              "explanation": "Destination, turn direction, and stopping point are all useful taxi instructions."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"How long does it take?\"",
+              "answer": [
+                "Ne",
+                "kadar",
+                "sürer?"
+              ],
+              "distractors": [
+                "nerede",
+                "durun"
+              ],
+              "accept": [],
+              "explanation": "**Ne kadar** means *how much / how long*, and **sürer?** means *does it last or take?*"
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the two-word Turkish command meaning \"Stop here\".",
+              "answer": "Burada durun",
+              "accept": [
+                "burada durun",
+                "Burada durun!",
+                "burada durun!"
+              ],
+              "hint": "First word means *here*, second starts with **d**.",
+              "explanation": "**Burada durun** (*Stop here*) works in both taxis and minibuses.",
+              "say": "Burada durun"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you ask a taxi to take you to the airport?",
+              "back": "**Havalimanına lütfen.** (*havalimanı* = airport, *-na* = to)",
+              "say": "Havalimanına lütfen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Numbers, Shopping, and Time",
+      "description": "Count smoothly, understand prices, ask for discounts, and talk about days and hours.",
+      "emoji": "🛍️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Numbers from 1 to 100",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Counting 1 to 10",
+              "body": "Turkish numbers are short and crisp:\n1 **bir** · 2 **iki** · 3 **üç** · 4 **dört** · 5 **beş**\n6 **altı** · 7 **yedi** · 8 **sekiz** · 9 **dokuz** · 10 **on**\n\nCombine any quantity directly with a noun (no plural *-lar* needed!): **iki çay**, **üç bilet**.",
+              "example": "İki çay ve üç simit lütfen.",
+              "say": "Bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish number with its digit.",
+              "pairs": [
+                [
+                  "üç",
+                  "3"
+                ],
+                [
+                  "beş",
+                  "5"
+                ],
+                [
+                  "yedi",
+                  "7"
+                ],
+                [
+                  "dokuz",
+                  "9"
+                ]
+              ],
+              "explanation": "Keep **yedi** (7) and **sekiz** (8) distinct in your ear—both pop up often in prices and hours."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the ticket clerk confirming your group size. How many tickets is that?",
+              "answer": "4",
+              "distractors": [
+                "2",
+                "6",
+                "8"
+              ],
+              "explanation": "**Dört bilet** means *four tickets* (**dört** = 4).",
+              "say": "Dört bilet."
+            },
+            {
+              "type": "number",
+              "question": "Leo orders **iki çay** at 25 TRY each and **üç simit** at 20 TRY each. How many TRY does he pay in total?",
+              "answer": 110,
+              "tolerance": 0,
+              "unit": "TRY",
+              "hint": "Remember **iki** = 2 and **üç** = 3.",
+              "solution": "1. Tea: 2 × 25 = 50 TRY\n2. Simit: 3 × 20 = 60 TRY\n3. Total: 50 + 60 = 110 TRY",
+              "explanation": "Two teas (50 TRY) plus three simit (60 TRY) equals **110 TRY**."
+            },
+            {
+              "type": "info",
+              "title": "Tens and Combining to 100",
+              "body": "The tens are: 20 **yirmi**, 30 **otuz**, 40 **kırk**, 50 **elli**, 60 **altmış**, 70 **yetmiş**, 80 **seksen**, 90 **doksan**, 100 **yüz**.\n\nTo form any two-digit number, just say tens + ones with zero *and* or hyphens: **yirmi beş** (25), **kırk iki** (42).",
+              "example": "otuz altı = 36 · seksen dört = 84",
+              "say": "Yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan, yüz."
+            },
+            {
+              "type": "number",
+              "question": "A shopkeeper tells you a scarf costs **yetmiş beş** lira. Enter that price as a number.",
+              "answer": 75,
+              "tolerance": 0,
+              "unit": "TRY",
+              "hint": "**Yetmiş** is 70 and **beş** is 5.",
+              "solution": "1. Yetmiş = 70\n2. Beş = 5\n3. Yetmiş beş = 75",
+              "explanation": "Simply put tens before ones: **yetmiş** (70) + **beş** (5) = **75**."
+            },
+            {
+              "type": "order",
+              "question": "Order these Turkish numbers from smallest to largest.",
+              "items": [
+                "on dokuz",
+                "kırk iki",
+                "altmış sekiz",
+                "doksan bir"
+              ],
+              "explanation": "19 (**on dokuz**) < 42 (**kırk iki**) < 68 (**altmış sekiz**) < 91 (**doksan bir**)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Quick review: If a taxi driver asks **Nereye gidiyor?**, the driver is asking how many minutes the ride takes.",
+              "answer": false,
+              "explanation": "**Nereye gidiyor?** asks *Where is it going?* — whereas *How long does it take?* is **Ne kadar sürer?**"
+            },
+            {
+              "type": "number",
+              "question": "At a bakery, Maya spends **kırk** lira on pastries and **yirmi beş** lira on tea. What is the total in digits?",
+              "answer": 65,
+              "tolerance": 0,
+              "unit": "TRY",
+              "solution": "1. Kırk = 40 TRY\n2. Yirmi beş = 25 TRY\n3. Total = 40 + 25 = 65 TRY",
+              "explanation": "**Kırk** (40) plus **yirmi beş** (25) equals **65 TRY**."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for the number 100.",
+              "answer": "Yüz",
+              "accept": [
+                "Yuz",
+                "yüz",
+                "yuz"
+              ],
+              "hint": "Three letters with the rounded vowel **ü**.",
+              "explanation": "**Yüz** means 100 in Turkish.",
+              "say": "Yüz"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you say 48 and 63 in Turkish?",
+              "back": "48 = **kırk sekiz**\n63 = **altmış üç**",
+              "say": "Kırk sekiz. Altmış üç."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Prices and Shopping",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Asking the Price",
+              "body": "At a market stall or boutique, point gently and ask **Bu ne kadar?** (*How much is this?*) or **Kaç lira?** (*How many lira?*).\n\nThink the price is steep? Say **Çok pahalı** (*Too expensive*), or politely ask **İndirim var mı?** (*Is there a discount?*).",
+              "example": "Bu ne kadar? — Seksen lira. — İndirim var mı?",
+              "say": "Bu ne kadar? Kaç lira? Çok pahalı. İndirim var mı?"
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the shopper at the Grand Bazaar. What are they asking?",
+              "answer": "Is there a discount?",
+              "distractors": [
+                "How much is this?",
+                "Would you like a bag?",
+                "Can I pay by card?"
+              ],
+              "explanation": "**İndirim var mı?** combines **indirim** (*discount*) with **var mı?** (*is there?*).",
+              "say": "İndirim var mı?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Saying **Çok pahalı** tells a vendor the price feels too high, while **Alıyorum** means you will take it.",
+              "answer": true,
+              "explanation": "**Çok pahalı** means *Very/too expensive*—often a friendly cue before asking **İndirim var mı?** (*Is there a discount?*)."
+            },
+            {
+              "type": "match",
+              "question": "Match each shopping expression to its English meaning.",
+              "pairs": [
+                [
+                  "Bu ne kadar?",
+                  "How much is this?"
+                ],
+                [
+                  "Kaç lira?",
+                  "How many lira?"
+                ],
+                [
+                  "Alıyorum",
+                  "I'll take it"
+                ],
+                [
+                  "Poşet ister misiniz?",
+                  "Would you like a bag?"
+                ]
+              ],
+              "explanation": "From checking the price to declining or accepting a bag (**poşet**), these four cover checkout smoothly."
+            },
+            {
+              "type": "info",
+              "title": "Closing the Sale",
+              "body": "Happy with the price? Say **Alıyorum** (*I'll take it!*).\n\nAt the counter, the cashier asks **Poşet ister misiniz?** (*Would you like a bag?*). Answer **Evet, lütfen** or **Hayır, teşekkürler**.\n\nUse the price board below for the next two questions!",
+              "example": "Alıyorum! Kartla lütfen.",
+              "say": "Alıyorum. Poşet ister misiniz?",
+              "chart": {
+                "type": "bar",
+                "title": "Neighborhood Café Price Board (TRY)",
+                "labels": [
+                  "Çay",
+                  "Simit",
+                  "Börek",
+                  "Kahve"
+                ],
+                "values": [
+                  25,
+                  20,
+                  50,
+                  60
+                ],
+                "y": "Price (TRY)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Look at the Café Price Board. Which item costs **elli lira**?",
+              "answer": "Börek",
+              "distractors": [
+                "Simit",
+                "Kahve",
+                "Çay"
+              ],
+              "explanation": "**Elli** means 50, and the chart shows **Börek** costs **50 TRY**.",
+              "chart": {
+                "type": "bar",
+                "title": "Neighborhood Café Price Board (TRY)",
+                "labels": [
+                  "Çay",
+                  "Simit",
+                  "Börek",
+                  "Kahve"
+                ],
+                "values": [
+                  25,
+                  20,
+                  50,
+                  60
+                ],
+                "y": "Price (TRY)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Using the Café Price Board, Sam buys **bir kahve** and **bir simit** and receives a 10 TRY **indirim** (discount). How much does he pay?",
+              "answer": 70,
+              "tolerance": 0,
+              "unit": "TRY",
+              "hint": "Read the prices of Kahve and Simit from the chart, add them, then subtract 10.",
+              "solution": "1. Kahve: 60 TRY\n2. Simit: 20 TRY\n3. Subtotal: 60 + 20 = 80 TRY\n4. After 10 TRY discount: 80 - 10 = 70 TRY",
+              "explanation": "60 + 20 equals 80 TRY, and subtracting the 10 TRY **indirim** brings the total to **70 TRY**.",
+              "chart": {
+                "type": "bar",
+                "title": "Neighborhood Café Price Board (TRY)",
+                "labels": [
+                  "Çay",
+                  "Simit",
+                  "Börek",
+                  "Kahve"
+                ],
+                "values": [
+                  25,
+                  20,
+                  50,
+                  60
+                ],
+                "y": "Price (TRY)"
+              }
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Quick review and checkout: Cashier asks \"{{Poşet}} ister misiniz?\" Maya doesn't need one, so she replies \"{{Hayır}}, teşekkürler.\"",
+              "distractors": [
+                "İndirim",
+                "Evet"
+              ],
+              "explanation": "**Poşet** is a shopping bag, and **Hayır, teşekkürler** politely declines one."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"Excuse me, how much is this?\"",
+              "answer": [
+                "Afedersiniz,",
+                "bu",
+                "ne",
+                "kadar?"
+              ],
+              "distractors": [
+                "pahalı",
+                "alıyorum"
+              ],
+              "accept": [],
+              "explanation": "**Bu** (*this*) + **ne kadar?** (*how much?*) asks the price of anything you point to."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"I'll take it / I'm buying it\".",
+              "answer": "Alıyorum",
+              "accept": [
+                "Aliyorum",
+                "alıyorum",
+                "aliyorum",
+                "Alıyorum.",
+                "Aliyorum."
+              ],
+              "hint": "Starts with **Al-** and has dotless **ı**.",
+              "explanation": "**Alıyorum** comes from *almak* (*to take / buy*) and tells the seller you're ready to pay.",
+              "say": "Alıyorum"
+            },
+            {
+              "type": "flashcard",
+              "front": "What does Poşet ister misiniz? mean?",
+              "back": "**Would you like a bag?** (Asked at nearly every shop checkout in Türkiye.)",
+              "say": "Poşet ister misiniz?"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Days and Time",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Days of the Week and Today",
+              "body": "Days: **Pazartesi** (Mon), **Salı** (Tue), **Çarşamba** (Wed), **Perşembe** (Thu), **Cuma** (Fri), **Cumartesi** (Sat), **Pazar** (Sun).\n\nThree time anchors: **dün** (*yesterday*), **bugün** (*today*), and **yarın** (*tomorrow*).",
+              "example": "Bugün Cuma, yarın Cumartesi.",
+              "say": "Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar."
+            },
+            {
+              "type": "order",
+              "question": "Put these four consecutive days of the week in order starting from Thursday.",
+              "items": [
+                "Perşembe",
+                "Cuma",
+                "Cumartesi",
+                "Pazar"
+              ],
+              "explanation": "Thursday (**Perşembe**), Friday (**Cuma**), Saturday (**Cumartesi**), and Sunday (**Pazar**) wrap up the week."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the time expression. Which day is the speaker referring to?",
+              "answer": "Tomorrow",
+              "distractors": [
+                "Yesterday",
+                "Today",
+                "Monday"
+              ],
+              "explanation": "**Yarın** means *tomorrow* (**bugün** = today, **dün** = yesterday).",
+              "say": "Yarın"
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Dün** means *tomorrow*, and **yarın** means *yesterday*.",
+              "answer": false,
+              "explanation": "It's the reverse: **dün** is *yesterday*, **bugün** is *today*, and **yarın** is *tomorrow*."
+            },
+            {
+              "type": "info",
+              "title": "Telling Time and \"At\" an Hour",
+              "body": "Ask the time with **Saat kaç?** (*What time is it?*). Answer with **Saat [number]**: **Saat üç** (*It's three o'clock*).\n\nTo say *at* an hour, add **-da / -de / -ta / -te**: **Saat üçte** (*at 3:00*). Also know **sabah** (*morning*) and **akşam** (*evening*).",
+              "example": "Saat kaç? — Saat üç. · Yarın saat üçte!",
+              "say": "Saat kaç? Saat üç. Saat üçte. Sabah. Akşam."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these time words into Days vs. Relative Time & Day Parts.",
+              "categories": [
+                {
+                  "name": "Days of the Week",
+                  "items": [
+                    "Pazartesi",
+                    "Salı",
+                    "Çarşamba"
+                  ]
+                },
+                {
+                  "name": "Relative & Day Parts",
+                  "items": [
+                    "Dün",
+                    "Bugün",
+                    "Yarın",
+                    "Sabah",
+                    "Akşam"
+                  ]
+                }
+              ],
+              "explanation": "**Pazartesi**, **Salı**, and **Çarşamba** name specific weekdays, while the others place events relative to today or day/night."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Quick review and time: \"{{Günaydın}}! Kahvaltı yarın {{sabah}} saat dokuzda.\"",
+              "distractors": [
+                "akşam",
+                "Dün"
+              ],
+              "explanation": "**Günaydın** greets someone in the morning, and **sabah** means *morning*."
+            },
+            {
+              "type": "number",
+              "question": "Your ferry departs at **saat on** and the crossing takes **iki** hours. On a 24-hour clock, what hour does the ferry arrive?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Remember **on** = 10 and **iki** = 2.",
+              "solution": "1. Departure: saat on = 10:00\n2. Duration: iki = 2 hours\n3. Arrival: 10 + 2 = 12",
+              "explanation": "Starting at **saat on** (10) and adding **iki** (2) hours puts arrival at **12**."
+            },
+            {
+              "type": "build",
+              "question": "Build the phrase \"Tomorrow morning at three o'clock.\"",
+              "answer": [
+                "Yarın",
+                "sabah",
+                "saat",
+                "üçte."
+              ],
+              "distractors": [
+                "dün",
+                "akşam"
+              ],
+              "accept": [],
+              "hint": "Order it from largest time frame (*tomorrow*) down to *morning* and *at three*.",
+              "explanation": "Turkish moves naturally from larger to smaller time units: **Yarın sabah saat üçte**."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish question for \"What time is it?\".",
+              "answer": "Saat kaç",
+              "accept": [
+                "Saat kac",
+                "Saat kaç?",
+                "Saat kac?",
+                "saat kaç",
+                "saat kac"
+              ],
+              "hint": "Two short words: the first means *hour/clock* and the second means *how many*.",
+              "explanation": "**Saat kaç?** literally asks *What number is the clock?* and means *What time is it?*",
+              "say": "Saat kaç?"
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the difference between Saat üç and Saat üçte?",
+              "back": "**Saat üç** = *It is 3 o'clock.*\n**Saat üçte** = *At 3 o'clock* (for appointments/schedules).",
+              "say": "Saat üç. Saat üçte."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Plans and Opening Hours",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Open, Closed, and Meeting Up",
+              "body": "Check shop signs for **Açık** (*Open*) and **Kapalı** (*Closed*). Ask when a museum or café opens with **Saat kaçta açılıyor?** (*What time does it open?*).\n\nMaking plans with a friend? Suggest **Saat ikide buluşalım** (*Let's meet at two o'clock*).",
+              "example": "Açık mı? Saat kaçta açılıyor?",
+              "say": "Açık. Kapalı. Saat kaçta açılıyor? Saat ikide buluşalım."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to Deniz's voice note. What is he suggesting?",
+              "answer": "Let's meet at two o'clock",
+              "distractors": [
+                "The shop opens at two o'clock",
+                "The café is closed on Tuesday",
+                "The ferry arrives at three o'clock"
+              ],
+              "explanation": "**Saat ikide buluşalım** means *Let's meet at two o'clock* (**buluşalım** = let's meet).",
+              "say": "Saat ikide buluşalım."
+            },
+            {
+              "type": "truefalse",
+              "statement": "When a café door sign displays **Açık**, it means the café is open for customers.",
+              "answer": true,
+              "explanation": "**Açık** means *Open*, whereas **Kapalı** means *Closed*."
+            },
+            {
+              "type": "match",
+              "question": "Units 1–4 Review: Match each phrase with its meaning.",
+              "pairs": [
+                [
+                  "Açık",
+                  "Open"
+                ],
+                [
+                  "Kapalı",
+                  "Closed"
+                ],
+                [
+                  "İndirim var mı?",
+                  "Is there a discount?"
+                ],
+                [
+                  "Saat kaçta açılıyor?",
+                  "What time does it open?"
+                ]
+              ],
+              "explanation": "Notice how **Saat kaç?** asks the current time, while **Saat kaçta …?** asks *At what time …?*"
+            },
+            {
+              "type": "info",
+              "title": "Reading Schedules in Turkish",
+              "body": "When planning a day out, combine days, ferry times, and opening hours:\n- **Yarın sabah saat onda** (*tomorrow morning at ten*)\n- **Cuma akşamı** (*Friday evening*)\n\nLook at this Istanbul ferry crossing chart for the next two questions!",
+              "example": "Yarın sabah saat onda buluşalım!",
+              "say": "Yarın sabah saat onda buluşalım.",
+              "chart": {
+                "type": "bar",
+                "title": "Istanbul Ferry Crossing Time (Minutes)",
+                "labels": [
+                  "Karaköy–Kadıköy",
+                  "Beşiktaş–Üsküdar",
+                  "Kabataş–Adalar",
+                  "Eminönü–Sarıyer"
+                ],
+                "values": [
+                  20,
+                  15,
+                  65,
+                  85
+                ],
+                "y": "Minutes"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Look at the Ferry Crossing Time chart. Which crossing takes **on beş** minutes?",
+              "answer": "Beşiktaş–Üsküdar",
+              "distractors": [
+                "Karaköy–Kadıköy",
+                "Kabataş–Adalar",
+                "Eminönü–Sarıyer"
+              ],
+              "explanation": "**On beş** means 15, and the chart shows **Beşiktaş–Üsküdar** takes **15 minutes**.",
+              "chart": {
+                "type": "bar",
+                "title": "Istanbul Ferry Crossing Time (Minutes)",
+                "labels": [
+                  "Karaköy–Kadıköy",
+                  "Beşiktaş–Üsküdar",
+                  "Kabataş–Adalar",
+                  "Eminönü–Sarıyer"
+                ],
+                "values": [
+                  20,
+                  15,
+                  65,
+                  85
+                ],
+                "y": "Minutes"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Using the chart, Maya takes the **Karaköy–Kadıköy** ferry (20 min) there and back. What is her total time on the water?",
+              "answer": 40,
+              "tolerance": 0,
+              "unit": "minutes",
+              "solution": "1. One-way Karaköy–Kadıköy: 20 minutes\n2. Round trip (2 ways): 20 × 2 = 40 minutes",
+              "explanation": "Twenty minutes each way adds up to **40 minutes** (in Turkish: **kırk** minutes!).",
+              "chart": {
+                "type": "bar",
+                "title": "Istanbul Ferry Crossing Time (Minutes)",
+                "labels": [
+                  "Karaköy–Kadıköy",
+                  "Beşiktaş–Üsküdar",
+                  "Kabataş–Adalar",
+                  "Eminönü–Sarıyer"
+                ],
+                "values": [
+                  20,
+                  15,
+                  65,
+                  85
+                ],
+                "y": "Minutes"
+              }
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Review from Units 3–4: \"Eczane {{bugün}} kapalı, yarın {{saat}} dokuzda açılıyor.\"",
+              "distractors": [
+                "dün",
+                "lira"
+              ],
+              "explanation": "**Bugün kapalı** (*closed today*) and **yarın saat dokuzda açılıyor** (*opens tomorrow at nine*) explain when to come back."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"What time does it open?\"",
+              "answer": [
+                "Saat",
+                "kaçta",
+                "açılıyor?"
+              ],
+              "distractors": [
+                "kapalı",
+                "buluşalım"
+              ],
+              "accept": [],
+              "hint": "Start with *Saat*, then *kaçta* (*at what hour*), then the opening verb.",
+              "explanation": "**Saat kaçta açılıyor?** works for museums, cafés, pharmacies, and shops."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Open\" (like on a shop door).",
+              "answer": "Açık",
+              "accept": [
+                "Acik",
+                "açık",
+                "acik",
+                "Açık.",
+                "Acik."
+              ],
+              "hint": "Four letters: starts with **A**, includes **ç** and dotless **ı**.",
+              "explanation": "**Açık** (*Open*) and **Kapalı** (*Closed*) are the two most helpful door signs to spot.",
+              "say": "Açık"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you invite a friend to meet at 2:00?",
+              "back": "**Saat ikide buluşalım.**",
+              "say": "Saat ikide buluşalım."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Real-Life Conversations",
+      "description": "Check into a hotel, ask people to speak slowly, handle urgent needs, and follow full dialogues.",
+      "emoji": "🇹🇷",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "At the Hotel",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Checking In Smoothly",
+              "body": "Walk up to the reception desk and say **Merhaba, rezervasyonum var** (*Hello, I have a reservation*), followed by your stay length like **İki gece** (*Two nights*).\n\nOther key words: **oda numarası** (*room number*) and **anahtar** (*key*).",
+              "example": "Rezervasyonum var. İki gece.",
+              "say": "Rezervasyonum var. İki gece. Oda numarası. Anahtar."
+            },
+            {
+              "type": "match",
+              "question": "Match each Turkish hotel word or phrase to its meaning.",
+              "pairs": [
+                [
+                  "Rezervasyonum var",
+                  "I have a reservation"
+                ],
+                [
+                  "İki gece",
+                  "Two nights"
+                ],
+                [
+                  "Oda numarası",
+                  "Room number"
+                ],
+                [
+                  "Anahtar",
+                  "Key"
+                ]
+              ],
+              "explanation": "These four terms handle nearly every step of hotel check-in."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the guest at reception. What are they asking about?",
+              "answer": "What time breakfast is",
+              "distractors": [
+                "What the room number is",
+                "Where the elevator is",
+                "How much two nights cost"
+              ],
+              "explanation": "**Kahvaltı saat kaçta?** asks *What time is breakfast?* (**kahvaltı** = breakfast, **saat kaçta** = at what time).",
+              "say": "Kahvaltı saat kaçta?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "At hotel check-in, saying **İki gece** tells the receptionist you are staying for two nights.",
+              "answer": true,
+              "explanation": "**İki** means *two* and **gece** means *night*, so **iki gece** means *two nights*."
+            },
+            {
+              "type": "info",
+              "title": "Questions at Reception",
+              "body": "After getting your **anahtar** (*key*) and **oda numarası** (*room number*), ask **Kahvaltı saat kaçta?** (*What time is breakfast?*).\n\nNotice how **-um** on **rezervasyonum** means *my* — just like **adım** (*my name*)!",
+              "example": "Oda numarası yirmi dört. Buyurun anahtar.",
+              "say": "Oda numarası yirmi dört. Buyurun anahtar. Kahvaltı saat kaçta?"
+            },
+            {
+              "type": "multi",
+              "question": "Which two sentences make sense when checking into a hotel?",
+              "answers": [
+                "Rezervasyonum var.",
+                "Kahvaltı saat kaçta?"
+              ],
+              "distractors": [
+                "Poşet ister misiniz?",
+                "Sola dönün lütfen."
+              ],
+              "explanation": "Check-in centers on confirming your reservation and asking practical details like breakfast hours."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Review and check-in: \"İyi akşamlar! Benim adım Sam. İki {{gece}}, {{rezervasyonum}} var.\"",
+              "distractors": [
+                "anahtar",
+                "kahvaltı"
+              ],
+              "explanation": "**Gece** means *night*, and **rezervasyonum var** means *I have a reservation*."
+            },
+            {
+              "type": "number",
+              "question": "At Nora's hotel, breakfast opens at **saat yedi** and closes **üç** hours later. At what hour does breakfast end?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Convert **yedi** and **üç** into numbers, then add them.",
+              "solution": "1. Opening hour: saat yedi = 7:00\n2. Duration: üç = 3 hours\n3. Closing hour: 7 + 3 = 10",
+              "explanation": "7:00 plus 3 hours means breakfast wraps up at **10** (**saat on**)."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"What time is breakfast?\" in Turkish.",
+              "answer": [
+                "Kahvaltı",
+                "saat",
+                "kaçta?"
+              ],
+              "distractors": [
+                "gece",
+                "anahtar"
+              ],
+              "accept": [],
+              "explanation": "Put the topic (**Kahvaltı**) first and finish with **saat kaçta?** (*at what time?*)."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Key\".",
+              "answer": "Anahtar",
+              "accept": [
+                "anahtar",
+                "Anahtar.",
+                "anahtar."
+              ],
+              "hint": "Starts with **A** and ends with **-tar**.",
+              "explanation": "**Anahtar** means *key* (whether a traditional metal key or a hotel key card).",
+              "say": "Anahtar"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you say \"I have a reservation for two nights\"?",
+              "back": "**İki gece, rezervasyonum var.** (or **Rezervasyonum var, iki gece.**)",
+              "say": "Rezervasyonum var, iki gece."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Everyday Chat & Asking for Help",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "When People Speak Too Fast",
+              "body": "Turkish speakers love welcoming learners, so never feel shy asking for pace:\n- **Türkçem az**: *My Turkish is limited*\n- **Yavaş konuşur musunuz?**: *Could you speak slowly?*\n- **Anlamadım**: *I didn't understand*",
+              "example": "Afedersiniz, Türkçem az. Yavaş konuşur musunuz?",
+              "say": "Türkçem az. Yavaş konuşur musunuz? Anlamadım."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the learner during a fast reply. What are they requesting?",
+              "answer": "Could you speak slowly?",
+              "distractors": [
+                "Could you open the door?",
+                "Where is the hospital?",
+                "How much does this cost?"
+              ],
+              "explanation": "**Yavaş konuşur musunuz?** asks the speaker to slow down (**yavaş** = slow).",
+              "say": "Yavaş konuşur musunuz?"
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Türkçem az** politely explains that you speak only a little Turkish.",
+              "answer": true,
+              "explanation": "**Türkçem** means *my Turkish* and **az** means *little / limited*."
+            },
+            {
+              "type": "match",
+              "question": "Match each conversation helper phrase to its meaning.",
+              "pairs": [
+                [
+                  "Türkçem az",
+                  "My Turkish is limited"
+                ],
+                [
+                  "Anlamadım",
+                  "I didn't understand"
+                ],
+                [
+                  "Tekrar eder misiniz?",
+                  "Could you repeat that?"
+                ],
+                [
+                  "İngilizce biliyor musunuz?",
+                  "Do you speak English?"
+                ]
+              ],
+              "explanation": "Keep these four phrases handy whenever a conversation speeds up."
+            },
+            {
+              "type": "info",
+              "title": "Repeating and Switching Languages",
+              "body": "Missed a word? Ask **Tekrar eder misiniz?** (*Could you repeat that?*).\n\nStill stuck? Politely check **İngilizce biliyor musunuz?** (*Do you speak English?* — literally *Do you know English?*).",
+              "example": "Anlamadım, tekrar eder misiniz?",
+              "say": "Tekrar eder misiniz? İngilizce biliyor musunuz?"
+            },
+            {
+              "type": "categorize",
+              "question": "Quick review and new phrases: Sort into Asking for Clarity vs. Polite Basics.",
+              "categories": [
+                {
+                  "name": "Asking for Clarity",
+                  "items": [
+                    "Anlamadım",
+                    "Yavaş konuşur musunuz?",
+                    "Tekrar eder misiniz?"
+                  ]
+                },
+                {
+                  "name": "Polite Basics",
+                  "items": [
+                    "Afedersiniz",
+                    "Teşekkür ederim",
+                    "Rica ederim"
+                  ]
+                }
+              ],
+              "explanation": "Combine polite openers (**Afedersiniz**) with clarity requests (**Anlamadım**, **Tekrar eder misiniz?**) for smooth chats."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Leo misses a platform announcement, so he asks the guard: \"{{Anlamadım}}, {{tekrar}} eder misiniz?\"",
+              "distractors": [
+                "Yavaş",
+                "Biliyorum"
+              ],
+              "explanation": "**Anlamadım** explains *I didn't understand*, and **tekrar eder misiniz?** asks them to repeat it."
+            },
+            {
+              "type": "order",
+              "question": "Put this polite street interaction in logical order.",
+              "items": [
+                "Afedersiniz, Türkçem az.",
+                "Yavaş konuşur musunuz?",
+                "İstasyon şurada, sağa dönün.",
+                "Teşekkür ederim, iyi günler!"
+              ],
+              "explanation": "First explain your Turkish level and ask them to slow down, hear the directions, and thank them warmly."
+            },
+            {
+              "type": "build",
+              "question": "Build the question \"Do you speak English?\" in Turkish.",
+              "answer": [
+                "İngilizce",
+                "biliyor",
+                "musunuz?"
+              ],
+              "distractors": [
+                "konuşur",
+                "anlamadım"
+              ],
+              "accept": [],
+              "hint": "Start with the language name (**İngilizce**), then *biliyor musunuz?*",
+              "explanation": "**İngilizce biliyor musunuz?** asks *Do you know/speak English?* politely."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the one-word Turkish phrase for \"I didn't understand\".",
+              "answer": "Anlamadım",
+              "accept": [
+                "Anlamadim",
+                "anlamadım",
+                "anlamadim",
+                "Anlamadım.",
+                "Anlamadim."
+              ],
+              "hint": "Starts with **Anla-** and uses dotless **ı**.",
+              "explanation": "**Anlamadım** (*I didn't understand*) immediately signals locals to rephrase or slow down.",
+              "say": "Anlamadım"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you ask someone to repeat what they just said?",
+              "back": "**Tekrar eder misiniz?**",
+              "say": "Tekrar eder misiniz?"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Urgent Needs & Pharmacy",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Getting Urgent Help",
+              "body": "If something goes wrong, speak clearly and directly:\n- **Yardım edin!**: *Help!* (polite plural command)\n- **Acil**: *Urgent / Emergency*\n- **Kayboldum**: *I'm lost*\n- **Hastane**: *Hospital*",
+              "example": "Afedersiniz, kayboldum! Yardım edin lütfen.",
+              "say": "Yardım edin! Acil. Kayboldum. Hastane."
+            },
+            {
+              "type": "match",
+              "question": "Match each urgent Turkish word or phrase to its meaning.",
+              "pairs": [
+                [
+                  "Yardım edin!",
+                  "Help!"
+                ],
+                [
+                  "Hastane",
+                  "Hospital"
+                ],
+                [
+                  "Kayboldum",
+                  "I'm lost"
+                ],
+                [
+                  "Acil",
+                  "Urgent / Emergency"
+                ]
+              ],
+              "explanation": "You will also see **ACİL** lit up in red at hospital emergency entrances across Türkiye."
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the traveler speaking to a pharmacist. What is wrong?",
+              "answer": "They have a headache",
+              "distractors": [
+                "They lost their key",
+                "They missed the ferry",
+                "They didn't understand"
+              ],
+              "explanation": "**Başım ağrıyor** literally means *My head is hurting* (**başım** = my head, **ağrıyor** = hurts).",
+              "say": "Başım ağrıyor."
+            },
+            {
+              "type": "truefalse",
+              "statement": "**Hastane** is the Turkish word for a neighborhood pharmacy.",
+              "answer": false,
+              "explanation": "**Hastane** means *hospital*. A pharmacy is **eczane**."
+            },
+            {
+              "type": "info",
+              "title": "At the Pharmacy (Eczane)",
+              "body": "Turkish pharmacists can help quickly with minor aches. Tell them **Başım ağrıyor** (*I have a headache*).\n\nCombine it with Unit 3's location question if you need directions: **Hastane nerede?** or **Eczane nerede? Acil!**",
+              "example": "Merhaba, başım ağrıyor. Su var mı?",
+              "say": "Başım ağrıyor. Hastane nerede?"
+            },
+            {
+              "type": "multi",
+              "question": "Quick review and urgent phrases: Which two phrases help if you get lost in a new neighborhood?",
+              "answers": [
+                "Kayboldum, yardım edin!",
+                "İstasyon nerede?"
+              ],
+              "distractors": [
+                "Elinize sağlık!",
+                "Şekersiz lütfen!"
+              ],
+              "explanation": "Telling someone **Kayboldum** (*I'm lost*) and asking **… nerede?** quickly gets you pointed back on track."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort these words into Health & Emergencies vs. Hotel & Directions.",
+              "categories": [
+                {
+                  "name": "Health & Emergencies",
+                  "items": [
+                    "Hastane",
+                    "Eczane",
+                    "Başım ağrıyor",
+                    "Acil"
+                  ]
+                },
+                {
+                  "name": "Hotel & Directions",
+                  "items": [
+                    "Anahtar",
+                    "Oda numarası",
+                    "Sağa dönün"
+                  ]
+                }
+              ],
+              "explanation": "Knowing which words belong to medical needs versus hotel/navigation keeps stressful moments calmer."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sam wakes up with a migraine and asks hotel reception: \"{{Acil}}! {{Başım}} ağrıyor, eczane nerede?\"",
+              "distractors": [
+                "Kayboldum",
+                "Hastane"
+              ],
+              "explanation": "**Acil!** signals urgency, and **Başım ağrıyor** explains the headache before asking where the pharmacy is."
+            },
+            {
+              "type": "build",
+              "question": "Build the urgent plea \"I'm lost, please help!\"",
+              "answer": [
+                "Kayboldum,",
+                "yardım",
+                "edin",
+                "lütfen!"
+              ],
+              "distractors": [
+                "acil",
+                "anlamadım"
+              ],
+              "accept": [],
+              "explanation": "**Kayboldum, yardım edin lütfen!** communicates both the problem and a polite call for assistance."
+            },
+            {
+              "type": "type",
+              "question": "Listen and type the Turkish word for \"Urgent / Emergency\".",
+              "answer": "Acil",
+              "accept": [
+                "acil",
+                "Acil!",
+                "acil!"
+              ],
+              "hint": "Four letters starting with **A**.",
+              "explanation": "**Acil** (*urgent / emergency*) is short, memorable, and posted on every hospital emergency entrance.",
+              "say": "Acil"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you say \"I have a headache\" at a Turkish pharmacy?",
+              "back": "**Başım ağrıyor.** (*ğ* is silent, lengthening the *a* in *ağrıyor*.)",
+              "say": "Başım ağrıyor."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "A Day in Istanbul Dialogue",
+          "context": "**Maya's Day in Istanbul**\n\n**Café:**\nMaya: Günaydın! Bir şekersiz Türk kahvesi ve bir simit alabilir miyim?\nBarista: Evet! Kartla mı, nakit mi?\nMaya: Kartla lütfen. 80 TRY.\n\n**Pier:**\nMaya: Afedersiniz, vapur istasyonu nerede?\nLocal: Düz gidin, köşede sağa dönün. Çok yakın!\nMaya: Türkçem az, yavaş konuşur musunuz? Teşekkürler!\n\n**Shop:**\nMaya: Merhaba, bu ne kadar?\nClerk: Yetmiş beş lira.\nMaya: İndirim var mı?\nClerk: Altmış lira! Poşet ister misiniz?\nMaya: Hayır, teşekkürler. Saat ikide buluşalım! Hoşça kal!",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Putting Everything Together",
+              "body": "Read **Maya's Day in Istanbul** above. Every scene weaves together phrases from all five units: greetings, café ordering, directions, prices, time, and polite requests!\n\nUse the dialogue to answer the challenges ahead.",
+              "example": "Bir şekersiz Türk kahvesi ve bir simit alabilir miyim?",
+              "say": "Günaydın! Bir şekersiz Türk kahvesi lütfen."
+            },
+            {
+              "type": "choice",
+              "question": "In the café scene, how does Maya want her Turkish coffee prepared?",
+              "answer": "With no sugar",
+              "distractors": [
+                "Medium sweet",
+                "With extra sugar",
+                "With cold milk"
+              ],
+              "explanation": "Maya orders **bir şekersiz Türk kahvesi** — **şekersiz** means *without sugar*."
+            },
+            {
+              "type": "truefalse",
+              "statement": "According to the dialogue, Maya takes a shopping bag (**poşet**) from the clerk.",
+              "answer": false,
+              "explanation": "When the clerk asks **Poşet ister misiniz?**, Maya replies **Hayır, teşekkürler** (*No, thanks*)."
+            },
+            {
+              "type": "match",
+              "question": "Match each moment from Maya's day across all five units to its meaning.",
+              "pairs": [
+                [
+                  "Şekersiz kahve",
+                  "Sugar-free coffee"
+                ],
+                [
+                  "Köşede sağa dönün",
+                  "Turn right at the corner"
+                ],
+                [
+                  "Yetmiş beş lira",
+                  "75 TRY"
+                ],
+                [
+                  "Saat ikide",
+                  "At two o'clock"
+                ]
+              ],
+              "explanation": "Notice how Unit 2 (coffee), Unit 3 (directions), and Unit 4 (numbers and time) flow seamlessly together."
+            },
+            {
+              "type": "info",
+              "title": "Listening Beyond the Script",
+              "body": "In real life, people respond with extra warm phrases beyond the lines you planned—like **Afiyet olsun**, **Rica ederim**, or **İyi günler**.\n\nListen closely to the bonus audio replies coming up!",
+              "example": "Rica ederim, iyi günler!",
+              "say": "Rica ederim, iyi günler!"
+            },
+            {
+              "type": "choice",
+              "question": "Listen to the clerk's warm farewell as Maya leaves the shop. What did the clerk say?",
+              "answer": "See you, have a good day!",
+              "distractors": [
+                "Enjoy your meal, good night!",
+                "Excuse me, stop here please!",
+                "I'm sorry, it's closed now!"
+              ],
+              "explanation": "**Görüşürüz, iyi günler!** combines *See you!* with *Have a good day!*",
+              "say": "Görüşürüz, iyi günler!"
+            },
+            {
+              "type": "order",
+              "question": "Order the events of Maya's day from first to last based on the dialogue.",
+              "items": [
+                "Maya orders coffee and simit by card.",
+                "Maya asks where the ferry station is.",
+                "Maya asks for a discount at a shop.",
+                "Maya heads out for a two o'clock meetup."
+              ],
+              "explanation": "She starts at the café, navigates to the ferry pier, bargains at a shop, and leaves for her two o'clock plans."
+            },
+            {
+              "type": "number",
+              "question": "Using the dialogue, add what Maya pays at the café (80 TRY) and the discounted price she pays at the shop (**altmış lira**). How many TRY did she spend in total?",
+              "answer": 140,
+              "tolerance": 0,
+              "unit": "TRY",
+              "hint": "Look at the clerk's second offer in the shop scene (**altmış lira**).",
+              "solution": "1. Café total: 80 TRY\n2. Shop discounted price (altmış lira): 60 TRY\n3. Grand total: 80 + 60 = 140 TRY",
+              "explanation": "80 TRY at the café plus 60 TRY (**altmış lira**) at the shop makes **140 TRY** in total."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "If someone rushes through hotel check-in, combine Unit 5 phrases: \"{{Anlamadım}}, {{tekrar}} eder misiniz?\"",
+              "distractors": [
+                "Kayboldum",
+                "Acil"
+              ],
+              "explanation": "**Anlamadım, tekrar eder misiniz?** (*I didn't understand, could you repeat that?*) keeps any conversation comfortable."
+            },
+            {
+              "type": "build",
+              "question": "After enjoying tea and börek at a café, build the warm compliment \"Very delicious, compliments to the chef!\"",
+              "answer": [
+                "Çok",
+                "lezzetli,",
+                "elinize",
+                "sağlık!"
+              ],
+              "distractors": [
+                "afiyet",
+                "hesap"
+              ],
+              "accept": [],
+              "explanation": "**Çok lezzetli, elinize sağlık!** is one of the warmest compliments you can give in Türkiye."
+            },
+            {
+              "type": "type",
+              "question": "Listen to Maya's warm farewell to her friend at two o'clock, and type the Turkish word you hear.",
+              "answer": "Görüşürüz",
+              "accept": [
+                "Gorusuruz",
+                "görüşürüz",
+                "gorusuruz",
+                "Görüşürüz!",
+                "Gorusuruz!"
+              ],
+              "hint": "One word meaning *See you!* that uses **ö**, **ü**, and **ş**.",
+              "explanation": "**Görüşürüz** (*See you!*) wraps up Maya's day in Istanbul—congratulations on finishing Everyday Turkish!",
+              "say": "Görüşürüz"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

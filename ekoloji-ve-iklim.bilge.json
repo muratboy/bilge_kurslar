@@ -1,0 +1,1692 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "ekoloji-ve-iklim",
+  "title": "Dünya’nın Dengesi: Ekoloji ve İklim",
+  "description": "Besin piramidinden karbon döngüsüne, biyoçeşitlilikten sera etkisine: gezegenimizin yaşamsal dengesini keşfet.",
+  "emoji": "🌿",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Ekosistemler ve Besin Ağları",
+    "Doğa Döngüleri",
+    "Biyoçeşitlilik ve Biyomlar",
+    "Hava, İklim ve Sera Etkisi",
+    "Enerji ve Sürdürülebilir Gelecek"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Ekosistemler ve Besin Ağları",
+      "description": "Canlı ve cansız öğelerin etkileşimini, besin zincirlerini ve %10 enerji kuralını çöz.",
+      "emoji": "🌱",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Biyotik ve Abiyotik Dünya",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ekosistem yalnızca canlılardan oluşmaz",
+              "body": "Bir orman, göl veya çöldeki canlı topluluğu ile fiziksel çevrenin oluşturduğu bütüne **ekosistem** denir.\n\n- **Biyotik faktörler:** Bitkiler, hayvanlar, mantarlar, bakteriler (tüm canlılar).\n- **Abiyotik faktörler:** Güneş ışığı, sıcaklık, su, toprak minerali, pH ve rüzgâr (cansız çevre koşulları).",
+              "example": "Bir göldeki oksijen miktarı (abiyotik) düştüğünde alabalık popülasyonu (biyotik) doğrudan azalır; canlı ve cansız dünya sürekli birbirini şekillendirir."
+            },
+            {
+              "type": "categorize",
+              "question": "Öğeleri ekosistemdeki doğasına göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Biyotik (Canlı) öğeler",
+                  "items": [
+                    "Çam ağacı",
+                    "Toprak solucanı",
+                    "Ayrıştırıcı mantar"
+                  ]
+                },
+                {
+                  "name": "Abiyotik (Cansız) öğeler",
+                  "items": [
+                    "Güneş ışığı",
+                    "Çözünmüş oksijen",
+                    "Kayaç mineralleri"
+                  ]
+                }
+              ],
+              "explanation": "Canlı organizmalar biyotik; ışık, su, sıcaklık ve mineral gibi fiziksel-kimyasal koşullar abiyotiktir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir dağ gölünde yaz sıcaklığının aşırı yükselmesi nedeniyle sudaki çözünmüş oksijen azalıyor ve balıklar yüzeye çıkıyor. Burada ilk değişim hangi faktörde başlamıştır?",
+              "answer": "Abiyotik faktörde (sıcaklık ve oksijen)",
+              "distractors": [
+                "Biyotik ayrıştırıcılarda",
+                "Besin piramidi tepesindeki yırtıcılarda",
+                "Kalıtsal gen yapısında"
+              ],
+              "explanation": "Su sıcaklığı ve çözünmüş gaz miktarı cansız (abiyotik) çevre koşullarıdır ve canlıları doğrudan etkiler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir türün yok olması ekosistemdeki diğer canlıları etkileyebileceği gibi toprak nemi veya bitki örtüsü gibi fiziksel koşulları da değiştirebilir.",
+              "answer": true,
+              "explanation": "Örneğin kunduzların baraj yapması akarsu akışını değiştirir; ağaçların gölgesi ise toprak sıcaklığını düşürür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Belirli bir bölgede aynı türden oluşan canlı grubuna {{popülasyon}}, o bölgedeki farklı türlerin tamamına ise komünite denir.",
+              "distractors": [
+                "biyosfer",
+                "abiyotik"
+              ],
+              "explanation": "Örneğin bir göldeki tüm sazanlar popülasyon; sazan, sazlık ve kurbağaların birliği komünitedir."
+            },
+            {
+              "type": "match",
+              "question": "Ekolojik organizasyon basamaklarını örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Organizma",
+                  "Tek bir kızıl tilki"
+                ],
+                [
+                  "Popülasyon",
+                  "Aynı ormandaki tüm kızıl tilkiler"
+                ],
+                [
+                  "Komünite",
+                  "Ormandaki tilki, tavşan, meşe ve mantarların hepsi"
+                ],
+                [
+                  "Ekosistem",
+                  "Ormandaki canlılar ile toprak, su ve iklimin bütünü"
+                ]
+              ],
+              "explanation": "Bireyden ekosisteme ilerledikçe hem kapsanan tür sayısı artar hem cansız çevre işin içine girer."
+            },
+            {
+              "type": "build",
+              "question": "Ekosistem tanımını kuran cümleyi oluştur.",
+              "answer": [
+                "Ekosistem",
+                "canlı",
+                "ve",
+                "cansız",
+                "çevreden",
+                "oluşur"
+              ],
+              "distractors": [
+                "yalnızca",
+                "hayvanlardan"
+              ],
+              "accept": [],
+              "explanation": "Canlı topluluk (komünite) ve abiyotik çevrenin madde-enerji alışverişi ekosistemi meydana getirir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Biyotik ve abiyotik faktör farkı nedir?",
+              "back": "**Biyotik** faktörler yaşayan organizmalar ve etkileridir; **abiyotik** faktörler ise ışık, su, sıcaklık, mineral gibi cansız fiziksel-kimyasal koşullardır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Üretici, Tüketici ve Ayrıştırıcı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ekosistemin mutfağı ve geri dönüşümü",
+              "body": "Ekosistemde enerji akışı ve madde döngüsü üç temel rol etrafında döner:\n\n1. **Üreticiler (Ototroflar):** Fotosentezle güneş enerjisini besine çeviren bitkiler ve algler.\n2. **Tüketiciler (Heterotroflar):** Üreticileri yiyen otçullar ve diğer canlılarla beslenen etçiller/hepçiller.\n3. **Ayrıştırıcılar:** Ölü organizmaları ve atıkları parçalayıp mineralleri yeniden toprağa iade eden bakteri ve mantarlar.",
+              "example": "Ayrıştırıcılar olmasaydı ölü yapraklar ve atıklar toprağa dönüşemez, üreticiler için gerekli mineraller hızla tükenirdi."
+            },
+            {
+              "type": "categorize",
+              "question": "Canlıları ekosistemdeki beslenme görevlerine göre grupla.",
+              "categories": [
+                {
+                  "name": "Üretici",
+                  "items": [
+                    "Meşe ağacı",
+                    "Deniz fitoplanktonu"
+                  ]
+                },
+                {
+                  "name": "Tüketici",
+                  "items": [
+                    "Tavşan",
+                    "Atmaca"
+                  ]
+                },
+                {
+                  "name": "Ayrıştırıcı",
+                  "items": [
+                    "Çürükçül bakteri",
+                    "Küf mantarı"
+                  ]
+                }
+              ],
+              "explanation": "Fitoplanktonlar okyanuslarda dev miktarda oksijen ve besin üreten mikroskobik üreticilerdir."
+            },
+            {
+              "type": "order",
+              "question": "Basit bir çayır besin zincirini enerjinin akış yönüne göre sırala.",
+              "items": [
+                "Yonca (Üretici)",
+                "Çekirge (Birincil tüketici)",
+                "Kurbağa (İkincil tüketici)",
+                "Leylek (Üçüncül tüketici)"
+              ],
+              "explanation": "Enerji daima güneşten üreticilere, oradan sırasıyla otçul ve etçil tüketicilere doğru tek yönlü akar."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ormandan tüm ayrıştırıcı mantar ve bakteriler bir anda yok edilseydi orta vadede ilk büyük kriz nerede ortaya çıkardı?",
+              "answer": "Ölü organik maddeler birikir ve bitkilerin ihtiyaç duyduğu toprak mineralleri tükenirdi",
+              "distractors": [
+                "Güneş ışığı atmosfere hiç ulaşamazdı",
+                "Etçiller fotosentez yapmaya başlardı",
+                "Atmosferdeki azot bir günde biterdi"
+              ],
+              "explanation": "Ayrıştırıcılar ekosistemin doğal geri dönüşüm merkezidir; mineralleri organik atıktan çözüp yeniden bitkilerin erişimine sunar."
+            },
+            {
+              "type": "match",
+              "question": "Beslenme biçimlerini tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Ototrof (Üretici)",
+                  "Işık veya kimyasal enerjiyle kendi besinini yapar"
+                ],
+                [
+                  "Birincil tüketici",
+                  "Doğrudan üreticilerle beslenen otçul"
+                ],
+                [
+                  "İkincil tüketici",
+                  "Otçul hayvanlarla beslenen avcı"
+                ],
+                [
+                  "Ayrıştırıcı (Saprofit)",
+                  "Organik artıkları inorganik minerale çevirir"
+                ]
+              ],
+              "explanation": "Gerçek doğada düz zincirler yerine birbirine geçmiş karmaşık **besin ağları** bulunur."
+            },
+            {
+              "type": "type",
+              "question": "Ölü organizmaları ve organik atıkları parçalayarak mineralleri toprağa geri kazandıran bakteri ve mantar grubuna ne ad verilir?",
+              "answer": "ayrıştırıcı",
+              "accept": [
+                "ayristirici",
+                "ayrıştırıcılar",
+                "çürükçül",
+                "saprofit"
+              ],
+              "explanation": "Ayrıştırıcılar olmadan madde döngüleri kapanamaz ve ekosistem kısa sürede kilitlenir."
+            },
+            {
+              "type": "multi",
+              "question": "Karmaşık bir **besin ağının** (çoklu alternatif besin yollarının) düz bir besin zincirine göre ekosisteme sağladığı avantajlar hangileridir?",
+              "answers": [
+                "Tek bir av türü azalsa bile avcılar alternatif besine geçip sistemi ayakta tutar",
+                "Çevresel şoklara karşı ekolojik dayanıklılık yükselir"
+              ],
+              "distractors": [
+                "Güneş enerjisi ihtiyacı tamamen ortadan kalkar",
+                "Hiç ayrıştırıcıya gerek kalmaz"
+              ],
+              "explanation": "Tür zenginliği ve alternatif besin yolları ekosistemi hastalıklara ve iklim dalgalanmalarına karşı sigortalar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ayrıştırıcıların ekosistemdeki vazgeçilmez görevi nedir?",
+              "back": "Ölü bitki-hayvan kalıntılarını ve atıkları parçalayarak **mineralleri yeniden toprağa kazandırmak** ve madde döngüsünü sürdürmek."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "%10 Enerji Piramidi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden az sayıda aslan, milyonlarca ot vardır?",
+              "body": "Besin piramidinde bir basamaktan üst basamağa geçerken enerjinin yaklaşık **yalnızca %10’u** biyokütle olarak aktarılır:\n\n$$E_{n+1} \\approx 0.10 \\cdot E_n$$\n\nKalan **%90’lık kısım** canlıların solunumu, hareketi, vücut ısısı ve sindirilmeyen atıklar yoluyla ısı olarak çevreye yayılır.",
+              "example": "Aşağıdaki grafikte 10.000 kcal üretici enerjisinin üst basamaklarda nasıl hızla küçüldüğü görülüyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Trofik Düzeylerde Kullanılabilir Enerji (kcal)",
+                "labels": [
+                  "Üreticiler",
+                  "Birincil Tük.",
+                  "İkincil Tük.",
+                  "Üçüncül Tük."
+                ],
+                "values": [
+                  10000,
+                  1000,
+                  100,
+                  10
+                ],
+                "x": "Besin Basamağı",
+                "y": "Enerji (kcal)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Grafikteki besin piramidinde üretici basamağında **10.000 kcal** enerji varsa, %10 kuralına göre birincil tüketici olan otçullara kaç kcal enerji aktarılır?",
+              "answer": 1000,
+              "tolerance": 0,
+              "unit": "kcal",
+              "explanation": "Üreticilerden bir üst basamağa enerjinin yüzde 10’u geçer: $10000 \\times 0.10 = 1000$ kcal.",
+              "solution": "1. Üretici enerjisi: 10.000 kcal\n2. Aktarım oranı: %10 (0.10)\n3. Otçullara geçen: $10000 \\times 0.10 = 1000$ kcal",
+              "chart": {
+                "type": "bar",
+                "title": "Trofik Düzeylerde Kullanılabilir Enerji (kcal)",
+                "labels": [
+                  "Üreticiler",
+                  "Birincil Tük.",
+                  "İkincil Tük.",
+                  "Üçüncül Tük."
+                ],
+                "values": [
+                  10000,
+                  1000,
+                  100,
+                  10
+                ],
+                "x": "Besin Basamağı",
+                "y": "Enerji (kcal)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Üst basamaklara çıkıldıkça aktarılamayan %90’lık enerjinin büyük bölümüne ne olur?",
+              "answer": "Solunum, hareket ve metabolizma sırasında ısı olarak çevreye dağılır",
+              "distractors": [
+                "Üstteki yırtıcının vücudunda sonsuza kadar birikir",
+                "Tekrar güneş ışığına dönüşerek uzaya yansır",
+                "Tamamı bir sonraki basamağa saklanır"
+              ],
+              "explanation": "Termodinamiğin ikinci yasası gereği her enerji dönüşümünde bir miktar enerji işe yaramaz ısıya çevrilip kaybedilir."
+            },
+            {
+              "type": "number",
+              "question": "Üçüncül tüketicide (4. basamak) **50 kcal** enerji kaldığını gözlemliyorsak, %10 kuralıyla geriye gidildiğinde üretici basamağında (1. basamak) başlangıçta kaç kcal enerji bulunması gerekirdi?",
+              "answer": 50000,
+              "tolerance": 0,
+              "unit": "kcal",
+              "explanation": "Her basamak aşağı indikçe enerji 10 katına çıkar: 3. basamak 500, 2. basamak 5.000, 1. basamak $50000$ kcal.",
+              "hint": "4. basamaktan 1. basamağa inerken 3 adım vardır; her adımda 10 ile çarp ($50 \\times 10^3$).",
+              "solution": "1. 4. basamak: 50 kcal\n2. 3. basamak: $50 \\times 10 = 500$ kcal\n3. 2. basamak: $500 \\times 10 = 5000$ kcal\n4. 1. basamak: $5000 \\times 10 = 50000$ kcal"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Her besin basamağında enerjinin kabaca yüzde {{90}} kadarı solunum ve ısıyla kaybedildiği için besin zincirleri genellikle 4–5 basamağı geçmez.",
+              "distractors": [
+                "10",
+                "50"
+              ],
+              "explanation": "4–5 basamaktan sonra üstteki bir avcı popülasyonunu besleyecek kadar kullanılabilir enerji kalmaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı tarım alanından bitkisel gıdayı doğrudan tüketmek, o bitkiyle beslenen hayvanı yemekten ekolojik enerji verimliliği açısından yaklaşık 10 kat daha az kaynak tüketir.",
+              "answer": true,
+              "explanation": "Araya bir hayvan trofik basamağı girdiğinde kalorinin büyük kısmı hayvanın kendi metabolizması ve ısısı için harcanır."
+            },
+            {
+              "type": "build",
+              "question": "Besin piramidindeki enerji kaybı kuralını kur.",
+              "answer": [
+                "Üst",
+                "basamağa",
+                "enerjinin",
+                "yalnızca",
+                "%10’u",
+                "geçer"
+              ],
+              "distractors": [
+                "%90’ı",
+                "tamamı"
+              ],
+              "accept": [],
+              "explanation": "Kalan %90 ise yaşam faaliyetleri, sindirilmeyen atıklar ve ısı kaybına gider."
+            },
+            {
+              "type": "flashcard",
+              "front": "Besin zincirleri neden 10 basamak uzunluğunda olmaz?",
+              "back": "Her geçişte enerjinin yaklaşık **%90’ı ısı ve metabolizmayla kaybedildiği** için 4–5 basamaktan yukarıda bir türü ayakta tutacak enerji kalmaz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Doğa Döngüleri",
+      "description": "Su, karbon ve azot döngülerinin yeryüzünde yaşamı nasıl sürdürdüğünü öğren.",
+      "emoji": "💧",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Su Döngüsü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Güneş enerjisiyle çalışan dev damıtma sistemi",
+              "body": "Dünya’daki su miktarı neredeyse sabittir ama sürekli hal değiştirerek dolaşır:\n\n- **Buharlaşma ve terleme (evapotranspirasyon):** Güneş ısısıyla denizlerden ve bitkilerden su buharı yükselir.\n- **Yoğunlaşma:** Yükselen su buharı soğuyarak bulut damlacıklarına dönüşür.\n- **Yağış ve süzülme:** Yağmur/kar toprağa iner; bir kısmı yer altı suyuna sızar, bir kısmı nehirlerle denize döner.",
+              "example": "Yağmur ormanları kökleriyle çektiği suyu yapraklarından **terleme** yoluyla gökyüzüne pompalayarak kendi yağmur bulutlarının oluşumuna katkı verir."
+            },
+            {
+              "type": "order",
+              "question": "Bir su damlasının okyanustan karaya yağmur olup denize dönüş döngüsünü sırala.",
+              "items": [
+                "Güneş enerjisiyle deniz yüzeyinden buharlaşma",
+                "Yüksekte soğuyup yoğunlaşma (bulut oluşumu)",
+                "Yağış olarak karaya düşme",
+                "Toprağa sızma ve akarsularla denize dönüş"
+              ],
+              "explanation": "Güneş ısısı döngüyü yukarı taşırken yer çekimi yağış ve akışla suyu aşağı geri indirir."
+            },
+            {
+              "type": "match",
+              "question": "Su döngüsü terimlerini süreçleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Buharlaşma",
+                  "Açık su yüzeyinden gaz faza geçiş"
+                ],
+                [
+                  "Terleme (Transpirasyon)",
+                  "Bitkilerin yaprak gözeneklerinden su buharı salması"
+                ],
+                [
+                  "Yoğunlaşma",
+                  "Soğuyan su buharının bulut damlacığına dönmesi"
+                ],
+                [
+                  "Sızma (İnfiltrasyon)",
+                  "Yağmur suyunun toprak altındaki akiferlere geçmesi"
+                ]
+              ],
+              "explanation": "Şehirlerde her yerin asfaltla kaplanması yağmurun toprağa sızmasını engelleyip ani sel riskini artırır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir havzada orman kesilip yerine tamamen geçirimsiz beton ve asfalt dökülürse su döngüsünde hangi sonuç beklenir?",
+              "answer": "Toprağa sızma azalır, yer altı suyu beslenemez ve yüzey akışıyla sel riski artar",
+              "distractors": [
+                "Bitki terlemesi iki katına çıkar",
+                "Yer altı akiferleri daha hızlı dolar",
+                "Güneş buharlaşması tamamen durur"
+              ],
+              "explanation": "Toprak ve bitki kökleri yağmuru sünger gibi tutup yavaşça yer altına sızdırır; beton bu süngeri yok eder."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bulutların içinde su buharının soğuyup yeniden sıvı damlacıklara dönüşmesi sürecine {{yoğunlaşma}} denir.",
+              "distractors": [
+                "süblimleşme",
+                "erime"
+              ],
+              "explanation": "Su buharı gökyüzünde toz veya tuz tanecikleri çevresinde yoğunlaşarak görünür bulutları oluşturur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bitkilerin yapraklarından atmosfere verdiği terleme (transpirasyon), karasal iklimlerde yağış oluşumuna önemli katkı sağlar.",
+              "answer": true,
+              "explanation": "Örneğin Amazon havzasındaki yağışların önemli bir kısmı bizzat ormanın kendi terlemesiyle geri dönüşen nemden oluşur."
+            },
+            {
+              "type": "type",
+              "question": "Yer altında gözenekli kaya ve kum tabakalarında tatlı su depolayan doğal hazneye verilen ad nedir?",
+              "answer": "akifer",
+              "accept": [
+                "akiferler",
+                "yer altı su haznesi"
+              ],
+              "explanation": "Akiferler tarım ve içme suyunun ana yer altı rezervleridir; yağışın toprağa sızmasıyla yüzyıllar içinde dolarlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Şehirlerde geçirimsiz zemin (asfalt/beton) su döngüsünü nasıl bozar?",
+              "back": "Yağmurun toprağa sızarak **yer altı sularını beslemesini engeller**, suyu hızla kanallara yönlendirip taşkın riskini artırır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Karbon Döngüsü ve Fotosentez",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yaşamın omurgası: Karbon alışverişi",
+              "body": "Karbon atmosfer ($\\text{CO}_2$), okyanuslar, canlı dokular ve fosil yakıtlar arasında sürekli dolaşır.\n\n- **Fotosentez** atmosferdeki karbonu alır ve besine bağlar:\n$$6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{ışık}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$$\n- **Solunum, ayrışma ve yanma** ise bu karbonu yeniden atmosfere $\\text{CO}_2$ olarak salar.",
+              "example": "Milyonlarca yıl önce yer altına gömülmüş antik bitki ve plankton kalıntıları (kömür, petrol, doğal gaz), bugün birkaç saniyede yakılarak döngüye hızla geri veriliyor."
+            },
+            {
+              "type": "choice",
+              "question": "Atmosferdeki karbondioksit ($\\text{CO}_2$) gazını çekip uzun vadede tutabilen doğal **karbon yutaklarına** hangi ikili en iyi örnektir?",
+              "answer": "Büyüyen ormanlar ve okyanuslar",
+              "distractors": [
+                "Termik santraller ve çimento fabrikaları",
+                "Otomobil egzozları ve orman yangınları",
+                "Volkanik patlamalar ve aktif solunum"
+              ],
+              "explanation": "Okyanus yüzey suları ve fotosentez yapan ormanlar/turbalıklar atmosferdeki fazla karbonun en büyük alıcılarıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Süreçleri atmosfere karbon verişine veya atmosferden çekişine göre ayır.",
+              "categories": [
+                {
+                  "name": "Atmosferden karbon çeker (Yutak)",
+                  "items": [
+                    "Ormanların fotosentez yapması",
+                    "Deniz alglerinin karbon bağlaması"
+                  ]
+                },
+                {
+                  "name": "Atmosfere karbon salar (Kaynak)",
+                  "items": [
+                    "Kömür ve petrol yakılması",
+                    "Canlıların hücresel solunumu"
+                  ]
+                }
+              ],
+              "explanation": "Doğal salımlar ile doğal yutaklar tarih boyunca dengedeydi; fosil yakıtların eklenmesi dengeyi atmosfere yığılma lehine bozdu."
+            },
+            {
+              "type": "match",
+              "question": "Karbon rezervuarlarını özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Atmosfer",
+                  "Isıyı tutan CO2 ve metan gazlarını barındırır"
+                ],
+                [
+                  "Biyosfer",
+                  "Canlı bitki, hayvan ve toprak humusundaki karbon"
+                ],
+                [
+                  "Okyanuslar",
+                  "En büyük aktif çözünmüş karbon depolarından biri"
+                ],
+                [
+                  "Fosil rezervler",
+                  "Milyonlarca yılda yer altında birikmiş eski biyokütle"
+                ]
+              ],
+              "explanation": "Okyanusların aşırı $\\text{CO}_2$ emmesi bir yandan havayı frenlerken diğer yandan deniz suyunun asitliğini (karbonik asit) artırır."
+            },
+            {
+              "type": "multi",
+              "question": "Büyük bir tropikal ormanın kesilip yakılması karbon döngüsünü hangi iki yoldan birden bozar?",
+              "answers": [
+                "Odunlarda depolanmış karbon yanarak hızla CO2 olarak havaya karışır",
+                "Gelecek yıllarda havadan karbon emecek aktif fotosentez kapasitesi yok olur"
+              ],
+              "distractors": [
+                "Okyanuslardaki tuz miktarı yarıya iner",
+                "Atmosferdeki azot bir anda oksijene dönüşür"
+              ],
+              "explanation": "Orman yangını ve ormansızlaşma hem anlık salım yaratır hem de gezegenin karbon yutağını küçültür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Okyanuslar atmosferden daha fazla karbondioksit emdikçe deniz suyunda karbonik asit artar ve bu olguya okyanus {{asitlenmesi}} denir.",
+              "distractors": [
+                "donması",
+                "buharlaşması"
+              ],
+              "explanation": "Okyanus asitlenmesi mercanların ve kabuklu deniz canlılarının kalsiyum karbonat kabuk oluşturmasını zorlaştırır."
+            },
+            {
+              "type": "build",
+              "question": "Fotosentezdeki madde giriş-çıkış mantığını kur.",
+              "answer": [
+                "CO2",
+                "ve",
+                "su",
+                "glikoza",
+                "dönüşür"
+              ],
+              "distractors": [
+                "yanarak",
+                "metana"
+              ],
+              "accept": [],
+              "explanation": "Işık enerjisiyle inorganik karbondioksit ve sudan organik besin ve oksijen sentezlenir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Karbon yutağı (carbon sink) ne demektir?",
+              "back": "Saldığından daha fazla karbonu atmosferden çekip bünyesinde depolayan sistemler; başlıcaları **okyanuslar, ormanlar ve turbalık topraklardır**."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Azot Döngüsü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden havadaki %78 azotu doğrudan kullanamıyoruz?",
+              "body": "Soluduğumuz havanın **%78’i azot gazıdır ($\\text{N}_2$)**; fakat iki azot atomu birbirine çok güçlü üçlü bağla tutunur. Bitki ve hayvanlar bu gazı doğrudan protein veya DNA yapımında kullanamaz.\n\nBurada mikroplar devreye girer: baklagillerin kök yumrularında yaşayan **azot bağlayıcı bakteriler** (ve şimşek enerjisi) $\\text{N}_2$’yi bitkilerin emebileceği **amonyum ve nitratlara** dönüştürür.",
+              "example": "Çiftçilerin buğday tarlasını nöbetleşe nohut, mercimek veya yonca gibi baklagillerle ekmesinin sebebi toprağı doğal bakterilerle azotça zenginleştirmektir."
+            },
+            {
+              "type": "order",
+              "question": "Azotun atmosferden proteinlere ve yeniden havaya dönüş döngüsünü sırala.",
+              "items": [
+                "Azot bağlayıcı bakteriler havadaki N2 gazını toprağa bağlar",
+                "Bitkiler kökleriyle nitratı alıp amino asit ve protein üretir",
+                "Bitkiyi yiyen hayvanlar azotu kendi dokularına katar",
+                "Ayrıştırıcılar ve denitrifikasyon bakterileri azotu havaya geri verir"
+              ],
+              "explanation": "Bakteriler olmasaydı yaşam için zorunlu olan protein ve DNA sentezi tamamen dururdu."
+            },
+            {
+              "type": "choice",
+              "question": "Baklagiller (fasulye, mercimek, yonca) nasıl olur da toprağı gübreye benzer şekilde azotça zenginleştirir?",
+              "answer": "Kök yumrularında yaşayan simbiyotik bakteriler havadaki azotu bitkilerin kullanabileceği forma çevirir",
+              "distractors": [
+                "Yaprakları havadaki nitrojeni doğrudan içine yakar",
+                "Güneş ışığını nükleer tepkimeyle azota dönüştürür",
+                "Kökleri kayaları eriterek saf azot gazı üretir"
+              ],
+              "explanation": "*Rhizobium* gibi kök bakterileri ile baklagiller karşılıklı faydaya dayalı (mutualist) mükemmel bir ortaklık kurar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tarlalara aşırı miktarda kimyasal azotlu gübre atmak her zaman yalnızca mahsulü artırır, su ekosistemlerine hiçbir zarar vermez.",
+              "answer": false,
+              "explanation": "Bitkinin kullanamadığı fazla azot ve fosfor yağmurla göllere taşınınca aşırı alg patlamasına (**ötrofikasyon**) ve balıkların oksijensiz kalıp ölmesine yol açar."
+            },
+            {
+              "type": "number",
+              "question": "Atmosferin yaklaşık %78’i azot ve %21’i oksijen gazıdır. 1.000 litre kuru hava örneğinde yaklaşık kaç litre azot gazı bulunur?",
+              "answer": 780,
+              "tolerance": 0,
+              "unit": "L",
+              "explanation": "$1000 \\times 0.78 = 780$ litre azot gazı bulunur.",
+              "solution": "1. Atmosferdeki azot oranı: %78 (0.78)\n2. Hacim: $1000 \\times 0.78 = 780$ L"
+            },
+            {
+              "type": "match",
+              "question": "Azot döngüsü kavramlarını rolleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Azot fiksasyonu",
+                  "Havadaki N2 gazının bakterilerle amonyuma dönüşmesi"
+                ],
+                [
+                  "Nitrifikasyon",
+                  "Amonyumun bitkilerin sevdiği nitrata dönüştürülmesi"
+                ],
+                [
+                  "Denitrifikasyon",
+                  "Bakterilerin nitratı tekrar N2 gazı yapıp havaya salması"
+                ],
+                [
+                  "Ötrofikasyon",
+                  "Aşırı gübre sızıntısının gölde alg patlaması ve oksijen kaybı yapması"
+                ]
+              ],
+              "explanation": "Ötrofikasyon yüzünden su yüzeyini kaplayan algler ölüp çürürken sudaki tüm oksijeni tüketirler."
+            },
+            {
+              "type": "type",
+              "question": "Tarım arazilerinden sızan aşırı gübre ve atık nedeniyle göllerde alglerin kontrolsüz çoğalıp sudaki oksijeni tüketmesi olayına ne ad verilir?",
+              "answer": "ötrofikasyon",
+              "accept": [
+                "otrofikasyon",
+                "alg patlaması"
+              ],
+              "explanation": "Ötrofikasyon, azot ve fosfor döngülerinin aşırı gübrelemeyle bozulmasının en belirgin sonucudur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Azot döngüsünde nöbetleşe ekim (münavebe) neden uygulanır?",
+              "back": "Baklagillerin köklerindeki bakteriler havadan toprağa **doğal azot bağladığı** için bir sonraki tahıl ekimi yapay gübreye daha az ihtiyaç duyar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Biyoçeşitlilik ve Biyomlar",
+      "description": "Genetikten ekosisteme yaşam çeşitliliğini, kara biyomlarını ve kilit taşı türleri tanı.",
+      "emoji": "🦎",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Biyoçeşitlilik ve Dayanıklılık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Biyoçeşitlilik sadece tür sayısı değildir",
+              "body": "**Biyoçeşitlilik** üç düzeyde ölçülür:\n\n1. **Genetik çeşitlilik:** Aynı tür içindeki kalıtsal farklılıklar (örneğin hastalığa dirençli yerel buğday çeşitleri).\n2. **Tür çeşitliliği:** Bir bölgedeki farklı türlerin zenginliği ve dengesi.\n3. **Ekosistem çeşitliliği:** Orman, sulak alan, step, mercan resifi gibi yaşam alanlarının çeşitliliği.",
+              "example": "Tarlada yalnızca tek bir klon patates çeşidi yetiştirirsen tek bir mantar hastalığı tüm ürünü bir sezonda yok edebilir; genetik çeşitlilik doğanın sigortasıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Örnekleri biyoçeşitliliğin üç düzeyine göre grupla.",
+              "categories": [
+                {
+                  "name": "Genetik çeşitlilik",
+                  "items": [
+                    "Aynı köyde yetiştirilen 8 farklı yerel elma çeşidi",
+                    "Bir geyik sürüsünde soğuğa dayanıklılık gen varyasyonları"
+                  ]
+                },
+                {
+                  "name": "Tür çeşitliliği",
+                  "items": [
+                    "Bir lagünde 45 kuş ve 30 balık türü yaşaması",
+                    "Çayırda arı, kelebek ve kır çiçeklerinin birlikte bulunması"
+                  ]
+                },
+                {
+                  "name": "Ekosistem çeşitliliği",
+                  "items": [
+                    "Aynı bölgede orman, sazlık ve dağ çayırının yan yana olması",
+                    "Kıyıda mercan resifi ile deniz çayırlarının bulunması"
+                  ]
+                }
+              ],
+              "explanation": "Üç düzeyden birinin zayıflaması uzun vadede ötekileri de kırılganlaştırır."
+            },
+            {
+              "type": "multi",
+              "question": "Biyoçeşitlilik kaybının en büyük küresel nedenleri arasında hangileri öne çıkar?",
+              "answers": [
+                "Habitat parçalanması ve doğal yaşam alanlarının yok edilmesi",
+                "Aşırı avlanma, kirlilik ve istilacı yabancı türlerin taşınması"
+              ],
+              "distractors": [
+                "Milli parkların sayısının artırılması",
+                "Yaban hayatı geçiş köprüleri inşa edilmesi"
+              ],
+              "explanation": "Otoyollar ve şehirleşmeyle bölünen orman parçaları türlerin üreme ve göç koridorlarını keserek genetik çeşitliliği daraltır."
+            },
+            {
+              "type": "choice",
+              "question": "Yalnızca yüksek verimli tek bir ticari muz klonunun dünya genelinde ekilmesi tarım açısından hangi büyük riski taşır?",
+              "answer": "Yeni bir bitki hastalığı ortaya çıktığında tüm tarlaların aynı anda etkilenmesi",
+              "distractors": [
+                "Meyvelerin bir anda zehirli hayvanlara dönüşmesi",
+                "Toprağın tamamen elmasa dönüşmesi",
+                "Güneş ışığının muz yapraklarından sekmesi"
+              ],
+              "explanation": "Tarihteki İrlanda Patates Kıtlığı, tek bir klona bağlı tarımın genetik çeşitlilik yoksunluğu yüzünden ne kadar savunmasız olduğunu göstermiştir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir bölgede toplam canlı birey sayısı yüksek olsa bile bütün bireyler tek bir türdense tür çeşitliliği ve ekosistem dayanıklılığı düşüktür.",
+              "answer": true,
+              "explanation": "Tür çeşitliliği yalnızca toplam birey sayısına değil, hem farklı tür sayısına (zenginlik) hem de türlerin orantılı dağılımına (eşitlik) bağlıdır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Doğal bir ormanı ikiye bölen yolların yaban hayvanlarını ayırmasına {{habitat}} parçalanması denir ve ekolojik köprülerle etkisi azaltılabilir.",
+              "distractors": [
+                "iklim",
+                "genetik"
+              ],
+              "explanation": "Üst veya alt geçit ekolojik koridorlar popülasyonların birbirine bağlanmasını ve genetik sağlığın korunmasını sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Koruma biyolojisi terimlerini karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Endemik tür",
+                  "Yalnızca Dünya’nın belirli ve dar bir bölgesinde doğal yaşayan tür"
+                ],
+                [
+                  "İstilacı tür",
+                  "Doğal düşmanının olmadığı yeni ekosisteme taşınıp yerlileri bastıran tür"
+                ],
+                [
+                  "Biyokoridor",
+                  "Parçalanmış iki doğal alanı birbirine bağlayan geçiş şeridi"
+                ],
+                [
+                  "Şemsiye tür",
+                  "Yaşam alanını koruyunca aynı yerdeki pek çok başka türü de kurtaran tür"
+                ]
+              ],
+              "explanation": "Anadolu yüksek dağ geçitleri ve iklim kuşakları nedeniyle Avrupa’nın en zengin endemik bitki merkezlerinden biridir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Genetik çeşitlilik neden hayati önem taşır?",
+              "back": "Kuraklık, yeni bir hastalık veya ani iklim değişimi geldiğinde hayatta kalıp üreyebilecek dayanıklı bireylerin popülasyonda bulunma şansını sağlar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Dünya’nın Büyük Biyomları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İklim ve yağış yeryüzünü nasıl şekillendirir?",
+              "body": "**Biyom**, benzer iklim, yağış ve sıcaklık rejimine uyum sağlamış büyük bitki-hayvan topluluklarıdır (Çöl, Step/Otlak, Ilıman Orman, Tayga, Tundra, Tropikal Yağmur Ormanı).\n\nYıllık yağış ve sıcaklık bir bölgede kaktüs mü yoksa dev yağmur ağacı mı yetişeceğini belirleyen ana anahtardır.",
+              "example": "Aşağıdaki grafik dört farklı kara biyomunun tipik yıllık yağış miktarlarını karşılaştırıyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Kara Biyomlarında Ortalama Yıllık Yağış (cm)",
+                "labels": [
+                  "Çöl",
+                  "Step / Otlak",
+                  "Ilıman Orman",
+                  "Yağmur Ormanı"
+                ],
+                "values": [
+                  15,
+                  50,
+                  110,
+                  260
+                ],
+                "x": "Biyom",
+                "y": "Yıllık Yağış (cm)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre yıllık ortalama 260 cm yağış alan ve yıl boyu sıcak seyreden biyomda aşağıdakilerden hangisi beklenir?",
+              "answer": "Katmanlı yoğun orman örtüsü ve Dünya’nın en yüksek karasal tür çeşitliliği",
+              "distractors": [
+                "Yıl boyu donmuş ağaçsız permafrost tabakası",
+                "Su depolayan dikenli yapraklı seyrek kaktüsler",
+                "Yalnızca kısa ömürlü likenler"
+              ],
+              "explanation": "Tropikal yağmur ormanları yüksek güneş enerjisi ve yoğun yağış sayesinde en zengin kara ekosistemidir.",
+              "chart": {
+                "type": "bar",
+                "title": "Kara Biyomlarında Ortalama Yıllık Yağış (cm)",
+                "labels": [
+                  "Çöl",
+                  "Step / Otlak",
+                  "Ilıman Orman",
+                  "Yağmur Ormanı"
+                ],
+                "values": [
+                  15,
+                  50,
+                  110,
+                  260
+                ],
+                "x": "Biyom",
+                "y": "Yıllık Yağış (cm)"
+              }
+            },
+            {
+              "type": "match",
+              "question": "Kara biyomlarını belirgin özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Tundra",
+                  "Donmuş alt toprak (permafrost) ve çok kısa yaz"
+                ],
+                [
+                  "Tayga (Boreal orman)",
+                  "Soğuğa dayanıklı iğne yapraklı çam ve ladin kuşakları"
+                ],
+                [
+                  "Step / Savan",
+                  "Ağaçtan çok derin köklü otların baskın olduğu geniş ovalar"
+                ],
+                [
+                  "Çöl",
+                  "Su kaybını azaltan mumsu doku ve gececi hayvanlar"
+                ]
+              ],
+              "explanation": "Çöldeki bitkilerin yapraklarının dikene dönüşmesi terlemeyle su kaybını en aza indiren bir adaptasyondur."
+            },
+            {
+              "type": "categorize",
+              "question": "Biyomları su ve sıcaklık karakterine göre iki gruba ayır.",
+              "categories": [
+                {
+                  "name": "Düşük yağış / Ekstrem koşul biyomları",
+                  "items": [
+                    "Sıcak kum çölü",
+                    "Kutup sınırındaki tundra"
+                  ]
+                },
+                {
+                  "name": "Yüksek veya dengeli yağış biyomları",
+                  "items": [
+                    "Tropikal yağmur ormanı",
+                    "Dört mevsimli ılıman yaprak döken orman"
+                  ]
+                }
+              ],
+              "explanation": "Hem çöl hem tundra az yağış alan kurak veya donmuş suyu erişilmez sistemlerdir."
+            },
+            {
+              "type": "order",
+              "question": "Biyomları ekvatordan kutuplara doğru tipik sıcaklık kuşağına göre sırala.",
+              "items": [
+                "Tropikal yağmur ormanı (Ekvator çevresi)",
+                "Subtropikal çöl ve Akdeniz makiliği",
+                "Ilıman yaprak döken orman ve step",
+                "Tayga ve kutup altı tundra"
+              ],
+              "explanation": "Güneş ışınlarının geliş açısı daraldıkça sıcaklık düşer ve buna paralel biyom kuşakları değişir."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte Tropikal Yağmur Ormanı (260 cm) yıllık ortalama olarak Step/Otlak biyomundan (50 cm) kaç cm daha fazla yağış almaktadır?",
+              "answer": 210,
+              "tolerance": 0,
+              "unit": "cm",
+              "explanation": "$260 - 50 = 210$ cm daha fazla yıllık yağış almaktadır.",
+              "solution": "1. Yağmur ormanı: 260 cm\n2. Step/Otlak: 50 cm\n3. Fark: $260 - 50 = 210$ cm"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir dağın eteklerinden zirvesine doğru çıkıldıkça tıpkı ekvatordan kutuplara gidiyormuş gibi bitki kuşaklarının değişmesi görülür.",
+              "answer": true,
+              "explanation": "Yükseklik arttıkça ortalama sıcaklık düştüğü için geniş yapraklı ormandan iğne yapraklı kuşağa ve alpin çayırlara geçilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Permafrost nedir ve hangi biyomun ayırt edici özelliğidir?",
+              "back": "Yıl boyu donmuş hâlde kalan toprak tabakasıdır; **Tundra** biyomunda büyük ağaç köklerinin derinlere inmesini engeller."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kilit Taşı Türler ve Trofik Çağlayan",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Küçük bir tür bütün manzarayı değiştirebilir mi?",
+              "body": "Bir ekosistemdeki etkisi, toplam biyokütlesi veya sayısından beklenmeyecek kadar büyük olan türlere **kilit taşı tür (keystone species)** denir.\n\n**Örnek (Kuzey Pasifik kıyıları):** Deniz samurları deniz kestanelerini yiyerek nüfuslarını dengeler. Samurlar azalırsa deniz kestaneleri hızla çoğalır ve balık yuvası olan dev **kelp yosunu ormanlarını** kökten tüketip deniz tabanını çoraklaştırır.",
+              "example": "Üst basamaktaki bir avcının değişmesiyle alt basamakların zincirleme olarak altüst olmasına **trofik çağlayan (trophic cascade)** denir."
+            },
+            {
+              "type": "order",
+              "question": "Deniz samurları bölgeden kaybolduğunda gelişen **trofik çağlayan** zincirini sıraya koy.",
+              "items": [
+                "Kilit taşı avcı olan deniz samurları aşırı avlanma ile azalır",
+                "Av baskısından kurtulan deniz kestaneleri kontrolsüz çoğalır",
+                "Dev kelp yosunu ormanları deniz kestaneleri tarafından kemirilip yok olur",
+                "Kelp ormanında barınan onlarca balık ve omurgasız türü bölgeyi terk eder"
+              ],
+              "explanation": "Tek bir kilit taşı avcının çekilmesi bütün kıyının su altı yapısını tamamen değiştirebilir."
+            },
+            {
+              "type": "choice",
+              "question": "Yellowstone Ulusal Parkı’nda kurtların 1995’te yeniden ekosisteme kazandırılması nasıl oldu da akarsu kıyılarındaki söğüt ağaçlarının yeniden boy vermesini sağladı?",
+              "answer": "Kurtlar geyik sürülerinin nehir yataklarında korkusuzca aşırı otlamasını durdurunca kıyı söğütleri büyüyebildi",
+              "distractors": [
+                "Kurtlar doğrudan söğüt fidanı dikmeye başladı",
+                "Kurtlar gökyüzünde yağmur bulutları oluşturdu",
+                "Kurtlar nehirdeki bütün balıkları yedi"
+              ],
+              "explanation": "Avcının varlığı otçulların sadece sayısını değil davranış ve beslenme alanlarını da değiştirerek kıyı ekosistemini canlandırdı."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir türün kilit taşı tür sayılabilmesi için ekosistemdeki en kalabalık veya en iri vücutlu tür olması şarttır.",
+              "answer": false,
+              "explanation": "Tozlayıcı tek bir arı türü, küçük bir denizyıldızı veya baraj kuran bir kunduz düşük sayılarına rağmen ekosistemin mimarisini tuttuğu için kilit taşı olabilir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Toplam sayıca az olsalar bile yokluklarında ekosistemin çöktüğü kritik türlere {{kilit taşı}} tür denir.",
+              "distractors": [
+                "istilacı",
+                "parazit"
+              ],
+              "explanation": "Adı taş kemerlerin tepesinde bütün ağırlığı bir arada tutan kilit taşından gelir; o taş çekilince kemer çöker."
+            },
+            {
+              "type": "build",
+              "question": "Trofik çağlayan mekanizmasını özetle.",
+              "answer": [
+                "Üst",
+                "avcı",
+                "değişince",
+                "alt",
+                "basamaklar",
+                "zincirleme",
+                "etkilenir"
+              ],
+              "distractors": [
+                "bağımsız",
+                "sabit"
+              ],
+              "accept": [],
+              "explanation": "Ekosistemdeki bağlantılar nedeniyle tepe basamaktaki değişim tabana kadar dalga gibi yayılır."
+            },
+            {
+              "type": "match",
+              "question": "Kilit taşı tür örneklerini ekosistem etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "Kunduz",
+                  "Dere setleri kurarak kuş ve kurbağalara sulak alan yaratır"
+                ],
+                [
+                  "Deniz samuru",
+                  "Deniz kestanelerini kontrol edip kelp ormanını korur"
+                ],
+                [
+                  "Yaban arısı / Bal arısı",
+                  "Çiçekli bitkilerin tozlaşma ve meyve tutumunu sağlar"
+                ],
+                [
+                  "Afrika fili",
+                  "Savanda ağaççıkları seyreltip otlak alanları açık tutar"
+                ]
+              ],
+              "explanation": "Kilit taşı türler bazen yırtıcı, bazen tozlayıcı, bazen de kunduz gibi habitat mühendisidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Trofik çağlayan (trophic cascade) nedir?",
+              "back": "Besin piramidinin üstündeki bir avcı türün eklenmesi veya çıkarılmasıyla alt trofik basamaklarda zincirleme olarak ortaya çıkan büyük ekolojik değişim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Hava, İklim ve Sera Etkisi",
+      "description": "Hava ile iklim farkını, doğal sera etkisini ve atmosferik karbon eğilimini verilerle oku.",
+      "emoji": "🌡️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Hava Durumu vs İklim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bugünkü sağanak vs otuz yıllık eğilim",
+              "body": "- **Hava durumu:** Atmosferin belirli bir yer ve kısa andaki (saatler, günler) sıcaklık, yağış, rüzgâr durumu. Hızlı değişir.\n- **İklim:** Bir bölgenin en az **30 yıllık** uzun dönem hava olaylarının ortalaması ve istatistiksel karakteridir.",
+              "example": "Güzel bir benzetmeyle: **Hava durumu** o gün üstüne ne giydiğin; **iklim** ise dolabında ağırlıklı olarak ne tür kıyafetler bulundurduğundur."
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri hava durumu veya iklim bilgisi olarak ayır.",
+              "categories": [
+                {
+                  "name": "Hava durumu",
+                  "items": [
+                    "Yarın öğleden sonra kısa süreli gök gürültülü sağanak bekleniyor",
+                    "Bugün şehirde rüzgâr kuzeyden 40 km/sa esiyor"
+                  ]
+                },
+                {
+                  "name": "İklim",
+                  "items": [
+                    "Akdeniz kıyılarında yazlar sıcak ve kurak, kışlar ılık geçer",
+                    "Son 40 yılda Temmuz ortalaması 1.2 derece yükseldi"
+                  ]
+                }
+              ],
+              "explanation": "Kısa süreli anlık gözlemler hava durumunu, on yıllara yayılan örüntüler iklimi tarif eder."
+            },
+            {
+              "type": "choice",
+              "question": "Ocak ayında çok soğuk ve kar yağışlı geçen bir hafta yaşandı diye “küresel ısınma durdu” demek hangi kavram hatasından kaynaklanır?",
+              "answer": "Kısa vadeli yerel hava olayını uzun vadeli küresel iklim eğilimi sanmak",
+              "distractors": [
+                "Termometrenin yalnızca yaz aylarında çalışması",
+                "Sera gazlarının kışın tamamen yok olması",
+                "Okyanusların donma noktasının değişmesi"
+              ],
+              "explanation": "İklim değişikliği uzun dönemli ortalama sıcaklığın kaymasıdır; tek bir soğuk hafta iklim eğilimini çürütmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir şehrin iklimini bilimsel olarak tanımlamak için genellikle en az 30 yıllık meteorolojik veri ortalaması kullanılır.",
+              "answer": true,
+              "explanation": "Dünya Meteoroloji Örgütü (WMO) kısa yıllık salınımları elemek için standart iklim referans süresini 30 yıl kabul eder."
+            },
+            {
+              "type": "match",
+              "question": "İklim sistemi terimlerini tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Hava tahmini",
+                  "Önümüzdeki 3–7 günün atmosfer koşullarını kestirmek"
+                ],
+                [
+                  "İklim normali",
+                  "30 yıllık dönemdeki ortalama sıcaklık ve yağış"
+                ],
+                [
+                  "Mikroklima",
+                  "Göl kenarı veya vadi içi gibi küçük alanda oluşan özel iklim"
+                ],
+                [
+                  "Aşırı hava olayı",
+                  "Uzun dönem dağılımının ucundaki sıcak dalgası veya taşkın"
+                ]
+              ],
+              "explanation": "Küresel ortalama sıcaklıktaki küçük bir sağa kayma bile aşırı sıcak günlerin görülme sıklığını sertçe artırır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Geniş bir bölgenin tipik kurak-yağış rejiminden çok, yüksek dağ etekleri veya şehir merkezleri gibi dar alanlarda oluşan yerel iklime {{mikroklima}} denir.",
+              "distractors": [
+                "biyosfer",
+                "stratosfer"
+              ],
+              "explanation": "Örneğin Rize vadileri veya büyük şehirlerin asfalt ısısıyla oluşan ısı adaları yerel mikroklima özellikleri taşır."
+            },
+            {
+              "type": "build",
+              "question": "Hava durumu ile iklim arasındaki benzetmeyi kur.",
+              "answer": [
+                "Hava",
+                "durumu",
+                "günlük",
+                "kıyafet,",
+                "iklim",
+                "gardıroptur"
+              ],
+              "distractors": [
+                "mevsimlik",
+                "saatlik"
+              ],
+              "accept": [],
+              "explanation": "Bugünkü yağmur kıyafet seçtirir; iklim ise dolabının kaban mı tişört mü ağırlıklı olacağını belirler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Hava durumu ve iklim arasındaki temel zaman farkı nedir?",
+              "back": "**Hava durumu** saatler ve günler içindeki kısa vadeli atmosfer halidir; **iklim** ise genellikle **en az 30 yıllık** uzun vadeli ortalama ve eğilimdir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sera Etkisi ve Sera Gazları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğal battaniye olmasaydı donardık!",
+              "body": "Güneşten gelen görünür ışık Dünya yüzeyini ısıtır; yer yüzeyi bu ısıyı **kızılötesi (termal) ışınım** olarak uzaya geri yollar. Atmosferdeki **sera gazları** ($\\text{H}_2\\text{O}$, $\\text{CO}_2$, $\\text{CH}_4$, $\\text{N}_2\\text{O}$) bu giden ısının bir kısmını tutup geri yansıtır.\n\nDoğal sera etkisi olmasaydı Dünya’nın ortalama yüzey sıcaklığı **$+15$ °C değil, $-18$ °C** olurdu! Sorun, insan kaynaklı salımların bu battaniyeyi fazla kalınlaştırmasıdır.",
+              "example": "Aşağıdaki pasta grafiği insan kaynaklı küresel sera gazı salımlarının tipik gaz paylarını gösteriyor.",
+              "chart": {
+                "type": "pie",
+                "title": "İnsan Kaynaklı Sera Gazı Dağılımı (%)",
+                "labels": [
+                  "Karbondioksit (CO₂)",
+                  "Metan (CH₄)",
+                  "Azot Oksit (N₂O)",
+                  "Florlu Gazlar"
+                ],
+                "values": [
+                  75,
+                  17,
+                  6,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre insan kaynaklı sera gazı salımlarında en büyük yüzde payı (%75) hangi gaza aittir?",
+              "answer": "Karbondioksit (CO₂)",
+              "distractors": [
+                "Metan (CH₄)",
+                "Azot Oksit (N₂O)",
+                "Florlu Gazlar"
+              ],
+              "explanation": "Fosil yakıtların yanması ve arazi kullanımı nedeniyle toplam salımların dörtte üçünü karbondioksit oluşturur.",
+              "chart": {
+                "type": "pie",
+                "title": "İnsan Kaynaklı Sera Gazı Dağılımı (%)",
+                "labels": [
+                  "Karbondioksit (CO₂)",
+                  "Metan (CH₄)",
+                  "Azot Oksit (N₂O)",
+                  "Florlu Gazlar"
+                ],
+                "values": [
+                  75,
+                  17,
+                  6,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "number",
+              "question": "Doğal sera etkisi olmasaydı Dünya ortalaması $-18$ °C olurdu; doğal sera etkisi sayesinde bu ortalama $+15$ °C düzeyindedir. Doğal sera etkisi gezegenimizi ortalama kaç °C ısıtır?",
+              "answer": 33,
+              "tolerance": 0,
+              "unit": "°C",
+              "explanation": "$15 - (-18) = 15 + 18 = 33$ °C sıcaklık farkı yaratır.",
+              "solution": "1. Mevcut ortalama: $+15$ °C\n2. Sera etkisiz kuramsal değer: $-18$ °C\n3. Fark: $15 - (-18) = 33$ °C"
+            },
+            {
+              "type": "multi",
+              "question": "Atmosferin başlıca bileşenleri olan azot ($\\text{N}_2$) ve oksijen ($\\text{O}_2$) gazları neden güçlü sera gazı sayılmazken $\\text{CO}_2$ ve $\\text{CH}_4$ sera gazıdır?",
+              "answers": [
+                "CO2 ve CH4 kızılötesi termal ışınımı emip titreşebilen moleküler yapıya sahiptir",
+                "N2 ve O2 giden kızılötesi ısı dalgalarının çoğunu yakalamadan geçirir"
+              ],
+              "distractors": [
+                "Azot havada çok az bulunur",
+                "Oksijen yalnızca okyanus diplerinde yer alır"
+              ],
+              "explanation": "İki aynı atomlu simetrik moleküller kızılötesi fotonları soğurmaz; çok atomlu asimetrik titreşen moleküller ısıyı hapseder."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Metan ($\\text{CH}_4$) atmosferde karbondioksitten çok daha kısa kalsa da, 100 yıllık ölçekte kilogram başına ısı tutma gücü $\\text{CO}_2$’den belirgin biçimde yüksektir.",
+              "answer": true,
+              "explanation": "Metan yaklaşık 12 yıllık ömrüne karşın çok kuvvetli bir kızılötesi soğurucudur; hayvancılık, çöp sahaları ve doğalgaz sızıntılarından çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Sera gazlarını başlıca insan kaynaklı salım alanlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Karbondioksit (CO₂)",
+                  "Kömür, petrol, doğal gaz yakımı ve çimento üretimi"
+                ],
+                [
+                  "Metan (CH₄)",
+                  "Geviş getiren hayvancılık, pirinç tarlaları ve fosil sızıntı"
+                ],
+                [
+                  "Azot oksit (N₂O)",
+                  "Tarımda aşırı azotlu gübre kullanımı"
+                ],
+                [
+                  "Florlu gazlar",
+                  "Soğutma sistemleri ve eski sanayi gaz kaçakları"
+                ]
+              ],
+              "explanation": "Mücadelede farklı sektörlerin (enerji, tarım, sanayi) farklı gazlara odaklanması bu yüzden gerekir."
+            },
+            {
+              "type": "type",
+              "question": "Doğal sera etkisi sayesinde yaşama uygun kalan Dünya’nın giden hangi tür ışınımı atmosfer gazları tarafından tutulur? (Örn. kızılötesi / morötesi)",
+              "answer": "kızılötesi",
+              "accept": [
+                "kizilotesi",
+                "kızılötesi ışınım",
+                "termal ışınım"
+              ],
+              "explanation": "Güneş’ten gelen kısa dalga görünür ışınım yüzeyi ısıtır; yüzeyden yükselen uzun dalga kızılötesi ışınım sera gazlarınca tutulur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Doğal sera etkisi zararlı mıdır, yararlı mı?",
+              "back": "Doğal sera etkisi **yaşam için zorunludur** (Dünya’yı $-18$ °C’den $+15$ °C’ye ısıtır); sorun insan salımlarıyla bu etkinin **aşırı güçlenmesidir**."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Karbon ve Sıcaklık Eğilimi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sanayi Devrimi’nden bugüne ölçüm çizgisi",
+              "body": "Antarktika buz çekirdekleri içindeki minik hava kabarcıkları geçmiş yüz binlerce yılın atmosfer bileşimini doğrudan ölçmemizi sağlar. 1958’den beri Hawaii Mauna Loa gözlemevinde ise anlık $\\text{CO}_2$ derişimi **ppm** (milyonda bir parça) birimiyle ölçülür.\n\n1850 öncesinde ~280 ppm olan derişim bugün 420 ppm sınırını aşmıştır.",
+              "example": "Aşağıdaki grafikte 1850’den günümüze atmosferik $\\text{CO}_2$ derişiminin hızlanan artışı görülüyor.",
+              "chart": {
+                "type": "line",
+                "title": "Atmosferik CO₂ Derişimi (ppm)",
+                "labels": [
+                  "1850",
+                  "1900",
+                  "1950",
+                  "2000",
+                  "2025"
+                ],
+                "values": [
+                  285,
+                  296,
+                  311,
+                  370,
+                  422
+                ],
+                "x": "Yıl",
+                "y": "Derisim (ppm)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte 1850–1950 arasındaki 100 yılda mı yoksa 1950–2025 arasındaki 75 yılda mı $\\text{CO}_2$ artışı çok daha hızlı gerçekleşmiştir?",
+              "answer": "1950–2025 arasındaki son 75 yılda (111 ppm artış)",
+              "distractors": [
+                "1850–1950 arasındaki 100 yılda",
+                "İki dönemde tamamen eşit kalmıştır",
+                "1950 sonrasında düşüşe geçmiştir"
+              ],
+              "explanation": "1850–1950 arası 26 ppm artarken 1950–2025 arasında 111 ppm yükselmiştir.",
+              "chart": {
+                "type": "line",
+                "title": "Atmosferik CO₂ Derişimi (ppm)",
+                "labels": [
+                  "1850",
+                  "1900",
+                  "1950",
+                  "2000",
+                  "2025"
+                ],
+                "values": [
+                  285,
+                  296,
+                  311,
+                  370,
+                  422
+                ],
+                "x": "Yıl",
+                "y": "Derisim (ppm)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Grafikteki verilere göre 1850 yılındaki **285 ppm** düzeyinden 2025 yılındaki **422 ppm** düzeyine kadar atmosferdeki $\\text{CO}_2$ toplam kaç ppm artmıştır?",
+              "answer": 137,
+              "tolerance": 0,
+              "unit": "ppm",
+              "explanation": "$422 - 285 = 137$ ppm artmıştır; bu yaklaşık %48’lik bir sıçramadır.",
+              "solution": "1. 2025 değeri: 422 ppm\n2. 1850 değeri: 285 ppm\n3. Artış: $422 - 285 = 137$ ppm"
+            },
+            {
+              "type": "order",
+              "question": "İklim biliminde tarihsel karbon izini tespit etmeye yarayan doğal ve modern veri kaynaklarını en eskiden en günceline sırala.",
+              "items": [
+                "Yüz binlerce yıllık derin Antarktika buz çekirdekleri",
+                "Yüzyıllık ağaç halkaları ve mercan kayıtları",
+                "1880’lerden itibaren karasal termometre ağları",
+                "1958 sonrası kesintisiz Mauna Loa ve uydu ölçümleri"
+              ],
+              "explanation": "Farklı bağımsız veri kaynaklarının (buz çekirdeği, termometre, uydu) hepsi aynı ısınma ve karbon yükselişini doğrulamaktadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Atmosferdeki $\\text{CO}_2$ miktarı milyonlarca yıl önce de değiştiği için bugünkü artışın hızı doğal geçmiş değişimlerden hiç farklı değildir.",
+              "answer": false,
+              "explanation": "Buz çekirdekleri buzul çağları çıkışındaki doğal yükselişlerin binlerce yıl sürdüğünü, bugünkü hızın ise ondan onlarca kat hızlı yaşandığını gösterir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Antarktika’dan çıkarılan derin {{buz}} çekirdeklerindeki eski hava kabarcıkları, geçmiş atmosferdeki sera gazı oranını doğrudan ölçmemizi sağlar.",
+              "distractors": [
+                "kömür",
+                "granit"
+              ],
+              "explanation": "Her yıl yağan kar sıkışıp buza dönüşürken içindeki havayı küçük kapsüllerde mühürler."
+            },
+            {
+              "type": "build",
+              "question": "Keeling eğrisi ölçümlerinin anlamını özetle.",
+              "answer": [
+                "Fosil",
+                "yakıt",
+                "tüketimiyle",
+                "CO2",
+                "hızla",
+                "yükseldi"
+              ],
+              "distractors": [
+                "kendiliğinden",
+                "sıfırlandı"
+              ],
+              "accept": [],
+              "explanation": "Charles Keeling’in 1958’de başlattığı sürekli ölçüm dizisi iklim biliminin temel kanıtlarındandır."
+            },
+            {
+              "type": "flashcard",
+              "front": "İklim bilimciler 1850 öncesinin CO₂ oranını nereden biliyor?",
+              "back": "Antarktika ve Grönland’daki binlerce yıllık **buz çekirdeklerinin** içine hapsolmuş antik hava kabarcıklarını laboratuvarda analiz ederek."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Enerji ve Sürdürülebilir Gelecek",
+      "description": "Enerji kaynaklarını, karbon ayak izini, albedoyu ve kıyı ekosistemi vakasını değerlendir.",
+      "emoji": "☀️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Fosil Yakıtlar vs Yenilenebilir Enerji",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Enerji geçişi neden hızlanıyor?",
+              "body": "Enerji kaynakları iki ana grupta değerlendirilir:\n\n- **Fosil yakıtlar (kömür, petrol, doğal gaz):** Milyonlarca yılda oluşmuş sınırlı rezervlerdir; yakıldığında atmosferdeki karbonu net olarak artırır.\n- **Yenilenebilir kaynaklar (güneş, rüzgâr, hidroelektrik, jeotermal):** Doğal döngülerle sürekli yenilenir ve işletme sırasında sıfıra yakın doğrudan sera gazı salar.",
+              "example": "Güneş ve rüzgâr kesintili (hava durumuna bağlı) olduğu için şebeke depolama (bataryalar, pompajlı hidroelektrik) ve akıllı şebekeler enerji dönüşümünün kilit parçasıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Enerji kaynaklarını doğalarına göre ayır.",
+              "categories": [
+                {
+                  "name": "Fosil yakıtlar",
+                  "items": [
+                    "Taş kömürü",
+                    "Ham petrol",
+                    "Doğal gaz"
+                  ]
+                },
+                {
+                  "name": "Yenilenebilir kaynaklar",
+                  "items": [
+                    "Güneş fotovoltaik panel",
+                    "Rüzgâr türbini",
+                    "Jeotermal buhar"
+                  ]
+                }
+              ],
+              "explanation": "Yenilenebilir kaynaklar tükenmeyen doğal akışları (güneş ışınımı, rüzgâr, yer ısısı) kullanır."
+            },
+            {
+              "type": "multi",
+              "question": "Güneş ve rüzgâr enerjisinin elektrik şebekesindeki payı arttıkça neden enerji depolama sistemlerine ihtiyaç duyulur?",
+              "answers": [
+                "Güneş gece parlamadığı ve rüzgâr hızı saatlik değiştiği için üretimi talep saatlerine dengelemek gerekir",
+                "Öğle saatlerinde üretilen fazla temiz elektriği akşam zirve tüketimine taşımak için"
+              ],
+              "distractors": [
+                "Güneş panelleri yalnızca kış aylarında çalıştığı için",
+                "Rüzgâr türbinleri kömür yakmadan dönemediği için"
+              ],
+              "explanation": "Bataryalar ve pompaj depolamalı santraller arz-talep saat farkını kapatarak şebekeyi kararlı kılar."
+            },
+            {
+              "type": "choice",
+              "question": "Elektrik üretiminin yüzde 80’inin kömürden sağlandığı bir ülkede elektrikli otomobile geçmek mi, yoksa önce elektrik şebekesini güneş-rüzgâra geçirip toplu taşımayı yaygınlaştırmak mı toplam emisyonu daha kökten azaltır?",
+              "answer": "Elektrik üretimini temizleştirip toplu taşımayı büyütmek",
+              "distractors": [
+                "Kömür santrallerini çoğaltıp bireysel araç sayısını ikiye katlamak",
+                "Sadece egzoz borusunu uzatmak",
+                "Hiçbir şeyi değiştirmemek"
+              ],
+              "explanation": "Elektrikli aracın temizliği, prizden gelen elektriğin nasıl üretildiğine doğrudan bağlıdır (yaşam döngüsü analizi)."
+            },
+            {
+              "type": "match",
+              "question": "Sürdürülebilir enerji ve verimlilik kavramlarını eşleştir.",
+              "pairs": [
+                [
+                  "Enerji verimliliği",
+                  "Binalarda ısı yalıtımıyla aynı konforu yarı yakıtla sağlamak"
+                ],
+                [
+                  "Yaşam döngüsü analizi",
+                  "Bir ürünün ham maddeden geri dönüşüme kadar toplam emisyonu"
+                ],
+                [
+                  "Döngüsel ekonomi",
+                  "Ürünü “kullan-at” yerine onar, yeniden kullan ve geri dönüştür"
+                ],
+                [
+                  "Akıllı şebeke",
+                  "Üretim ve tüketimi dijital sensörlerle anlık dengeleyen ağ"
+                ]
+              ],
+              "explanation": "Tasarruf edilen ve verimlilikle hiç harcanmayan enerji (“negawatt”), kurulan en ucuz ve en temiz enerji kaynağıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Elektrikli otomobiller kullanım sırasında egzoz gazı çıkarmasa da üretim aşamasında ve şarj edildiği elektrik santrallerinde dolaylı karbon ayak izi oluşabilir.",
+              "answer": true,
+              "explanation": "Bu yüzden yalnızca kullanım anına değil, batarya üretimi ve elektrik kaynağının temizliğine birlikte bakılır."
+            },
+            {
+              "type": "type",
+              "question": "Ham maddeyi çıkar–üret–at şeklindeki doğrusal modelin aksine, onarım, yeniden kullanım ve geri dönüşümü merkeze alan ekonomi modeline ne ad verilir? (“_____ ekonomi”)",
+              "answer": "döngüsel",
+              "accept": [
+                "dongusel",
+                "döngüsel ekonomi"
+              ],
+              "explanation": "Döngüsel ekonomi hem atığı hem de yeni maden ve enerji çıkarma baskısını ciddi ölçüde azaltır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Döngüsel ekonomi doğrusal ekonomiden nasıl ayrılır?",
+              "back": "Doğrusal model **“al–yap–at”** düzenine dayanırken, döngüsel ekonomi ürünleri dayanıklı tasarlayıp **onarım, yeniden kullanım ve geri dönüşümle** döngüde tutar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Karbon Ayak İzi ve Albedo Etkisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gündelik tercihlerimiz ve gezegenin aynası",
+              "body": "**Karbon ayak izi**, bir kişi, kurum veya ürünün doğrudan ve dolaylı ürettiği toplam sera gazının $\\text{CO}_2$ eşdeğeri ölçüsüdür.\n\nÖte yandan **albedo**, bir yüzeyin güneş ışığını yansıtma oranıdır: **kar ve buz** ışığın %80–90’ını uzaya yansıtırken **koyu okyanus** ışığın çoğunu soğurup ısınmayı hızlandırır (**buz-albedo geri beslemesi**).",
+              "example": "Aşağıdaki grafik aynı mesafede yolcu başına ulaşımdan doğan tipik emisyonları karşılaştırıyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Yolcu-km Başına Karbon Emisyonu (g CO₂e)",
+                "labels": [
+                  "Tren",
+                  "Elektrikli Araç",
+                  "Otobüs",
+                  "Benzinli Araç",
+                  "Kısa Uçak"
+                ],
+                "values": [
+                  35,
+                  53,
+                  68,
+                  170,
+                  246
+                ],
+                "x": "Ulaşım Türü",
+                "y": "g CO₂e / km"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki verilere göre aynı şehirlerarası rotayı tek başına benzinli otomobil (170 g/km) yerine elektrikli hızlı trenle (35 g/km) gitmek yolcu-km başına emisyonu yaklaşık kaçta kaça düşürür?",
+              "answer": "Yaklaşık beşte birine (neredeyse %80 azalma)",
+              "distractors": [
+                "Yalnızca yüzde 10 azalır",
+                "İki katına çıkar",
+                "Değişmez"
+              ],
+              "explanation": "$35 \\div 170 \\approx 0.206$; yani kilometre başına emisyon neredeyse beşte bire iner.",
+              "chart": {
+                "type": "bar",
+                "title": "Yolcu-km Başına Karbon Emisyonu (g CO₂e)",
+                "labels": [
+                  "Tren",
+                  "Elektrikli Araç",
+                  "Otobüs",
+                  "Benzinli Araç",
+                  "Kısa Uçak"
+                ],
+                "values": [
+                  35,
+                  53,
+                  68,
+                  170,
+                  246
+                ],
+                "x": "Ulaşım Türü",
+                "y": "g CO₂e / km"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Grafikte tek kişi benzinli araçla 100 km gitmek $100 \\times 170 = 17.000\\text{ g}$ (17 kg) $\\text{CO}_2$e üretirken, aynı 100 km’yi trenle gitmek kaç kg $\\text{CO}_2$e üretir?",
+              "answer": 3.5,
+              "tolerance": 0.1,
+              "unit": "kg",
+              "explanation": "Tren yolcu-km başına 35 gramdır: $100 \\times 35 = 3500\\text{ g} = 3.5\\text{ kg}$ $\\text{CO}_2$e.",
+              "solution": "1. Mesafe: 100 km\n2. Tren salımı: $35\\text{ g/km}$\n3. Toplam: $100 \\times 35 = 3500\\text{ g} = 3.5\\text{ kg}$"
+            },
+            {
+              "type": "categorize",
+              "question": "Yüzeyleri güneş ışığını yansıtma (albedo) özelliklerine göre grupla.",
+              "categories": [
+                {
+                  "name": "Yüksek albedo (Güneş ışığını yansıtır)",
+                  "items": [
+                    "Taze kutup kar örtüsü",
+                    "Açık renkli parlak buzullar"
+                  ]
+                },
+                {
+                  "name": "Düşük albedo (Isıyı soğurur)",
+                  "items": [
+                    "Açık koyu renkli okyanus suyu",
+                    "Koyu siyah şehir asfaltı"
+                  ]
+                }
+              ],
+              "explanation": "Kutup buzları eridikçe yerini koyu deniz suyu alır; koyu su daha çok ısı emer ve kalan buzun erimesini daha da hızlandırır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Buzlar eriyince koyu okyanusun daha fazla güneş ısısı soğurup erimeyi hızlandırması {{pozitif}} (güçlendirici) iklim geri beslemesine örnektir.",
+              "distractors": [
+                "dengeleyici",
+                "soğutucu"
+              ],
+              "explanation": "Ekoloji ve fizikte “pozitif geri besleme” iyi anlamına değil, değişimi kendi yönünde büyüten kartopu etkisi anlamına gelir."
+            },
+            {
+              "type": "order",
+              "question": "Buz-albedo geri besleme döngüsünü başlangıçtan sonuca sırala.",
+              "items": [
+                "Küresel ortalama sıcaklık biraz yükselir",
+                "Kutup deniz buzunun yüzölçümü küçülür",
+                "Açığa çıkan koyu renkli deniz suyu daha fazla güneş enerjisi soğurur",
+                "Bölgesel sıcaklık daha hızlı artar ve ek buz erir"
+              ],
+              "explanation": "Bu yüzden Kuzey Kutbu, Dünya ortalamasından birkaç kat daha hızlı ısınmaktadır (**Arktik amplifikasyonu**)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Şehirlerde koyu siyah asfalt yerine açık renkli çatılar ve ağaç gölgeleri kullanmak yüzey albedosunu artırarak kentsel ısı adasını hafifletir.",
+              "answer": true,
+              "explanation": "Açık yüzeyler güneş ışığını yansıtırken ağaçlar hem gölge hem de terleme yoluyla ortamı serinletir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Albedo nedir?",
+              "back": "Bir yüzeyin üzerine düşen güneş ışığını geri **yansıtma oranı**; beyaz kar yüksek albedoya sahipken koyu okyanus ve asfalt düşük albedoya sahiptir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kıyı Kasabası Ekoloji Senaryosu",
+          "context": "Sazlıgöl Lagünü kıyısındaki bir kasabada son 10 yılda lagünü çevreleyen doğal sazlıkların yarısı kurutularak tarım arazisine dönüştürüldü ve yüksek miktarda azotlu gübre kullanılmaya başlandı. Ayrıca kasabanın artan yaz nüfusundan gelen bazı atık sular doğrudan lagüne karıştı. Son 3 yazdır su yüzeyi koyu yeşil tabakayla kaplanıyor, yavru balıklar azalıyor ve balıkçılar su dibinden kötü koku geldiğini bildiriyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Sazlıgöl Lagünü",
+              "body": "Bu final dersinde yukarıdaki **Sazlıgöl Lagünü** vaka metnini ekoloji ve iklim ilkeleriyle analiz edeceksin.",
+              "example": "Doğa sorunları genellikle tek bir etkenden değil, azot döngüsü, besin ağı ve arazi kullanımının kesişiminden doğar."
+            },
+            {
+              "type": "choice",
+              "question": "Sazlıgöl Lagünü’nde yaz ortasında yüzeyin yeşil alglerle kaplanmasının ardından su dibindeki balıkların oksijensiz kalıp ölmesinin temel mekanizması nedir?",
+              "answer": "Gübre kaynaklı azot-fosfor fazlasının ötrofikasyonu tetiklemesi ve ölen algleri ayrıştıran bakterilerin sudaki oksijeni tüketmesi",
+              "distractors": [
+                "Balıkların bir gecede fotosentez yapmaya karar vermesi",
+                "Lagünün kışın donarak buz tutması",
+                "Sazlıkların okyanustan aşırı tuz çekmesi"
+              ],
+              "explanation": "Ötrofikasyonda algler yüzeyi kaplar; dipteki ışık kesilir ve ölen yoğun alg kütlesini parçalayan bakteriler çözünmüş oksijeni sıfırlar."
+            },
+            {
+              "type": "multi",
+              "question": "Lagünün su kalitesini ve balık popülasyonunu kalıcı biçimde iyileştirmek için kasaba hangi iki adımı birlikte atmalıdır?",
+              "answers": [
+                "Tarlalarda hassas gübrelemeye geçip kıyı sazlık kuşağını (doğal filtre) yeniden kurmak",
+                "Kasabanın evsel atık suyunu biyolojik arıtmadan geçirerek lagüne vermek"
+              ],
+              "distractors": [
+                "Kalan kıyı sazlıklarını tamamen kurutup beton otopark yapmak",
+                "Lagüne yalnızca tek bir yabancı istilacı balık türü salmak"
+              ],
+              "explanation": "Hem gübre sızıntısı (kaynak) azaltılmalı hem de kıyıda nitratı tutan doğal sulak alan filtresi geri kazanılmalıdır."
+            },
+            {
+              "type": "number",
+              "question": "Sazlıgöl havzasında restorasyon projesi sonrası hektar başına sazlık alanı yıllık ortalama **4 ton** karbon tutabilmektedir. **150 hektarlık** kıyı sazlığı yeniden canlandırıldığında yılda toplam kaç ton karbon tutulur?",
+              "answer": 600,
+              "tolerance": 0,
+              "unit": "ton",
+              "explanation": "$150 \\times 4 = 600$ ton karbon tutulur (kıyı sulak alanlarının yüksek “mavi karbon” tutma kapasitesi sayesinde).",
+              "solution": "1. Restorasyon alanı: 150 hektar\n2. Hektar başı tutum: 4 ton/yıl\n3. Toplam: $150 \\times 4 = 600$ ton/yıl"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kıyıdaki sazlık ve bataklıkların korunması, fırtına dalgalarını tamponlayarak yalnızca balıklara değil kasaba yerleşimlerine de iklim uyumu koruması sağlar.",
+              "answer": true,
+              "explanation": "Doğal sulak alanlar hem suyu arıtır hem taşkınları emer hem de yüksek miktarda mavi karbon depolar."
+            },
+            {
+              "type": "categorize",
+              "question": "Sazlıgöl’deki olguları “Abiyotik/Fiziksel değişim” ve “Biyotik tepki” olarak grupla.",
+              "categories": [
+                {
+                  "name": "Abiyotik değişim",
+                  "items": [
+                    "Sudaki çözünmüş nitratın yükselmesi",
+                    "Çözünmüş oksijenin 2 mg/L altına inmesi"
+                  ]
+                },
+                {
+                  "name": "Biyotik tepki",
+                  "items": [
+                    "Yüzeyde yoğun alg patlaması",
+                    "Yavru balık sayısının düşmesi"
+                  ]
+                }
+              ],
+              "explanation": "Tarımsal kimyasal (abiyotik) değişim tüm canlı besin zincirini (biyotik) domino gibi devirmiştir."
+            },
+            {
+              "type": "order",
+              "question": "Sazlıgöl Lagünü’nün bozulup iyileşme sürecini doğru nedensellik sırasına diz.",
+              "items": [
+                "Kıyı sazlıklarının kurutulup tarlalarda gübre kullanımının artması",
+                "Yağmurla taşınan azot-fosforun lagünde alg patlamasına (ötrofikasyon) yol açması",
+                "Sazlık kuşağın geri dikilmesi ve tarımsal atık kontrolünün başlaması",
+                "Çözünmüş oksijenin yükselip yerli balıkların yeniden çoğalması"
+              ],
+              "explanation": "Kaynaktaki kirletici kesilip doğal kıyı filtresi onarıldığında ekosistem kendini şaşırtıcı hızda yenileyebilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kıyı sulak alanları (sazlık, mangrov, tuzcul bataklık) iklim için neden özel bir hazinedir?",
+              "back": "Fırtına ve taşkınlara karşı doğal set oluşturmalarının yanı sıra, taban çamurunda çok yoğun **mavi karbon** depolayıp tarımsal sızıntıları süzerler."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1503 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "gunluk-ingilizce",
+  "title": "Günlük İngilizce",
+  "description": "Selamlaşmadan siparişe, yol tarifinden seyahate: dinleyerek ve kurarak pratik yap.",
+  "emoji": "🗣️",
+  "language": "tr",
+  "sayLang": "en",
+  "author": "Bilge",
+  "outline": [
+    "Selamlaşma ve Tanışma",
+    "Kafede ve Restoranda",
+    "Yol Tarifi ve Ulaşım",
+    "Alışveriş ve Zaman",
+    "Seyahat ve Gerçek Diyaloglar"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Selamlaşma ve Tanışma",
+      "description": "Günün saatine göre selam ver, kendini tanıt ve kibar ifadeler kullan.",
+      "emoji": "👋",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Merhaba ve Vedalaşma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Günün selamları",
+              "body": "İngilizcede günün herhangi bir saatinde **Hello** (Merhaba) veya daha samimi olarak **Hi** (Selam) diyebilirsin.\n\nSabahları **Good morning**, öğleden sonra **Good afternoon**, akşamları **Good evening** kullanılır.",
+              "example": "Hello! = Merhaba · Good morning = Günaydın",
+              "say": "Hello. Good morning. Good evening."
+            },
+            {
+              "type": "match",
+              "question": "İngilizce selamlaşmayı Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Hello",
+                  "Merhaba"
+                ],
+                [
+                  "Good morning",
+                  "Günaydın"
+                ],
+                [
+                  "Good evening",
+                  "İyi akşamlar"
+                ],
+                [
+                  "Goodbye",
+                  "Hoşça kal"
+                ]
+              ],
+              "explanation": "Bu dört temel ifade her sohbetin başlangıcı ve kapanışıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun ifadenin anlamı nedir?",
+              "answer": "Günaydın",
+              "distractors": [
+                "İyi akşamlar",
+                "Hoşça kal",
+                "Teşekkürler"
+              ],
+              "explanation": "**Good morning**, sabah selamlaşırken \"Günaydın\" anlamında söylenir.",
+              "say": "Good morning!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Good night\" biriyle yeni karşılaştığımızda \"İyi akşamlar\" demek için söylenir.",
+              "answer": false,
+              "explanation": "\"Good night\" uyumadan önce veya gece vedalaşırken **\"İyi geceler\"** demek için kullanılır; karşılaşmada \"Good evening\" denir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce selamlama sözcüğünü yaz.",
+              "answer": "Hello",
+              "accept": [
+                "hello!"
+              ],
+              "explanation": "**Hello**, İngilizcede en yaygın \"Merhaba\" ifadesidir.",
+              "say": "Hello"
+            },
+            {
+              "type": "build",
+              "question": "\"Yakında görüşürüz\" anlamına gelen **\"See you soon\"** cümlesini kur.",
+              "answer": [
+                "See",
+                "you",
+                "soon"
+              ],
+              "distractors": [
+                "morning",
+                "am"
+              ],
+              "accept": [],
+              "explanation": "**See you soon** vedalaşırken \"Yakında görüşürüz\" demek için kullanılır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Akşam bir arkadaşına selam verirken \"Good {{evening}}\" dersin.",
+              "distractors": [
+                "night",
+                "morning"
+              ],
+              "explanation": "Karşılaşırken \"Good evening\" (İyi akşamlar), gece ayrılırken \"Good night\" denir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Good evening ile Good night farkı nedir?",
+              "back": "**Good evening**: akşam karşılaşmada (\"İyi akşamlar\").\n**Good night**: gece ayrılırken veya yatarken (\"İyi geceler\").",
+              "say": "Good evening. Good night."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kendini Tanıtma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Adın ne, nasılsın?",
+              "body": "Kendini tanıtırken **\"My name is …\"** (Benim adım …) veya kısaca **\"I am …\"** dersin. Tanıştıktan sonra **\"Nice to meet you\"** (Tanıştığımıza memnun oldum) demek çok doğaldır.",
+              "example": "My name is Deniz. Nice to meet you!",
+              "say": "My name is Deniz. Nice to meet you."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun cümle ne anlama gelir?",
+              "answer": "Tanıştığımıza memnun oldum.",
+              "distractors": [
+                "Nerelisin?",
+                "Adın nedir?",
+                "Görüşmek üzere."
+              ],
+              "explanation": "**Nice to meet you**, yeni tanıştığın birine söylenen sıcak bir nezaket ifadesidir.",
+              "say": "Nice to meet you."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Kendini tanıtırken \"{{My}} name is Emre\" dersin.",
+              "distractors": [
+                "You",
+                "He"
+              ],
+              "explanation": "**My** \"benim\", **name** ise \"adım\" anlamına gelir."
+            },
+            {
+              "type": "info",
+              "title": "Hâl hatır sorma",
+              "body": "Birine nasılsın diye sormak için **\"How are you?\"** deriz. Yaygın cevaplar: **\"I am fine, thank you\"** (İyiyim, teşekkürler) veya **\"I am great\"** (Harikayım).",
+              "example": "How are you? — I am fine, thanks!",
+              "say": "How are you? I am fine, thank you."
+            },
+            {
+              "type": "build",
+              "question": "\"Nasılsın?\" sorusunu kur.",
+              "answer": [
+                "How",
+                "are",
+                "you?"
+              ],
+              "distractors": [
+                "is",
+                "name"
+              ],
+              "accept": [],
+              "explanation": "**How are you?** doğrudan \"Nasılsın?\" demektir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce ifadeyi yaz.",
+              "answer": "How are you",
+              "accept": [
+                "How are you?"
+              ],
+              "explanation": "**\"How are you?\"** hâl hatır sormanın en temel yoludur.",
+              "say": "How are you?"
+            },
+            {
+              "type": "order",
+              "question": "İlk tanışma diyaloğunu mantıklı sıraya diz.",
+              "items": [
+                "Hello! My name is Sara.",
+                "Hi Sara, I am Can.",
+                "Nice to meet you, Can.",
+                "Nice to meet you too!"
+              ],
+              "explanation": "Selamlaşma ile başlanır, isimler söylenir ve \"Ben de memnun oldum\" (*too*) ile yanıtlanır."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Sabah işe ya da okula giderken hangisini söylersin?",
+              "answer": "Good morning",
+              "distractors": [
+                "Good night",
+                "Goodbye",
+                "Good evening"
+              ],
+              "explanation": "Sabah selamlaşması **Good morning** (Günaydın) olur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Nezaket İfadeleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sihirli sözcükler",
+              "body": "Günlük konuşmada en çok kullanılan dört kibar sözcük:\n- **Please**: Lütfen\n- **Thank you / Thanks**: Teşekkürler\n- **You are welcome**: Rica ederim\n- **Excuse me**: Affedersiniz / Bakar mısınız",
+              "example": "Birine yol sormadan önce **\"Excuse me\"** diyerek dikkatini çekersin.",
+              "say": "Please. Thank you. You are welcome. Excuse me."
+            },
+            {
+              "type": "match",
+              "question": "Nezaket ifadesini karşılığıyla eşleştir.",
+              "pairs": [
+                [
+                  "Please",
+                  "Lütfen"
+                ],
+                [
+                  "Thank you",
+                  "Teşekkür ederim"
+                ],
+                [
+                  "You are welcome",
+                  "Rica ederim"
+                ],
+                [
+                  "Excuse me",
+                  "Affedersiniz"
+                ]
+              ],
+              "explanation": "Bu ifadeler en kısa cümleyi bile nazik hâle getirir."
+            },
+            {
+              "type": "choice",
+              "question": "Biri sana \"Thank you!\" dediğinde nasıl karşılık verirsin?",
+              "answer": "You are welcome.",
+              "distractors": [
+                "Excuse me.",
+                "Good morning.",
+                "I am sorry."
+              ],
+              "explanation": "Teşekküre karşılık **\"You are welcome\"** (Rica ederim) denir.",
+              "say": "Thank you!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Sorry\" bir hata yaptığında özür dilemek için, \"Excuse me\" ise kalabalıkta yol istemek veya birine seslenmek için kullanılır.",
+              "answer": true,
+              "explanation": "İkisi de naziktir ama \"Excuse me\" daha çok izin/dikkat istemek için, \"Sorry\" özür dilemek için söylenir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun kibar İngilizce sözcüğü yaz.",
+              "answer": "Please",
+              "accept": [],
+              "explanation": "**Please** (\"Lütfen\"), istek cümlelerinin başına ya da sonuna eklenir.",
+              "say": "Please"
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri kullanım amacına göre ayır.",
+              "categories": [
+                {
+                  "name": "Selamlama / Veda",
+                  "items": [
+                    "Good morning",
+                    "See you soon",
+                    "Hello"
+                  ]
+                },
+                {
+                  "name": "Nezaket / Teşekkür",
+                  "items": [
+                    "Thank you",
+                    "Please",
+                    "You are welcome"
+                  ]
+                }
+              ],
+              "explanation": "Selamlaşma sohbeti açıp kapatır; nezaket sözcükleri diyaloğu yumuşatır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Birisinin dikkatini nazikçe çekmek için \"{{Excuse}} me\" dersin.",
+              "distractors": [
+                "Sorry",
+                "Welcome"
+              ],
+              "explanation": "Bir kafede garsona seslenirken veya adres sorarken **\"Excuse me\"** en doğru giriş cümlesidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "You are welcome ne zaman söylenir?",
+              "back": "Birisi sana **Thank you** dediğinde \"Rica ederim / Bir şey değil\" anlamında söylenir.",
+              "say": "You are welcome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Kafede ve Restoranda",
+      "description": "İçecek ve yemek sipariş et, tercihlerini söyle ve hesabı iste.",
+      "emoji": "☕",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İçecek Siparişi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Can I have…?",
+              "body": "Bir kafede nazikçe sipariş vermek için **\"Can I have …, please?\"** (… alabilir miyim, lütfen?) kalıbını kullanırız.\n\nTemel içecekler: **coffee** (kahve), **tea** (çay), **water** (su), **orange juice** (portakal suyu).",
+              "example": "Can I have a coffee, please?",
+              "say": "Can I have a coffee, please?"
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun müşteri ne sipariş ediyor?",
+              "answer": "Bir çay",
+              "distractors": [
+                "Bir kahve",
+                "Bir su",
+                "Bir portakal suyu"
+              ],
+              "explanation": "**Tea** çay demektir; müşteri *\"Bir çay alabilir miyim, lütfen?\"* diyor.",
+              "say": "Can I have a tea, please?"
+            },
+            {
+              "type": "match",
+              "question": "İçeceği Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Coffee",
+                  "Kahve"
+                ],
+                [
+                  "Tea",
+                  "Çay"
+                ],
+                [
+                  "Water",
+                  "Su"
+                ],
+                [
+                  "Juice",
+                  "Meyve suyu"
+                ]
+              ],
+              "explanation": "Bu dört sözcükle her kafede rahatça sipariş verebilirsin."
+            },
+            {
+              "type": "build",
+              "question": "\"Bir su alabilir miyim, lütfen?\" cümlesini kur.",
+              "answer": [
+                "Can I have",
+                "water,",
+                "please?"
+              ],
+              "distractors": [
+                "How much",
+                "goodbye"
+              ],
+              "accept": [],
+              "explanation": "**Can I have … please?** en doğal sipariş kalıbıdır."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun içeceğin İngilizce adını yaz.",
+              "answer": "Water",
+              "accept": [],
+              "explanation": "**Water**, \"su\" anlamına gelir.",
+              "say": "Water"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Can I have a coffee?\" cümlesi \"Kahve nerede?\" anlamına gelir.",
+              "answer": false,
+              "explanation": "\"Can I have…?\" **\"… alabilir miyim?\"** demektir; \"Nerede?\" sorusu ise \"Where is…?\" ile sorulur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Garsondan portakal suyu isterken \"Can I have an {{orange}} juice, please?\" dersin.",
+              "distractors": [
+                "tea",
+                "water"
+              ],
+              "explanation": "**Orange juice** portakal suyu demektir."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Garsona seslenmek için cümlenin başında hangi ifadeyi kullanmak en uygundur?",
+              "answer": "Excuse me",
+              "distractors": [
+                "Good night",
+                "You are welcome",
+                "See you"
+              ],
+              "explanation": "**Excuse me** (Affedersiniz / Bakar mısınız), garsonun dikkatini çekmek için kullanılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Menü ve Yiyecekler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yemek seçimi",
+              "body": "Restoranda ilk iş **menu** (menü) istemektir. Sık geçen yiyecekler:\n- **Soup**: Çorba\n- **Salad**: Salata\n- **Chicken**: Tavuk\n- **Bread**: Ekmek\n- **Breakfast**: Kahvaltı",
+              "example": "I would like tomato soup, please.",
+              "say": "Menu. Soup. Salad. Chicken. Bread."
+            },
+            {
+              "type": "categorize",
+              "question": "Sözcükleri yiyecek ve içecek olarak ayır.",
+              "categories": [
+                {
+                  "name": "Yiyecek",
+                  "items": [
+                    "Bread",
+                    "Salad",
+                    "Chicken",
+                    "Soup"
+                  ]
+                },
+                {
+                  "name": "İçecek",
+                  "items": [
+                    "Coffee",
+                    "Tea",
+                    "Water"
+                  ]
+                }
+              ],
+              "explanation": "Menüde yiyecekler ve içecekler genellikle ayrı başlıklarda yer alır."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun cümlede kişi ne istiyor?",
+              "answer": "Menüyü görmek",
+              "distractors": [
+                "Hesabı ödemek",
+                "Çorba içmek",
+                "Kahvaltı yapmak"
+              ],
+              "explanation": "**\"Can I see the menu, please?\"** \"Menüyü görebilir miyim, lütfen?\" demektir.",
+              "say": "Can I see the menu, please?"
+            },
+            {
+              "type": "build",
+              "question": "\"Tavuk ve salata istiyorum\" anlamındaki cümleyi kur.",
+              "answer": [
+                "I would like",
+                "chicken",
+                "and",
+                "salad"
+              ],
+              "distractors": [
+                "water",
+                "goodbye"
+              ],
+              "accept": [],
+              "explanation": "**I would like…** (\"… istiyorum / arzu ederim\") siparişte çok kibar bir kalıptır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Günün ilk öğünü İngilizcede \"{{breakfast}}\" olarak adlandırılır.",
+              "distractors": [
+                "dinner",
+                "soup"
+              ],
+              "explanation": "**Breakfast** kahvaltı, **dinner** ise akşam yemeği demektir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun yiyeceğin İngilizcesini yaz.",
+              "answer": "Bread",
+              "accept": [],
+              "explanation": "**Bread** ekmek anlamına gelir.",
+              "say": "Bread"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Soup\" sözcüğü Türkçede \"sabun\" anlamına gelir.",
+              "answer": false,
+              "explanation": "Yazılışları benzer görünse de **soup** \"çorba\", **soap** ise \"sabun\" demektir.",
+              "hint": "Okunuş farkına dikkat: \"sup\" çorbadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "I would like kalıbı ne demektir?",
+              "back": "**\"... istiyorum / rica ediyorum\"** anlamına gelen kibar sipariş kalıbıdır.",
+              "say": "I would like a salad, please."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Tercihler ve Hesap",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Şekersiz olsun, lütfen!",
+              "body": "Siparişini özelleştirmek için **with** (-li / ile) ve **no / without** (-siz) sözcüklerini kullanırız:\n- **No sugar**: Şekersiz\n- **With milk**: Sütlü\n\nYemek bitince **\"Can I have the bill, please?\"** veya **\"The check, please\"** diyerek hesabı isteriz.",
+              "example": "Coffee with milk, no sugar, please.",
+              "say": "With milk. No sugar. Can I have the bill, please?"
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun kişi kahvesini nasıl istiyor?",
+              "answer": "Sütlü ve şekersiz",
+              "distractors": [
+                "Sütsüz ve şekerli",
+                "Buzlu ve limonlu",
+                "Sade ve şekerli"
+              ],
+              "explanation": "**With milk** sütlü, **no sugar** ise şekersiz demektir.",
+              "say": "Coffee with milk, no sugar, please."
+            },
+            {
+              "type": "match",
+              "question": "İfadeyi anlamıyla eşleştir.",
+              "pairs": [
+                [
+                  "With milk",
+                  "Sütlü"
+                ],
+                [
+                  "No sugar",
+                  "Şekersiz"
+                ],
+                [
+                  "The bill, please",
+                  "Hesap, lütfen"
+                ],
+                [
+                  "Delicious",
+                  "Çok lezzetli"
+                ]
+              ],
+              "explanation": "**With** ekler, **no** veya **without** çıkarır; **bill** ise hesap fişidir."
+            },
+            {
+              "type": "build",
+              "question": "\"Hesabı alabilir miyim, lütfen?\" sorusunu kur.",
+              "answer": [
+                "Can I have",
+                "the bill,",
+                "please?"
+              ],
+              "distractors": [
+                "menu",
+                "morning"
+              ],
+              "accept": [],
+              "explanation": "**\"Can I have the bill, please?\"** dünyanın her yerinde anlaşılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Without ice\" ifadesi \"buzlu\" anlamına gelir.",
+              "answer": false,
+              "explanation": "**Without** \"-sız / olmadan\" demektir; bu yüzden **without ice** \"buzsuz\" olur."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce sözcüğü yaz (hesap anlamında).",
+              "answer": "Bill",
+              "accept": [],
+              "explanation": "**Bill** (İngiliz İngilizcesi) veya **check** (Amerikan İngilizcesi) restoran hesabı anlamına gelir.",
+              "say": "Bill"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yemeği çok beğendiysen şefe \"It was {{delicious}}!\" diyebilirsin.",
+              "distractors": [
+                "hungry",
+                "ticket"
+              ],
+              "explanation": "**Delicious** \"lezzetli\" demektir."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Türkçede \"çorba\" anlamına gelen İngilizce sözcük hangisidir?",
+              "answer": "Soup",
+              "distractors": [
+                "Soap",
+                "Salad",
+                "Sugar"
+              ],
+              "explanation": "**Soup** çorba, **soap** sabundur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Yol Tarifi ve Ulaşım",
+      "description": "Şehirde yer sor, yön tariflerini anla ve toplu taşımada bilet al.",
+      "emoji": "🗺️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Yer Sorma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Where is…?",
+              "body": "Bir yerin nerede olduğunu sormak için **\"Where is the …?\"** kalıbını kullanırız.\n\nTemel şehir yerleri: **train station** (tren istasyonu), **museum** (müze), **pharmacy** (eczane), **hospital** (hastane), **bank** (banka).",
+              "example": "Excuse me, where is the train station?",
+              "say": "Where is the train station? Museum. Pharmacy."
+            },
+            {
+              "type": "match",
+              "question": "Yer adını Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Train station",
+                  "Tren istasyonu"
+                ],
+                [
+                  "Museum",
+                  "Müze"
+                ],
+                [
+                  "Pharmacy",
+                  "Eczane"
+                ],
+                [
+                  "Hospital",
+                  "Hastane"
+                ]
+              ],
+              "explanation": "Seyahatte en sık ihtiyaç duyulan dört nokta."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun kişi nereyi soruyor?",
+              "answer": "Eczaneyi",
+              "distractors": [
+                "Hastaneyi",
+                "Müzeyi",
+                "Havalimanını"
+              ],
+              "explanation": "**\"Excuse me, where is the pharmacy?\"** \"Affedersiniz, eczane nerede?\" demektir.",
+              "say": "Excuse me, where is the pharmacy?"
+            },
+            {
+              "type": "build",
+              "question": "\"Müze nerede?\" sorusunu kur.",
+              "answer": [
+                "Where",
+                "is",
+                "the museum?"
+              ],
+              "distractors": [
+                "How",
+                "station"
+              ],
+              "accept": [],
+              "explanation": "**Where is …?** sorusu konum sormak için kullanılır."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun yerin İngilizce adını yaz.",
+              "answer": "Museum",
+              "accept": [],
+              "explanation": "**Museum**, müze demektir.",
+              "say": "Museum"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Where is the bank?\" sorusu \"Banka saat kaçta kapanıyor?\" demektir.",
+              "answer": false,
+              "explanation": "**Where** \"nerede\" diye sorar; yani \"Banka nerede?\" anlamına gelir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yabancı bir şehirde acil ilaç gerekirse \"{{pharmacy}}\" ararsın.",
+              "distractors": [
+                "museum",
+                "coffee"
+              ],
+              "explanation": "**Pharmacy** eczane demektir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Where is the …? ne sormak için kullanılır?",
+              "back": "Bir yerin veya nesnenin **nerede olduğunu** (\"… nerede?\") sormak için kullanılır.",
+              "say": "Where is the train station?"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Yönler ve Konum",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sağa dön, düz git!",
+              "body": "Yol tarifi alırken duyacağın başlıca yönler:\n- **Go straight**: Düz git\n- **Turn left**: Sola dön\n- **Turn right**: Sağa dön\n- **Next to**: Yanında\n- **Across from**: Karşısında",
+              "example": "Go straight and turn left. It is next to the bank.",
+              "say": "Go straight. Turn left. Turn right."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun yönergeye göre ne yapmalısın?",
+              "answer": "Sağa dönmelisin",
+              "distractors": [
+                "Sola dönmelisin",
+                "Geri dönmelisin",
+                "Durmalısın"
+              ],
+              "explanation": "**Right** sağ, **left** sol demektir. **Turn right** \"Sağa dön\" anlamına gelir.",
+              "say": "Turn right."
+            },
+            {
+              "type": "match",
+              "question": "Yön ifadesini Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Turn left",
+                  "Sola dön"
+                ],
+                [
+                  "Turn right",
+                  "Sağa dön"
+                ],
+                [
+                  "Go straight",
+                  "Düz git"
+                ],
+                [
+                  "Next to",
+                  "Yanında"
+                ]
+              ],
+              "explanation": "Haritaya bakarken bu dört ifadeyi bilmek yeterlidir."
+            },
+            {
+              "type": "build",
+              "question": "\"Düz git ve sola dön\" tarifini kur.",
+              "answer": [
+                "Go straight",
+                "and",
+                "turn left"
+              ],
+              "distractors": [
+                "right",
+                "bill"
+              ],
+              "accept": [],
+              "explanation": "Sırayla **Go straight** (düz git) ve **turn left** (sola dön)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Across from the hospital\" ifadesi \"hastanenin karşısında\" demektir.",
+              "answer": true,
+              "explanation": "**Across from** iki yerin caddenin karşılıklı taraflarında olduğunu anlatır."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce yön sözcüğünü yaz (sol anlamında).",
+              "answer": "Left",
+              "accept": [],
+              "explanation": "**Left** sol, **right** sağ demektir.",
+              "say": "Left"
+            },
+            {
+              "type": "order",
+              "question": "Kafeden istasyona yürüyüş tarifini sıraya koy.",
+              "items": [
+                "Leave the cafe.",
+                "Go straight for two minutes.",
+                "Turn right at the bank.",
+                "The station is next to the museum."
+              ],
+              "explanation": "Çıkış, düz gidiş, dönüş ve varış noktası sırayla ilerler."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: \"Hastane\" kelimesinin İngilizcesi hangisidir?",
+              "answer": "Hospital",
+              "distractors": [
+                "Pharmacy",
+                "Hotel",
+                "Station"
+              ],
+              "explanation": "**Hospital** hastane, **pharmacy** eczanedir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Şehir İçi Ulaşım",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bilet ve araçlar",
+              "body": "Toplu taşımada en gerekli sözcükler:\n- **Bus**: Otobüs · **Subway / Metro**: Metro · **Taxi**: Taksi\n- **Ticket**: Bilet\n- **One-way**: Tek yön · **Round-trip**: Gidiş-dönüş",
+              "example": "One round-trip ticket to the center, please.",
+              "say": "Bus. Subway. Ticket. One-way. Round-trip."
+            },
+            {
+              "type": "categorize",
+              "question": "Sözcükleri ulaşım aracı ve bilet türü olarak ayır.",
+              "categories": [
+                {
+                  "name": "Ulaşım aracı",
+                  "items": [
+                    "Bus",
+                    "Subway",
+                    "Taxi",
+                    "Train"
+                  ]
+                },
+                {
+                  "name": "Bilet / Seçenek",
+                  "items": [
+                    "Ticket",
+                    "One-way",
+                    "Round-trip"
+                  ]
+                }
+              ],
+              "explanation": "Araçlar seni taşır; bilet seçenekleri ise yolculuk türünü belirler."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun yolcu ne tür bir bilet istiyor?",
+              "answer": "Tek yön bilet",
+              "distractors": [
+                "Gidiş-dönüş bilet",
+                "Ücretsiz bilet",
+                "Haftalık kart"
+              ],
+              "explanation": "**One-way ticket** tek yön bilet, **round-trip ticket** ise gidiş-dönüş bilettir.",
+              "say": "One-way ticket, please."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Gidiş ve dönüşü birlikte kapsayan bilete \"{{round-trip}}\" ticket denir.",
+              "distractors": [
+                "one-way",
+                "left"
+              ],
+              "explanation": "**Round-trip** gidiş-dönüş anlamına gelir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce sözcüğü yaz (bilet anlamında).",
+              "answer": "Ticket",
+              "accept": [],
+              "explanation": "**Ticket** \"bilet\" demektir.",
+              "say": "Ticket"
+            },
+            {
+              "type": "build",
+              "question": "\"İki bilet, lütfen\" ifadesini kur.",
+              "answer": [
+                "Two",
+                "tickets,",
+                "please"
+              ],
+              "distractors": [
+                "station",
+                "straight"
+              ],
+              "accept": [],
+              "explanation": "Birden fazla bilet için çoğul `-s` eki eklenir: **two tickets**."
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Subway\" sözcüğü İngilizcede metro anlamına gelir.",
+              "answer": true,
+              "explanation": "Özellikle Kuzey Amerika’da metro için **subway**, Londra’da ise **underground** sözcüğü yaygındır."
+            },
+            {
+              "type": "flashcard",
+              "front": "One-way ve round-trip farkı nedir?",
+              "back": "**One-way**: tek yön.\n**Round-trip**: gidiş-dönüş.",
+              "say": "One-way. Round-trip."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Alışveriş ve Zaman",
+      "description": "Fiyat sor, ödeme yap, beden seç ve saati söyle.",
+      "emoji": "🛍️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Fiyat ve Ödeme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ne kadar?",
+              "body": "Bir ürünün fiyatını sormak için **\"How much is this?\"** (Bu ne kadar?) deriz.\n\nFiyat yorumları ve ödeme: **cheap** (ucuz), **expensive** (pahalı), **cash** (nakit), **card** (kart).",
+              "example": "How much is this bag? — Can I pay by card?",
+              "say": "How much is this? Cash or card?"
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun müşteri kasiyere ne soruyor?",
+              "answer": "Bu ne kadar?",
+              "distractors": [
+                "Kredi kartı geçiyor mu?",
+                "Kaçta kapanıyorsunuz?",
+                "Bunun küçüğü var mı?"
+              ],
+              "explanation": "**\"How much is this?\"** fiyat sormak için kullanılan temel sorudur.",
+              "say": "How much is this?"
+            },
+            {
+              "type": "match",
+              "question": "Alışveriş sözcüğünü karşılığıyla eşleştir.",
+              "pairs": [
+                [
+                  "Cheap",
+                  "Ucuz"
+                ],
+                [
+                  "Expensive",
+                  "Pahalı"
+                ],
+                [
+                  "Cash",
+                  "Nakit"
+                ],
+                [
+                  "Card",
+                  "Kart"
+                ]
+              ],
+              "explanation": "Kasadaki \"Cash or card?\" sorusu \"Nakit mi kart mı?\" demektir."
+            },
+            {
+              "type": "build",
+              "question": "\"Kartla ödeyebilir miyim?\" sorusunu kur.",
+              "answer": [
+                "Can I",
+                "pay",
+                "by card?"
+              ],
+              "distractors": [
+                "how much",
+                "cheap"
+              ],
+              "accept": [],
+              "explanation": "**Pay by card** \"kartla ödemek\" anlamına gelir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce ödeme sözcüğünü yaz (nakit).",
+              "answer": "Cash",
+              "accept": [],
+              "explanation": "**Cash** nakit para demektir.",
+              "say": "Cash"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Expensive\" sözcüğü bir ürünün çok ucuz olduğunu anlatır.",
+              "answer": false,
+              "explanation": "**Expensive** \"pahalı\", **cheap** ise \"ucuz\" demektir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Mağazada ürünün etiketini göremiyorsan görevliye \"{{How}} much is this?\" diye sorarsın.",
+              "distractors": [
+                "Where",
+                "Who"
+              ],
+              "explanation": "Fiyat sorarken daima **How much** (\"Ne kadar\") kalıbı kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Tren istasyonunda gidiş-dönüş bilet isterken hangisini söylersin?",
+              "answer": "Round-trip",
+              "distractors": [
+                "One-way",
+                "Turn left",
+                "Next to"
+              ],
+              "explanation": "**Round-trip** gidiş-dönüş, **one-way** tek yöndür."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kıyafet ve Bedenler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Beden seçmek ve denemek",
+              "body": "Giyim mağazasında bilmen gereken temel sözcükler:\n- **Shirt**: Gömlek · **T-shirt**: Tişört · **Shoes**: Ayakkabı\n- **Small / Medium / Large**: Küçük / Orta / Büyük beden\n- **Try on**: Denemek",
+              "example": "Can I try this on? Do you have it in medium?",
+              "say": "Shirt. Shoes. Small, medium, large. Can I try this on?"
+            },
+            {
+              "type": "match",
+              "question": "Kıyafet ya da bedeni Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Shirt",
+                  "Gömlek"
+                ],
+                [
+                  "Shoes",
+                  "Ayakkabı"
+                ],
+                [
+                  "Small",
+                  "Küçük beden"
+                ],
+                [
+                  "Large",
+                  "Büyük beden"
+                ]
+              ],
+              "explanation": "Beden harfleri (S, M, L) doğrudan **Small, Medium, Large** sözcüklerinden gelir."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun müşteri kabine girmeden önce ne soruyor?",
+              "answer": "Bunu deneyebilir miyim?",
+              "distractors": [
+                "Kartla ödeyebilir miyim?",
+                "Bu çok mu pahalı?",
+                "Mağaza nerede?"
+              ],
+              "explanation": "**\"Can I try this on?\"** \"Bunu üzerimde deneyebilir miyim?\" demektir.",
+              "say": "Can I try this on?"
+            },
+            {
+              "type": "build",
+              "question": "\"Orta bedeniniz var mı?\" anlamına gelen soruyu kur.",
+              "answer": [
+                "Do you",
+                "have",
+                "medium?"
+              ],
+              "distractors": [
+                "try",
+                "shoes"
+              ],
+              "accept": [],
+              "explanation": "**Do you have …?** (\"Sizde … var mı?\") mağazada bir ürün ya da beden sorarken çok işe yarar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Etiketlerdeki **M** harfi İngilizce \"{{medium}}\" (orta) sözcüğünün kısaltmasıdır.",
+              "distractors": [
+                "small",
+                "large"
+              ],
+              "explanation": "S = Small, M = Medium, L = Large."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce sözcüğü yaz (ayakkabı).",
+              "answer": "Shoes",
+              "accept": [],
+              "explanation": "**Shoes**, ayakkabı (çoğul olarak kullanılır) anlamına gelir.",
+              "say": "Shoes"
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Large\" en küçük beden anlamına gelir.",
+              "answer": false,
+              "explanation": "**Large** büyük beden, **small** ise küçük bedendir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Try on ne demektir?",
+              "back": "Bir kıyafeti veya ayakkabıyı **denemek / üzerine giyip bakmak**.",
+              "say": "Can I try this on?"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Saat ve Günler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Saat kaç? Açık mı kapalı mı?",
+              "body": "Zaman sormak için **\"What time is it?\"** (Saat kaç?) deriz.\n\nÖnemli zaman sözcükleri: **today** (bugün), **tomorrow** (yarın), **yesterday** (dün), **open** (açık), **closed** (kapalı).",
+              "example": "What time is it? — Are you open today?",
+              "say": "What time is it? Today. Tomorrow. Open. Closed."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun sorunun anlamı nedir?",
+              "answer": "Saat kaç?",
+              "distractors": [
+                "Bugün günlerden ne?",
+                "Burası saat kaçta açılır?",
+                "Bu ne kadar?"
+              ],
+              "explanation": "**\"What time is it?\"** doğrudan \"Saat kaç?\" demektir.",
+              "say": "What time is it?"
+            },
+            {
+              "type": "categorize",
+              "question": "Sözcükleri zaman ve dükkân durumu olarak ayır.",
+              "categories": [
+                {
+                  "name": "Zaman",
+                  "items": [
+                    "Today",
+                    "Tomorrow",
+                    "Yesterday"
+                  ]
+                },
+                {
+                  "name": "Dükkân durumu",
+                  "items": [
+                    "Open",
+                    "Closed"
+                  ]
+                }
+              ],
+              "explanation": "Kapı tabelalarında **OPEN** (Açık) ve **CLOSED** (Kapalı) yazılarını sık görürsün."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Kapıda \"{{Closed}}\" yazıyorsa mağaza o anda kapalıdır.",
+              "distractors": [
+                "Open",
+                "Today"
+              ],
+              "explanation": "**Closed** kapalı, **open** açık demektir."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce zaman sözcüğünü yaz (yarın).",
+              "answer": "Tomorrow",
+              "accept": [],
+              "explanation": "**Tomorrow** yarın, **today** bugün anlamına gelir.",
+              "say": "Tomorrow"
+            },
+            {
+              "type": "build",
+              "question": "\"Bugün açık mısınız?\" sorusunu kur.",
+              "answer": [
+                "Are",
+                "you",
+                "open",
+                "today?"
+              ],
+              "distractors": [
+                "closed",
+                "cash"
+              ],
+              "accept": [],
+              "explanation": "Soru yapısında **Are you …?** başa gelir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Yesterday\" sözcüğü \"yarın\" demektir.",
+              "answer": false,
+              "explanation": "**Yesterday** \"dün\", **tomorrow** ise \"yarın\" demektir."
+            },
+            {
+              "type": "number",
+              "question": "Bir saatte 60 dakika vardır. \"Two hours\" (2 saat) kaç dakikadır?",
+              "answer": 120,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "**Hour** saat demektir; 2 saat $2 \\times 60 = 120$ dakikadır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Seyahat ve Gerçek Diyaloglar",
+      "description": "Havalimanında, otelde ve günlük sohbetlerde öğrendiklerini birleştir.",
+      "emoji": "✈️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Havalimanında",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Uçuşa hazırlık",
+              "body": "Havalimanı tabelalarında en sık göreceğin kelimeler:\n- **Passport**: Pasaport · **Boarding pass**: Biniş kartı\n- **Gate**: Biniş kapısı · **Luggage**: Bagaj / bavul\n- **Departure**: Gidiş / kalkış · **Arrival**: Varış",
+              "example": "Here is my passport. Where is Gate 12?",
+              "say": "Passport. Boarding pass. Gate. Luggage. Departure."
+            },
+            {
+              "type": "match",
+              "question": "Havalimanı terimini Türkçesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Passport",
+                  "Pasaport"
+                ],
+                [
+                  "Boarding pass",
+                  "Biniş kartı"
+                ],
+                [
+                  "Luggage",
+                  "Bagaj"
+                ],
+                [
+                  "Gate",
+                  "Uçuş kapısı"
+                ]
+              ],
+              "explanation": "Bu dört kelimeyle check-in ve kapı bulma işlemlerini kolayca halledersin."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun anons ya da soru neyi soruyor?",
+              "answer": "5 numaralı kapı nerede?",
+              "distractors": [
+                "Bagajımı nereden alabilirim?",
+                "Uçak saat kaçta kalkıyor?",
+                "Pasaportum nerede?"
+              ],
+              "explanation": "**\"Where is gate five?\"** \"5 numaralı kapı nerede?\" demektir.",
+              "say": "Where is gate five?"
+            },
+            {
+              "type": "build",
+              "question": "\"İşte pasaportum\" anlamına gelen **\"Here is my passport\"** cümlesini kur.",
+              "answer": [
+                "Here is",
+                "my",
+                "passport"
+              ],
+              "distractors": [
+                "your",
+                "luggage"
+              ],
+              "accept": [],
+              "explanation": "**Here is …** bir belgeyi ya da nesneyi uzatırken \"Buyurun / İşte …\" demek için kullanılır."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce sözcüğü yaz (pasaport).",
+              "answer": "Passport",
+              "accept": [],
+              "explanation": "**Passport** pasaport demektir.",
+              "say": "Passport"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Havalimanında \"Arrivals\" tabelası uçağa binilecek gidiş katını gösterir.",
+              "answer": false,
+              "explanation": "**Arrivals** gelen yolcu (varış), **Departures** ise giden yolcu (kalkış) bölümüdür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Uçağa binerken görevliye biniş kartını, yani \"{{boarding}} pass\" belgeni gösterirsin.",
+              "distractors": [
+                "departure",
+                "arrival"
+              ],
+              "explanation": "**Boarding pass** uçağa biniş kartıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Mağazada \"Kartla ödeyebilir miyim?\" nasıl sorulur?",
+              "answer": "Can I pay by card?",
+              "distractors": [
+                "Can I try this on?",
+                "How much is this?",
+                "Where is the bank?"
+              ],
+              "explanation": "**Pay by card** kartla ödemek demektir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Otelde Giriş",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Rezervasyon ve oda",
+              "body": "Otele vardığında **\"I have a reservation\"** (Rezervasyonum var) diyebilirsin.\n\nOtelde sık geçenler: **room** (oda), **key** (anahtar), **breakfast included** (kahvaltı dahil), **Wi-Fi password** (Wi-Fi şifresi).",
+              "example": "Hello, I have a reservation under the name Kaya.",
+              "say": "I have a reservation. Room key. Breakfast included."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun misafir resepsiyona ne söylüyor?",
+              "answer": "Rezervasyonu olduğunu",
+              "distractors": [
+                "Odasını değiştirmek istediğini",
+                "Hesabı ödeyeceğini",
+                "Kahvaltı siparişi verdiğini"
+              ],
+              "explanation": "**\"I have a reservation\"** \"Rezervasyonum var\" demektir.",
+              "say": "I have a reservation."
+            },
+            {
+              "type": "multi",
+              "question": "Otel resepsiyonunda duyabileceğin ifadeler hangileridir?",
+              "answers": [
+                "Here is your room key.",
+                "What is the Wi-Fi password?"
+              ],
+              "distractors": [
+                "Turn left at the museum.",
+                "Two coffees, no sugar."
+              ],
+              "explanation": "Oda anahtarı ve Wi-Fi şifresi otele girişte en çok konuşulan iki konudur."
+            },
+            {
+              "type": "type",
+              "question": "Duyduğun İngilizce sözcüğü yaz (anahtar).",
+              "answer": "Key",
+              "accept": [],
+              "explanation": "**Key** anahtar, **room key** oda anahtarı demektir.",
+              "say": "Key"
+            },
+            {
+              "type": "build",
+              "question": "\"Wi-Fi şifresi nedir?\" sorusunu kur.",
+              "answer": [
+                "What is",
+                "the Wi-Fi",
+                "password?"
+              ],
+              "distractors": [
+                "Where",
+                "ticket"
+              ],
+              "accept": [],
+              "explanation": "**What is …?** \"… nedir?\" sorusunu kurar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "\"Is breakfast included?\" sorusu \"Kahvaltı fiyata dahil mi?\" anlamına gelir.",
+              "answer": true,
+              "explanation": "**Included** \"dahil\" demektir; otel rezervasyonlarında sık sorulur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Otel görevlisi sana odanın kartını uzatırken \"Here is your {{room}} key\" der.",
+              "distractors": [
+                "gate",
+                "bill"
+              ],
+              "explanation": "**Room** oda demektir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Reservation ne demektir?",
+              "back": "**Rezervasyon / ayırtma**. Örnek: *I have a reservation.*",
+              "say": "I have a reservation."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Mini Diyalog ve Acil Durumlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yardım istemek",
+              "body": "Zor bir durumda çekinmeden yardım isteyebilirsin:\n- **I need help**: Yardıma ihtiyacım var\n- **I am lost**: Kayboldum\n- **Do you speak English?**: İngilizce konuşuyor musunuz?\n- **Please speak slowly**: Lütfen yavaş konuşun",
+              "example": "Excuse me, I am lost. Can you help me?",
+              "say": "I need help. I am lost. Please speak slowly."
+            },
+            {
+              "type": "choice",
+              "question": "Metne göre Deniz otelden ne almak istiyor?",
+              "answer": "Oda anahtarını",
+              "distractors": [
+                "Kahvaltı menüsünü",
+                "Havalimanı biletini",
+                "Otobüs haritasını"
+              ],
+              "explanation": "Deniz resepsiyonda **\"I have a reservation\"** diyerek giriş yapıyor ve görevli ona **room key** veriyor.",
+              "context": "**Otel Resepsiyonu Diyaloğu**\nDeniz: Hello! My name is Deniz. I have a reservation.\nGörevli: Welcome, Deniz! Here is your room key. Breakfast is at eight.\nDeniz: Thank you! What is the Wi-Fi password?\nGörevli: It is *sun2026*."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Diyaloğa göre kahvaltı saat 9’dadır.",
+              "answer": false,
+              "explanation": "Görevli **\"Breakfast is at eight\"** yani kahvaltının saat **8’de** olduğunu söylüyor.",
+              "context": "**Otel Resepsiyonu Diyaloğu**\nDeniz: Hello! My name is Deniz. I have a reservation.\nGörevli: Welcome, Deniz! Here is your room key. Breakfast is at eight.\nDeniz: Thank you! What is the Wi-Fi password?\nGörevli: It is *sun2026*."
+            },
+            {
+              "type": "type",
+              "question": "Diyaloğa göre otelin Wi-Fi şifresi nedir?",
+              "answer": "sun2026",
+              "accept": [],
+              "explanation": "Görevli şifrenin **sun2026** olduğunu söylüyor.",
+              "context": "**Otel Resepsiyonu Diyaloğu**\nDeniz: Hello! My name is Deniz. I have a reservation.\nGörevli: Welcome, Deniz! Here is your room key. Breakfast is at eight.\nDeniz: Thank you! What is the Wi-Fi password?\nGörevli: It is *sun2026*."
+            },
+            {
+              "type": "choice",
+              "question": "Duyduğun kişi ne istiyor?",
+              "answer": "Karşıdakinin daha yavaş konuşmasını",
+              "distractors": [
+                "Yolun düz devam etmesini",
+                "Hesabı ödemeyi",
+                "Oda numarasını"
+              ],
+              "explanation": "**\"Please speak slowly\"** \"Lütfen yavaş konuşun\" demektir.",
+              "say": "Please speak slowly."
+            },
+            {
+              "type": "match",
+              "question": "Acil ya da günlük ifadeyi anlamıyla eşleştir.",
+              "pairs": [
+                [
+                  "I need help",
+                  "Yardıma ihtiyacım var"
+                ],
+                [
+                  "I am lost",
+                  "Kayboldum"
+                ],
+                [
+                  "Speak slowly",
+                  "Yavaş konuşun"
+                ],
+                [
+                  "No problem",
+                  "Sorun değil"
+                ]
+              ],
+              "explanation": "Bu ifadeler yabancı bir ülkede kendini güvende hissetmeni sağlar."
+            },
+            {
+              "type": "build",
+              "question": "\"Bana yardım edebilir misiniz?\" sorusunu kur.",
+              "answer": [
+                "Can you",
+                "help",
+                "me?"
+              ],
+              "distractors": [
+                "speak",
+                "lost"
+              ],
+              "accept": [],
+              "explanation": "**Can you help me?** en hızlı ve net yardım isteme cümlesidir."
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri ortama göre grupla.",
+              "categories": [
+                {
+                  "name": "Kafe / Restoran",
+                  "items": [
+                    "The bill, please",
+                    "No sugar",
+                    "Menu"
+                  ]
+                },
+                {
+                  "name": "Havalimanı / Otel",
+                  "items": [
+                    "Boarding pass",
+                    "Room key",
+                    "Luggage"
+                  ]
+                }
+              ],
+              "explanation": "Her ortamın kendine özgü anahtar sözcükleri vardır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

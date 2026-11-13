@@ -1,0 +1,1643 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "ekonomi-ve-finans",
+  "title": "Ekonomi ve Kişisel Finans",
+  "description": "Fırsat maliyetinden enflasyona, bütçeden bileşik getiriye: paranı ve ekonomik kararları sayılarla yönet.",
+  "emoji": "💰",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Ekonominin Temelleri",
+    "Bütçe ve Nakit Akışı",
+    "Enflasyon ve Satın Alma Gücü",
+    "Faiz ve Bileşik Getiri",
+    "Tasarruf, Yatırım ve Risk"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Ekonominin Temelleri",
+      "description": "Kıtlık, fırsat maliyeti ve arz-talep dengesini günlük kararlarla kavra.",
+      "emoji": "⚖️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kıtlık ve Fırsat Maliyeti",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden her şeyi seçemeyiz?",
+              "body": "Ekonomi, **sınırsız istekler** karşısında **kıt kaynakların** (zaman, para, enerji) nasıl paylaşılacağını inceler.\n\nBir seçeneği tercih ettiğinde vazgeçtiğin **en iyi ikinci alternatifin** değerine **fırsat maliyeti** (alternatif maliyet) denir.",
+              "example": "Cumartesi akşamı 3 saat çalışıp 600 TL kazanmak yerine konsere gidersen, konserin sadece bilet fiyatı değil, vazgeçtiğin 600 TL de fırsat maliyetinin parçasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Elinde 500 TL var. Bu parayla ya A kitabını (400 TL kazandıran beceri), ya B kursunu (900 TL değerinde yarar) ya da C oyununu (300 TL değerinde keyif) alabilirsin. B kursunu seçersen fırsat maliyetin kaç TL’lik alternatif olur?",
+              "answer": "400 TL değerindeki A kitabı",
+              "distractors": [
+                "300 TL değerindeki C oyunu",
+                "700 TL (A ve C toplamı)",
+                "0 TL"
+              ],
+              "explanation": "Fırsat maliyeti, vazgeçilen tüm seçeneklerin toplamı değil, vazgeçilen en iyi tek alternatifin (400 TL’lik A kitabının) değeridir.",
+              "hint": "Aynı parayı aynı anda hem A’ya hem C’ye harcayamazdın; yalnızca en değerli ikinci seçeneği kaçırdın."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir müze “ücretsiz giriş” duyursa bile oraya ayırdığın 2 saatin hâlâ bir fırsat maliyeti vardır.",
+              "answer": true,
+              "explanation": "Fırsat maliyeti yalnızca nakit harcama değildir; başka bir işte, derste veya dinlenmede değerlendirebileceğin zaman da kıt bir kaynaktır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sınırlı kaynaklarla yapılan her tercih, vazgeçilen en iyi seçeneğin değeri olan {{fırsat maliyeti}} doğurur.",
+              "distractors": [
+                "vergi yükü",
+                "sabit gider",
+                "brüt kâr"
+              ],
+              "explanation": "Ekonomik kararlarda gerçek maliyet, ödenen paranın yanı sıra vazgeçilen en iyi alternatiftir."
+            },
+            {
+              "type": "number",
+              "question": "Bir yazılımcı kendi işletmesinin web sayfasını yaptırmak için 2.000 TL ödemek yerine işi kendisi 5 saatte yapıyor. Oysa bu 5 saatte dışarıya saatliği 800 TL’den danışmanlık verebilirdi. İşi kendisinin yapmasının örtük zaman maliyeti kaç TL’dir?",
+              "answer": 4000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "5 saat boyunca saatliği 800 TL’den $5 \\times 800 = 4000$ TL gelir fırsatından vazgeçmiştir.",
+              "solution": "1. Vazgeçilen süre: 5 saat\n2. Saatlik kazanç: 800 TL\n3. Fırsat maliyeti = $5 \\times 800 = 4000$ TL"
+            },
+            {
+              "type": "match",
+              "question": "Temel ekonomik kavramları günlük karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Kıtlık",
+                  "Günde yalnızca 24 saat olması"
+                ],
+                [
+                  "Fırsat maliyeti",
+                  "Tatil yerine mesai seçince kaçan dinlenme"
+                ],
+                [
+                  "Teşvik",
+                  "Erken ödemede yüzde 10 indirim"
+                ],
+                [
+                  "Marjinal fayda",
+                  "İkinci dilim pizzanın verdiği ek haz"
+                ]
+              ],
+              "explanation": "Kıtlık sınırı, fırsat maliyeti vazgeçileni, teşvik davranış değişimini, marjinal fayda ise ek bir birimin getirisini anlatır."
+            },
+            {
+              "type": "order",
+              "question": "Rasyonel bir ekonomik karar sürecini sıraya koy.",
+              "items": [
+                "Kıt kaynağını (para veya zaman) belirle",
+                "Olası tüm alternatifleri listele",
+                "Her seçeneğin fırsat maliyetini hesapla",
+                "Net faydası en yüksek olanı seç"
+              ],
+              "explanation": "Önce sınır ve seçenekler görünür hâle getirilir, ardından fırsat maliyeti tartılarak karar verilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Fırsat Maliyeti nedir?",
+              "back": "Bir seçim yaptığında vazgeçtiğin **en iyi alternatifin** değeri (sadece ödenen para değil, kaçan zaman ve kazanç dahil)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Arz, Talep ve Denge Fiyatı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Piyasada fiyat nasıl oluşur?",
+              "body": "Fiyat yükseldikçe alıcıların almak istediği miktar azalır (**talep yasası**); satıcıların sunmak istediği miktar ise artar (**arz yasası**).\n\nAlıcıların almak istediği miktar ile satıcıların satmak istediği miktarın eşitlendiği noktaya **piyasa dengesi** denir.",
+              "example": "Aşağıdaki grafikte 30 TL noktasında arz ve talep 60 birimde kesişiyor; bu nokta denge fiyatıdır.",
+              "chart": {
+                "type": "line",
+                "title": "Örnek Piyasada Arz ve Talep",
+                "labels": [
+                  "10 TL",
+                  "20 TL",
+                  "30 TL",
+                  "40 TL",
+                  "50 TL"
+                ],
+                "series": [
+                  {
+                    "name": "Talep",
+                    "values": [
+                      100,
+                      80,
+                      60,
+                      40,
+                      20
+                    ]
+                  },
+                  {
+                    "name": "Arz",
+                    "values": [
+                      20,
+                      40,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ],
+                "x": "Fiyat",
+                "y": "Miktar (adet)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre fiyat 20 TL olduğunda piyasada nasıl bir durum oluşur?",
+              "answer": "40 adet talep fazlası (kıtlık)",
+              "distractors": [
+                "40 adet arz fazlası",
+                "Piyasa tam dengede",
+                "80 adet stok fazlası"
+              ],
+              "explanation": "20 TL’de talep 80 adet iken arz yalnızca 40 adettir; $80 - 40 = 40$ adet talep fazlası vardır.",
+              "chart": {
+                "type": "line",
+                "title": "Örnek Piyasada Arz ve Talep",
+                "labels": [
+                  "10 TL",
+                  "20 TL",
+                  "30 TL",
+                  "40 TL",
+                  "50 TL"
+                ],
+                "series": [
+                  {
+                    "name": "Talep",
+                    "values": [
+                      100,
+                      80,
+                      60,
+                      40,
+                      20
+                    ]
+                  },
+                  {
+                    "name": "Arz",
+                    "values": [
+                      20,
+                      40,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ],
+                "x": "Fiyat",
+                "y": "Miktar (adet)"
+              }
+            },
+            {
+              "type": "multi",
+              "question": "Kahve çekirdeği hasadında büyük bir kuraklık yaşanırsa yeni dengede hangileri beklenir?",
+              "answers": [
+                "Kahvenin arzı azalır",
+                "Denge fiyatı yükselir"
+              ],
+              "distractors": [
+                "Arz eğrisi sağa (artışa) kayar",
+                "Satış miktarı artar"
+              ],
+              "explanation": "Kuraklık üretimi düşürdüğü için arz azalır; kıtlık fiyatı yukarı çeker ve denge miktarı azalır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Denge fiyatının {{altında}} bir fiyat belirlenirse talep arzı aşar ve ürün raflarda hızla tükenir.",
+              "distractors": [
+                "üstünde",
+                "tam eşiğinde"
+              ],
+              "explanation": "Düşük fiyat alıcıyı artırır ama üreticiyi azaltır; bu da kıtlığa (talep fazlasına) yol açar."
+            },
+            {
+              "type": "categorize",
+              "question": "Olayları piyasayı nasıl etkilediğine göre ayır.",
+              "categories": [
+                {
+                  "name": "Arzı etkileyenler",
+                  "items": [
+                    "Üretim vergisinin artması",
+                    "Fabrikaya yeni robot alınması"
+                  ]
+                },
+                {
+                  "name": "Talebi etkileyenler",
+                  "items": [
+                    "Tüketici gelirinin yükselmesi",
+                    "İkame ürünün pahalanması"
+                  ]
+                }
+              ],
+              "explanation": "Üretim maliyeti ve teknoloji arzı; gelir, zevkler ve rakip ürün fiyatları talebi kaydırır."
+            },
+            {
+              "type": "type",
+              "question": "Bir mal pahalandığında tüketicilerin yöneldiği, aynı ihtiyacı karşılayan rakip mala ne ad verilir? (Örn. tereyağı yerine margarin)",
+              "answer": "ikame mal",
+              "accept": [
+                "ikame",
+                "ikame malı",
+                "ikame ürünler"
+              ],
+              "explanation": "Fiyatı artan ürünün yerine geçebilen alternatif ürünlere ikame mal denir."
+            },
+            {
+              "type": "build",
+              "question": "Arz fazlası (stok birikimi) oluştuğunda piyasa tepkisini kur.",
+              "answer": [
+                "Fiyat",
+                "düşer,",
+                "talep",
+                "artar"
+              ],
+              "distractors": [
+                "yükselir,",
+                "azalır"
+              ],
+              "accept": [],
+              "explanation": "Satılmayan stokları eritmek için satıcılar fiyatı indirir ve talep yeniden canlanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Denge fiyatı nasıl oluşur?",
+              "back": "Belirli bir fiyatta alıcıların **talep ettiği miktar** ile satıcıların **arz ettiği miktar** tam eşitlendiğinde."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Esneklik ve Teşvikler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Fiyat artınca herkes aynı tepkiyi vermez",
+              "body": "**Talep esnekliği**, fiyat değiştiğinde alım miktarının ne kadar duyarlı değiştiğini ölçer:\n\n$$E_d = \\frac{\\%\\,\\Delta Q}{\\%\\,\\Delta P}$$\n\n- **İnelastik (katı) talep:** İlaç, tuz, temel ulaşım gibi yakın ikamesi az ürünler — fiyat artsa da tüketim az düşer.\n- **Esnek talep:** Sinema bileti, marka kahve — fiyat artınca alıcı başka seçeneğe kayar.",
+              "example": "Bir ilacın fiyatı %20 artsa bile hastalar ilacı almaya devam eder; buna karşılık bir kafe fiyatı %20 artırırsa müşteriler yan kafeye geçebilir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki ürünlerden hangisinin talebi genellikle en katıdır (inelastiktir)?",
+              "answer": "Hayati önemdeki insülin ilacı",
+              "distractors": [
+                "Lüks otel tatili",
+                "Restoranda tatlı siparişi",
+                "Tasarım spor ayakkabı"
+              ],
+              "explanation": "Zorunlu sağlık ürünlerinin yakın ikamesi yoktur; fiyatı değişse bile talep edilen miktar neredeyse sabit kalır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ürünün yakın ikamesi ne kadar çoksa talebi o kadar esnek olur.",
+              "answer": true,
+              "explanation": "Alternatif bol olduğunda tüketici fiyat artışına tepki olarak kolayca başka markaya veya ürüne geçer."
+            },
+            {
+              "type": "number",
+              "question": "Bir müze bilet fiyatını %20 artırdığında ziyaretçi sayısı %10 azalıyor. Mutlak fiyat esnekliği $|E_d| = \\frac{\\%\\,\\Delta Q}{\\%\\,\\Delta P}$ kaçtır?",
+              "answer": 0.5,
+              "tolerance": 0.05,
+              "unit": "",
+              "explanation": "$10\\% \\div 20\\% = 0.5$ olduğundan talep inelastiktir (1’den küçük).",
+              "solution": "1. Miktar değişimi: %10\n2. Fiyat değişimi: %20\n3. $|E_d| = 10 / 20 = 0.5$"
+            },
+            {
+              "type": "match",
+              "question": "Fiyat artışına verilecek tepkileri eşleştir.",
+              "pairs": [
+                [
+                  "Esnek talep",
+                  "Miktar yüzde değişimi fiyat değişiminden büyük"
+                ],
+                [
+                  "Katı talep",
+                  "Miktar yüzde değişimi fiyat değişiminden küçük"
+                ],
+                [
+                  "Tamamlayıcı mal",
+                  "Yazıcı pahalanınca kartuş talebinin düşmesi"
+                ],
+                [
+                  "Vergi yansıması",
+                  "Katı talepli malda yükü daha çok alıcı taşır"
+                ]
+              ],
+              "explanation": "Esneklik $|E_d| > 1$ ise esnek, $< 1$ ise katıdır; beraber kullanılan ürünler ise tamamlayıcıdır."
+            },
+            {
+              "type": "order",
+              "question": "En katı (inelastik) talepten en esnek talebe doğru sırala.",
+              "items": [
+                "Acil ameliyat hizmeti",
+                "Ev elektriği",
+                "Belirli bir marka maden suyu",
+                "Butik koleksiyon saat"
+              ],
+              "explanation": "Zorunluluk azaldıkça ve alternatif çoğaldıkça fiyata duyarlılık artar."
+            },
+            {
+              "type": "build",
+              "question": "Toplam hasılatın esnek talepte nasıl davrandığını kur.",
+              "answer": [
+                "Fiyat",
+                "artınca",
+                "hasılat",
+                "düşer"
+              ],
+              "distractors": [
+                "yükselir",
+                "sabit"
+              ],
+              "accept": [],
+              "explanation": "Esnek talepte ($|E_d| > 1$) satış adedindeki düşüş, fiyat artışından oransal olarak büyük olduğu için toplam ciro azalır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Talep fiyat esnekliği neden işletmeler için önemlidir?",
+              "back": "Fiyatı artırmanın toplam ciroyu yükselteceğini (katı talep) mi yoksa düşüreceğini (esnek talep) önceden gösterir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bütçe ve Nakit Akışı",
+      "description": "Gelir-gider dengesini kur, 50/30/20 kuralını uygula ve acil durum yastığı oluştur.",
+      "emoji": "🧾",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "50/30/20 Bütçe Kuralı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Maaş geldikten sonra nereye gitmeli?",
+              "body": "**50/30/20 kuralı**, net geliri üç sade kovaya ayırmanı sağlar:\n\n- **%50 İhtiyaçlar:** Kira, temel mutfak, faturalar, ulaşım.\n- **%30 İstekler:** Dışarıda yemek, eğlence, hobi, abonelikler.\n- **%20 Tasarruf ve Borç Ödeme:** Acil fon, yatırım, ekstra borç kapatma.",
+              "example": "Aylık net gelirin 30.000 TL ise 15.000 TL ihtiyaçlara, 9.000 TL isteklere, 6.000 TL tasarrufa ayrılır.",
+              "chart": {
+                "type": "pie",
+                "title": "50/30/20 Bütçe Dağılımı (%)",
+                "labels": [
+                  "İhtiyaçlar",
+                  "İstekler",
+                  "Tasarruf"
+                ],
+                "values": [
+                  50,
+                  30,
+                  20
+                ]
+              }
+            },
+            {
+              "type": "choice",
+              "question": "50/30/20 kuralını benimseyen biri ayın sonunda kalan kırıntıyı biriktirmek yerine nasıl hareket etmelidir?",
+              "answer": "Gelir yattığı gün %20’yi ayrı hesaba aktararak önce kendine ödeme yapmalıdır",
+              "distractors": [
+                "Önce tüm istekleri alıp artanı biriktirmelidir",
+                "Tüm bütçeyi tek nakit cüzdanında tutmalıdır",
+                "Tasarrufu yalnızca yıl sonu ikramiyesine bırakmalıdır"
+              ],
+              "explanation": "“Önce kendine öde” ilkesi, tasarrufun harcama dürtülerine yenilmesini engeller."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri %50’lik “İhtiyaçlar” kovasına girer?",
+              "answers": [
+                "Ev kirası",
+                "Temel gıda alışverişi",
+                "Zorunlu işe gidiş toplu taşıma gideri"
+              ],
+              "distractors": [
+                "Yeni çıkan oyun konsolu",
+                "Üçüncü dijital yayın platformu üyeliği"
+              ],
+              "explanation": "İhtiyaçlar barınma, temel beslenme, sağlık ve ulaşım gibi ertelenemez yaşam giderleridir."
+            },
+            {
+              "type": "number",
+              "question": "Aylık net geliri 40.000 TL olan biri 50/30/20 kuralına göre her ay tasarruf kovasına kaç TL ayırmalıdır?",
+              "answer": 8000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "40.000 TL’nin yüzde 20’si $40000 \\times 0.20 = 8000$ TL’dir.",
+              "solution": "1. Net gelir: 40.000 TL\n2. Tasarruf oranı: %20 (0.20)\n3. $40000 \\times 0.20 = 8000$ TL"
+            },
+            {
+              "type": "categorize",
+              "question": "Harcamaları 50/30/20 kuralındaki kovalarına yerleştir.",
+              "categories": [
+                {
+                  "name": "İhtiyaçlar (%50)",
+                  "items": [
+                    "Elektrik faturası",
+                    "Temel market"
+                  ]
+                },
+                {
+                  "name": "İstekler (%30)",
+                  "items": [
+                    "Konser bileti",
+                    "Kafe kahvesi"
+                  ]
+                },
+                {
+                  "name": "Tasarruf (%20)",
+                  "items": [
+                    "Acil fon aktarımı",
+                    "Yatırım hesabı"
+                  ]
+                }
+              ],
+              "explanation": "Zorunlu faturalar ihtiyaç, keyfi harcamalar istek, geleceğe ayrılan pay tasarruftur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Net gelir 50.000 TL iken ihtiyaç giderlerin 32.000 TL tutuyorsa ihtiyaç oranın yüzde {{64}} olur ve kuraldaki %50 sınırını aşar.",
+              "distractors": [
+                "50",
+                "36"
+              ],
+              "explanation": "$32000 \\div 50000 = 0.64$, yani gelirin %64’ü demektir."
+            },
+            {
+              "type": "type",
+              "question": "Gelir elde edildiği anda harcamalara başlamadan önce belirlenen tasarruf payını ayırma alışkanlığına hangi 3 kelimelik ilke denir?",
+              "answer": "önce kendine öde",
+              "accept": [
+                "once kendine ode",
+                "önce kendine ödemek"
+              ],
+              "explanation": "“Önce kendine öde” ilkesi, tasarrufu ay sonuna kalan tesadüfi tutar olmaktan çıkarır."
+            },
+            {
+              "type": "flashcard",
+              "front": "50/30/20 Kuralı nedir?",
+              "back": "Net gelirin **%50’sini ihtiyaçlara**, **%30’unu isteklere**, **%20’sini ise tasarruf ve yatırıma** ayıran pratik bütçe çerçevesi."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sabit ve Değişken Giderler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bütçede hangi kalemler kolayca kısılır?",
+              "body": "Giderleri iki ana gruba ayırmak nakit akışını yönetmeyi kolaylaştırır:\n\n- **Sabit giderler:** Her ay tutarı neredeyse aynı olan ve sözleşmeye dayalı ödemeler (kira, internet, kredi taksiti).\n- **Değişken giderler:** Tüketim davranışına göre aydan aya değişen giderler (market, dışarıda yemek, eğlence, elektrik tüketimi).",
+              "example": "Gelir aniden düşerse haftalık dışarıda yemeği hemen kesebilirsin; ancak kira kontratını bir günde küçültmek zordur."
+            },
+            {
+              "type": "categorize",
+              "question": "Gider kalemlerini esneklik türüne göre ayır.",
+              "categories": [
+                {
+                  "name": "Sabit giderler",
+                  "items": [
+                    "Aylık ev kirası",
+                    "Sabit telefon paketi"
+                  ]
+                },
+                {
+                  "name": "Değişken giderler",
+                  "items": [
+                    "Hafta sonu kafe hesabı",
+                    "Giyim alışverişi"
+                  ]
+                }
+              ],
+              "explanation": "Sözleşmeli ve dönemsel sabit faturalar sabit, kararına bağlı harcamalar değişken giderdir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kullanılmayan aboneliklerin aylık bütçeden tespit edilip iptal edilmesi, yaşam kalitesini düşürmeden sabit nakit çıkışını azaltır.",
+              "answer": true,
+              "explanation": "Fark edilmeyen düzenli çekimler yıl içinde yüksek tutarlara ulaşan “sızıntı giderler” yaratır."
+            },
+            {
+              "type": "match",
+              "question": "Bütçe yönetimi terimlerini açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Pozitif nakit akışı",
+                  "Gelirlerin giderlerden büyük olması"
+                ],
+                [
+                  "Bütçe açığı",
+                  "Giderlerin gelirleri aşması"
+                ],
+                [
+                  "Sızıntı gider",
+                  "Unutulan ama her ay çekilen üyelik"
+                ],
+                [
+                  "Dönemsel gider",
+                  "Yıllık araç sigortası veya bakım"
+                ]
+              ],
+              "explanation": "Yıllık tek seferlik ödemeleri 12’ye bölerek aylık bütçeye eklemek sürpriz açıkları önler."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yıllık 6.000 TL olan zorunlu sigortayı sürpriz yaşamamak için her ay {{500}} TL kenara ayırarak bütçelemek gerekir.",
+              "distractors": [
+                "600",
+                "1000"
+              ],
+              "explanation": "$6000 \\div 12 = 500$ TL aylık karşılık ayrılırsa ödeme ayı sarsıntı yaratmaz."
+            },
+            {
+              "type": "number",
+              "question": "Aylık geliri 25.000 TL olan birinin sabit giderleri 14.000 TL, değişken giderleri ise 7.500 TL’dir. Bu kişinin aylık net nakit fazlası kaç TL’dir?",
+              "answer": 3500,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Toplam gider $14000 + 7500 = 21500$ TL; net fazla $25000 - 21500 = 3500$ TL’dir.",
+              "solution": "1. Toplam gider: $14000 + 7500 = 21500$ TL\n2. Net nakit fazlası: $25000 - 21500 = 3500$ TL"
+            },
+            {
+              "type": "order",
+              "question": "Gelirinde geçici bir azalma olduğunda kemer sıkma önceliğini en hızlı uygulanabilirden en zoruna sırala.",
+              "items": [
+                "Keyfi yeme-içme ve eğlenceyi kıs",
+                "Kullanılmayan dijital abonelikleri kapat",
+                "Market alışverişinde marka yerine ekonomik ürün seç",
+                "Daha küçük veya ekonomik bir eve taşınmayı değerlendir"
+              ],
+              "explanation": "Değişken giderler aynı gün azaltılabilirken, taşınma gibi sabit gider kararları zaman ve maliyet gerektirir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bütçede “dönemsel gider” tuzağı nedir?",
+              "back": "Yıllık vergi, bakım veya okul kaydı gibi seyrek gelen büyük ödemeleri aylık plana katmayıp o ay nakit sıkışıklığı yaşamak."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Acil Durum Fonu ve Net Değer",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kriz anında borca düşmemek için",
+              "body": "**Acil durum fonu**, iş kaybı, sağlık sorunu veya ani tamirat gibi beklenmedik durumlar için kolay erişilebilir tutulan paradır. Genellikle **3 ila 6 aylık zorunlu gider** hedeflenir.\n\n**Net değer** ise mali fotoğrafının özetidir:\n\n$$\\text{Net Değer} = \\text{Toplam Varlıklar} - \\text{Toplam Borçlar}$$",
+              "example": "100.000 TL birikimin ve 120.000 TL borcun varsa net değerin $-20.000$ TL’dir."
+            },
+            {
+              "type": "choice",
+              "question": "Acil durum fonunu nerede tutmak en doğrudur?",
+              "answer": "İstediğin gün kayıpsız çekebileceğin likit bir vadeli/günlük hesapta",
+              "distractors": [
+                "Yıllar boyu satılması zor olan arsada",
+                "Fiyatı günde yüzde 15 dalgalanan riskli varlıklarda",
+                "Bozdurulamayan uzun süreli kilitli fonda"
+              ],
+              "explanation": "Acil fonun amacı yüksek getiri kovalamak değil, kriz gününde değer kaybetmeden anında nakde dönmektir."
+            },
+            {
+              "type": "number",
+              "question": "Zorunlu aylık giderleri 18.000 TL olan biri 4 aylık acil durum fonu oluşturmak istiyor. Hedef tutar kaç TL’dir?",
+              "answer": 72000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Zorunlu giderin 4 katı hesaplanır: $18000 \\times 4 = 72000$ TL.",
+              "hint": "Acil durum fonu toplam harcamaya değil, genellikle zorunlu giderlere göre hesaplanır.",
+              "solution": "1. Aylık zorunlu gider: 18.000 TL\n2. Hedef ay: 4 ay\n3. Hedef fon = $18000 \\times 4 = 72000$ TL"
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri kişinin toplam varlıkları (aktifleri) arasında sayılır?",
+              "answers": [
+                "Bankadaki tasarruf hesabı bakiyesi",
+                "Borçsuz sahip olunan evin güncel piyasa değeri"
+              ],
+              "distractors": [
+                "Kredi kartı dönem borcu",
+                "Ödenecek tüketici kredisi kalan anaparası"
+              ],
+              "explanation": "Nakit ve mülk varlıktır; ödenmesi gereken kredi ve kart bakiyeleri borç (yükümlülük) tarafına yazılır."
+            },
+            {
+              "type": "build",
+              "question": "Net değer denklemini doğru sırayla kur.",
+              "answer": [
+                "Net Değer",
+                "=",
+                "Varlıklar",
+                "-",
+                "Borçlar"
+              ],
+              "distractors": [
+                "+",
+                "Gelir"
+              ],
+              "accept": [],
+              "explanation": "Net değer, sahip olunan tüm varlıklardan tüm borçların çıkarılmasıyla bulunur."
+            },
+            {
+              "type": "match",
+              "question": "Mali durum örneklerini net değer etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "Maaşla kredi borcu ödemek",
+                  "Nakit düşer, borç düşer; net değer korunur"
+                ],
+                [
+                  "Değeri hızla eriyen tüketim borcu",
+                  "Varlık artmaz ama borç büyür; net değer düşer"
+                ],
+                [
+                  "Her ay düzenli birikim yapmak",
+                  "Varlık artar; net değer yükselir"
+                ],
+                [
+                  "Acil fona başvurmak",
+                  "Yüksek faizli kredi çekmeyi önler"
+                ]
+              ],
+              "explanation": "Borç kapatmak net değeri düşürmez; asıl zarar veren, karşılığında kalıcı varlık bırakmayan faizli tüketimdir."
+            },
+            {
+              "type": "type",
+              "question": "Bir varlığın değerinden büyük kayıp yaşamadan hızla nakde çevrilebilme özelliğine ne denir?",
+              "answer": "likidite",
+              "accept": [
+                "likit olma",
+                "likitlik"
+              ],
+              "explanation": "Acil durum fonunun en kritik özelliği yüksek likiditeye sahip olmasıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Acil durum fonu kaç aylık gideri kapsamalıdır?",
+              "back": "Gelir istikrarına göre genellikle **3 ila 6 aylık zorunlu yaşam giderini** kapsayacak şekilde likit tutulmalıdır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Enflasyon ve Satın Alma Gücü",
+      "description": "Fiyat düzeyindeki artışın paranı nasıl erittiğini ve reel getiri hesabını öğren.",
+      "emoji": "📉",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Enflasyon ve Sepet Mantığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Param neden dün aldığını bugün almıyor?",
+              "body": "**Enflasyon**, tek bir ürünün değil, genel fiyat düzeyinin sürekli artması ve paranın **satın alma gücünün düşmesidir**.\n\nÖlçüm için bir **tüketici sepeti** (gıda, barınma, ulaşım vb.) oluşturulur; sepetteki toplam fiyatın yıllık değişimi enflasyon oranını verir.",
+              "example": "Aynı 1.000 TL yıl başında 10 poşet market doldururken %25 enflasyon sonrası yalnızca 8 poşet doldurabilir.",
+              "chart": {
+                "type": "bar",
+                "title": "Örnek Tüketim Sepeti Maliyeti (TL)",
+                "labels": [
+                  "1. Yıl",
+                  "2. Yıl",
+                  "3. Yıl",
+                  "4. Yıl"
+                ],
+                "values": [
+                  100,
+                  125,
+                  160,
+                  200
+                ],
+                "x": "Dönem",
+                "y": "Endeks (1. Yıl = 100)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki fiyat endeksi 1. yılda 100 iken 2. yılda 125 olmuştur. Bu yıl yaşanan enflasyon oranı yüzde kaçtır?",
+              "answer": "%25",
+              "distractors": [
+                "%125",
+                "%20",
+                "%50"
+              ],
+              "explanation": "$\\frac{125 - 100}{100} = 0.25$, yani %25 enflasyon gerçekleşmiştir.",
+              "chart": {
+                "type": "bar",
+                "title": "Örnek Tüketim Sepeti Maliyeti (TL)",
+                "labels": [
+                  "1. Yıl",
+                  "2. Yıl",
+                  "3. Yıl",
+                  "4. Yıl"
+                ],
+                "values": [
+                  100,
+                  125,
+                  160,
+                  200
+                ],
+                "x": "Dönem",
+                "y": "Endeks (1. Yıl = 100)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Enflasyon oranının düşmesi (örneğin %50’den %30’a inmesi) fiyatların ucuzladığı anlamına gelir.",
+              "answer": false,
+              "explanation": "Fiyat artış hızının yavaşlamasına **dezenflasyon** denir; fiyatlar yine %30 artmaya devam eder. Fiyatların gerilemesi **deflasyon**dur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Fiyatlar genel düzeyinin düşmesine {{deflasyon}}, artış hızının yavaşlamasına ise dezenflasyon denir.",
+              "distractors": [
+                "hiperenflasyon",
+                "stagflasyon"
+              ],
+              "explanation": "Dezenflasyon artışın yavaşlaması, deflasyon ise eksi enflasyon yani fiyatların gerilemesidir."
+            },
+            {
+              "type": "number",
+              "question": "Yıl başında 2.000 TL olan bir yemek sepeti, yıl içinde %40 enflasyon yaşanmasının ardından yıl sonunda kaç TL’ye çıkar?",
+              "answer": 2800,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Yüzde 40 artış için $2000 \\times 1.40 = 2800$ TL olur.",
+              "solution": "1. Başlangıç sepeti: 2.000 TL\n2. Artış tutarı: $2000 \\times 0.40 = 800$ TL\n3. Yeni tutar: $2000 + 800 = 2800$ TL"
+            },
+            {
+              "type": "match",
+              "question": "Fiyat düzeyi kavramlarını tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Enflasyon",
+                  "Fiyatların genel ve sürekli yükselmesi"
+                ],
+                [
+                  "Dezenflasyon",
+                  "Enflasyon oranının düşmesi ama pozitif kalması"
+                ],
+                [
+                  "Deflasyon",
+                  "Genel fiyat düzeyinin gerilemesi"
+                ],
+                [
+                  "Hiperenflasyon",
+                  "Paraya güveni sarsan aşırı hızlı fiyat artışı"
+                ]
+              ],
+              "explanation": "Dezenflasyon ile deflasyonu karıştırmamak günlük ekonomi haberlerini doğru okumanın temelidir."
+            },
+            {
+              "type": "order",
+              "question": "Grafiğe dayanarak fiyatların yıllık seyrini 1. yıldan 4. yıla yüzde artışın mutlak endeks adımlarına göre sırala.",
+              "items": [
+                "Endeks 100 ile başlar (Baz yıl)",
+                "2. yılda 125 seviyesine çıkar (+25 puan)",
+                "3. yılda 160 seviyesine ulaşır (+35 puan)",
+                "4. yılda 200 ile ilk yılın iki katına çıkar (+40 puan)"
+              ],
+              "explanation": "Endeks 100’den 200’e çıktığında başlangıçtaki aynı paranın satın alma gücü yarıya inmiş olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dezenflasyon ile deflasyon farkı nedir?",
+              "back": "**Dezenflasyon** fiyat artış hızının yavaşlamasıdır (fiyatlar hâlâ artar); **deflasyon** ise fiyatların genel olarak düşmesidir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Nominal ve Reel Getiri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kâğıt üzerinde kâr, gerçekte ne kadar?",
+              "body": "**Nominal getiri**, hesabında gördüğün TL artış yüzdesidir. Ancak enflasyonu hesaba kattığında alım gücünün ne kadar değiştiğini **reel getiri** gösterir (Fisher denklemi):\n\n$$1 + r_{\\text{reel}} = \\frac{1 + r_{\\text{nominal}}}{1 + \\pi}$$\n\nBasit çıkarma ($r_{\\text{nominal}} - \\pi$) yüksek enflasyonda hata verir; doğru olan oranlamadır.",
+              "example": "Yıllık %50 getiri elde edip %50 enflasyonla karşılaştıysan $1.50 \\div 1.50 = 1.00$, yani reel getirin %0’dır."
+            },
+            {
+              "type": "choice",
+              "question": "Yıl içinde paran %32 arttı ama enflasyon %20 oldu. Fisher denklemine göre gerçek (reel) alım gücü artışın yüzde kaçtır?",
+              "answer": "%10",
+              "distractors": [
+                "%12",
+                "%52",
+                "%32"
+              ],
+              "explanation": "$\\frac{1.32}{1.20} = 1.10$ olduğundan alım gücün gerçekte %10 artmıştır (basit çıkarma olan %12 yaklaşık bir tahmindir).",
+              "hint": "$1 + r_{\\text{reel}} = \\frac{1.32}{1.20}$ işlemini hesapla."
+            },
+            {
+              "type": "number",
+              "question": "Birikimin bir yılda %25 nominal getiri sağladı; aynı yıl enflasyon %50 gerçekleşti. Reel getiriyi yüzde cinsinden hesapla (örneğin -10 yaz).",
+              "answer": -16.67,
+              "tolerance": 0.4,
+              "unit": "%",
+              "explanation": "$\\frac{1.25}{1.50} - 1 = 0.8333 - 1 = -0.1667$, yani yaklaşık $-16.67\\%$ alım gücü kaybı yaşanmıştır.",
+              "solution": "1. $1 + r_{\\text{nom}} = 1.25$\n2. $1 + \\pi = 1.50$\n3. $\\frac{1.25}{1.50} - 1 \\approx -0.1667$ (%-16.67)"
+            },
+            {
+              "type": "multi",
+              "question": "Bir yatırımcının alım gücünü artırabilmesi (pozitif reel getiri elde etmesi) için hangi durumlar geçerli olmalıdır?",
+              "answers": [
+                "Nominal getiri oranının enflasyon oranından büyük olması",
+                "Elde edilen parayla yıl sonunda daha fazla ürün alınabilmesi"
+              ],
+              "distractors": [
+                "Paranın faizsiz vadesiz hesapta durması",
+                "Nominal getirinin enflasyonla tam eşit olması"
+              ],
+              "explanation": "Enflasyonun üzerinde net getiri sağlanmadıkça paranın miktarı artsa bile alım gücü yerinde sayar ya da erir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yastık altında veya faizsiz hesapta tutulan nakdin enflasyonlu ortamda reel getirisi negatiftir.",
+              "answer": true,
+              "explanation": "Nominal getiri 0 olduğunda $1 / (1 + \\pi) - 1 < 0$ olur; yani her ay satın alma gücü erir."
+            },
+            {
+              "type": "build",
+              "question": "Kesin reel getiri faktörünü veren Fisher oranını kur.",
+              "answer": [
+                "1 + reel",
+                "=",
+                "(1 + nominal)",
+                "$\\div$",
+                "(1 + enflasyon)"
+              ],
+              "distractors": [
+                "-",
+                "$\\times$"
+              ],
+              "accept": [],
+              "explanation": "Getiri ve enflasyon çarpımsal çalıştığı için reel getiri çıkarma değil oranlama ile bulunur."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen örnekleri reel sonuçlarına göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Alım gücü arttı (Pozitif reel)",
+                  "items": [
+                    "%40 getiri, %25 enflasyon",
+                    "%15 getiri, %10 enflasyon"
+                  ]
+                },
+                {
+                  "name": "Alım gücü eridi (Negatif reel)",
+                  "items": [
+                    "%20 getiri, %35 enflasyon",
+                    "%0 getiri, %15 enflasyon"
+                  ]
+                }
+              ],
+              "explanation": "Nominal getiri enflasyonu aştığında alım gücü büyür; altında kaldığında küçülür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Fisher denklemi neden basit çıkarmadan daha doğrudur?",
+              "back": "Fiyatlar da getiri gibi katlanarak değiştiği için gerçek oran $(1 + r_{\\text{nom}}) \\div (1 + \\pi) - 1$ formülüyle bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Paranın Zaman Değeri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bugünkü 1.000 TL neden yarınki 1.000 TL’den değerlidir?",
+              "body": "Bugün elinde olan para yatırım yapılarak getiri üretebilir ve enflasyondan daha az yıpranır. Buna **paranın zaman değeri** denir.\n\nGelecekteki bir tutarı bugüne indirmeye **iskonto**, bugünkü bir tutarı geleceğe taşımaya **bileşiklendirme** denir:\n\n$$PV = \\frac{FV}{(1 + r)^n}$$",
+              "example": "Yıllık %20 getiri ortamında 1 yıl sonra alacağın 1.200 TL’nin bugünkü değeri $1200 \\div 1.20 = 1000$ TL’dir."
+            },
+            {
+              "type": "choice",
+              "question": "Güvenilir bir yatırımdan yıllık %25 getiri elde edebildiğin bir ortamda iki ödeme teklifinden hangisi matematiksel olarak daha değerlidir?",
+              "answer": "Bugün peşin 10.000 TL",
+              "distractors": [
+                "1 yıl sonra kesin 12.000 TL",
+                "İkisi de tamamen eşittir",
+                "2 yıl sonra 14.000 TL"
+              ],
+              "explanation": "Bugünkü 10.000 TL’yi %25 ile değerlendirirsen 1 yıl sonra 12.500 TL’ye, 2 yıl sonra 15.625 TL’ye ulaşır; bu yüzden bugünkü peşin teklif üstündür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Gelecekte tahsil edilecek bir nakit akışının bugünkü karşılığını bulma işlemine {{iskonto}} (indirgeme) denir.",
+              "distractors": [
+                "amortisman",
+                "kaldıraç"
+              ],
+              "explanation": "Farklı tarihlerdeki paraları elma ile elma gibi kıyaslayabilmek için aynı güne indirgemek gerekir."
+            },
+            {
+              "type": "number",
+              "question": "Yıllık iskonto (fırsat) oranının %20 olduğu durumda, 1 yıl sonra kesin ödenecek 2.400 TL’nin bugünkü değeri (PV) kaç TL’dir?",
+              "answer": 2000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "$PV = \\frac{2400}{1.20} = 2000$ TL’dir.",
+              "solution": "1. Gelecek değer $FV = 2400$\n2. İskonto katsayısı $1 + 0.20 = 1.20$\n3. $PV = 2400 \\div 1.20 = 2000$ TL"
+            },
+            {
+              "type": "match",
+              "question": "Taksitli ve peşin alışveriş kıyasını kavramlarla eşleştir.",
+              "pairs": [
+                [
+                  "Peşin fiyat",
+                  "Bugünkü net değer"
+                ],
+                [
+                  "Vade farksız 6 taksit",
+                  "Enflasyonist ortamda alıcı lehine zaman avantajı"
+                ],
+                [
+                  "Yüksek vade farkı",
+                  "Örtük finansman maliyeti"
+                ],
+                [
+                  "İskonto oranı",
+                  "Gelecekteki parayı bugüne çeviren faiz"
+                ]
+              ],
+              "explanation": "Taksit imkânında taksitlerin toplamından çok, paranı o sürede nasıl değerlendirebileceğin belirleyicidir."
+            },
+            {
+              "type": "type",
+              "question": "Paranın bugünkü değerini gelecekteki değerinden ayıran temel kavram ikilisinin ilk kelimesi nedir? (“Paranın _____ değeri”)",
+              "answer": "zaman",
+              "accept": [
+                "zaman degeri"
+              ],
+              "explanation": "Paranın zaman değeri ilkesi, bugünkü paranın her zaman aynı nominal tutardaki gelecek paradan kıymetli olduğunu söyler."
+            },
+            {
+              "type": "order",
+              "question": "Eşit nominal tutardaki 10.000 TL’yi senin için en değerli olandan en değersize sırala (enflasyon ve getiri pozitifken).",
+              "items": [
+                "Bugün eline geçen 10.000 TL",
+                "6 ay sonra gelecek 10.000 TL",
+                "1 yıl sonra gelecek 10.000 TL",
+                "3 yıl sonra gelecek 10.000 TL"
+              ],
+              "explanation": "Ödeme tarihi uzaklaştıkça hem enflasyon yıpranması hem de vazgeçilen yatırım getirisi büyür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Paranın zaman değeri ne demektir?",
+              "back": "Bugünkü 1 birim paranın, getiri üretme gücü ve enflasyon nedeniyle gelecekteki aynı miktar paradan daha değerli olmasıdır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Faiz ve Bileşik Getiri",
+      "description": "Üstel büyümenin gücünü ve borç faizinin gizli maliyetini fonksiyon grafikleriyle gör.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Basit Faiz vs Bileşik Faiz",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kartopu nasıl büyür?",
+              "body": "- **Basit faiz:** Getiri yalnızca başlangıç anaparası üzerinden hesaplanır (doğrusal büyüme): $A = P(1 + r t)$.\n- **Bileşik faiz:** Her dönemin getirisi anaparaya eklenir ve bir sonraki dönem *getirinin de getirisi* işler (üstel büyüme):\n\n$$A = P(1 + r)^t$$",
+              "example": "Grafikte 1.000 TL için yıllık %15 basit (alt doğru) ve %15 bileşik (üst eğri) büyümenin 10 yıldaki açılan makası görülüyor.",
+              "chart": {
+                "type": "function",
+                "title": "1.000 TL’nin %15 ile 10 Yıllık Büyümesi",
+                "fn": [
+                  "1000*(1+0.15*x)",
+                  "1000*(1.15)^x"
+                ],
+                "from": 0,
+                "to": 10,
+                "x": "Yıl",
+                "y": "Bakiye (TL)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte zaman uzadıkça bileşik getiri eğrisinin basit getiri doğrusundan giderek daha hızlı uzaklaşmasının nedeni nedir?",
+              "answer": "Önceki yıllarda biriken kazançların da yeni getiri üretmesi",
+              "distractors": [
+                "Başlangıç anaparasının her yıl dışarıdan artırılması",
+                "Basit faiz oranının sonradan sıfırlanması",
+                "Bileşik faizin yalnızca ilk yıl işlemesi"
+              ],
+              "explanation": "Bileşik büyümede taban her yıl büyüdüğü için artış sabit kalmaz, kartopu gibi hızlanır.",
+              "chart": {
+                "type": "function",
+                "title": "1.000 TL’nin %15 ile 10 Yıllık Büyümesi",
+                "fn": [
+                  "1000*(1+0.15*x)",
+                  "1000*(1.15)^x"
+                ],
+                "from": 0,
+                "to": 10,
+                "x": "Yıl",
+                "y": "Bakiye (TL)"
+              }
+            },
+            {
+              "type": "multi",
+              "question": "Bileşik getiriden en yüksek verimi almak için hangi iki faktör özellikle güçlü etki yaratır?",
+              "answers": [
+                "Yatırıma erken yaşta başlayıp süreyi ($t$) uzatmak",
+                "Elde edilen kârı çekmeden sistemde tutmak"
+              ],
+              "distractors": [
+                "Her ay elde edilen kârı harcamak",
+                "Sık sık strateji değiştirip beklemeyi kesmek"
+              ],
+              "explanation": "Üstel fonksiyonda süre ($t$) üs konumunda olduğu için son yıllardaki sıçramayı erken başlamak belirler."
+            },
+            {
+              "type": "number",
+              "question": "10.000 TL, yıllık %10 basit faizle 3 yıl kalırsa toplam bakiye kaç TL olur?",
+              "answer": 13000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Basit faizde her yıl 1.000 TL eklenir: $10000 \\times (1 + 0.10 \\times 3) = 13000$ TL.",
+              "solution": "1. Yıllık faiz: $10000 \\times 0.10 = 1000$ TL\n2. 3 yıllık faiz: $1000 \\times 3 = 3000$ TL\n3. Toplam: $10000 + 3000 = 13000$ TL"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "10.000 TL yıllık %10 {{bileşik}} faizle 2 yıl bekletilirse ilk yıl 11.000 TL, ikinci yıl ise $11000 \\times 1.10 = 12.100$ TL olur.",
+              "distractors": [
+                "basit",
+                "sabit"
+              ],
+              "explanation": "İkinci yılın faizi 10.000 TL üzerinden değil, birikmiş 11.000 TL üzerinden hesaplanmıştır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "1 yıl gibi tek dönemlik bir sürede yıllık basit faiz ile yılda bir işleyen bileşik faiz aynı sonucu verir.",
+              "answer": true,
+              "explanation": "$t=1$ için $P(1 + r \\cdot 1) = P(1 + r)^1$; fark ikinci dönemden itibaren doğar."
+            },
+            {
+              "type": "build",
+              "question": "Bileşik büyüme formülünü kur.",
+              "answer": [
+                "A",
+                "=",
+                "P",
+                "$\\cdot$",
+                "$(1+r)^t$"
+              ],
+              "distractors": [
+                "$\\div$",
+                "$1+rt$"
+              ],
+              "accept": [],
+              "explanation": "Dönem sayısı $t$, büyüme çarpanının üssü olarak yer alır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bileşik getiri neden doğrusal değil üsteldir?",
+              "back": "Her yeni dönemin getirisi yalnızca ilk anaparaya değil, önceki dönemlerde kazanılmış tüm getirilere de uygulandığı için."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "72 Kuralı ve Büyüme Hızı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Paran kaç yılda ikiye katlanır?",
+              "body": "Zihinden hızlı hesap yapmak için **72 kuralı** kullanılır: sabit yıllık bileşik getiri yüzdesini $r$ alırsak paran yaklaşık:\n\n$$t_{\\text{2 kat}} \\approx \\frac{72}{r}$$\n\nyılda ikiye katlanır.\n\nAynı kural enflasyon için de çalışır: yıllık %12 enflasyon, fiyatların yaklaşık $72 \\div 12 = 6$ yılda iki katına çıkacağını gösterir.",
+              "example": "Yıllık %9 bileşik getiriyle paran yaklaşık $72 \\div 9 = 8$ yılda ikiye katlanır."
+            },
+            {
+              "type": "choice",
+              "question": "72 kuralına göre yıllık %8 bileşik getiri sağlayan bir yatırım yaklaşık kaç yılda iki katına ulaşır?",
+              "answer": "9 yıl",
+              "distractors": [
+                "6 yıl",
+                "12 yıl",
+                "18 yıl"
+              ],
+              "explanation": "$72 \\div 8 = 9$ yıl bulunur (kesin hesap $\\ln(2)/\\ln(1.08) \\approx 9.006$ yıldır!)."
+            },
+            {
+              "type": "number",
+              "question": "Bir ülkede yıllık enflasyonun %18 seyrettiğini varsayalım. 72 kuralına göre genel fiyat düzeyi yaklaşık kaç yılda ikiye katlanır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "yıl",
+              "explanation": "$72 \\div 18 = 4$ yılda fiyatlar iki katına çıkar (paranın alım gücü yarılanır).",
+              "solution": "1. 72 kuralı: $t \\approx 72 / r$\n2. $72 \\div 18 = 4$ yıl"
+            },
+            {
+              "type": "match",
+              "question": "Yıllık oranları 72 kuralıyla ikiye katlanma süreleriyle eşleştir.",
+              "pairs": [
+                [
+                  "%6 getiri",
+                  "12 yıl"
+                ],
+                [
+                  "%12 getiri",
+                  "6 yıl"
+                ],
+                [
+                  "%24 getiri",
+                  "3 yıl"
+                ],
+                [
+                  "%4 getiri",
+                  "18 yıl"
+                ]
+              ],
+              "explanation": "Her oran 72’ye bölündüğünde yaklaşık ikiye katlanma süresi elde edilir."
+            },
+            {
+              "type": "categorize",
+              "question": "İkiye katlanma süresini 5 yılın altı ve üstü olarak ayır.",
+              "categories": [
+                {
+                  "name": "5 yıldan kısa sürede 2x",
+                  "items": [
+                    "%24 getiri (3 yıl)",
+                    "%18 getiri (4 yıl)"
+                  ]
+                },
+                {
+                  "name": "5 yıldan uzun sürede 2x",
+                  "items": [
+                    "%9 getiri (8 yıl)",
+                    "%6 getiri (12 yıl)"
+                  ]
+                }
+              ],
+              "explanation": "$72 \\div 5 = 14.4$ olduğu için %14.4 üzerindeki oranlar 5 yıldan kısa sürede ikiye katlanır."
+            },
+            {
+              "type": "type",
+              "question": "Bileşik büyümeyle paranın kaç yılda iki katına çıkacağını tahmin etmek için 72 sayısını getiri yüzdesine bölen pratik yöntemin adı nedir?",
+              "answer": "72 kuralı",
+              "accept": [
+                "yetmiş iki kuralı",
+                "72"
+              ],
+              "explanation": "72 kuralı zihinden üstel büyüme ve enflasyon tahmini yapmanın en pratik yoludur."
+            },
+            {
+              "type": "order",
+              "question": "Başlangıçtaki 100.000 TL’nin her 8 yılda ikiye katlandığı (%9 bileşik getiri) bir senaryoda dönem sonu tutarlarını ilk dönemden sona sırala.",
+              "items": [
+                "0. yıl: 100.000 TL",
+                "8. yıl: 200.000 TL",
+                "16. yıl: 400.000 TL",
+                "24. yıl: 800.000 TL"
+              ],
+              "explanation": "İlk 8 yılda 100 bin TL artarken, son 8 yılda tek başına 400 bin TL eklenmesi üstel büyümenin sihridir."
+            },
+            {
+              "type": "flashcard",
+              "front": "72 Kuralı nasıl kullanılır?",
+              "back": "Sabit yıllık oranı (% işaretini atıp sayı olarak) **72’ye böldüğünde**, tutarın kaç yılda iki katına çıkacağını bulursun."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Borç Maliyeti ve Kredi Kartı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bileşik faiz tersten de çalışır",
+              "body": "Tasarrufta senin lehine işleyen bileşik etki, gecikmiş veya yüksek faizli borçlarda **aleyhine** işler.\n\n- **Asgari ödeme tuzağı:** Kredi kartında her ay yalnızca asgari tutarı ödemek kalan anaparaya aylık bileşik faiz ve vergi bindirir.\n- **Borç kapatma önceliği:** Genellikle faiz oranı en yüksek borçtan başlamak toplam ödenen faizi en aza indirir (**çığ yöntemi**).",
+              "example": "Aylık %4 maliyeti olan bir kart borcu hiç ek harcama yapılmasa bile ödenmedikçe katlanarak büyür."
+            },
+            {
+              "type": "choice",
+              "question": "İki borcun var: A borcu %45 yıllık faizli 10.000 TL, B borcu %18 yıllık faizli 10.000 TL. Ek paranı önce hangisine yönlendirmek toplam faiz yükünü en çok azaltır?",
+              "answer": "Yüksek faizli A borcuna (Çığ yöntemi)",
+              "distractors": [
+                "Düşük faizli B borcuna",
+                "İkisini tamamen durdurup sıfır faizli hesaba",
+                "Sadece faizsiz arkadaş borcuna"
+              ],
+              "explanation": "Ödediğin her 1 TL, sana en yüksek faiz maliyetinden kurtulma garantisi veren borca giderse net tasarrufun maksimum olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kredi kartı ekstresinin son ödeme tarihine kadar tamamını ödemek, alışverişlerde ekstra akdi faiz ödenmesini engeller.",
+              "answer": true,
+              "explanation": "Dönem borcu tam ödendiğinde kart faizsiz bir ödeme aracına dönüşür."
+            },
+            {
+              "type": "number",
+              "question": "20.000 TL kredi kartı dönem borcunun %20’si olan asgari ödeme 4.000 TL’dir. Yalnızca asgari tutar ödenirse faiz işleyecek kalan anapara kaç TL olur?",
+              "answer": 16000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "$20000 - 4000 = 16000$ TL kalan tutar üzerinden ertesi aya faiz işler.",
+              "solution": "1. Toplam ekstre: 20.000 TL\n2. Ödenen asgari tutar: 4.000 TL\n3. Kalan anapara: $20000 - 4000 = 16000$ TL"
+            },
+            {
+              "type": "multi",
+              "question": "Borç yönetiminde sağlıklı alışkanlıklar hangileridir?",
+              "answers": [
+                "Kredi taksitlerinin toplamını aylık gelirin makul bir oranının altında tutmak",
+                "Borç almadan önce toplam geri ödeme tutarını ve yıllık maliyeti kontrol etmek"
+              ],
+              "distractors": [
+                "Bir kredi kartının borcunu başka bir kredi kartından nakit avansla çevirmek",
+                "Sözleşmedeki gecikme faizi maddelerini görmezden gelmek"
+              ],
+              "explanation": "Borcu yüksek maliyetli başka bir borçla çevirmek faiz yükünü kartopuna dönüştürür."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yüksek faizli borcu kapatmaktan başlamaya {{çığ}} yöntemi, en küçük bakiyeli borcu bitirip motivasyon kazanmaya ise kartopu yöntemi denir.",
+              "distractors": [
+                "iskonto",
+                "denge"
+              ],
+              "explanation": "Çığ yöntemi matematiksel olarak en az faizi ödetir; kartopu yöntemi psikolojik ivme sağlar."
+            },
+            {
+              "type": "build",
+              "question": "Sağlıklı kredi kartı kuralını kur.",
+              "answer": [
+                "Ekstre",
+                "borcunun",
+                "tamamını",
+                "vaktinde",
+                "öde"
+              ],
+              "distractors": [
+                "asgarisini",
+                "gecikince"
+              ],
+              "accept": [],
+              "explanation": "Dönem borcunu eksiksiz ödemek kredi notunu korur ve faiz ödemeni sıfırlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Borç ödemede Çığ vs Kartopu yöntemi farkı nedir?",
+              "back": "**Çığ** önce en yüksek faizli borcu hedefler (en az faiz ödersin); **Kartopu** önce en küçük tutarlı borcu kapatır (hızlı motivasyon sağlar)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Tasarruf, Yatırım ve Risk",
+      "description": "Risk-getiri dengesini, portföy çeşitlendirmesini ve günlük finans kararlarını değerlendir.",
+      "emoji": "🛡️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Risk, Getiri ve Likidite Üçgeni",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yüksek getiri neden risksiz gelmez?",
+              "body": "Finansta ücretsiz öğle yemeği yoktur. Her yatırım aracı şu üç köşe arasında bir denge kurar:\n\n1. **Getiri:** Beklenen kazanç.\n2. **Risk (Oynaklık):** Değerinin aşağı yukarı dalgalanma veya anapara kaybı ihtimali.\n3. **Likidite:** İhtiyaç anında nakde çevrilebilme hızı.",
+              "example": "Birisi sana hem “sıfır riskli” hem “piyasanın üç katı garantili getiri” hem de “anında çıkış” vaat ediyorsa orada muhtemelen gizli bir tuzak veya dolandırıcılık vardır."
+            },
+            {
+              "type": "choice",
+              "question": "6 ay sonra kesinlikle ev peşinatı olarak ödeyeceğin bir parayı bugün nasıl değerlendirmek en mantıklıdır?",
+              "answer": "Anaparasını koruyan düşük riskli ve likit araçlarda",
+              "distractors": [
+                "Kısa vadede yüzde 40 düşebilen yüksek riskli hisselerde",
+                "Parayı 5 yıl satılamayacak bir projeye bağlayarak",
+                "Tümünü tek bir şirketin spekülatif varlığına yatırarak"
+              ],
+              "explanation": "Kısa vadede kesin kullanılacak para piyasa çöküşüne denk gelirse telafi edecek zaman kalmaz; burada öncelik anaparayı korumaktır."
+            },
+            {
+              "type": "categorize",
+              "question": "Yatırım davranışlarını “Tasarruf” veya “Yatırım” özelliklerine göre grupla.",
+              "categories": [
+                {
+                  "name": "Tasarruf odaklı",
+                  "items": [
+                    "Acil fonu korumak",
+                    "Düşük oynaklık ve yüksek likidite"
+                  ]
+                },
+                {
+                  "name": "Yatırım odaklı",
+                  "items": [
+                    "Uzun vadede enflasyonu yenmeye çalışmak",
+                    "Belirli bir piyasa dalgalanmasını göze almak"
+                  ]
+                }
+              ],
+              "explanation": "Tasarruf kısa vadeli güvenlik içindir; yatırım ise uzun vadede reel büyüme hedefler."
+            },
+            {
+              "type": "match",
+              "question": "Yatırım dünyasındaki risk türlerini örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Enflasyon riski",
+                  "Sabit duran nakdin alım gücünün erimesi"
+                ],
+                [
+                  "Likidite riski",
+                  "Acil satışta gayrimenkulün değerinin altında kalması"
+                ],
+                [
+                  "Piyasa riski",
+                  "Ekonomik şokla hisse fiyatlarının düşmesi"
+                ],
+                [
+                  "Dolandırıcılık riski",
+                  "Gerçek dışı garantili yüksek kâr vaadi"
+                ]
+              ],
+              "explanation": "Hiçbir adım atmayıp tamamen nakitte kalmak bile enflasyon riskini üstlenmektir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Uzun yatırım ufku (örneğin 10 yıl) kısa vadeli fiyat dalgalanmalarını tolere etmeyi kolaylaştırır.",
+              "answer": true,
+              "explanation": "Zaman uzadıkça geçici düşüşlerden sonra piyasanın toparlanması için gereken süre elde edilmiş olur."
+            },
+            {
+              "type": "order",
+              "question": "Genel finansal araçları tipik risk ve oynaklık düzeyine göre en düşükten en yükseğe sırala.",
+              "items": [
+                "Kısa vadeli para piyasası / devlet tahvili",
+                "Tahvil ve hisse dengeli karma fon",
+                "Geniş endeks hisse senedi fonu",
+                "Tek bir erken aşama girişim veya kaldıraçlı işlem"
+              ],
+              "explanation": "Getiri potansiyeli arttıkça fiyat dalgalanması ve kayıp riski de yükselir."
+            },
+            {
+              "type": "build",
+              "question": "Finansın temel kuralını kur.",
+              "answer": [
+                "Yüksek",
+                "getiri",
+                "yüksek",
+                "risk",
+                "taşır"
+              ],
+              "distractors": [
+                "sıfır",
+                "kesin"
+              ],
+              "accept": [],
+              "explanation": "Sürdürülebilir yüksek getiri beklentisi ancak daha fazla belirsizliği üstlenmekle mümkündür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Finansal üçgenin üç köşesi nedir?",
+              "back": "**Getiri**, **Risk** ve **Likidite** — bir araç genellikle bu üçünün hepsini birden aynı anda maksimum düzeyde sunamaz."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Çeşitlendirme ve Portföy",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bütün yumurtaları aynı sepete koyma",
+              "body": "**Çeşitlendirme**, birikimini birbirinden farklı davranan varlık sınıflarına (hisse, sabit getiri, emtia/altın, nakit) bölerek tek bir krizden ağır yara almamaktır.\n\nAşağıdaki örnek dengeli portföyde varlıkların hiçbiri tek başına bütün geleceği belirlemez.",
+              "example": "Teknoloji sektörü düşerken sabit getirili araçlar ve altın portföyü dengeleyebilir.",
+              "chart": {
+                "type": "pie",
+                "title": "Örnek Çeşitlendirilmiş Portföy (%)",
+                "labels": [
+                  "Hisse Fonu",
+                  "Sabit Getiri",
+                  "Altın",
+                  "Nakit"
+                ],
+                "values": [
+                  40,
+                  30,
+                  15,
+                  15
+                ]
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki 200.000 TL’lik portföyde Sabit Getiri (%30) ve Nakit (%15) toplam kaç TL’dir?",
+              "answer": "90.000 TL",
+              "distractors": [
+                "60.000 TL",
+                "80.000 TL",
+                "110.000 TL"
+              ],
+              "explanation": "Toplam pay $\\%30 + \\%15 = \\%45$; $200000 \\times 0.45 = 90000$ TL olur.",
+              "chart": {
+                "type": "pie",
+                "title": "Örnek Çeşitlendirilmiş Portföy (%)",
+                "labels": [
+                  "Hisse Fonu",
+                  "Sabit Getiri",
+                  "Altın",
+                  "Nakit"
+                ],
+                "values": [
+                  40,
+                  30,
+                  15,
+                  15
+                ]
+              }
+            },
+            {
+              "type": "multi",
+              "question": "Hangileri gerçek anlamda iyi bir portföy çeşitlendirmesi sağlar?",
+              "answers": [
+                "Farklı sektör ve ülkelerden şirketleri içeren geniş bir fon seçmek",
+                "Hisse, sabit getiri ve likit varlıkları bir arada tutmak"
+              ],
+              "distractors": [
+                "Aynı sektörden yalnızca 3 benzer banka hissesi almak",
+                "Tüm parayı tek bir şirketin hissesine bağlamak"
+              ],
+              "explanation": "Gerçek çeşitlendirme, aynı anda aynı yönde düşmeyecek (düşük korelasyonlu) varlıkları birleştirmekle olur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir yatırımcının 10 farklı havayolu şirketi alması aynı sektöre bağlı olduğu için {{sektör}} riskini yeterince azaltmaz.",
+              "distractors": [
+                "enflasyon",
+                "kur"
+              ],
+              "explanation": "Petrol fiyatı fırladığında veya uçuşlar durduğunda 10 havayolu birden etkilenebilir."
+            },
+            {
+              "type": "number",
+              "question": "Toplam 100.000 TL değerindeki portföyde %40 Hisse, %30 Sabit Getiri, %15 Altın, %15 Nakit bulunuyor. Hisse kısmı bir yılda %25 artıp diğerleri sabit kalırsa Hisse’nin yeni değeri kaç TL olur?",
+              "answer": 50000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "Başlangıçta 40.000 TL olan hisse kısmı %25 artınca $40000 \\times 1.25 = 50000$ TL’ye çıkar.",
+              "solution": "1. Başlangıç hisse değeri: $100000 \\times 0.40 = 40000$ TL\n2. Yüzde 25 artış: $40000 \\times 1.25 = 50000$ TL"
+            },
+            {
+              "type": "type",
+              "question": "Tek bir varlığa bağlı kayıp riskini azaltmak için birikimi farklı varlık sınıflarına dağıtma stratejisine ne ad verilir?",
+              "answer": "çeşitlendirme",
+              "accept": [
+                "cesitlendirme",
+                "diversifikasyon",
+                "portföy çeşitlendirmesi"
+              ],
+              "explanation": "Çeşitlendirme (diversifikasyon), portföyün oynaklığını düşürmenin en temel yoludur."
+            },
+            {
+              "type": "match",
+              "question": "Portföy yönetimi kavramlarını anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Korelasyon",
+                  "İki varlığın fiyatlarının birlikte hareket derecesi"
+                ],
+                [
+                  "Yeniden dengeleme",
+                  "Artan varlıktan azaltıp hedef oranlara dönmek"
+                ],
+                [
+                  "Endeks fonu",
+                  "Yüzlerce şirketi tek sepette izleyen düşük maliyetli fon"
+                ],
+                [
+                  "Yönetim ücreti",
+                  "Fonun yıllık değerinden düşülen işletme gideri"
+                ]
+              ],
+              "explanation": "Yüksek yönetim ücretleri bileşik getiriyle uzun vadede portföyden büyük pay götürebilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yeniden dengeleme (rebalancing) nedir?",
+              "back": "Zamanla fiyatları değiştiği için bozulan hedef portföy yüzdelerini (örneğin tekrar %40/%30/%15/%15’e) periyodik olarak eski oranına getirmektir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gerçekçi Finans Kararları",
+          "context": "Deniz 28 yaşında bir grafiker. Aylık net geliri 30.000 TL, zorunlu giderleri 18.000 TL, isteğe bağlı harcamaları ise 7.000 TL’dir. Ancak geçmişten kalan, aylık %4.5 faiz işleyen 20.000 TL kredi kartı borcu var ve şu an hiç acil durum fonu yok. Bugün eline tek seferlik 25.000 TL proje ikramiyesi geçti.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Deniz’in bütçesi",
+              "body": "Bu dersteki soruları yukarıdaki **vaka metnine** göre yanıtlayacaksın. Geliri, borcu, acil fonu ve zaman ufkunu tek seferde değil bir bütün olarak değerlendir.",
+              "example": "Finansal kararlar yalnızca matematik değildir; acil durum güvencesi ve borç maliyeti sıralamayı belirler."
+            },
+            {
+              "type": "choice",
+              "question": "Deniz ikramiyesi olan 25.000 TL ile ilk adım olarak ne yapmalıdır?",
+              "answer": "Yüksek faizli 20.000 TL kredi kartı borcunu kapatıp kalan 5.000 TL’yi acil fona aktarmalıdır",
+              "distractors": [
+                "25.000 TL’nin tamamıyla tek bir yüksek riskli hisse almalıdır",
+                "Borcu asgari ödemeyle çevirip parayla tatil yapmalıdır",
+                "Parayı faizsiz vadesiz hesapta unutmalıdır"
+              ],
+              "explanation": "Aylık %4.5 bileşik borç maliyetinden kurtulmak risksiz en yüksek getiriyi sağlar; kalan tutar da sıfır olan acil fonunu başlatır.",
+              "hint": "Aylık %4.5 faiz ödenen bir borç dururken neredeyse hiçbir yatırım bunu risksiz yenemez."
+            },
+            {
+              "type": "multi",
+              "question": "Deniz’in aylık 5.000 TL nakit fazlası için ilk 6 ayda doğru olan adımlar hangileridir?",
+              "answers": [
+                "Otomatik talimatla maaş günü birikim ayırmak",
+                "3 aylık zorunlu gideri karşılayacak acil durum fonunu tamamlamak"
+              ],
+              "distractors": [
+                "Kredi kartından tekrar taksitsiz lüks harcama yapıp asgari ödemek",
+                "Acil fon oluşmadan tüm parayı uzun süre satılamayacak bir yere kilitlemek"
+              ],
+              "explanation": "Borçsuzlaştırma ve acil durum fonu kurulduktan sonra yatırım riski almak finansal kaza riskini ortadan kaldırır."
+            },
+            {
+              "type": "number",
+              "question": "Deniz’in aylık zorunlu gideri 18.000 TL’dir. 3 aylık acil durum fonu hedefi kaç TL’dir?",
+              "answer": 54000,
+              "tolerance": 0,
+              "unit": "TL",
+              "explanation": "$18000 \\times 3 = 54000$ TL hedeflenmelidir.",
+              "solution": "1. Aylık zorunlu gider: 18.000 TL\n2. 3 ay hedefi: $18000 \\times 3 = 54000$ TL"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Deniz’in ikramiyeden kalan 5.000 TL sonrası 54.000 TL acil fon hedefine ulaşmak için her ay 5.000 TL biriktirmesi yaklaşık 10 ay sürer.",
+              "answer": true,
+              "explanation": "Kalan ihtiyaç $54000 - 5000 = 49000$ TL’dir; ayda 5.000 TL ile $49000 \\div 5000 = 9.8$, yani yaklaşık 10 ay sürer."
+            },
+            {
+              "type": "categorize",
+              "question": "Deniz’in finansal adımlarını öncelik sırasına göre ayır.",
+              "categories": [
+                {
+                  "name": "İlk 3 ayda yapılacaklar",
+                  "items": [
+                    "Kredi kartı borcunu kapatmak",
+                    "Acil fon hesabı açmak"
+                  ]
+                },
+                {
+                  "name": "Acil fon tamamlandıktan sonra",
+                  "items": [
+                    "Uzun vadeli portföy kurmak",
+                    "Emeklilik yatırımı artırmak"
+                  ]
+                }
+              ],
+              "explanation": "Temeli sağlam atmadan yüksek riskli yatırıma geçmek en küçük aksilikte zararına satışa zorlar."
+            },
+            {
+              "type": "order",
+              "question": "Sağlıklı kişisel finans yol haritasını en temel basamaktan son basamağa sırala.",
+              "items": [
+                "Gelir ve giderlerini takip ederek pozitif nakit akışı yarat",
+                "Yüksek faizli tüketim borçlarını kapat",
+                "3–6 aylık likit acil durum fonu oluştur",
+                "Uzun vadeli ve çeşitlendirilmiş yatırımlar kur"
+              ],
+              "explanation": "Önce sızıntıyı durdurmak, sonra güvenlik yastığı kurmak ve ardından bileşik büyümeye geçmek en sağlam yoldur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yatırıma başlamadan önce sorulması gereken 3 temel soru nedir?",
+              "back": "**Yüksek faizli borcum var mı?**, **Acil durum fonum hazır mı?** ve **Bu paraya kaç yıl boyunca ihtiyacım olmayacak?**"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

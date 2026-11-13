@@ -1,0 +1,1517 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "muzik-teorisi",
+  "title": "Müziğin Dili: Nota, Ritim ve Armoni",
+  "description": "Ses dalgalarından notalara, ritim matematiğinden akorlara müziğin temel düzenini öğren.",
+  "emoji": "🎵",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Ses ve Frekans",
+    "Ritim ve Ölçü",
+    "Dizek, Notalar ve İşaretler",
+    "Gamlar ve Aralıklar",
+    "Akorlar ve Müzik İfadeleri"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Ses ve Frekans",
+      "description": "Sesin fiziksel temelini, tiz-pes ayrımını ve oktav oranını keşfet.",
+      "emoji": "🔊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ses Nasıl Oluşur?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Titreşimden müziğe",
+              "body": "Bir gitar teline dokunduğunda tel ileri geri titreşir ve havada **ses dalgaları** oluşturur. Saniyedeki titreşim sayısına **frekans** denir ve birimi **Hertz (Hz)**’dir.\n\nTitreşim ne kadar hızlıysa ses o kadar **ince (tiz)**, yavaşsa o kadar **kalın (pes)** duyulur.",
+              "example": "Aşağıdaki grafikte iki farklı ses dalgası görülüyor: daha sık dalgalı olan ince sesi verir.",
+              "chart": {
+                "type": "function",
+                "title": "Kalın ve ince ses dalgası",
+                "fn": [
+                  "sin(2*x)",
+                  "sin(x)"
+                ],
+                "from": 0,
+                "to": 6.28,
+                "x": "Zaman",
+                "y": "Genlik"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Bir sesin saniyedeki titreşim sayısını ifade eden kavram ve birimi hangisidir?",
+              "answer": "Frekans (Hertz)",
+              "distractors": [
+                "Gürlük (Metre)",
+                "Ritim (Saniye)",
+                "Tını (Gram)"
+              ],
+              "explanation": "Frekans saniyedeki titreşim sayısıdır ve Hertz (Hz) ile ölçülür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Frekansı yüksek olan sesler kulağa daha kalın (pes) gelir.",
+              "answer": false,
+              "explanation": "Titreşim hızlandıkça (frekans arttıkça) ses daha **ince (tiz)** duyulur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Müzikte titreşimi çok yavaş olan kalın seslere {{pes}} ses denir.",
+              "distractors": [
+                "tiz",
+                "forte"
+              ],
+              "explanation": "**Pes** kalın, **tiz** ise ince sesleri anlatmak için kullanılır."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı anlamıyla eşleştir.",
+              "pairs": [
+                [
+                  "Frekans",
+                  "Saniyedeki titreşim sayısı"
+                ],
+                [
+                  "Hertz (Hz)",
+                  "Frekans birimi"
+                ],
+                [
+                  "Tiz",
+                  "İnce ses"
+                ],
+                [
+                  "Pes",
+                  "Kalın ses"
+                ]
+              ],
+              "explanation": "Bu dört temel kavram müziğin fizikle buluştuğu yerdir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre hangi fonksiyon aynı sürede iki kat daha sık titreşir (daha tizdir)?",
+              "answer": "y = sin(2·x)",
+              "distractors": [
+                "y = sin(x)",
+                "İkisi de aynı sıklıktadır",
+                "Hiçbiri titreşmez"
+              ],
+              "explanation": "$\\sin(2x)$ fonksiyonu aynı aralıkta $\\sin(x)$’in iki katı kadar tam dalga tamamlar.",
+              "chart": {
+                "type": "function",
+                "title": "Kalın ve ince ses dalgası",
+                "fn": [
+                  "sin(2*x)",
+                  "sin(x)"
+                ],
+                "from": 0,
+                "to": 6.28,
+                "x": "Zaman",
+                "y": "Genlik"
+              }
+            },
+            {
+              "type": "type",
+              "question": "Frekansın uluslararası kısaltılmış birimi nedir? (iki harf)",
+              "answer": "Hz",
+              "accept": [
+                "hertz"
+              ],
+              "explanation": "Frekans birimi Heinrich Hertz’in anısına **Hz** ile gösterilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Frekans arttıkça seste ne değişir?",
+              "back": "Ses daha **ince (tiz)** duyulur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sesin Dört Özelliği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı nota, farklı çalgı",
+              "body": "Aynı Do notasını hem piyanoda hem kemanda eşit güçte ve eşit sürede çalsak bile hangisinin keman olduğunu hemen anlarız. Çünkü sesin **4 temel özelliği** vardır:\n1. **Yükseklik** (incelik–kalınlık)\n2. **Gürlük** (şiddet)\n3. **Süre** (uzunluk)\n4. **Tını** (çalgının rengi)",
+              "example": "Tını, çalgının ya da insan sesinin parmak izidir."
+            },
+            {
+              "type": "choice",
+              "question": "Flüt ile gitarın aynı notayı aynı sürede çalarken farklı duyulmasını sağlayan ses özelliği hangisidir?",
+              "answer": "Tını",
+              "distractors": [
+                "Süre",
+                "Ölçü",
+                "Tempo"
+              ],
+              "explanation": "Her enstrümanın ürettiği ek titreşimler (doğuşkanlar) kendine özgü bir **tını** oluşturur."
+            },
+            {
+              "type": "match",
+              "question": "Sesin özelliğini sorusuyla eşleştir.",
+              "pairs": [
+                [
+                  "Yükseklik",
+                  "Ses ince mi kalın mı?"
+                ],
+                [
+                  "Gürlük",
+                  "Ses güçlü mü hafif mi?"
+                ],
+                [
+                  "Süre",
+                  "Ses ne kadar uzun duyuluyor?"
+                ],
+                [
+                  "Tını",
+                  "Bu sesi hangi çalgı çıkarıyor?"
+                ]
+              ],
+              "explanation": "Müzikte duyduğumuz her ayrıntı bu dört özellikten biriyle tanımlanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sesin gürlüğü (şiddeti), bir sesin ince mi yoksa kalın mı olduğunu belirler.",
+              "answer": false,
+              "explanation": "İncelik–kalınlık **yükseklikle** (frekans) ilgilidir; **gürlük** sesin hafif mi yoksa güçlü mü çıktığını anlatır."
+            },
+            {
+              "type": "categorize",
+              "question": "Örnekleri ait oldukları ses özelliğiyle eşle.",
+              "categories": [
+                {
+                  "name": "Yükseklik / Gürlük",
+                  "items": [
+                    "Fısıltı vs bağırma",
+                    "Kalın bas vs ince soprano"
+                  ]
+                },
+                {
+                  "name": "Süre / Tını",
+                  "items": [
+                    "Kısa vuruş vs uzun nota",
+                    "Piyano sesi vs keman sesi"
+                  ]
+                }
+              ],
+              "explanation": "Dört özellik müzikteki tüm çeşitliliğin temelidir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sesin hafif ya da güçlü çıkmasına sesin {{gürlüğü}} denir.",
+              "distractors": [
+                "tınısı",
+                "oktavu"
+              ],
+              "explanation": "Müzik notalarında gürlük *piano* (hafif) ve *forte* (güçlü) terimleriyle belirtilir."
+            },
+            {
+              "type": "build",
+              "question": "Tınıyı tanımlayan kısa cümleyi kur.",
+              "answer": [
+                "Tını",
+                "çalgının",
+                "özgün",
+                "ses",
+                "rengidir"
+              ],
+              "distractors": [
+                "frekans",
+                "hızıdır"
+              ],
+              "accept": [],
+              "explanation": "Ses rengi dediğimiz tını sayesinde tanıdık bir sesi hemen seçeriz."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Saniyede 500 kez titreşen bir tel, 250 kez titreşene göre nasıl ses verir?",
+              "answer": "Daha ince (tiz)",
+              "distractors": [
+                "Daha kalın (pes)",
+                "Daha yavaş",
+                "Daha kısık"
+              ],
+              "explanation": "Yüksek frekans daha ince ses demektir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Oktav ve Frekans İki Katı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı ad, iki kat frekans",
+              "body": "Batı müziğinde akort için temel alınan **La (A4)** notasının standart frekansı **440 Hz**dir. Bir oktav yukarı çıkıldığında frekans tam **2 katına** çıkar; bir oktav aşağı inildiğinde **yarıya** düşer.\n\nBu yüzden 880 Hz de yine La notasıdır, sadece bir oktav incedir!",
+              "example": "La3 = 220 Hz · La4 = 440 Hz · La5 = 880 Hz"
+            },
+            {
+              "type": "number",
+              "question": "Standart La4 notası 440 Hz’dir. Bir oktav **tiz** olan La5 notasının frekansı kaç Hz’dir?",
+              "answer": 880,
+              "tolerance": 0,
+              "unit": "Hz",
+              "explanation": "Bir oktav yukarı çıkmak frekansı 2 ile çarpmak demektir: $440 \\cdot 2 = 880$ Hz.",
+              "hint": "Oktav yukarı çıkınca frekans iki katına çıkar.",
+              "solution": "1. La4 = 440 Hz\n2. 1 oktav yukarı = $\\times 2$\n3. $440 \\cdot 2 = 880$ Hz"
+            },
+            {
+              "type": "number",
+              "question": "Bir oktav **pes** olan La3 notasının frekansı kaç Hz’dir?",
+              "answer": 220,
+              "tolerance": 0,
+              "unit": "Hz",
+              "explanation": "Bir oktav aşağı inmek frekansı yarıya böler: $440 \\div 2 = 220$ Hz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aralarında tam bir oktav bulunan iki nota aynı nota adını taşır.",
+              "answer": true,
+              "explanation": "Frekanslar 1:2 oranında olduğunda kulağımız onları aynı notanın kalın ve ince hâli olarak algılar."
+            },
+            {
+              "type": "order",
+              "question": "La notalarını en pesten (kalından) en tize (inceye) doğru sırala.",
+              "items": [
+                "110 Hz",
+                "220 Hz",
+                "440 Hz",
+                "880 Hz"
+              ],
+              "explanation": "Her oktavda frekans ikiye katlanır: 110 → 220 → 440 → 880 Hz."
+            },
+            {
+              "type": "choice",
+              "question": "Bir sesin frekansı 100 Hz’den 400 Hz’e çıkarsa kaç oktav yükselmiş olur?",
+              "answer": "2 oktav",
+              "distractors": [
+                "1 oktav",
+                "3 oktav",
+                "4 oktav"
+              ],
+              "explanation": "100 → 200 Hz (1. oktav), 200 → 400 Hz (2. oktav).",
+              "hint": "100’ü kaç kez 2 ile çarparsan 400 elde edersin?",
+              "solution": "1. $100 \\cdot 2 = 200$ Hz (1 oktav)\n2. $200 \\cdot 2 = 400$ Hz (2 oktav)"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Standart akortta orta **La** notasının frekansı {{440}} Hz olarak kabul edilir.",
+              "distractors": [
+                "100",
+                "880"
+              ],
+              "explanation": "Orkestralar akort yaparken genellikle 440 Hz La sesini referans alır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Müzikte bir oktav yukarı çıkınca frekans nasıl değişir?",
+              "back": "Frekans **iki katına çıkar** (ör. 440 Hz → 880 Hz)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Ritim ve Ölçü",
+      "description": "Nota sürelerini topla, esleri tanı ve ölçü çizgilerinin mantığını çöz.",
+      "emoji": "🥁",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Nota Değerleri ve Vuruş",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Müziğin zaman cetveli",
+              "body": "Müzikte her notanın ne kadar süre uzayacağını şekli belirler. Dörtlük vuruş sisteminde temel değerler:\n- **Birlik (Tam) nota**: **4** vuruş\n- **İkilik nota**: **2** vuruş\n- **Dörtlük nota**: **1** vuruş\n- **Sekizlik nota**: **0,5** (yarım) vuruş",
+              "example": "Bir birlik nota süresine 4 tane dörtlük nota sığar."
+            },
+            {
+              "type": "match",
+              "question": "Nota adını vuruş değeriyle eşleştir.",
+              "pairs": [
+                [
+                  "Birlik nota",
+                  "4 vuruş"
+                ],
+                [
+                  "İkilik nota",
+                  "2 vuruş"
+                ],
+                [
+                  "Dörtlük nota",
+                  "1 vuruş"
+                ],
+                [
+                  "Sekizlik nota",
+                  "0,5 vuruş"
+                ]
+              ],
+              "explanation": "Her alt basamak bir öncekinin tam yarısı süresindedir."
+            },
+            {
+              "type": "number",
+              "question": "Bir **ikilik** nota (2 vuruş) ile iki **dörtlük** notanın (her biri 1 vuruş) toplam süresi kaç vuruştur?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "vuruş",
+              "explanation": "$2 + 1 + 1 = 4$ vuruş eder (bir birlik notaya eşittir)."
+            },
+            {
+              "type": "number",
+              "question": "Bir **birlik** notanın (4 vuruş) süresini doldurmak için kaç tane **sekizlik** nota (0,5 vuruş) gerekir?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "4 vuruşun içinde $4 \\div 0{,}5 = 8$ tane sekizlik nota vardır.",
+              "hint": "1 vuruş = 2 sekizlik nota ise 4 vuruş kaç sekizlik eder?",
+              "solution": "1. 1 dörtlük = 2 sekizlik\n2. 1 birlik = 4 dörtlük\n3. $4 \\cdot 2 = 8$ sekizlik nota"
+            },
+            {
+              "type": "order",
+              "question": "Notaları en kısa süreliden en uzun süreliye sırala.",
+              "items": [
+                "Sekizlik nota (0,5)",
+                "Dörtlük nota (1)",
+                "İkilik nota (2)",
+                "Birlik nota (4)"
+              ],
+              "explanation": "Değerler her adımda iki katına çıkar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki tane sekizlik nota yan yana geldiğinde toplam süreleri bir dörtlük notaya eşit olur.",
+              "answer": true,
+              "explanation": "$0{,}5 + 0{,}5 = 1$ vuruş, yani bir dörtlük nota."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "İkilik nota {{2}} vuruş sürer ve iki dörtlük notaya eşittir.",
+              "distractors": [
+                "4",
+                "8"
+              ],
+              "explanation": "Adı \"birliği ikiye bölmekten\" gelir: $4 \\div 2 = 2$."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Sesin çalgıya özgü rengini anlatan kavram hangisidir?",
+              "answer": "Tını",
+              "distractors": [
+                "Frekans",
+                "Gürlük",
+                "Oktav"
+              ],
+              "explanation": "Tını, aynı notayı çalan farklı enstrümanları ayırt etmemizi sağlar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Esler ve Noktalı Notalar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sessizliğin de süresi vardır",
+              "body": "Müzikte sessizlik boşluk değil, tıpkı notalar gibi ölçülü bir **es (sus)** işaretidir. Her notanın kendi değerinde bir es işareti bulunur.\n\nBir notanın sağına konan **uzatma noktası** ise o notanın süresini **kendi değerinin yarısı kadar** artırır.",
+              "example": "Noktalı ikilik nota = $2 + 1 = 3$ vuruş!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir notanın yanına konan nokta, o notanın süresini nasıl değiştirir?",
+              "answer": "Kendi süresinin yarısı kadar uzatır",
+              "distractors": [
+                "Süresini yarıya indirir",
+                "Sesini bir oktav inceltir",
+                "İki kat daha gür çaldırır"
+              ],
+              "explanation": "Nokta, notaya mevcut değerinin %50’sini ekler."
+            },
+            {
+              "type": "number",
+              "question": "Dörtlük nota 1 vuruştur. **Noktalı dörtlük** nota kaç vuruş sürer?",
+              "answer": 1.5,
+              "tolerance": 0,
+              "unit": "vuruş",
+              "explanation": "Dörtlük notanın yarısı $0{,}5$ vuruştur; $1 + 0{,}5 = 1{,}5$ vuruş sürer.",
+              "hint": "1 vuruşa kendi yarısını (0,5) ekle.",
+              "solution": "1. Dörtlük = 1 vuruş\n2. Yarısı = 0,5 vuruş\n3. Toplam = $1 + 0{,}5 = 1{,}5$ vuruş"
+            },
+            {
+              "type": "number",
+              "question": "Noktalı **ikilik** nota toplam kaç vuruş sürer?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "vuruş",
+              "explanation": "İkilik nota 2 vuruş, yarısı 1 vuruş olduğundan $2 + 1 = 3$ vuruş olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Müzikte \"es\" işareti, belirtilen süre boyunca hiçbir ses çıkarılmadan beklenmesini ister.",
+              "answer": true,
+              "explanation": "Sessizlik ritmin nefes almasını sağlar; esler tıpkı notalar gibi sayılır."
+            },
+            {
+              "type": "match",
+              "question": "Kavramı işleviyle eşleştir.",
+              "pairs": [
+                [
+                  "Es (sus)",
+                  "Belirli süreli sessizlik"
+                ],
+                [
+                  "Uzatma noktası",
+                  "Notayı yarısı kadar uzatır"
+                ],
+                [
+                  "Noktalı ikilik",
+                  "3 vuruşluk ses"
+                ]
+              ],
+              "explanation": "Noktalı ikilik özellikle vals ritimlerinde sık kullanılır."
+            },
+            {
+              "type": "build",
+              "question": "Uzatma noktasının kuralını anlatan cümleyi kur.",
+              "answer": [
+                "Nokta",
+                "notayı",
+                "yarısı",
+                "kadar",
+                "uzatır"
+              ],
+              "distractors": [
+                "kısaltır",
+                "ikiye"
+              ],
+              "accept": [],
+              "explanation": "Nokta daima önündeki notanın değerinin yarısını ekler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Noktalı ikilik nota kaç vuruştur?",
+              "back": "**3 vuruş** ($2 + 1 = 3$)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Ölçü Birimleri: 4/4 ve 3/4",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dizekteki kutular: Ölçü",
+              "body": "Notalar dizek üzerinde dikey **ölçü çizgileriyle** eşit zamanlı bölmelere ayrılır. Parçanın başındaki kesir sayı bunu belirler:\n- **4/4’lük ölçü**: Her ölçüde **4 dörtlük** (4 vuruş)\n- **3/4’lük ölçü**: Her ölçüde **3 dörtlük** (3 vuruş — vals ritmi)",
+              "example": "Üstteki sayı ölçüdeki vuruş sayısını, alttaki sayı ise vuruş birimini (4 = dörtlük) söyler."
+            },
+            {
+              "type": "choice",
+              "question": "3/4’lük bir ölçüde toplam kaç dörtlük vuruş bulunmalıdır?",
+              "answer": "3",
+              "distractors": [
+                "4",
+                "2",
+                "6"
+              ],
+              "explanation": "Üstteki 3 rakamı her ölçüde 3 tane dörtlük değerinde vuruş olacağını gösterir."
+            },
+            {
+              "type": "number",
+              "question": "4/4’lük bir ölçüde şimdiye kadar bir **ikilik nota** (2 vuruş) ve bir **dörtlük es** (1 vuruş) yazıldı. Ölçüyü tamamlamak için kaç vuruş daha gerekir?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "vuruş",
+              "explanation": "Ölçü toplamı 4 olmalı: $2 + 1 = 3$ yazılmış, geriye $4 - 3 = 1$ vuruş kalır.",
+              "solution": "1. Hedef ölçü = 4 vuruş\n2. Yazılanlar: $2 + 1 = 3$ vuruş\n3. Kalan = $4 - 3 = 1$ vuruş"
+            },
+            {
+              "type": "categorize",
+              "question": "Ritim gruplarını 3/4’lük ve 4/4’lük ölçülere yerleştir.",
+              "categories": [
+                {
+                  "name": "3/4’lük ölçü (3 vuruş)",
+                  "items": [
+                    "Noktalı ikilik (3)",
+                    "İkilik + Dörtlük (2+1)",
+                    "Üç adet dörtlük (1+1+1)"
+                  ]
+                },
+                {
+                  "name": "4/4’lük ölçü (4 vuruş)",
+                  "items": [
+                    "Birlik nota (4)",
+                    "İki adet ikilik (2+2)",
+                    "İkilik + iki dörtlük (2+1+1)"
+                  ]
+                }
+              ],
+              "explanation": "İçindeki notalar ne kadar farklı olursa olsun toplam süre ölçü rakamını tutmalıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "4/4’lük bir ölçüye bir birlik nota (4 vuruş) yazıldığında o ölçü tamamen dolmuş olur.",
+              "answer": true,
+              "explanation": "Birlik nota tek başına 4 vuruş olduğu için tüm ölçüyü doldurur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Vals müziklerinde sıkça duyulan \"1-2-3, 1-2-3\" ritmi genellikle {{3/4}} ölçüyle yazılır.",
+              "distractors": [
+                "4/4",
+                "2/4"
+              ],
+              "explanation": "3/4’lük ölçüde her üç vuruşta bir güçlü vuruş tekrarlanır."
+            },
+            {
+              "type": "number",
+              "question": "İki tane tam 4/4’lük ölçü arka arkaya çalındığında toplam kaç dörtlük vuruş geçer?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "vuruş",
+              "explanation": "Her ölçü 4 vuruş olduğundan $2 \\cdot 4 = 8$ vuruş sürer."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: İki sekizlik nota toplam kaç vuruş eder?",
+              "answer": "1 vuruş",
+              "distractors": [
+                "2 vuruş",
+                "0,5 vuruş",
+                "4 vuruş"
+              ],
+              "explanation": "$0{,}5 + 0{,}5 = 1$ vuruş eder."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Dizek, Notalar ve İşaretler",
+      "description": "Dizek üzerindeki 5 çizgiyi, Sol anahtarını, nota adlarını ve diyez-bemolleri tanı.",
+      "emoji": "🎼",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Dizek ve Sol Anahtarı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "5 çizgi, 4 aralık",
+              "body": "Notalar **dizek (portre)** adı verilen **5 paralel çizgi** ve arasındaki **4 boşluk** üzerine yazılır. Çizgiler **alttan üste** doğru 1’den 5’e sayılır.\n\nEn yaygın anahtar olan **Sol anahtarı**, alttan **2. çizgiden** kıvrılarak başlar ve o çizgiye **Sol** adını verir.",
+              "example": "Çizgide veya boşlukta yukarı çıktıkça ses incelir (tizleşir)."
+            },
+            {
+              "type": "number",
+              "question": "Bir müzik dizeğinde toplam kaç yatay çizgi vardır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "çizgi",
+              "explanation": "Dizek **5 çizgi** ve bu çizgiler arasındaki **4 aralıktan** oluşur."
+            },
+            {
+              "type": "choice",
+              "question": "Sol anahtarı dizeğin hangi çizgisinden başlayarak o çizgiye Sol adını verir?",
+              "answer": "Alttan 2. çizgi",
+              "distractors": [
+                "En üst 5. çizgi",
+                "En alt 1. çizgi",
+                "Ortadaki 3. çizgi"
+              ],
+              "explanation": "Sol anahtarının göbeği alttan ikinci çizgiyi sarar ve o çizginin Sol notası olduğunu belirler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Dizekte çizgiler yukarıdan aşağıya doğru 1, 2, 3, 4, 5 diye numaralandırılır.",
+              "answer": false,
+              "explanation": "Dizek çizgileri ve aralıkları her zaman **aşağıdan yukarıya** doğru sayılır; en alt çizgi 1. çizgidir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Dizek üzerinde yukarı doğru çıkıldıkça notaların sesi {{incelir}}.",
+              "distractors": [
+                "kalınlaşır",
+                "susar"
+              ],
+              "explanation": "Yüksek çizgiler daha tiz (yüksek frekanslı) notaları gösterir."
+            },
+            {
+              "type": "build",
+              "question": "Dizeğin yapısını anlatan cümleyi kur.",
+              "answer": [
+                "Dizek",
+                "beş",
+                "çizgi",
+                "dört",
+                "aralıktır"
+              ],
+              "distractors": [
+                "altı",
+                "üç"
+              ],
+              "accept": [],
+              "explanation": "5 çizgi arasında 4 boşluk bulunur; yetmezse kısa ek çizgiler konur."
+            },
+            {
+              "type": "multi",
+              "question": "Sol anahtarı ve dizek hakkında hangileri doğrudur?",
+              "answers": [
+                "Çizgiler alttan üste sayılır",
+                "Sol anahtarı 2. çizgiden başlar"
+              ],
+              "distractors": [
+                "Dizekte 6 ana çizgi vardır",
+                "Aşağı inildikçe ses tizleşir"
+              ],
+              "explanation": "Dizek 5 çizgilidir ve aşağı inildikçe ses kalınlaşır (pesleşir)."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sol anahtarı dizekte ne işe yarar?",
+              "back": "Alttan **2. çizgiyi Sol notası** olarak sabitler ve diğer notaların yerini belirler."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Notaların Adları ve Harf Karşılıkları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Do’dan Si’ye yedi isim",
+              "body": "Müziğin temel 7 nota adı sırayla şöyledir: **Do – Re – Mi – Fa – Sol – La – Si**.\n\nUluslararası notasyonda ve akor isimlerinde ise şu harfler kullanılır:\n**C (Do) · D (Re) · E (Mi) · F (Fa) · G (Sol) · A (La) · B (Si)**.",
+              "example": "Dikkat: Harf sırası A ile başlar ama **A = La**, **C = Do** karşılığına gelir!"
+            },
+            {
+              "type": "order",
+              "question": "Yedi temel notayı kalından inceye sıraya diz.",
+              "items": [
+                "Do",
+                "Re",
+                "Mi",
+                "Fa",
+                "Sol",
+                "La",
+                "Si"
+              ],
+              "explanation": "Si’den sonra bir üst oktavdaki yeni Do gelir ve dizi aynı sırayla sürer."
+            },
+            {
+              "type": "match",
+              "question": "Nota adını uluslararası harf karşılığıyla eşleştir.",
+              "pairs": [
+                [
+                  "Do",
+                  "C"
+                ],
+                [
+                  "Re",
+                  "D"
+                ],
+                [
+                  "Mi",
+                  "E"
+                ],
+                [
+                  "Sol",
+                  "G"
+                ],
+                [
+                  "La",
+                  "A"
+                ]
+              ],
+              "explanation": "C=Do, D=Re, E=Mi, F=Fa, G=Sol, A=La, B=Si."
+            },
+            {
+              "type": "choice",
+              "question": "Uluslararası harf sisteminde **F** hangi notayı gösterir?",
+              "answer": "Fa",
+              "distractors": [
+                "Do",
+                "Sol",
+                "Si"
+              ],
+              "explanation": "**F** harfi **Fa** notasının simgesidir."
+            },
+            {
+              "type": "type",
+              "question": "Standart 440 Hz akort referansı olan La notası hangi tek büyük harfle gösterilir?",
+              "answer": "A",
+              "accept": [],
+              "explanation": "Uluslararası sistemde **A = La** olarak yazılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Uluslararası nota harflerinde \"C\" harfi Si notasını temsil eder.",
+              "answer": false,
+              "explanation": "**C** harfi **Do** notasını temsil eder; Si notası **B** harfiyle gösterilir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sol anahtarının işaret ettiği Sol notası harf sisteminde {{G}} ile yazılır.",
+              "distractors": [
+                "C",
+                "E"
+              ],
+              "explanation": "C=Do, D=Re, E=Mi, F=Fa, **G=Sol**."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Bir ölçüde 3 tane dörtlük vuruş bulunan ölçü birimi hangisidir?",
+              "answer": "3/4",
+              "distractors": [
+                "4/4",
+                "2/4",
+                "1/4"
+              ],
+              "explanation": "3/4’lük ölçüde her bölmede 3 dörtlük vuruş vardır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Diyez (#) ve Bemol (b)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Piyanonun siyah tuşları",
+              "body": "İki tam notanın arasında bazen ara sesler bulunur:\n- **Diyez (`#`)**: önündeki notayı **yarım ses inceltir** (sağa kaydırır).\n- **Bemol (`b`)**: önündeki notayı **yarım ses kalınlaştırır** (sola kaydırır).\n\nBu yüzden piyanoda Do ile Re arasındaki siyah tuşa hem **Do#** hem de **Reb** denebilir!",
+              "example": "Diyez yukarı (#) çeker, bemol aşağı (b) indirir."
+            },
+            {
+              "type": "match",
+              "question": "Değiştirici işareti etkisine bağla.",
+              "pairs": [
+                [
+                  "Diyez (#)",
+                  "Yarım ses inceltir (tizleştirir)"
+                ],
+                [
+                  "Bemol (b)",
+                  "Yarım ses kalınlaştırır (pesleştirir)"
+                ],
+                [
+                  "Naturel (♮)",
+                  "İşareti iptal edip doğal hâle döndürür"
+                ]
+              ],
+              "explanation": "Bu işaretler melodilerin ve makamların renklerini oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir notanın önüne bemol (`b`) konduğunda ses nasıl değişir?",
+              "answer": "Yarım ses kalınlaşır (pesleşir)",
+              "distractors": [
+                "Yarım ses incelir (tizleşir)",
+                "Bir tam oktav yükselir",
+                "Süresi iki kat uzar"
+              ],
+              "explanation": "Bemol sesi yarım perde aşağı (kalına) çeker."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Piyanoda aynı siyah tuş hem Do# (Do diyez) hem de Reb (Re bemol) olarak adlandırılabilir.",
+              "answer": true,
+              "explanation": "Do’yu yarım ses inceltmekle Re’yi yarım ses kalınlaştırmak aynı ara perdeye (sesdaş/enharmonik ses) denk gelir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sol notasını yarım ses inceltmek için önüne {{diyez}} işareti konur (Sol#).",
+              "distractors": [
+                "bemol",
+                "es"
+              ],
+              "explanation": "Diyez (#) sesi yarım ses tizleştirir."
+            },
+            {
+              "type": "categorize",
+              "question": "İfadeleri ses yönüne göre ayır.",
+              "categories": [
+                {
+                  "name": "Sesi inceltir",
+                  "items": [
+                    "Fa# (Fa diyez)",
+                    "Do# (Do diyez)",
+                    "Dizekte yukarı çıkmak"
+                  ]
+                },
+                {
+                  "name": "Sesi kalınlaştırır",
+                  "items": [
+                    "Sib (Si bemol)",
+                    "Mib (Mi bemol)",
+                    "Dizekte aşağı inmek"
+                  ]
+                }
+              ],
+              "explanation": "Diyez ve yukarı hareket frekansı artırır; bemol ve aşağı hareket azaltır."
+            },
+            {
+              "type": "build",
+              "question": "Diyez işaretinin etkisini özetleyen cümleyi kur.",
+              "answer": [
+                "Diyez",
+                "notayı",
+                "yarım",
+                "ses",
+                "inceltir"
+              ],
+              "distractors": [
+                "bemol",
+                "uzatır"
+              ],
+              "accept": [],
+              "explanation": "Diyez (#) yarım perde yukarı taşır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Diyez (#) ile Bemol (b) arasındaki fark nedir?",
+              "back": "**Diyez (#)** yarım ses inceltir; **Bemol (b)** yarım ses kalınlaştırır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Gamlar ve Aralıklar",
+      "description": "Tam-yarım ses düzenini, Majör ve Minör gamların duygusunu çöz.",
+      "emoji": "🎹",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Tam ve Yarım Sesler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "12 perdelik merdiven",
+              "body": "Bir oktavın içinde birbirine eşit uzaklıkta **12 yarım ses** adımı vardır. Beyaz tuşların çoğu arasında bir siyah tuş (yarım ses) bulunur; yani araları **1 tam sestir**.\n\nYalnızca iki çift arasında siyah tuş yoktur ve doğallığında **yarım ses** aralığındadırlar: **Mi–Fa** ve **Si–Do**!",
+              "example": "Do–Re: Tam · Re–Mi: Tam · **Mi–Fa: Yarım** · **Si–Do: Yarım**"
+            },
+            {
+              "type": "choice",
+              "question": "Doğal (işaretsiz) notalar arasında hangi iki çiftin aralığı zaten **yarım sestir**?",
+              "answer": "Mi–Fa ve Si–Do",
+              "distractors": [
+                "Do–Re ve Fa–Sol",
+                "Re–Mi ve Sol–La",
+                "La–Si ve Do–Re"
+              ],
+              "explanation": "Piyano klavyesine baktığında da yalnızca **E–F (Mi–Fa)** ve **B–C (Si–Do)** arasında siyah tuş yoktur."
+            },
+            {
+              "type": "number",
+              "question": "Bir oktav içinde toplam kaç tane yarım ses adımı bulunur?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "yarım ses",
+              "explanation": "7 beyaz + 5 siyah tuştan oluşan kromatik merdivende toplam **12 yarım ses** vardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir tam ses aralığı iki tane yarım sesin toplamına eşittir.",
+              "answer": true,
+              "explanation": "2 yarım ses = 1 tam ses (örneğin Do → Do# → Re)."
+            },
+            {
+              "type": "categorize",
+              "question": "Doğal nota çiftlerini aralıklarına göre ayır.",
+              "categories": [
+                {
+                  "name": "Tam ses aralığı",
+                  "items": [
+                    "Do – Re",
+                    "Re – Mi",
+                    "Fa – Sol",
+                    "Sol – La"
+                  ]
+                },
+                {
+                  "name": "Yarım ses aralığı",
+                  "items": [
+                    "Mi – Fa",
+                    "Si – Do"
+                  ]
+                }
+              ],
+              "explanation": "Yalnızca Mi–Fa ve Si–Do arasında ara siyah tuş yoktur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Piyanoda beyaz tuşlar arasında siyah tuş bulunmayan çiftler Mi–Fa ve {{Si–Do}} çiftleridir.",
+              "distractors": [
+                "Do–Re",
+                "Sol–La"
+              ],
+              "explanation": "Bu iki doğal yarım ses müzik teorisinin kilit noktasıdır."
+            },
+            {
+              "type": "build",
+              "question": "Tam ve yarım ses ilişkisini kuran cümleyi oluştur.",
+              "answer": [
+                "Bir",
+                "tam",
+                "ses",
+                "iki",
+                "yarım",
+                "sestir"
+              ],
+              "distractors": [
+                "üç",
+                "oktav"
+              ],
+              "accept": [],
+              "explanation": "İki yarım adım bir tam adım oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Uluslararası sistemde \"D\" harfi hangi notadır?",
+              "answer": "Re",
+              "distractors": [
+                "Do",
+                "Mi",
+                "Fa"
+              ],
+              "explanation": "C=Do, **D=Re**, E=Mi."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Majör Gamın Sırrı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Parlak ve neşeli dizi",
+              "body": "Bir başlangıç notasından başlayıp oktavına kadar belirli aralıklarla dizilen nota merdivenine **gam (dizi)** denir. **Majör gam** genellikle parlak, açık ve neşeli duyulur.\n\nHer majör gam şu değişmez aralık şifresini izler:\n**Tam – Tam – Yarım – Tam – Tam – Tam – Yarım**",
+              "example": "Do’dan (C) başlayıp sadece beyaz tuşlara basarsan tam bu kalıbı elde edersin: **Do Majör**!"
+            },
+            {
+              "type": "choice",
+              "question": "Hiç diyez veya bemol almadan tamamen beyaz tuşlarla çalınabilen majör gam hangisidir?",
+              "answer": "Do Majör",
+              "distractors": [
+                "Sol Majör",
+                "Re Majör",
+                "Fa Majör"
+              ],
+              "explanation": "Do–Re–Mi–Fa–Sol–La–Si–Do dizilimi doğal olarak T-T-Y-T-T-T-Y kuralına uyar."
+            },
+            {
+              "type": "order",
+              "question": "Do Majör gamındaki son 4 notayı kalından inceye sırala.",
+              "items": [
+                "Sol",
+                "La",
+                "Si",
+                "Do (oktav)"
+              ],
+              "explanation": "Sol–La (Tam), La–Si (Tam), Si–Do (Yarım) olarak tamamlanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Majör gamın aralık formülünde 3. ve 4. notalar arası yarım sestir.",
+              "answer": true,
+              "explanation": "Formül: Tam (1–2), Tam (2–3), **Yarım (3–4)**, Tam (4–5), Tam (5–6), Tam (6–7), **Yarım (7–8)**."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Majör gamın şifresi: Tam – Tam – {{Yarım}} – Tam – Tam – Tam – Yarım.",
+              "distractors": [
+                "Oktav",
+                "Diyez"
+              ],
+              "explanation": "İki tamdan sonra bir yarım, ardından üç tam ve sonda yine bir yarım gelir."
+            },
+            {
+              "type": "number",
+              "question": "Bir majör gamda bir oktav boyunca ardışık aralıkların içinde kaç tane **yarım ses** adımı vardır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "3.–4. dereceler arası ve 7.–8. dereceler arası olmak üzere tam **2 yarım ses** adımı vardır."
+            },
+            {
+              "type": "match",
+              "question": "Do Majör gamının basamağını notasıyla eşleştir.",
+              "pairs": [
+                [
+                  "1. basamak",
+                  "Do"
+                ],
+                [
+                  "3. basamak",
+                  "Mi"
+                ],
+                [
+                  "5. basamak",
+                  "Sol"
+                ],
+                [
+                  "7. basamak",
+                  "Si"
+                ]
+              ],
+              "explanation": "1., 3. ve 5. basamaklar (Do–Mi–Sol) aynı zamanda majör akorun temelidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Majör gamın aralık formülü nedir?",
+              "back": "**Tam – Tam – Yarım – Tam – Tam – Tam – Yarım**"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Minör Gam ve Duygu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hüzünlü ve derin renk",
+              "body": "Majör gam aydınlık bir hava verirken **minör gam** daha melankolik, duygusal ve derin duyulur. Bu farkı yaratan en kritik değişiklik gamın **3. basamağının yarım ses pesten** (bemollü) çalınmasıdır.\n\n**La (A)** notasından başlayıp yalnızca beyaz tuşları çalarsan hiç işaret olmadan **La Minör** gamını elde edersin!",
+              "example": "Do Majör ve La Minör aynı beyaz tuşları kullanır ama merkez notaları farklıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Hiç diyez ve bemol almadan tamamen beyaz tuşlarla çalınan **doğal minör** gam hangisidir?",
+              "answer": "La Minör",
+              "distractors": [
+                "Do Minör",
+                "Re Minör",
+                "Sol Minör"
+              ],
+              "explanation": "La–Si–Do–Re–Mi–Fa–Sol–La dizisi doğal minör kalıbını (T-Y-T-T-Y-T-T) kendiliğinden verir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir majör gamı minör karakterine yaklaştıran en belirgin değişim 3. derecenin yarım ses kalınlaşmasıdır.",
+              "answer": true,
+              "explanation": "Büyük üçlü yerine küçük üçlü kullanılması kulağımıza hemen o hüzünlü minör tınıyı verir."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri Majör ve Minör gam başlıklarına yerleştir.",
+              "categories": [
+                {
+                  "name": "Majör Gam",
+                  "items": [
+                    "Do Majör tamamen beyaz tuştur",
+                    "Parlak ve neşeli duyulur",
+                    "T-T-Y-T-T-T-Y"
+                  ]
+                },
+                {
+                  "name": "Minör Gam",
+                  "items": [
+                    "La Minör tamamen beyaz tuştur",
+                    "Hüzünlü ve duygusal duyulur",
+                    "3. basamak yarım ses iniktir"
+                  ]
+                }
+              ],
+              "explanation": "Majör ve minör batı müziğinin iki ana renk paletidir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Do Majör ve {{La}} Minör gamları aynı beyaz tuşları paylaşan akraba gamlardır.",
+              "distractors": [
+                "Mi",
+                "Re"
+              ],
+              "explanation": "Aynı notaları paylaşıp farklı bir kök notada karar kıldıkları için \"ilgili majör–minör\" olarak adlandırılırlar."
+            },
+            {
+              "type": "build",
+              "question": "Majör ve minör farkını özetleyen cümleyi kur.",
+              "answer": [
+                "Üçüncü",
+                "nota",
+                "kalınlaşırsa",
+                "minör",
+                "duyulur"
+              ],
+              "distractors": [
+                "incelirse",
+                "ritim"
+              ],
+              "accept": [],
+              "explanation": "Akorun ve gamın duygusunu belirleyen en hızlı işaret 3. sestir."
+            },
+            {
+              "type": "multi",
+              "question": "Doğal La Minör gamı hakkında hangileri doğrudur?",
+              "answers": [
+                "Başlangıç ve bitiş notası La’dır",
+                "Diyez ya da bemol içermez"
+              ],
+              "distractors": [
+                "İlk aralığı 3 tam sestir",
+                "Sadece siyah tuşlardan oluşur"
+              ],
+              "explanation": "La Minör tüm beyaz tuşlarla çalınır ve La ile başlayıp La ile biter."
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Doğal notalar arasında Do–Re aralığı nasıldır?",
+              "answer": "Tam ses",
+              "distractors": [
+                "Yarım ses",
+                "Oktav",
+                "Üçlü"
+              ],
+              "explanation": "Aralarında siyah tuş (Do#) bulunduğu için Do–Re aralığı 1 tam sestir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Akorlar ve Müzik İfadeleri",
+      "description": "Birden fazla notayı aynı anda tınlat, tempo ve gürlük işaretlerini oku.",
+      "emoji": "🎸",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Akorlar: Üçlü Uyum",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı anda üç ses",
+              "body": "Üç veya daha fazla notanın aynı anda çalınmasına **akor** denir. En temel akor türü **üçlü akordur (triad)**: bir gamın **1., 3. ve 5. notalarının** birlikte basılmasıyla kurulur.\n\n- **Do Majör (C)**: Do – Mi – Sol\n- **La Minör (Am)**: La – Do – Mi",
+              "example": "Gitarla şarkıya eşlik ederken bastığın kalıplar aslında birer akordur."
+            },
+            {
+              "type": "choice",
+              "question": "Temel bir üçlü akor (triad) gamın hangi basamaklarından oluşur?",
+              "answer": "1., 3. ve 5. notalar",
+              "distractors": [
+                "1., 2. ve 3. notalar",
+                "2., 4. ve 6. notalar",
+                "1., 5. ve 8. notalar"
+              ],
+              "explanation": "Bir nota atlayarak (1–3–5) kurulan bu yapıya üçlü akor denir."
+            },
+            {
+              "type": "build",
+              "question": "Do Majör (C) akorunu oluşturan üç notayı kalından inceye kur.",
+              "answer": [
+                "Do",
+                "Mi",
+                "Sol"
+              ],
+              "distractors": [
+                "Re",
+                "Fa"
+              ],
+              "accept": [],
+              "explanation": "Do Majör gamının 1. (Do), 3. (Mi) ve 5. (Sol) sesleri birleşir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek bir notayı tek başına çalmak da bir akor sayılır.",
+              "answer": false,
+              "explanation": "Akor oluşması için uyumlu ya da gerilimli biçimde **en az üç farklı notanın** (bazı kaynaklarda birden fazla sesin birleşimi, üçlü akorda üç notanın) aynı anda tınlaması gerekir; tek ses yalnızca bir notadır."
+            },
+            {
+              "type": "match",
+              "question": "Akor simgesini notalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "C (Do Majör)",
+                  "Do – Mi – Sol"
+                ],
+                [
+                  "Am (La Minör)",
+                  "La – Do – Mi"
+                ],
+                [
+                  "G (Sol Majör)",
+                  "Sol – Si – Re"
+                ],
+                [
+                  "F (Fa Majör)",
+                  "Fa – La – Do"
+                ]
+              ],
+              "explanation": "Bu dört akor popüler şarkıların çok büyük bir bölümünde temel eşliği kurar!"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Akor adının yanındaki küçük **\"m\"** harfi (ör. Am) o akorun {{minör}} olduğunu gösterir.",
+              "distractors": [
+                "majör",
+                "oktav"
+              ],
+              "explanation": "C = Do Majör, Cm = Do Minör, Am = La Minör."
+            },
+            {
+              "type": "number",
+              "question": "Temel bir üçlü akorda (triad) aynı anda kaç farklı nota tınlar?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Adından da anlaşılacağı gibi temel üçlü akorda 1., 3. ve 5. olmak üzere **3** nota bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Do Majör (C) akoru hangi üç notadan oluşur?",
+              "back": "**Do – Mi – Sol** (1., 3. ve 5. basamaklar)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tempo ve Gürlük Terimleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ne kadar hızlı, ne kadar güçlü?",
+              "body": "Nota sayfalarında müziğin hızını ve ses şiddetini anlatan İtalyanca terimler görürüz:\n- **Tempo (BPM = dakikadaki vuruş)**: *Largo* (çok yavaş), *Andante* (yürüyüş hızında), *Allegro* (hızlı ve neşeli), *Presto* (çok hızlı)\n- **Gürlük**: *piano (`p`)* = hafif, *forte (`f`)* = güçlü.",
+              "example": "Aşağıdaki grafik yaygın tempoların ortalama dakikadaki vuruş (BPM) değerlerini gösteriyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Müzik tempolarının ortalama hızı",
+                "labels": [
+                  "Largo",
+                  "Andante",
+                  "Moderato",
+                  "Allegro",
+                  "Presto"
+                ],
+                "values": [
+                  50,
+                  85,
+                  110,
+                  140,
+                  185
+                ],
+                "y": "BPM (vuruş/dk)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre en yavaş tempoyu anlatan İtalyanca terim hangisidir?",
+              "answer": "Largo",
+              "distractors": [
+                "Presto",
+                "Allegro",
+                "Andante"
+              ],
+              "explanation": "Largo yaklaşık 40–60 BPM ile en yavaş ve ağır tempolardan biridir.",
+              "chart": {
+                "type": "bar",
+                "title": "Müzik tempolarının ortalama hızı",
+                "labels": [
+                  "Largo",
+                  "Andante",
+                  "Moderato",
+                  "Allegro",
+                  "Presto"
+                ],
+                "values": [
+                  50,
+                  85,
+                  110,
+                  140,
+                  185
+                ],
+                "y": "BPM (vuruş/dk)"
+              }
+            },
+            {
+              "type": "order",
+              "question": "Tempo terimlerini en yavaştan en hızlıya doğru sırala.",
+              "items": [
+                "Largo",
+                "Andante",
+                "Allegro",
+                "Presto"
+              ],
+              "explanation": "Largo (ağır) → Andante (yürüyüş) → Allegro (neşeli hızlı) → Presto (çok hızlı)."
+            },
+            {
+              "type": "match",
+              "question": "Müzik işaretini anlamına bağla.",
+              "pairs": [
+                [
+                  "p (piano)",
+                  "Hafif / yumuşak çal"
+                ],
+                [
+                  "f (forte)",
+                  "Güçlü / gür çal"
+                ],
+                [
+                  "Allegro",
+                  "Hızlı ve canlı"
+                ],
+                [
+                  "Andante",
+                  "Yürüyüş hızında"
+                ]
+              ],
+              "explanation": "Piyano çalgısının özgün adı olan *pianoforte* de \"hem hafif hem güçlü çalabilen\" demektir!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir notanın altında `f` (forte) yazıyorsa müzisyenden o bölümü çok kısık çalması istenir.",
+              "answer": false,
+              "explanation": "`f` (*forte*) **güçlü ve gür** çalmayı, `p` (*piano*) ise hafif çalmayı ister."
+            },
+            {
+              "type": "type",
+              "question": "Dakikadaki vuruş sayısının İngilizce kısaltması nedir? (üç harf)",
+              "answer": "BPM",
+              "accept": [
+                "bpm"
+              ],
+              "explanation": "**BPM** (*Beats Per Minute*), metronom hızını gösteren evrensel ölçüdür."
+            },
+            {
+              "type": "number",
+              "question": "Bir şarkının temposu **120 BPM** (dakikada 120 vuruş) ise saniyede kaç vuruş duyulur?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "vuruş/sn",
+              "explanation": "1 dakika 60 saniyedir: $120 \\div 60 = 2$ vuruş/saniye.",
+              "hint": "1 dakikanın 60 saniye olduğunu kullan.",
+              "solution": "1. 1 dakika = 60 saniye\n2. $120 \\div 60 = 2$ vuruş/saniye"
+            },
+            {
+              "type": "choice",
+              "question": "Hatırlatma: Do Majör akoru hangi notalardan oluşur?",
+              "answer": "Do – Mi – Sol",
+              "distractors": [
+                "Do – Re – Mi",
+                "Fa – La – Do",
+                "Sol – Si – Re"
+              ],
+              "explanation": "1., 3. ve 5. sesler Do, Mi ve Sol’dür."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Melodi, Ritim ve Armoni Birlikte",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Müziğin üç sütunu",
+              "body": "Dinlediğimiz her şarkı üç ana unsurun dengesidir:\n- **Ritim**: zaman içindeki vuruş ve kalıp (iskelet)\n- **Melodi (Ezgi)**: art arda çalınan, akılda kalan tek ses çizgisi (şarkının sesi)\n- **Armoni**: aynı anda çalınan akorların ezgiye verdiği derinlik (renk ve arka plan)",
+              "example": "Bir şarkıyı ıslıkla çaldığında **melodiyi**, elinle masaya vurduğunda **ritmi** takip edersin."
+            },
+            {
+              "type": "match",
+              "question": "Müziğin sütununu benzetmesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Ritim",
+                  "Zaman iskeleti ve nabız"
+                ],
+                [
+                  "Melodi",
+                  "Art arda gelen şarkı çizgisi"
+                ],
+                [
+                  "Armoni",
+                  "Akorların eşzamanlı uyumu"
+                ]
+              ],
+              "explanation": "Üçü bir arada olduğunda zengin bir müzik eseri ortaya çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "Parçaya göre piyanistin sol eli neyi sağlıyor?",
+              "answer": "Armoniyi",
+              "distractors": [
+                "Yalnızca sessizliği",
+                "Sol anahtarının çizgisini",
+                "Oktav frekansını ölçmeyi"
+              ],
+              "explanation": "Sağ el melodiyi taşırken sol elin bastığı üçlü akorlar esere armoni derinliği katar.",
+              "context": "**Konser Notları: İki Elin Görevi**\nBir piyanist sahnede 3/4’lük ölçüde, *Andante* tempoda bir parça çalıyor. Sağ el art arda akılda kalıcı ana ezgiyi seslendirirken, sol el her ölçünün başında La–Do–Mi üçlü akorunu hafifçe (*piano*) basıyor. Salondaki dinleyiciler başlarıyla 1-2-3 diye hafifçe tempo tutuyor."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Parçaya göre eserin her ölçüsünde 4 vuruş vardır ve yüksek sesle (forte) çalınmaktadır.",
+              "answer": false,
+              "explanation": "Parça **3/4’lük** (ölçüde 3 vuruş) ve **piano** (hafif) olarak çalınmaktadır.",
+              "context": "**Konser Notları: İki Elin Görevi**\nBir piyanist sahnede 3/4’lük ölçüde, *Andante* tempoda bir parça çalıyor. Sağ el art arda akılda kalıcı ana ezgiyi seslendirirken, sol el her ölçünün başında La–Do–Mi üçlü akorunu hafifçe (*piano*) basıyor. Salondaki dinleyiciler başlarıyla 1-2-3 diye hafifçe tempo tutuyor."
+            },
+            {
+              "type": "choice",
+              "question": "Parçadaki sol elin bastığı La–Do–Mi sesleri hangi akordur?",
+              "answer": "La Minör (Am)",
+              "distractors": [
+                "Do Majör (C)",
+                "Sol Majör (G)",
+                "Fa Majör (F)"
+              ],
+              "explanation": "La–Do–Mi, La Minör (Am) üçlü akorudur.",
+              "context": "**Konser Notları: İki Elin Görevi**\nBir piyanist sahnede 3/4’lük ölçüde, *Andante* tempoda bir parça çalıyor. Sağ el art arda akılda kalıcı ana ezgiyi seslendirirken, sol el her ölçünün başında La–Do–Mi üçlü akorunu hafifçe (*piano*) basıyor. Salondaki dinleyiciler başlarıyla 1-2-3 diye hafifçe tempo tutuyor."
+            },
+            {
+              "type": "categorize",
+              "question": "Müzik terimlerini kategorilerine yerleştir.",
+              "categories": [
+                {
+                  "name": "Ritim / Ölçü",
+                  "items": [
+                    "3/4 ölçü",
+                    "Dörtlük nota",
+                    "Es işareti"
+                  ]
+                },
+                {
+                  "name": "Armoni / Ses",
+                  "items": [
+                    "Üçlü akor",
+                    "Majör gam",
+                    "Frekans (Hz)"
+                  ]
+                }
+              ],
+              "explanation": "Ritim zamanı, armoni ve ses ise perdeleri düzenler."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir şarkıyı tek sesle mırıldandığımızda aslında onun {{melodisini}} söylemiş oluruz.",
+              "distractors": [
+                "oktavını",
+                "diyezini"
+              ],
+              "explanation": "Melodi, notaların yatay eksende anlamlı bir cümle gibi dizilmesidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Melodi ile armoni arasındaki fark nedir?",
+              "back": "**Melodi** notaların **art arda** dizilişidir; **armoni** ise notaların **aynı anda** (akorlarla) oluşturduğu uyumdur."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

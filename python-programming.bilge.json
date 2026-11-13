@@ -1,0 +1,2488 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "python-programming",
+  "title": "Python Programming",
+  "description": "From variables and loops to lists, dictionaries, and functions: learn Python step by step and think like a coder.",
+  "emoji": "🐍",
+  "language": "en",
+  "author": "Bilge",
+  "outline": [
+    "First Steps and Variables",
+    "Making Decisions",
+    "Loops and Repetition",
+    "Lists and Dictionaries",
+    "Functions and Problem Solving"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "First Steps and Variables",
+      "description": "Write your first commands, store text and numbers in variables, and practice basic operations.",
+      "emoji": "💬",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Printing and Comments",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Your first command: print()",
+              "body": "In Python, `print()` displays output on the screen. Wrap any text message inside matching single (`'...'`) or double (`\"...\"`) quotes.\n\nPython reads and runs your lines **from top to bottom**, one step at a time.",
+              "example": "`print(\"Hello, Maya!\")` prints **Hello, Maya!** on screen."
+            },
+            {
+              "type": "choice",
+              "question": "Maya wants Python to display `Welcome!` on screen. Which line works?",
+              "answer": "print(\"Welcome!\")",
+              "distractors": [
+                "write(\"Welcome!\")",
+                "print(Welcome!)",
+                "show(\"Welcome!\")"
+              ],
+              "explanation": "`print()` is Python's built-in display command, and text must sit inside matching quotes."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Both `print('Coffee')` and `print(\"Coffee\")` are valid ways to print text in Python.",
+              "answer": true,
+              "explanation": "Python treats matching single quotes and matching double quotes identically for text."
+            },
+            {
+              "type": "match",
+              "question": "Match each `print()` line with the exact text it shows on screen.",
+              "pairs": [
+                [
+                  "print(\"Ready\")",
+                  "Ready"
+                ],
+                [
+                  "print('Go!')",
+                  "Go!"
+                ],
+                [
+                  "print(\"Level 1\")",
+                  "Level 1"
+                ]
+              ],
+              "explanation": "`print()` outputs the text inside the quotes without showing the quotes themselves."
+            },
+            {
+              "type": "info",
+              "title": "Notes for humans: # comments",
+              "body": "Want to leave a reminder in your code? Start a note with `#`. Python completely **ignores** everything after `#` on that line—it is only for human readers.",
+              "example": "`# Greet the player`\n`print(\"Start\")`"
+            },
+            {
+              "type": "fill",
+              "text": "Start a line with {{#}} to write a comment that Python skips when running.",
+              "distractors": [
+                "//",
+                "@"
+              ],
+              "explanation": "In Python, `#` marks a comment for humans, so Python skips everything after it on that line."
+            },
+            {
+              "type": "multi",
+              "question": "Which two lines are valid Python `print` statements?",
+              "answers": [
+                "print(\"Tea\")",
+                "print('Python')"
+              ],
+              "distractors": [
+                "print(Tea)",
+                "print \"Tea\""
+              ],
+              "explanation": "Python 3 requires parentheses around `print(...)` and matching quotes around text."
+            },
+            {
+              "type": "order",
+              "question": "Order these lines so Python prints a countdown from `3` down to `Go!`.",
+              "items": [
+                "print(\"3\")",
+                "print(\"2\")",
+                "print(\"1\")",
+                "print(\"Go!\")"
+              ],
+              "explanation": "Python executes statements top to bottom, so the lines must follow the countdown order."
+            },
+            {
+              "type": "build",
+              "question": "Build the Python statement that displays `\"Hello\"` on screen.",
+              "answer": [
+                "print(",
+                "\"Hello\"",
+                ")"
+              ],
+              "distractors": [
+                "echo(",
+                "Hello"
+              ],
+              "accept": [],
+              "explanation": "Start with `print(`, place the quoted string `\"Hello\"` inside, and close with `)`."
+            },
+            {
+              "type": "type",
+              "question": "What exact word appears on screen (without quotes) when this code runs?\n```python\n# print(\"Hidden\")\nprint(\"Visible\")\n```",
+              "answer": "Visible",
+              "accept": [
+                "visible"
+              ],
+              "explanation": "The first line begins with `#`, so Python treats it as a comment and runs only `print(\"Visible\")`.",
+              "hint": "Check which line starts with a `#` comment symbol."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do print() and # comments differ?",
+              "back": "`print(...)` sends output to the screen during execution, while `# ...` is a note for humans that Python ignores."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Variables and Reassignment",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Labeled boxes: variables",
+              "body": "A **variable** stores a value under a name using `=`, like `score = 10`. Names can use letters, digits, and `_`, with **no spaces** and **no leading digit**.\n\nWhole numbers like `10` are `int`; numbers with a decimal point like `3.5` are `float`.",
+              "example": "`player = \"Leo\"`\n`lives = 3`\n`speed = 1.5`"
+            },
+            {
+              "type": "choice",
+              "question": "Leo wants to save a player's best score. Which variable name follows Python's naming rules?",
+              "answer": "high_score",
+              "distractors": [
+                "high score",
+                "1st_score",
+                "high-score"
+              ],
+              "explanation": "Underscores like `high_score` are valid, whereas spaces, hyphens, and leading digits cause errors."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each number into its Python type: `int` or `float`.",
+              "categories": [
+                {
+                  "name": "int (Whole numbers)",
+                  "items": [
+                    "12",
+                    "0",
+                    "-4"
+                  ]
+                },
+                {
+                  "name": "float (Decimals)",
+                  "items": [
+                    "3.5",
+                    "9.0",
+                    "0.25"
+                  ]
+                }
+              ],
+              "explanation": "Any number written with a decimal point—even `9.0`—is a `float`; numbers without one are `int`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Because `.0` adds nothing mathematically, Python stores `9.0` as an `int`.",
+              "answer": false,
+              "explanation": "The decimal point tells Python to store `9.0` as a `float`, not an `int`."
+            },
+            {
+              "type": "info",
+              "title": "Updating a variable",
+              "body": "Variables can change! When you write `score = score + 5`, Python calculates the **right side first** using the current value, then stores the new result back into `score`.",
+              "example": "`score = 10`\n`score = score + 5`  # `score` is now 15"
+            },
+            {
+              "type": "choice",
+              "question": "What does this short program print on screen?\n```python\nname = \"Maya\"\n# name = \"Leo\"\nprint(name)\n```",
+              "answer": "Maya",
+              "distractors": [
+                "Leo",
+                "name",
+                "Maya Leo"
+              ],
+              "explanation": "The second line is a `#` comment, so `name` stays `\"Maya\"` when `print(name)` runs."
+            },
+            {
+              "type": "number",
+              "question": "Sam starts with `20` coins and collects a bonus. What is `coins` at the end?\n```python\ncoins = 20\ncoins = coins + 15\ncoins = coins - 5\n```",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "coins",
+              "explanation": "Python updates `coins` line by line: `20` becomes `35`, and subtracting `5` leaves `30`.",
+              "solution": "1. Start: `coins = 20`\n2. Add 15: `coins = 20 + 15 = 35`\n3. Subtract 5: `coins = 35 - 5 = 30`"
+            },
+            {
+              "type": "fill",
+              "text": "In Python, a whole number like `42` has the data type {{int}}.",
+              "explanation": "Whole numbers without a decimal point belong to the `int` (integer) type."
+            },
+            {
+              "type": "build",
+              "question": "Build the line that stores `score` plus `5` into a variable named `total`.",
+              "answer": [
+                "total",
+                "=",
+                "score",
+                "+",
+                "5"
+              ],
+              "distractors": [
+                "==",
+                "print("
+              ],
+              "accept": [],
+              "explanation": "Put the destination variable `total` on the left of `=`, and the expression `score + 5` on the right."
+            },
+            {
+              "type": "order",
+              "question": "Order these lines so `level` starts at `1`, increases by `2`, and prints `3`.",
+              "items": [
+                "level = 1",
+                "level = level + 2",
+                "print(level)"
+              ],
+              "explanation": "First create `level`, next reassign `level` with `+ 2`, and finally print the updated value."
+            },
+            {
+              "type": "number",
+              "question": "A sensor starts at `18.5` °C and warms up. What is `temp` after these lines run?\n```python\ntemp = 18.5\ntemp = temp + 2.5\ntemp = temp - 1.0\n```",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "°C",
+              "explanation": "Adding `2.5` to `18.5` gives `21.0`, and subtracting `1.0` leaves `20.0`.",
+              "hint": "Compute each reassignment from top to bottom using the previous value of `temp`.",
+              "solution": "1. `temp = 18.5`\n2. `temp = 18.5 + 2.5 = 21.0`\n3. `temp = 21.0 - 1.0 = 20.0`"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Working with Strings",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Joining and measuring text",
+              "body": "Text values are called **strings** (`str`). Join strings with `+`, measure character count (including spaces!) with `len()`, and change letter case with `.upper()` or `.lower()`.",
+              "example": "`\"Hi \" + \"Leo\"` → `\"Hi Leo\"`\n`len(\"Hi Leo\")` → `6`"
+            },
+            {
+              "type": "choice",
+              "question": "Nora sets `first = \"Blue\"` and `last = \"Bird\"`. What does `first + \" \" + last` produce?",
+              "answer": "\"Blue Bird\"",
+              "distractors": [
+                "\"BlueBird\"",
+                "\"Blue + Bird\"",
+                "\"Blue  Bird\""
+              ],
+              "explanation": "The `+` operator joins `\"Blue\"`, the single space `\" \"`, and `\"Bird\"` in exact order."
+            },
+            {
+              "type": "number",
+              "question": "How many characters does `len(\"Hi Leo\")` return?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "chars",
+              "explanation": "`len()` counts every character inside the quotes, including the space between `Hi` and `Leo`.",
+              "hint": "Count the letters AND the space between the two words.",
+              "solution": "1. H (1), i (2), space (3)\n2. L (4), e (5), o (6)\n3. Total length = 6"
+            },
+            {
+              "type": "match",
+              "question": "Match each string expression with what Python produces.",
+              "pairs": [
+                [
+                  "\"hi\".upper()",
+                  "\"HI\""
+                ],
+                [
+                  "\"BYE\".lower()",
+                  "\"bye\""
+                ],
+                [
+                  "len(\"Python\")",
+                  "6"
+                ],
+                [
+                  "\"Go\" + \"!\"",
+                  "\"Go!\""
+                ]
+              ],
+              "explanation": "`.upper()` and `.lower()` change case, `len()` counts characters (`6`), and `+` joins `\"Go\"` with `\"!\"`."
+            },
+            {
+              "type": "info",
+              "title": "Clean formatting with f-strings",
+              "body": "Put `f` right before an opening quote to create an **f-string**. Wrap any variable in `{}` inside the string and Python inserts its value cleanly.",
+              "example": "`name = \"Sam\"`\n`print(f\"Hi {name}\")` → **Hi Sam**"
+            },
+            {
+              "type": "truefalse",
+              "statement": "If you forget the leading `f` and write `print(\"Hi {name}\")`, Python prints `{name}` literally instead of the variable's value.",
+              "answer": true,
+              "explanation": "Without the `f` prefix, `{name}` is just ordinary text characters rather than a variable placeholder."
+            },
+            {
+              "type": "fill",
+              "text": "To turn every letter in a string to uppercase, call the {{.upper()}} method.",
+              "distractors": [
+                ".lower()",
+                ".len()"
+              ],
+              "explanation": "`.upper()` converts text to uppercase, while `.lower()` converts text to lowercase."
+            },
+            {
+              "type": "build",
+              "question": "Build the statement that prints an f-string showing `score`.",
+              "answer": [
+                "print(",
+                "f\"Score: {score}\"",
+                ")"
+              ],
+              "distractors": [
+                "\"Score: {score}\"",
+                "echo("
+              ],
+              "accept": [],
+              "explanation": "Pass the f-string `f\"Score: {score}\"` inside `print(...)` so Python substitutes `{score}`."
+            },
+            {
+              "type": "multi",
+              "question": "Which two snippets run cleanly without raising an error?",
+              "answers": [
+                "team = \"Fox\"\nprint(len(team))",
+                "tag = \"pro\"\nprint(tag.upper())"
+              ],
+              "distractors": [
+                "my team = \"Fox\"\nprint(my team)",
+                "score = 10\nprint(len(score))"
+              ],
+              "explanation": "Spaces are illegal in variable names (`my team`), and `len()` works on strings, not single numbers like `10`."
+            },
+            {
+              "type": "type",
+              "question": "What exact text prints on screen (without quotes)?\n```python\npet = \"cat\"\nprint(\"My \" + pet)\n```",
+              "answer": "My cat",
+              "accept": [
+                "my cat"
+              ],
+              "explanation": "Joining `\"My \"` (with its trailing space) and `\"cat\"` creates `My cat`."
+            },
+            {
+              "type": "fill",
+              "text": "To count how many characters are stored in a string variable `word`, write {{len}}(word).",
+              "explanation": "Python's built-in `len()` function returns the number of characters in a string."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Arithmetic & Type Conversion",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Python math operators",
+              "body": "Alongside `+`, `-`, and `*`, Python has `/` (true division, always a `float`), `//` (floor division, whole part), `%` (remainder), and `**` (exponent). Multiplication and powers run before addition.",
+              "example": "`7 / 2` → `3.5` | `7 // 2` → `3` | `7 % 2` → `1` | `2 ** 3` → `8`"
+            },
+            {
+              "type": "match",
+              "question": "Match each arithmetic expression to what Python computes.",
+              "pairs": [
+                [
+                  "11 // 4",
+                  "2"
+                ],
+                [
+                  "13 % 5",
+                  "3"
+                ],
+                [
+                  "2 ** 3",
+                  "8"
+                ],
+                [
+                  "10 / 2",
+                  "5.0"
+                ]
+              ],
+              "explanation": "`//` keeps the whole quotient (`2`), `%` keeps the remainder (`3`), `**` computes `2×2×2`, and `/` returns a `float` (`5.0`)."
+            },
+            {
+              "type": "number",
+              "question": "What value does Python compute for `2 + 3 * 4`?",
+              "answer": 14,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Multiplication has higher priority than addition, so `3 * 4 = 12` runs first, then `2 + 12 = 14`.",
+              "hint": "Remember operator precedence: `*` runs before `+`.",
+              "solution": "1. Multiply first: `3 * 4 = 12`\n2. Add next: `2 + 12 = 14`"
+            },
+            {
+              "type": "truefalse",
+              "statement": "In Python, `10 / 2` returns an `int` (`5`) because `10` divides evenly by `2`.",
+              "answer": false,
+              "explanation": "Single-slash division `/` always returns a `float` (`5.0`), even when there is no remainder."
+            },
+            {
+              "type": "info",
+              "title": "Converting between int() and str()",
+              "body": "Types control what `+` does: `\"5\" + \"3\"` joins text into `\"53\"`, whereas `5 + 3` adds numbers to `8`. Convert text to numbers with `int()`, or numbers to text with `str()`.",
+              "example": "`int(\"5\") + 3` → `8`\n`\"Level \" + str(2)` → `\"Level 2\"`"
+            },
+            {
+              "type": "choice",
+              "question": "Leo has `score = 10` and wants to print `\"Score: 10\"` using `+`. Which line avoids a `TypeError`?",
+              "answer": "print(\"Score: \" + str(score))",
+              "distractors": [
+                "print(\"Score: \" + score)",
+                "print(\"Score: \" + int(score))",
+                "print(\"Score: \" - score)"
+              ],
+              "explanation": "You cannot join a string and an `int` directly with `+`, so `str(score)` converts `10` to `\"10\"` first."
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each expression by the data type it produces.",
+              "categories": [
+                {
+                  "name": "String (str)",
+                  "items": [
+                    "\"4\" + \"2\"",
+                    "str(15)",
+                    "\"Hi \" + \"5\""
+                  ]
+                },
+                {
+                  "name": "Number (int or float)",
+                  "items": [
+                    "int(\"4\") + 2",
+                    "9 // 2",
+                    "3 ** 2"
+                  ]
+                }
+              ],
+              "explanation": "Quoted `+` and `str(...)` produce text, while `int(...)`, `//`, and `**` produce numbers."
+            },
+            {
+              "type": "number",
+              "question": "Maya tracks her study minutes in the chart. If she splits the `total` across `4` equal sessions using `total // 4`, what whole number does Python give?",
+              "answer": 22,
+              "tolerance": 0,
+              "unit": "min",
+              "explanation": "The total is `25 + 35 + 30 = 90` minutes, and `90 // 4` keeps the whole quotient `22`.",
+              "hint": "Add all three bars from the chart first, then apply floor division `// 4`.",
+              "solution": "1. Read bars: `25 + 35 + 30 = 90`\n2. Divide: `90 / 4 = 22.5`\n3. Floor division `90 // 4` = `22`",
+              "chart": {
+                "type": "bar",
+                "title": "Maya's study minutes",
+                "labels": [
+                  "Mon",
+                  "Tue",
+                  "Wed"
+                ],
+                "values": [
+                  25,
+                  35,
+                  30
+                ],
+                "y": "Minutes"
+              }
+            },
+            {
+              "type": "fill",
+              "text": "Joining `\"7\" + \"3\"` gives `\"73\"`, whereas {{int}}(\"7\") + 3 adds up to `10`.",
+              "distractors": [
+                "str",
+                "len"
+              ],
+              "explanation": "`int(\"7\")` converts the text digit `\"7\"` into the number `7` so math addition works."
+            },
+            {
+              "type": "type",
+              "question": "What exact output appears on screen (without quotes)?\n```python\ncode = \"PY\"\nnum = 3\nprint(code + str(num))\n```",
+              "answer": "PY3",
+              "accept": [
+                "py3"
+              ],
+              "explanation": "`str(num)` turns `3` into `\"3\"`, and `+` joins it to `\"PY\"` to produce `PY3`."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why do / and // give different results in Python?",
+              "back": "`/` performs true division and always returns a `float` (e.g. `7 / 2` is `3.5`), while `//` performs floor division and returns the whole quotient (`7 // 2` is `3`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Making Decisions",
+      "description": "Compare values cleanly and guide program flow with conditionals and Boolean logic.",
+      "emoji": "🔀",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Booleans and Comparisons",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "True or False: Booleans",
+              "body": "Python makes decisions with **Booleans** (`bool`): `True` and `False` (capitalized, with **no quotes**). Comparison operators test two values and evaluate to a Boolean.",
+              "example": "`10 > 3` → `True`\n`5 == 8` → `False`"
+            },
+            {
+              "type": "choice",
+              "question": "Which Python expression checks whether `lives` is **not** equal to `0`?",
+              "answer": "lives != 0",
+              "distractors": [
+                "lives = 0",
+                "lives <> 0",
+                "lives == 0"
+              ],
+              "explanation": "`!=` tests inequality and returns `True` whenever `lives` differs from `0`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Writing `\"True\"` in quotes creates a Boolean value in Python.",
+              "answer": false,
+              "explanation": "Quotes turn `\"True\"` into a string (`str`). A real Boolean has no quotes: `True` or `False`."
+            },
+            {
+              "type": "match",
+              "question": "Match each Python expression to what it does.",
+              "pairs": [
+                [
+                  "x == 5",
+                  "Checks whether x equals 5"
+                ],
+                [
+                  "y != 0",
+                  "Checks whether y differs from 0"
+                ],
+                [
+                  "age >= 18",
+                  "Checks whether age is at least 18"
+                ],
+                [
+                  "score = 10",
+                  "Stores 10 inside score"
+                ]
+              ],
+              "explanation": "Single `=` assigns variables, while `==`, `!=`, and `>=` compare values and produce `True` or `False`."
+            },
+            {
+              "type": "info",
+              "title": "Assigning (=) vs asking (==)",
+              "body": "Never mix up `=` and `==`! Single `=` **stores** a value (`age = 18`). Double `==` **asks a question** (`age == 18`) and gives `True` or `False`.",
+              "example": "`pin = 1234` (store)\n`pin == 1234` → `True` (compare)"
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each snippet into Variable Assignment or Comparison.",
+              "categories": [
+                {
+                  "name": "Assignment (=)",
+                  "items": [
+                    "points = 50",
+                    "city = \"Oslo\"",
+                    "total = a + b"
+                  ]
+                },
+                {
+                  "name": "Comparison (== / != / >=)",
+                  "items": [
+                    "score == 100",
+                    "status != \"off\"",
+                    "age >= 18"
+                  ]
+                }
+              ],
+              "explanation": "Single `=` stores a value; `==`, `!=`, and `>=` compare two values to produce a Boolean."
+            },
+            {
+              "type": "multi",
+              "question": "Given `x = 12` and `y = 5`, which two comparisons evaluate to `True`?",
+              "answers": [
+                "x % y == 2",
+                "x // y >= 2"
+              ],
+              "distractors": [
+                "x == y",
+                "x % 2 != 0"
+              ],
+              "explanation": "`12 % 5` leaves remainder `2`, and `12 // 5` equals `2`, which is `>= 2`.",
+              "hint": "Remember from Unit 1: `%` is remainder and `//` is whole-number floor division."
+            },
+            {
+              "type": "fill",
+              "text": "To test whether two variables `x` and `y` hold equal values, write `x` {{==}} `y`.",
+              "explanation": "Double equals `==` checks equality between two expressions without reassigning either one."
+            },
+            {
+              "type": "build",
+              "question": "Build the comparison that checks if `speed` is at most `60`.",
+              "answer": [
+                "speed",
+                "<=",
+                "60"
+              ],
+              "distractors": [
+                "=>",
+                "<"
+              ],
+              "accept": [],
+              "explanation": "\"At most 60\" means less than or equal to 60, written `<=` in Python."
+            },
+            {
+              "type": "choice",
+              "question": "Ava writes `coins = 10` and then `print(coins >= 10)`. What appears on screen?",
+              "answer": "True",
+              "distractors": [
+                "False",
+                "10",
+                "coins >= 10"
+              ],
+              "explanation": "`>=` means greater than **or equal to**, and `10 >= 10` is `True`."
+            },
+            {
+              "type": "flashcard",
+              "front": "What is the difference between = and == in Python?",
+              "back": "`=` stores a value into a variable (`x = 5`), whereas `==` compares two values and returns `True` or `False` (`x == 5`)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "If and Else",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Guiding code with if",
+              "body": "An `if` statement runs a block of code **only when** its condition is `True`. End the `if` header with a colon `:` and indent the lines inside by **4 spaces**.",
+              "example": "`if score >= 60:`\n`    print(\"Pass\")`"
+            },
+            {
+              "type": "choice",
+              "question": "What happens if you forget the colon `:` at the end of `if age >= 18`?",
+              "answer": "Python raises a SyntaxError and stops",
+              "distractors": [
+                "Python adds a colon automatically",
+                "Python skips the indented lines",
+                "Python prints False on screen"
+              ],
+              "explanation": "Every `if` header requires a trailing colon `:`; missing it prevents Python from parsing the block."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In Python, indentation (leading spaces) determines which lines belong inside an `if` block.",
+              "answer": true,
+              "explanation": "Python uses indentation instead of braces to group lines inside `if` and `else` blocks."
+            },
+            {
+              "type": "info",
+              "title": "Fallback path: else",
+              "body": "Add `else:` directly aligned under `if` when you want a backup action whenever the `if` condition is `False`. Note that `else:` never takes its own condition.",
+              "example": "`if is_open:`\n`    print(\"Enter\")`\n`else:`\n`    print(\"Closed\")`"
+            },
+            {
+              "type": "order",
+              "question": "Order these 5 lines to build a working pass/fail check.",
+              "items": [
+                "score = 72",
+                "if score >= 60:",
+                "    print(\"Pass\")",
+                "else:",
+                "    print(\"Fail\")"
+              ],
+              "explanation": "Define `score`, check the `if` condition with its indented body, then align `else:` underneath with its indented body."
+            },
+            {
+              "type": "fill",
+              "text": "When the `if` condition evaluates to `False`, Python jumps to the indented lines under {{else:}}.",
+              "distractors": [
+                "then:",
+                "if:"
+              ],
+              "explanation": "`else:` defines the fallback branch that runs whenever the `if` test is `False`."
+            },
+            {
+              "type": "type",
+              "question": "What exact word appears on screen (without quotes)?\n```python\ntemp = 32\nif temp > 30:\n    print(\"Hot\")\nelse:\n    print(\"Mild\")\n```",
+              "answer": "Hot",
+              "accept": [
+                "hot"
+              ],
+              "explanation": "Since `32 > 30` is `True`, Python runs the `if` block and skips the `else` block."
+            },
+            {
+              "type": "number",
+              "question": "Trace the final value of `bill` after this conditional finishes.\n```python\nbill = 20\nif bill >= 20:\n    bill = bill - 5\nelse:\n    bill = bill + 2\n```",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "`20 >= 20` is `True`, so Python subtracts `5` to make `bill = 15` and skips `else`.",
+              "hint": "Check `bill >= 20` first—only one of the two branches can run.",
+              "solution": "1. Start: `bill = 20`\n2. Test `20 >= 20` → `True`\n3. Run `if` branch: `bill = 20 - 5 = 15`"
+            },
+            {
+              "type": "build",
+              "question": "Build the `if` header line that checks whether `battery < 20`.",
+              "answer": [
+                "if",
+                "battery < 20",
+                ":"
+              ],
+              "distractors": [
+                "else",
+                "="
+              ],
+              "accept": [],
+              "explanation": "An `if` header starts with `if`, followed by the condition `battery < 20`, and ends with `:`."
+            },
+            {
+              "type": "choice",
+              "question": "Look carefully at the indentation! What does this snippet print?\n```python\nrain = False\nif rain:\n    print(\"Umbrella\")\nprint(\"Walk\")\n```",
+              "answer": "Walk",
+              "distractors": [
+                "Umbrella and Walk",
+                "Umbrella",
+                "Nothing is printed"
+              ],
+              "explanation": "`print(\"Walk\")` is not indented, so it sits outside the `if` block and always runs.",
+              "hint": "Notice which `print` line has 4 leading spaces and which one does not."
+            },
+            {
+              "type": "fill",
+              "text": "To add an alternative block when an `if` condition is `False`, write {{else}} followed by a colon.",
+              "explanation": "The `else` keyword starts the fallback branch when the `if` condition is not met."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Multiple Branches with elif",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "More than two paths: elif",
+              "body": "Use `elif` (short for \"else if\") between `if` and `else` when you have three or more branches. Python checks top to bottom and runs **only the first** branch that matches.",
+              "example": "`if n > 0:` ... `elif n == 0:` ... `else:` ..."
+            },
+            {
+              "type": "choice",
+              "question": "Why use `elif` instead of three separate `if` checks for Bronze, Silver, and Gold tiers?",
+              "answer": "Only the first matching tier runs",
+              "distractors": [
+                "elif skips the need for indentation",
+                "Separate if checks cannot compare numbers",
+                "elif does not require a colon"
+              ],
+              "explanation": "In an `if`/`elif`/`else` chain, Python stops as soon as one condition is `True`, preventing multiple tiers from running."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If both the `if` condition and an `elif` condition are `True`, Python executes both blocks.",
+              "answer": false,
+              "explanation": "Python executes only the **first** `True` branch in the chain and skips all later `elif` and `else` blocks."
+            },
+            {
+              "type": "order",
+              "question": "Order these age-ticket branches from highest threshold to lowest so a `70`-year-old doesn't match `Adult` first.",
+              "items": [
+                "if age >= 65:",
+                "elif age >= 18:",
+                "elif age >= 5:",
+                "else:"
+              ],
+              "explanation": "Check the strictest upper threshold (`>= 65`) before broader thresholds (`>= 18`, `>= 5`), ending with `else:`."
+            },
+            {
+              "type": "info",
+              "title": "Branch order matters!",
+              "body": "Because Python stops at the first `True` check, putting a broad condition like `score >= 60` before `score >= 90` traps `95` in the `60` branch!",
+              "example": "Always order numeric ranges from **most specific** to **broadest**."
+            },
+            {
+              "type": "type",
+              "question": "What exact award name prints on screen (without quotes)?\n```python\nscore = 88\nif score >= 90:\n    print(\"Gold\")\nelif score >= 80:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n```",
+              "answer": "Silver",
+              "accept": [
+                "silver"
+              ],
+              "explanation": "`88 >= 90` is `False`, so Python checks `88 >= 80` (`True`), prints `Silver`, and skips `else`.",
+              "solution": "1. Check `88 >= 90` → `False`\n2. Check `88 >= 80` → `True`\n3. Print `Silver` and exit chain"
+            },
+            {
+              "type": "number",
+              "question": "Trace the final shipping `fee` when `weight = 6`.\n```python\nweight = 6\nfee = 10\nif weight > 10:\n    fee = fee + 15\nelif weight > 5:\n    fee = fee + 5\nelse:\n    fee = fee + 0\n```",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "`6 > 10` is `False`, but `6 > 5` is `True`, so `fee` becomes `10 + 5 = 15`.",
+              "hint": "Check `weight > 10` first, then fall through to `elif weight > 5`.",
+              "solution": "1. Start: `fee = 10`\n2. `6 > 10` is `False`\n3. `6 > 5` is `True` → `fee = 10 + 5 = 15`"
+            },
+            {
+              "type": "fill",
+              "text": "In Python, \"else if\" is written as the single keyword {{elif}}.",
+              "explanation": "`elif` lets you chain additional conditions after an `if` statement."
+            },
+            {
+              "type": "multi",
+              "question": "Which two facts about an `if` / `elif` / `else` chain are true?",
+              "answers": [
+                "You can include several elif branches in one chain",
+                "At most one branch in the chain will execute"
+              ],
+              "distractors": [
+                "Every chain must include at least two else branches",
+                "elif checks its condition even after if matched"
+              ],
+              "explanation": "A chain may have many `elif` branches and at most one `else`, and Python runs at most one branch total."
+            },
+            {
+              "type": "build",
+              "question": "Build the `elif` header checking if `mode` equals `\"night\"`.",
+              "answer": [
+                "elif",
+                "mode",
+                "==",
+                "\"night\"",
+                ":"
+              ],
+              "distractors": [
+                "else if",
+                "="
+              ],
+              "accept": [],
+              "explanation": "Use `elif`, compare with `==` against `\"night\"`, and finish with a colon `:`."
+            },
+            {
+              "type": "choice",
+              "question": "Leo put `>= 60` first by mistake. What does this print?\n```python\nx = 95\nif x >= 60:\n    tier = \"Pass\"\nelif x >= 90:\n    tier = \"Honors\"\nprint(tier)\n```",
+              "answer": "Pass",
+              "distractors": [
+                "Honors",
+                "Pass and Honors",
+                "SyntaxError"
+              ],
+              "explanation": "Because `95 >= 60` is `True` first, Python sets `tier = \"Pass\"` and never reaches the `elif`.",
+              "hint": "Python always takes the very first branch whose condition is `True`.",
+              "solution": "1. `x = 95`\n2. First check `95 >= 60` → `True`\n3. Set `tier = \"Pass\"` and skip `elif`\n4. Print `Pass`"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Logical Operators",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Combining rules: and, or, not",
+              "body": "Join conditions with `and` (both sides must be `True`), `or` (at least one side must be `True`), and `not` (flips `True` to `False` and `False` to `True`).",
+              "example": "`if age >= 12 and has_ticket:`\n`if is_weekend or is_holiday:`"
+            },
+            {
+              "type": "match",
+              "question": "Match each logical operator to how it combines Boolean values.",
+              "pairs": [
+                [
+                  "and",
+                  "True only when both sides are True"
+                ],
+                [
+                  "or",
+                  "True when at least one side is True"
+                ],
+                [
+                  "not",
+                  "Flips True to False and False to True"
+                ]
+              ],
+              "explanation": "`and` requires everything to pass, `or` needs only one match, and `not` inverts a Boolean."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In `True and False`, the whole expression evaluates to `True` because one side is `True`.",
+              "answer": false,
+              "explanation": "`and` requires **both** sides to be `True`; if either side is `False`, the result is `False`."
+            },
+            {
+              "type": "categorize",
+              "question": "Given `has_ticket = True` and `age = 15`, sort each expression by its result.",
+              "categories": [
+                {
+                  "name": "Evaluates to True",
+                  "items": [
+                    "has_ticket and age >= 12",
+                    "age >= 18 or has_ticket",
+                    "not (age >= 18)"
+                  ]
+                },
+                {
+                  "name": "Evaluates to False",
+                  "items": [
+                    "has_ticket and age >= 18",
+                    "not has_ticket",
+                    "age < 10 or age > 20"
+                  ]
+                }
+              ],
+              "explanation": "`15 >= 12` is `True` while `15 >= 18` is `False`, so `not (age >= 18)` flips `False` to `True`."
+            },
+            {
+              "type": "info",
+              "title": "Repeat the comparison!",
+              "body": "In everyday English we say \"if day is Sat or Sun\", but in Python you must repeat the variable on each side: `day == \"Sat\" or day == \"Sun\"`.",
+              "example": "Right: `x == 1 or x == 2`\nBuggy: `x == 1 or 2`"
+            },
+            {
+              "type": "choice",
+              "question": "Maya grants free museum entry when `is_member` is `True` OR `age < 6`. Which condition matches this rule?",
+              "answer": "if is_member or age < 6:",
+              "distractors": [
+                "if is_member and age < 6:",
+                "if not is_member or age < 6:",
+                "if is_member or < 6:"
+              ],
+              "explanation": "Either condition alone earns free entry, so `or` connects `is_member` and `age < 6`."
+            },
+            {
+              "type": "fill",
+              "text": "A roller coaster allows riders who are at least 140 cm tall {{and}} wear a wristband, so {{not}} having a wristband blocks entry.",
+              "distractors": [
+                "or",
+                "elif"
+              ],
+              "explanation": "Both requirements must hold (`and`), and `not` checks the absence of a wristband."
+            },
+            {
+              "type": "type",
+              "question": "What exact status prints on screen (without quotes)?\n```python\npaid = True\nbanned = False\nif paid and not banned:\n    print(\"Access\")\nelse:\n    print(\"Denied\")\n```",
+              "answer": "Access",
+              "accept": [
+                "access"
+              ],
+              "explanation": "`not banned` turns `False` into `True`, so `True and True` runs the `if` branch.",
+              "solution": "1. `paid` is `True`\n2. `not banned` = `not False` = `True`\n3. `True and True` → `True` → prints `Access`"
+            },
+            {
+              "type": "build",
+              "question": "Build the condition checking whether `day` is `\"Sat\"` or `\"Sun\"`.",
+              "answer": [
+                "if",
+                "day == \"Sat\"",
+                "or",
+                "day == \"Sun\"",
+                ":"
+              ],
+              "distractors": [
+                "and",
+                "\"Sun\""
+              ],
+              "accept": [],
+              "explanation": "Repeat `day ==` on both sides of `or`, and close the header with `:`."
+            },
+            {
+              "type": "number",
+              "question": "Trace `bonus` using arithmetic and logical operators.\n```python\nstreak = 5\nvip = False\nbonus = 10\nif streak >= 5 and (vip or streak % 5 == 0):\n    bonus = bonus + 15\n```",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "pts",
+              "explanation": "`5 >= 5` is `True` and `5 % 5 == 0` makes the `or` group `True`, so `bonus` becomes `10 + 15 = 25`.",
+              "hint": "Evaluate `(vip or streak % 5 == 0)` inside the parentheses first.",
+              "solution": "1. `streak % 5 == 0` → `0 == 0` (`True`)\n2. `False or True` → `True`\n3. `5 >= 5 and True` → `True`\n4. `bonus = 10 + 15 = 25`"
+            },
+            {
+              "type": "flashcard",
+              "front": "Why is color == \"red\" or \"blue\" a subtle bug in Python?",
+              "back": "Python evaluates `\"blue\"` on its own as truthy, so the condition is always `True`. Repeat the check: `color == \"red\" or color == \"blue\"`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Loops and Repetition",
+      "description": "Automate repeated work using for loops, while loops, and loop control.",
+      "emoji": "🔁",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Counting with for and range()",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Repeating with for and range()",
+              "body": "Instead of writing the same line ten times, use a `for` loop with `range(stop)`. `range(4)` produces `0, 1, 2, 3`—it starts at `0` by default and stops **just before** `4`.",
+              "example": "`for i in range(3):`\n`    print(i)`  # prints 0, 1, 2"
+            },
+            {
+              "type": "choice",
+              "question": "How many numbers does `range(5)` generate in Python?",
+              "answer": "5 numbers: 0 through 4",
+              "distractors": [
+                "5 numbers: 1 through 5",
+                "6 numbers: 0 through 5",
+                "4 numbers: 0 through 3"
+              ],
+              "explanation": "`range(5)` starts at `0` and stops before `5`, yielding `0, 1, 2, 3, 4`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Calling `range(1, 5)` includes the number `5` at the end of the sequence.",
+              "answer": false,
+              "explanation": "The `stop` value is always excluded, so `range(1, 5)` yields `1, 2, 3, 4`."
+            },
+            {
+              "type": "match",
+              "question": "Match each `range()` call with the exact numbers it produces.",
+              "pairs": [
+                [
+                  "range(3)",
+                  "0, 1, 2"
+                ],
+                [
+                  "range(1, 4)",
+                  "1, 2, 3"
+                ],
+                [
+                  "range(2, 7, 2)",
+                  "2, 4, 6"
+                ],
+                [
+                  "range(5, 2, -1)",
+                  "5, 4, 3"
+                ]
+              ],
+              "explanation": "`range(start, stop, step)` starts at `start`, moves by `step`, and stops before reaching `stop`."
+            },
+            {
+              "type": "info",
+              "title": "Custom starts and steps",
+              "body": "Give two numbers `range(start, stop)` to begin somewhere other than `0`. Add a third `step` number `range(start, stop, step)` to skip by twos or count backward with `-1`.",
+              "example": "`range(0, 10, 3)` → `0, 3, 6, 9`"
+            },
+            {
+              "type": "number",
+              "question": "What is the **last** number printed by this loop?\n```python\nfor n in range(2, 9, 2):\n    print(n)\n```",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Starting at `2` and stepping by `2` gives `2, 4, 6, 8`; the next step `10` exceeds `9`, so `8` is last.",
+              "hint": "List the values from `2` adding `2` each time while staying below `9`.",
+              "solution": "1. Start at `2`\n2. Step by `2`: `2, 4, 6, 8`\n3. Next would be `10` (past `9`), so stop at `8`"
+            },
+            {
+              "type": "fill",
+              "text": "In `for i in range(1, 4):`, the loop variable `i` starts at {{1}} and stops just before {{4}}.",
+              "distractors": [
+                "0",
+                "5"
+              ],
+              "explanation": "With two arguments, the first is the inclusive start (`1`) and the second is the exclusive stop (`4`)."
+            },
+            {
+              "type": "build",
+              "question": "Build the `for` header that repeats `6` times using a variable named `step`.",
+              "answer": [
+                "for",
+                "step",
+                "in",
+                "range(6)",
+                ":"
+              ],
+              "distractors": [
+                "while",
+                "range(1, 6)"
+              ],
+              "accept": [],
+              "explanation": "Write `for`, your loop variable `step`, `in`, the sequence `range(6)`, and end with `:`."
+            },
+            {
+              "type": "order",
+              "question": "Order the exact values generated by `range(12, 0, -3)` from first to last.",
+              "items": [
+                "12",
+                "9",
+                "6",
+                "3"
+              ],
+              "explanation": "Starting at `12` and subtracting `3` each step yields `12, 9, 6, 3` before hitting `0`."
+            },
+            {
+              "type": "number",
+              "question": "How many times does `\"Ping\"` appear on screen?\n```python\nfor i in range(3, 8):\n    print(\"Ping\")\n```",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "times",
+              "explanation": "`range(3, 8)` produces `3, 4, 5, 6, 7`—exactly `5` values (`8 - 3 = 5`).",
+              "hint": "Remember `8` itself is excluded from `range(3, 8)`.",
+              "solution": "1. Values: `3, 4, 5, 6, 7`\n2. Count = `8 - 3 = 5` prints"
+            },
+            {
+              "type": "fill",
+              "text": "To generate the numbers `0` through `4` in a `for` loop, call {{range}}(5).",
+              "explanation": "`range(5)` generates the five integers `0, 1, 2, 3, 4` for the `for` loop."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Accumulators and String Loops",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Looping through strings & totals",
+              "body": "A `for` loop can step straight through a string's letters: `for ch in \"code\":`. To add up a running total or counter, create `total = 0` **before** the loop starts.",
+              "example": "`total = 0`\n`for n in range(1, 4):`\n`    total = total + n`"
+            },
+            {
+              "type": "choice",
+              "question": "Why must `total = 0` be placed **before** a `for` loop instead of inside it?",
+              "answer": "Inside the loop it resets to 0 every pass",
+              "distractors": [
+                "Python forbids creating variables inside loops",
+                "Inside a loop total turns into a string",
+                "Loops require total to start at 1 instead"
+              ],
+              "explanation": "If `total = 0` sits inside the loop body, every iteration wipes out what earlier iterations added."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Running `for ch in \"Hi\":` executes the loop body twice—once for `\"H\"` and once for `\"i\"`.",
+              "answer": true,
+              "explanation": "Strings are sequences of characters, so `for` visits each character from left to right."
+            },
+            {
+              "type": "number",
+              "question": "Sam uses a `for` loop to add four daily reading blocks (`10, 15, 5, 20`) into `total = 0`. Based on the chart of `total` after each day, what is the final `total`?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "min",
+              "explanation": "Each day adds to the running accumulator until Day 4 reaches `50` minutes.",
+              "solution": "1. Day 1: `0 + 10 = 10`\n2. Day 2: `10 + 15 = 25`\n3. Day 3: `25 + 5 = 30`\n4. Day 4: `30 + 20 = 50`",
+              "chart": {
+                "type": "line",
+                "title": "Running total of reading minutes",
+                "labels": [
+                  "Day 1",
+                  "Day 2",
+                  "Day 3",
+                  "Day 4"
+                ],
+                "series": [
+                  {
+                    "name": "total",
+                    "values": [
+                      10,
+                      25,
+                      30,
+                      50
+                    ]
+                  }
+                ],
+                "y": "Minutes"
+              }
+            },
+            {
+              "type": "info",
+              "title": "Counting matches inside a loop",
+              "body": "Combine a loop with an `if` check to count only items that pass a rule. Start with `count = 0`, and add `1` inside the `if` block whenever a match appears.",
+              "example": "`if ch == \"a\":`\n`    count = count + 1`"
+            },
+            {
+              "type": "number",
+              "question": "Trace the counter at the end of this string loop.\n```python\nword = \"banana\"\ncount = 0\nfor ch in word:\n    if ch == \"a\":\n        count = count + 1\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "The letter `\"a\"` appears three times in `\"banana\"`, so `count` increments three times.",
+              "hint": "Check every character of `\"banana\"` one by one.",
+              "solution": "1. `b` (0), `a` (1)\n2. `n` (1), `a` (2)\n3. `n` (2), `a` (3)\n4. Final `count = 3`"
+            },
+            {
+              "type": "fill",
+              "text": "To build a new string character by character, start with an {{empty}} string like `result = \"\"` before the {{loop}}.",
+              "distractors": [
+                "integer",
+                "comment"
+              ],
+              "explanation": "Initializing `result = \"\"` beforehand gives your loop a clean starting string to append characters onto."
+            },
+            {
+              "type": "build",
+              "question": "Build the accumulator line inside `for n in range(1, 5):` that adds `n` into `total`.",
+              "answer": [
+                "total =",
+                "total",
+                "+",
+                "n"
+              ],
+              "distractors": [
+                "n +",
+                "0"
+              ],
+              "accept": [],
+              "explanation": "Add `n` to the existing `total` on the right side, then store the result back in `total`."
+            },
+            {
+              "type": "number",
+              "question": "What does `total` equal after adding `range(1, 5)`?\n```python\ntotal = 0\nfor n in range(1, 5):\n    total = total + n\n```",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`range(1, 5)` yields `1, 2, 3, 4`, and `1 + 2 + 3 + 4 = 10`.",
+              "solution": "1. `n = 1` → `total = 1`\n2. `n = 2` → `total = 3`\n3. `n = 3` → `total = 6`\n4. `n = 4` → `total = 10`"
+            },
+            {
+              "type": "type",
+              "question": "Notice the order `ch + out`! What exact text prints on screen (without quotes)?\n```python\nout = \"\"\nfor ch in \"cat\":\n    out = ch + out\nprint(out)\n```",
+              "answer": "tac",
+              "accept": [],
+              "explanation": "Putting each new letter `ch` in front of `out` reverses `\"cat\"` into `\"tac\"`.",
+              "hint": "Track `out` step by step: `\"c\"`, then `\"a\" + \"c\"`, then `\"t\" + \"ac\"`.",
+              "solution": "1. `ch = 'c'` → `out = 'c'`\n2. `ch = 'a'` → `out = 'a' + 'c' = 'ac'`\n3. `ch = 't'` → `out = 't' + 'ac' = 'tac'`"
+            },
+            {
+              "type": "flashcard",
+              "front": "What are the 3 steps of the accumulator pattern?",
+              "back": "1) Initialize before the loop (`total = 0` or `out = \"\"`), 2) Update inside the loop (`total = total + x`), 3) Use the finished result after the loop ends."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Conditional Loops: while",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Repeating until false: while",
+              "body": "A `while` loop repeats its block **as long as** its condition stays `True`. Use `while` when you don't know upfront how many turns it will take—like waiting until a tank is full.",
+              "example": "`fuel = 3`\n`while fuel > 0:`\n`    fuel = fuel - 1`"
+            },
+            {
+              "type": "choice",
+              "question": "When is a `while` loop usually a better fit than `for ... in range()`?",
+              "answer": "When repeating until an unknown condition changes",
+              "distractors": [
+                "When counting strictly from 0 up to 9",
+                "When visiting every letter in a fixed word",
+                "When printing a single greeting message once"
+              ],
+              "explanation": "`while` shines when the number of passes depends on changing state rather than a fixed count or sequence."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If the variable tested in a `while` condition is never updated inside the loop, the program can get stuck in an infinite loop.",
+              "answer": true,
+              "explanation": "If nothing changes the condition from `True` to `False`, the `while` loop keeps running forever."
+            },
+            {
+              "type": "info",
+              "title": "Trace before each pass",
+              "body": "Python checks the `while` condition **before** every pass. As soon as a pass finishes and makes the condition `False`, the next check fails and Python exits the loop.",
+              "example": "In `while x < 10:`, if `x` jumps from `8` to `16`, the loop stops at `16`."
+            },
+            {
+              "type": "number",
+              "question": "How many times does `\"Tick\"` appear on screen?\n```python\nt = 3\nwhile t > 0:\n    print(\"Tick\")\n    t = t - 1\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "times",
+              "explanation": "The loop runs for `t = 3`, `t = 2`, and `t = 1`. When `t` hits `0`, `0 > 0` is `False` and it stops.",
+              "solution": "1. `t = 3`: prints Tick, `t` becomes `2`\n2. `t = 2`: prints Tick, `t` becomes `1`\n3. `t = 1`: prints Tick, `t` becomes `0`\n4. `0 > 0` is `False` → stops (3 prints)"
+            },
+            {
+              "type": "order",
+              "question": "Order these 4 lines so `count` prints `1`, `2`, then `3` using a `while` loop.",
+              "items": [
+                "count = 1",
+                "while count <= 3:",
+                "    print(count)",
+                "    count = count + 1"
+              ],
+              "explanation": "Start `count` at `1`, open `while count <= 3:`, print `count` before adding `1` so `1` prints first."
+            },
+            {
+              "type": "number",
+              "question": "What is the final value of `x` after this `while` loop finishes?\n```python\nx = 2\nwhile x < 10:\n    x = x * 2\n```",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`x` doubles through `2 → 4 → 8 → 16`. When `x` reaches `16`, `16 < 10` is `False`, so the loop ends.",
+              "hint": "When `x` is `8`, `8 < 10` is still `True`, so one more pass runs!",
+              "solution": "1. Start: `x = 2` (`2 < 10` True) → `x = 4`\n2. `4 < 10` True → `x = 8`\n3. `8 < 10` True → `x = 16`\n4. `16 < 10` False → stops at `16`"
+            },
+            {
+              "type": "fill",
+              "text": "Forgetting to update the loop variable inside a `while` loop causes an {{infinite loop}} because the condition stays {{True}}.",
+              "distractors": [
+                "syntax error",
+                "False"
+              ],
+              "explanation": "Without an update that eventually makes the test `False`, the condition remains `True` endlessly."
+            },
+            {
+              "type": "build",
+              "question": "Build the `while` header that keeps running as long as `lives > 0`.",
+              "answer": [
+                "while",
+                "lives",
+                ">",
+                "0",
+                ":"
+              ],
+              "distractors": [
+                "if",
+                "=="
+              ],
+              "accept": [],
+              "explanation": "Write `while`, the comparison `lives > 0`, and close the header with `:`."
+            },
+            {
+              "type": "type",
+              "question": "What exact word prints at the end (without quotes)?\n```python\nfuel = 2\nwhile fuel > 0:\n    fuel = fuel - 1\nprint(\"Empty\")\n```",
+              "answer": "Empty",
+              "accept": [
+                "empty"
+              ],
+              "explanation": "After two passes `fuel` reaches `0`, the loop exits, and the unindented `print(\"Empty\")` runs once."
+            },
+            {
+              "type": "categorize",
+              "question": "Choose the more natural loop for each coding task.",
+              "categories": [
+                {
+                  "name": "for loop",
+                  "items": [
+                    "Visit each letter in a username",
+                    "Add numbers in range(1, 11)",
+                    "Grade 5 fixed quiz items"
+                  ]
+                },
+                {
+                  "name": "while loop",
+                  "items": [
+                    "Prompt until password matches",
+                    "Roll a die until you hit 6",
+                    "Drain battery until it hits 0"
+                  ]
+                }
+              ],
+              "explanation": "`for` fits known sequences and counts; `while` fits repeating until a changing condition flips to `False`."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Steering Loops: break and continue",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Stopping early or skipping a pass",
+              "body": "Inside a loop, `break` stops the **entire loop** immediately—great once you find what you want. `continue` skips only the rest of the **current** pass and jumps to the next iteration.",
+              "example": "`if found: break`\n`if blank: continue`"
+            },
+            {
+              "type": "choice",
+              "question": "Sam searches a huge log for the first `\"ERROR\"` line. Which keyword exits the loop the moment it is found?",
+              "answer": "break",
+              "distractors": [
+                "continue",
+                "else",
+                "elif"
+              ],
+              "explanation": "`break` immediately exits the enclosing loop so Python doesn't waste time scanning the rest."
+            },
+            {
+              "type": "truefalse",
+              "statement": "When `continue` executes inside a `for` loop, Python exits the loop completely and skips all remaining items.",
+              "answer": false,
+              "explanation": "`continue` ends only the current pass; the loop moves straight on to the next item."
+            },
+            {
+              "type": "match",
+              "question": "Match each loop control keyword with what it does.",
+              "pairs": [
+                [
+                  "break",
+                  "Exits the loop right away"
+                ],
+                [
+                  "continue",
+                  "Skips to the next loop pass"
+                ],
+                [
+                  "for",
+                  "Iterates over a sequence or range"
+                ],
+                [
+                  "while",
+                  "Repeats while a condition stays True"
+                ]
+              ],
+              "explanation": "`break` stops looping entirely, while `continue` jumps ahead to the next iteration."
+            },
+            {
+              "type": "info",
+              "title": "Watch continue inside while loops",
+              "body": "In a `while` loop, if `continue` runs **before** updating your counter (`i = i + 1`), Python jumps back to the `while` check with the same `i` and loops forever!",
+              "example": "Update `i = i + 1` before `continue` in `while` loops."
+            },
+            {
+              "type": "number",
+              "question": "How many numbers does this loop print?\n```python\nfor i in range(1, 7):\n    if i % 2 == 0:\n        continue\n    print(i)\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "numbers",
+              "explanation": "`i % 2 == 0` catches even numbers (`2, 4, 6`) and skips `print(i)`, leaving `1, 3, 5`.",
+              "hint": "Recall that `% 2 == 0` tests whether a number is even.",
+              "solution": "1. `range(1, 7)` → `1, 2, 3, 4, 5, 6`\n2. Even numbers `2, 4, 6` hit `continue`\n3. Only `1, 3, 5` reach `print(i)` → 3 numbers"
+            },
+            {
+              "type": "fill",
+              "text": "To stop a loop completely as soon as a target item is found, use the {{break}} keyword.",
+              "explanation": "`break` terminates the loop immediately instead of waiting for the remaining iterations."
+            },
+            {
+              "type": "number",
+              "question": "What is the **last** number printed before `break` halts the loop?\n```python\nfor n in range(1, 10):\n    if n == 4:\n        break\n    print(n)\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "The loop prints `1`, `2`, and `3`. When `n` becomes `4`, `break` runs before `print(n)`.",
+              "hint": "Check whether `if n == 4: break` sits before or after `print(n)`.",
+              "solution": "1. `n = 1, 2, 3`: prints `1`, `2`, `3`\n2. `n = 4`: `n == 4` is `True` → `break` exits before `print(4)`\n3. Last printed number = `3`"
+            },
+            {
+              "type": "build",
+              "question": "Build the one-line check that breaks out of a loop if `found` is `True`.",
+              "answer": [
+                "if",
+                "found",
+                ":",
+                "break"
+              ],
+              "distractors": [
+                "continue",
+                "else"
+              ],
+              "accept": [],
+              "explanation": "Write `if found:` followed by `break` to stop the loop as soon as `found` becomes truthy."
+            },
+            {
+              "type": "type",
+              "question": "What exact text prints at the end (without quotes)?\n```python\nresult = \"\"\nfor ch in \"ab-cd\":\n    if ch == \"-\":\n        break\n    result = result + ch\nprint(result)\n```",
+              "answer": "ab",
+              "accept": [],
+              "explanation": "`result` collects `\"a\"` and `\"b\"`, then hits `\"-\"` and breaks out before `\"c\"` or `\"d\"` are visited.",
+              "solution": "1. `ch = 'a'` → `result = 'a'`\n2. `ch = 'b'` → `result = 'ab'`\n3. `ch = '-'` → `break` stops loop\n4. Prints `ab`"
+            },
+            {
+              "type": "flashcard",
+              "front": "How do break and continue differ inside a loop?",
+              "back": "`break` exits the entire loop immediately, while `continue` skips the rest of the current pass and moves to the next iteration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Lists and Dictionaries",
+      "description": "Store and process ordered sequences and labeled key-value collections.",
+      "emoji": "📦",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lists and Indexing",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ordered lists and zero-based indices",
+              "body": "A **list** holds an ordered sequence inside square brackets `[]`. Python starts counting positions (indices) at `0`, so `tasks[0]` is the first item and `tasks[-1]` grabs the last item.",
+              "example": "`tasks = [\"Email\", \"Code\", \"Walk\"]`\n`tasks[0]` → `\"Email\"` | `tasks[-1]` → `\"Walk\"`"
+            },
+            {
+              "type": "choice",
+              "question": "Given `colors = [\"red\", \"green\", \"blue\"]`, which expression reads `\"green\"`?",
+              "answer": "colors[1]",
+              "distractors": [
+                "colors[2]",
+                "colors[0]",
+                "colors[-1]"
+              ],
+              "explanation": "Because indices start at `0`, `\"red\"` is at `[0]` and `\"green\"` is at `[1]`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In Python, `nums[-1]` gives the very first element of the list `nums`.",
+              "answer": false,
+              "explanation": "Negative index `-1` reads from the right end, giving the **last** element; `[0]` gives the first."
+            },
+            {
+              "type": "match",
+              "question": "For `pets = [\"cat\", \"dog\", \"bird\", \"fish\"]`, match each expression to what it returns.",
+              "pairs": [
+                [
+                  "pets[0]",
+                  "\"cat\""
+                ],
+                [
+                  "pets[2]",
+                  "\"bird\""
+                ],
+                [
+                  "len(pets)",
+                  "4"
+                ],
+                [
+                  "pets[-1]",
+                  "\"fish\""
+                ]
+              ],
+              "explanation": "Indices `0` and `2` count from the front, `len()` counts total items (`4`), and `-1` reads the last item `\"fish\"`."
+            },
+            {
+              "type": "info",
+              "title": "Changing and growing lists",
+              "body": "Lists can change after creation! Replace an existing spot with `items[1] = \"tea\"`, or attach a brand-new item to the end using `.append()`.",
+              "example": "`cart = [\"bread\"]`\n`cart.append(\"milk\")` → `[\"bread\", \"milk\"]`"
+            },
+            {
+              "type": "fill",
+              "text": "To add `\"milk\"` to the end of a list called `cart`, call cart.{{append}}(\"milk\").",
+              "explanation": "`.append()` adds one new element onto the end of an existing list."
+            },
+            {
+              "type": "number",
+              "question": "What does `len(team)` return after these additions?\n```python\nteam = [\"Maya\", \"Leo\"]\nteam.append(\"Kai\")\nteam.append(\"Nora\")\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "members",
+              "explanation": "`team` starts with 2 items, and two `.append()` calls bring `len(team)` to `4`.",
+              "solution": "1. Start: `[\"Maya\", \"Leo\"]` (length 2)\n2. Append `\"Kai\"` (length 3)\n3. Append `\"Nora\"` (length 4)"
+            },
+            {
+              "type": "build",
+              "question": "Build the statement that replaces the first element of `scores` with `100`.",
+              "answer": [
+                "scores",
+                "[0]",
+                "=",
+                "100"
+              ],
+              "distractors": [
+                "[1]",
+                ".append("
+              ],
+              "accept": [],
+              "explanation": "Use index `[0]` for the first element and `=` to assign `100` into that slot."
+            },
+            {
+              "type": "type",
+              "question": "What exact item prints on screen (without quotes)?\n```python\nbag = [\"pen\", \"book\", \"key\"]\nbag[1] = \"map\"\nbag.append(\"hat\")\nprint(bag[-2])\n```",
+              "answer": "key",
+              "accept": [],
+              "explanation": "After replacing index `1` and appending `\"hat\"`, `bag` is `[\"pen\", \"map\", \"key\", \"hat\"]`, so `[-2]` is `key`.",
+              "hint": "Write down the 4 items in `bag` after `append(\"hat\")`, then count two from the right.",
+              "solution": "1. Replace index 1: `[\"pen\", \"map\", \"key\"]`\n2. Append `\"hat\"`: `[\"pen\", \"map\", \"key\", \"hat\"]`\n3. Index `[-2]` (second from end) = `key`"
+            },
+            {
+              "type": "multi",
+              "question": "Given `nums = [10, 20, 30]`, which two lines run without raising an error?",
+              "answers": [
+                "nums[2] = 99",
+                "nums.append(40)"
+              ],
+              "distractors": [
+                "nums[3] = 40",
+                "nums.upper()"
+              ],
+              "explanation": "Index `3` does not exist yet (raising `IndexError`), and `.upper()` is for strings, not lists."
+            },
+            {
+              "type": "flashcard",
+              "front": "How do you read the last element vs add a new last element in a list?",
+              "back": "Use `items[-1]` to read the last element, and `items.append(value)` to attach a new element to the end."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Slicing and Looping Through Lists",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "List slicing: [start:end]",
+              "body": "Extract a sublist using `items[start:end]`. Just like `range()`, `start` is included and `end` is excluded! Leave `start` blank (`items[:2]`) for the beginning, or `end` blank (`items[2:]`) for the rest.",
+              "example": "`[10, 20, 30, 40][1:3]` → `[20, 30]`"
+            },
+            {
+              "type": "choice",
+              "question": "Given `letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]`, what does `letters[1:4]` return?",
+              "answer": "[\"b\", \"c\", \"d\"]",
+              "distractors": [
+                "[\"a\", \"b\", \"c\", \"d\"]",
+                "[\"b\", \"c\", \"d\", \"e\"]",
+                "[\"c\", \"d\", \"e\"]"
+              ],
+              "explanation": "Index `1` (`\"b\"`) is included, and slicing stops right before index `4` (`\"e\"`)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Just like `range(1, 4)`, the list slice `nums[1:4]` excludes the element at index `4`.",
+              "answer": true,
+              "explanation": "Both `range()` and list slices use an inclusive start and an exclusive end."
+            },
+            {
+              "type": "match",
+              "question": "For `days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]`, match each slice to its sublist.",
+              "pairs": [
+                [
+                  "days[:2]",
+                  "[\"Mon\", \"Tue\"]"
+                ],
+                [
+                  "days[3:]",
+                  "[\"Thu\", \"Fri\"]"
+                ],
+                [
+                  "days[1:3]",
+                  "[\"Tue\", \"Wed\"]"
+                ],
+                [
+                  "days[2:4]",
+                  "[\"Wed\", \"Thu\"]"
+                ]
+              ],
+              "explanation": "Omitting `start` begins at `0`, omitting `end` runs to the end, and `[start:end]` stops before `end`."
+            },
+            {
+              "type": "info",
+              "title": "Checking in and looping over items",
+              "body": "Test membership in one word with `in`: `\"tea\" in menu` evaluates to `True` or `False`. To process each element directly without indices, write `for item in items:`.",
+              "example": "`for price in prices:`\n`    total = total + price`"
+            },
+            {
+              "type": "fill",
+              "text": "Use {{in}} to check if a value exists inside a list, and {{for}} `item in items:` to visit every element.",
+              "distractors": [
+                "while",
+                "append"
+              ],
+              "explanation": "`in` checks membership (giving a Boolean), while `for ... in ...` iterates through each item."
+            },
+            {
+              "type": "number",
+              "question": "Trace `total` as this loop filters and sums `prices`.\n```python\nprices = [12, 8, 5, 15]\ntotal = 0\nfor p in prices:\n    if p >= 10:\n        total = total + p\n```",
+              "answer": 27,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "Only `12` and `15` satisfy `p >= 10`, so `total` equals `12 + 15 = 27`.",
+              "hint": "Ignore prices below `10` (`8` and `5`) when adding to `total`.",
+              "solution": "1. `12 >= 10` True → `total = 12`\n2. `8 >= 10` False → skip\n3. `5 >= 10` False → skip\n4. `15 >= 10` True → `total = 12 + 15 = 27`"
+            },
+            {
+              "type": "build",
+              "question": "Build the `for` header that visits every `song` in `playlist`.",
+              "answer": [
+                "for",
+                "song",
+                "in",
+                "playlist",
+                ":"
+              ],
+              "distractors": [
+                "range(",
+                "=="
+              ],
+              "accept": [],
+              "explanation": "Write `for`, the element variable `song`, `in`, the list `playlist`, and end with `:`."
+            },
+            {
+              "type": "type",
+              "question": "What exact word prints on screen (without quotes)?\n```python\nmenu = [\"tea\", \"juice\", \"soup\"]\nif \"coffee\" in menu:\n    print(\"Brew\")\nelse:\n    print(\"Order\")\n```",
+              "answer": "Order",
+              "accept": [
+                "order"
+              ],
+              "explanation": "`\"coffee\"` is not inside `menu`, so `\"coffee\" in menu` is `False` and the `else` block runs."
+            },
+            {
+              "type": "order",
+              "question": "Order these 5 lines to count how many scores in `scores` are at least `50`.",
+              "items": [
+                "scores = [45, 80, 90]",
+                "passed = 0",
+                "for s in scores:",
+                "    if s >= 50:",
+                "        passed = passed + 1"
+              ],
+              "explanation": "Set up `scores` and `passed = 0` first, loop through `scores`, test `s >= 50`, and increment `passed` inside."
+            },
+            {
+              "type": "number",
+              "question": "Given `steps = [2000, 3500, 1500, 4000]`, what is the sum of the two items in `steps[1:3]`?",
+              "answer": 5000,
+              "tolerance": 0,
+              "unit": "steps",
+              "explanation": "`steps[1:3]` takes indices `1` and `2` (`3500` and `1500`), and `3500 + 1500 = 5000`.",
+              "hint": "Index `0` is `2000`, and `steps[1:3]` stops before index `3`.",
+              "solution": "1. `steps[1] = 3500`\n2. `steps[2] = 1500`\n3. Sum = `3500 + 1500 = 5000`"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Dictionaries: Key-Value Pairs",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Labeled storage: dictionaries",
+              "body": "A **dictionary** uses curly braces `{}` to pair unique **keys** with **values**: `stock = {\"apples\": 12, \"pears\": 5}`. Look up values by their label `stock[\"apples\"]` instead of a numeric position.",
+              "example": "`ages = {\"Maya\": 24, \"Leo\": 19}`\n`ages[\"Maya\"]` → `24`"
+            },
+            {
+              "type": "choice",
+              "question": "Given `ages = {\"Maya\": 24, \"Leo\": 19}`, how do you look up Leo's age?",
+              "answer": "ages[\"Leo\"]",
+              "distractors": [
+                "ages[1]",
+                "ages(\"Leo\")",
+                "ages.append(\"Leo\")"
+              ],
+              "explanation": "Dictionaries use square brackets with the key name (`ages[\"Leo\"]`), not positional numbers or parentheses."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Looking up a missing key with `stock[\"kiwi\"]` quietly returns `0` in Python.",
+              "answer": false,
+              "explanation": "Using square brackets on a missing key raises a `KeyError` and stops your program."
+            },
+            {
+              "type": "info",
+              "title": "Updating keys and safe .get()",
+              "body": "Add or update an entry with `stock[\"pears\"] = 9`. When a key might be missing, use `stock.get(\"kiwi\", 0)`—it returns the fallback `0` instead of crashing with a `KeyError`.",
+              "example": "`stock.get(\"apples\", 0)` → `12`\n`stock.get(\"kiwi\", 0)` → `0`"
+            },
+            {
+              "type": "number",
+              "question": "The chart shows initial fruit counts in `stock`. If Python runs `stock[\"pears\"] = stock[\"pears\"] + 4`, what is `stock[\"pears\"]` afterward?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "pears",
+              "explanation": "Reading `pears` from the chart gives `8`, and adding `4` stores `12` back under `\"pears\"`.",
+              "hint": "Check the height of the `pears` bar first, then add `4`.",
+              "solution": "1. From chart: `stock[\"pears\"] = 8`\n2. Update: `8 + 4 = 12`",
+              "chart": {
+                "type": "bar",
+                "title": "Initial fruit stock",
+                "labels": [
+                  "apples",
+                  "bananas",
+                  "pears"
+                ],
+                "values": [
+                  12,
+                  5,
+                  8
+                ],
+                "y": "Count"
+              }
+            },
+            {
+              "type": "fill",
+              "text": "To look up a dictionary key safely with a fallback value when the key is missing, use the .{{get}}() method.",
+              "explanation": "`.get(key, default)` avoids a `KeyError` by returning `default` whenever `key` isn't present."
+            },
+            {
+              "type": "build",
+              "question": "Build the line that stores `\"tea\": 4` inside the `menu` dictionary.",
+              "answer": [
+                "menu",
+                "[\"tea\"]",
+                "=",
+                "4"
+              ],
+              "distractors": [
+                ".append(",
+                "(4)"
+              ],
+              "accept": [],
+              "explanation": "Dictionary assignment uses `dictionary[key] = value`."
+            },
+            {
+              "type": "number",
+              "question": "Trace `result` using safe `.get()` lookups.\n```python\nprices = {\"latte\": 5, \"muffin\": 3}\nresult = prices.get(\"latte\", 0) + prices.get(\"cake\", 2)\n```",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "`\"latte\"` exists (`5`), while `\"cake\"` is missing so `.get(\"cake\", 2)` returns the fallback `2`: `5 + 2 = 7`.",
+              "hint": "Notice `\"cake\"` is not in `prices`, so the second `.get()` uses its fallback argument.",
+              "solution": "1. `prices.get(\"latte\", 0)` → `5`\n2. `prices.get(\"cake\", 2)` → `2` (missing key fallback)\n3. `5 + 2 = 7`"
+            },
+            {
+              "type": "multi",
+              "question": "Which two statements accurately compare lists and dictionaries in Python?",
+              "answers": [
+                "Lists use integer positions like 0 and -1",
+                "Dictionaries pair keys to values inside {}"
+              ],
+              "distractors": [
+                "Dictionaries force keys to be 0, 1, and 2",
+                "Lists can only hold numbers, never text"
+              ],
+              "explanation": "Lists index by position (`0`, `-1`) and can hold any type; dictionaries store labeled `key: value` pairs inside `{}`."
+            },
+            {
+              "type": "type",
+              "question": "What exact role name prints on screen (without quotes)?\n```python\nroles = {\"ada\": \"admin\", \"ben\": \"guest\"}\nprint(roles.get(\"zoe\", \"visitor\"))\n```",
+              "answer": "visitor",
+              "accept": [],
+              "explanation": "Since `\"zoe\"` is not in `roles`, `.get()` safely returns `\"visitor\"`."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why use dict.get(key, default) instead of dict[key]?",
+              "back": "`dict[key]` crashes with a `KeyError` if the key is missing, while `dict.get(key, default)` safely returns your `default` value."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Choosing Lists vs Dictionaries",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "List or dictionary?",
+              "body": "Pick a **list** when **sequence order** matters (like a playlist or last 10 scores). Pick a **dictionary** when you want fast lookup by **unique label** (like usernames to scores or items to prices).",
+              "example": "Queue: `[\"Maya\", \"Leo\"]`\nPrices: `{\"tea\": 3, \"cake\": 4}`"
+            },
+            {
+              "type": "categorize",
+              "question": "Choose the better container for each kind of data.",
+              "categories": [
+                {
+                  "name": "List [...]",
+                  "items": [
+                    "Steps of a recipe in order",
+                    "History of last 10 quiz scores",
+                    "Waitlist queue of players"
+                  ]
+                },
+                {
+                  "name": "Dictionary {...}",
+                  "items": [
+                    "Countries mapped to capitals",
+                    "Item names mapped to prices",
+                    "Student IDs mapped to grades"
+                  ]
+                }
+              ],
+              "explanation": "Ordered sequences belong in lists; labeled `key -> value` lookups belong in dictionaries."
+            },
+            {
+              "type": "info",
+              "title": "Looping keys and values: .items()",
+              "body": "Looping over `for k in d:` yields only the keys. To unpack **both** each key and its value together, loop over `.items()`: `for name, score in scores.items():`.",
+              "example": "`for item, qty in pantry.items():`\n`    print(f\"{item}: {qty}\")`"
+            },
+            {
+              "type": "match",
+              "question": "Match each collection tool to what it does.",
+              "pairs": [
+                [
+                  "for k, v in d.items():",
+                  "Unpacks every key and value"
+                ],
+                [
+                  "d.get(k, 0)",
+                  "Reads a key safely with fallback"
+                ],
+                [
+                  "items.append(x)",
+                  "Adds an item to a list's end"
+                ],
+                [
+                  "x in items",
+                  "Checks if a value is present"
+                ]
+              ],
+              "explanation": "`.items()` unpacks pairs, `.get()` prevents missing-key crashes, `.append()` grows lists, and `in` tests membership."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Writing `for key in my_dict:` iterates over the keys by default, whereas `.items()` yields `(key, value)` pairs.",
+              "answer": true,
+              "explanation": "Looping directly over a dictionary yields keys; calling `.items()` provides both keys and values together."
+            },
+            {
+              "type": "fill",
+              "text": "To unpack both the key and its value on every pass through a dictionary `scores`, use {{scores.items()}}.",
+              "distractors": [
+                "scores.append()",
+                "scores.get()"
+              ],
+              "explanation": "Wait: notice `.items()` starts with a dot—avoid double dots (`scores..items()`). Wait let's fix that text cleanly!"
+            },
+            {
+              "type": "number",
+              "question": "Trace `total` across `cart.items()`.\n```python\ncart = {\"pen\": 2, \"notebook\": 5, \"eraser\": 1}\ntotal = 0\nfor item, price in cart.items():\n    if price >= 2:\n        total = total + price\n```",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "Only `\"pen\"` (`2`) and `\"notebook\"` (`5`) pass `price >= 2`, giving `2 + 5 = 7`.",
+              "hint": "Check each `(item, price)` pair and skip `\"eraser\"` because `1 >= 2` is `False`.",
+              "solution": "1. `(\"pen\", 2)`: `2 >= 2` True → `total = 2`\n2. `(\"notebook\", 5)`: `5 >= 2` True → `total = 7`\n3. `(\"eraser\", 1)`: `1 >= 2` False → skip"
+            },
+            {
+              "type": "build",
+              "question": "Build the `for` header that unpacks `item` and `qty` from `pantry.items()`.",
+              "answer": [
+                "for",
+                "item, qty",
+                "in",
+                "pantry.items()",
+                ":"
+              ],
+              "distractors": [
+                "pantry.get()",
+                "while"
+              ],
+              "accept": [],
+              "explanation": "Use two loop variables `item, qty` separated by a comma before `in pantry.items():`."
+            },
+            {
+              "type": "number",
+              "question": "Combine a dictionary and a list! What is `cost` at the end?\n```python\nprices = {\"tea\": 3, \"cake\": 4}\norder = [\"tea\", \"cake\", \"tea\"]\ncost = 0\nfor item in order:\n    cost = cost + prices[item]\n```",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "Each item name in `order` looks up its price in `prices`: `3 + 4 + 3 = 10`.",
+              "hint": "Loop through `order` (`tea`, `cake`, `tea`) and look up each one in `prices`.",
+              "solution": "1. `\"tea\"` → `cost = 0 + 3 = 3`\n2. `\"cake\"` → `cost = 3 + 4 = 7`\n3. `\"tea\"` → `cost = 7 + 3 = 10`"
+            },
+            {
+              "type": "choice",
+              "question": "Maya stores team points in `scores = {\"Red\": 12, \"Blue\": 9}` and checks `if \"Green\" in scores:`. What happens?",
+              "answer": "The check gives False without crashing",
+              "distractors": [
+                "Python raises a KeyError immediately",
+                "Python adds \"Green\" to scores",
+                "Python searches the values 12 and 9"
+              ],
+              "explanation": "`key in dict` safely checks whether that key exists and evaluates to `False` if missing."
+            },
+            {
+              "type": "type",
+              "question": "What exact team name prints on screen (without quotes)?\n```python\nwins = {\"Fox\": 4, \"Owl\": 7}\nbest = \"\"\nfor team, count in wins.items():\n    if count > 5:\n        best = team\nprint(best)\n```",
+              "answer": "Owl",
+              "accept": [
+                "owl"
+              ],
+              "explanation": "`4 > 5` is `False`, while `7 > 5` is `True`, setting `best` to `\"Owl\"`.",
+              "solution": "1. `(\"Fox\", 4)`: `4 > 5` False\n2. `(\"Owl\", 7)`: `7 > 5` True → `best = \"Owl\"`\n3. Prints `Owl`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Functions and Problem Solving",
+      "description": "Organize reusable code into functions, return results, and trace real mini-programs.",
+      "emoji": "🧩",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Defining Functions with def",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Reusable recipes: def",
+              "body": "Define a **function** with `def` so you can reuse code without copying it. In `def greet(name):`, `name` is a **parameter** (input slot). Calling `greet(\"Maya\")` passes `\"Maya\"` as the **argument**.",
+              "example": "`def greet(name):`\n`    print(f\"Hi {name}\")`"
+            },
+            {
+              "type": "choice",
+              "question": "You write `def show_tip():` with a `print()` inside, run the file, and nothing appears. Why?",
+              "answer": "A function only runs when you call it",
+              "distractors": [
+                "Functions only work inside while loops",
+                "def disables every print() statement",
+                "Functions require at least two parameters"
+              ],
+              "explanation": "`def` creates the recipe; you must call `show_tip()` afterwards to execute its lines."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Variables and parameters created inside a function belong to local scope and cannot be read directly outside that function.",
+              "answer": true,
+              "explanation": "Local variables exist only while that function runs, keeping functions clean and independent."
+            },
+            {
+              "type": "match",
+              "question": "For `def double(n): print(n * 2)` followed by `double(5)`, match each piece to its role.",
+              "pairs": [
+                [
+                  "def",
+                  "Starts a function definition"
+                ],
+                [
+                  "n",
+                  "Parameter holding input inside def"
+                ],
+                [
+                  "5",
+                  "Argument passed in the call"
+                ],
+                [
+                  "double(5)",
+                  "Function call that runs the code"
+                ]
+              ],
+              "explanation": "`def` defines the function, `n` is the parameter, `5` is the argument, and `double(5)` runs it."
+            },
+            {
+              "type": "info",
+              "title": "Local scope stays inside",
+              "body": "Any variable created inside a `def` block lives in **local scope**—it disappears as soon as the function finishes. That prevents variables inside one helper from clashing with code outside.",
+              "example": "If `x = 10` exists only inside `def f():`, `print(x)` outside raises `NameError`."
+            },
+            {
+              "type": "fill",
+              "text": "In Python, you start defining a new function using the {{def}} keyword.",
+              "explanation": "`def` (short for define) tells Python you are creating a named, reusable function."
+            },
+            {
+              "type": "build",
+              "question": "Build the header for a function named `square` taking one parameter `num`.",
+              "answer": [
+                "def",
+                "square(num)",
+                ":"
+              ],
+              "distractors": [
+                "return",
+                "print("
+              ],
+              "accept": [],
+              "explanation": "Start with `def`, write `square(num)`, and finish the header with a colon `:`."
+            },
+            {
+              "type": "number",
+              "question": "What number does calling `add_five(7)` display?\n```python\ndef add_five(n):\n    print(n + 5)\n\nadd_five(7)\n```",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Calling `add_five(7)` sets parameter `n` to `7`, and `7 + 5` prints `12`."
+            },
+            {
+              "type": "type",
+              "question": "What exact text prints on screen (without quotes)?\n```python\ndef badge(name):\n    print(f\"Pro: {name}\")\n\nbadge(\"Kai\")\n```",
+              "answer": "Pro: Kai",
+              "accept": [
+                "pro: kai"
+              ],
+              "explanation": "The argument `\"Kai\"` fills parameter `name`, so the f-string prints `Pro: Kai`."
+            },
+            {
+              "type": "choice",
+              "question": "What happens when Python runs this code (with no outer `x`)?\n```python\ndef set_x():\n    x = 10\nset_x()\nprint(x)\n```",
+              "answer": "Raises NameError (x is local)",
+              "distractors": [
+                "Prints 10 because set_x ran",
+                "Prints 0 as a default value",
+                "Prints None after set_x exits"
+              ],
+              "explanation": "`x` exists only inside `set_x()`'s local scope, so `print(x)` outside cannot find `x`.",
+              "hint": "Think about whether a variable created inside `def` exists outside it."
+            },
+            {
+              "type": "order",
+              "question": "Order these 4 lines to define `cheer` and call it with `\"Team\"`.",
+              "items": [
+                "def cheer(who):",
+                "    msg = who.upper() + \"!\"",
+                "    print(msg)",
+                "cheer(\"Team\")"
+              ],
+              "explanation": "Define `cheer` with its indented body first, then call `cheer(\"Team\")` unindented below."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Returning Values with return",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Handing values back: return",
+              "body": "`print()` only displays text on screen, while `return` sends a value **back to the caller** so you can save or reuse it (`total = add(3, 4)`). A function without `return` gives back `None`.",
+              "example": "`def add(a, b):`\n`    return a + b`"
+            },
+            {
+              "type": "choice",
+              "question": "Leo wants `result = double(6) + 1` to equal `13`. What must `double(x)` use inside its body?",
+              "answer": "return x * 2",
+              "distractors": [
+                "print(x * 2)",
+                "def x * 2",
+                "break x * 2"
+              ],
+              "explanation": "Only `return x * 2` hands the number `12` back so `+ 1` can produce `13`; `print()` gives back `None`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "If a function runs `print(x + 1)` without a `return` statement, saving `y = f(5)` stores `None` in `y`.",
+              "answer": true,
+              "explanation": "Functions that omit `return` always hand `None` back to the caller, even if they printed something."
+            },
+            {
+              "type": "info",
+              "title": "Early returns exit immediately",
+              "body": "Running `return` **stops the function immediately**—any lines below it inside that pass never run! That makes **early returns** great for handling special cases cleanly at the top.",
+              "example": "`if age < 0:`\n`    return \"Invalid\"`"
+            },
+            {
+              "type": "number",
+              "question": "Trace `final` after calling `triple(4)`.\n```python\ndef triple(n):\n    return n * 3\n\nfinal = triple(4) + 2\n```",
+              "answer": 14,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "`triple(4)` returns `12`, and adding `2` gives `final = 14`.",
+              "hint": "Find what `triple(4)` hands back first, then add `2`.",
+              "solution": "1. Call `triple(4)` → `4 * 3 = 12`\n2. Substitute: `final = 12 + 2 = 14`"
+            },
+            {
+              "type": "fill",
+              "text": "To send a calculated result back to the caller and immediately exit the function, use {{return}}.",
+              "explanation": "`return` hands a value back to the calling expression and exits the function call."
+            },
+            {
+              "type": "build",
+              "question": "Build the line inside `def area(w, h):` that hands back `w * h`.",
+              "answer": [
+                "return",
+                "w",
+                "*",
+                "h"
+              ],
+              "distractors": [
+                "print(",
+                ":"
+              ],
+              "accept": [],
+              "explanation": "Write `return` followed by the expression `w * h` (no colons or print parentheses needed)."
+            },
+            {
+              "type": "type",
+              "question": "What exact label prints on screen (without quotes)?\n```python\ndef check(age):\n    if age < 13:\n        return \"Kid\"\n    return \"Teen\"\n\nprint(check(10))\n```",
+              "answer": "Kid",
+              "accept": [
+                "kid"
+              ],
+              "explanation": "Because `10 < 13` is `True`, the early `return \"Kid\"` exits `check` before reaching `\"Teen\"`.",
+              "hint": "Remember that `return` exits the function right away when triggered.",
+              "solution": "1. `age = 10`, test `10 < 13` → `True`\n2. Early `return \"Kid\"` exits `check`\n3. `print` outputs `Kid`"
+            },
+            {
+              "type": "number",
+              "question": "What value does `calc(5)` return?\n```python\ndef calc(n):\n    return n + 10\n    return n * 100\n```",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "The very first `return` (`5 + 10 = 15`) exits `calc` immediately, so the second line never runs.",
+              "hint": "Notice there is a `return` on the first line inside `calc`.",
+              "solution": "1. `n = 5`\n2. First line returns `5 + 10 = 15` and exits\n3. Second `return` is unreachable"
+            },
+            {
+              "type": "categorize",
+              "question": "Sort each behavior under `print()` or `return`.",
+              "categories": [
+                {
+                  "name": "print()",
+                  "items": [
+                    "Displays output on screen",
+                    "Leaves the caller with None",
+                    "Continues running lines after it"
+                  ]
+                },
+                {
+                  "name": "return",
+                  "items": [
+                    "Sends a value back to caller",
+                    "Exits the function immediately",
+                    "Lets caller store result in a variable"
+                  ]
+                }
+              ],
+              "explanation": "`print()` writes to the screen and keeps going; `return` hands back data and stops the function."
+            },
+            {
+              "type": "flashcard",
+              "front": "Why is return better than print() inside calculation helpers?",
+              "back": "`return` hands data back so other code can store, compare, or combine it, whereas `print()` only shows text on screen and leaves `None`."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Default Parameters and Clean Helpers",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Fallback inputs: default parameters",
+              "body": "Give a parameter a default value with `=`, like `def greet(name=\"friend\"):`. Calling `greet()` uses `\"friend\"`, while `greet(\"Maya\")` overrides it. Default parameters always go **after** required ones.",
+              "example": "`def power(base, exp=2):`\n`    return base ** exp`"
+            },
+            {
+              "type": "choice",
+              "question": "Given `def power(base, exp=2): return base ** exp`, what does `power(5)` return?",
+              "answer": "25",
+              "distractors": [
+                "10",
+                "5",
+                "TypeError"
+              ],
+              "explanation": "Because no second argument is given, `exp` defaults to `2`, and `5 ** 2` equals `25`."
+            },
+            {
+              "type": "truefalse",
+              "statement": "In a `def` parameter list, parameters with default values (like `tax=0.1`) must come **after** required parameters (like `price`).",
+              "answer": true,
+              "explanation": "Python requires non-default parameters first so positional arguments always know which slots are mandatory."
+            },
+            {
+              "type": "match",
+              "question": "Given `def ship(cost, fee=5): return cost + fee`, match each call to its return value.",
+              "pairs": [
+                [
+                  "ship(20)",
+                  "25"
+                ],
+                [
+                  "ship(20, 10)",
+                  "30"
+                ],
+                [
+                  "ship(20, 0)",
+                  "20"
+                ],
+                [
+                  "ship(12)",
+                  "17"
+                ]
+              ],
+              "explanation": "Omitting the second argument uses `fee=5`; passing an explicit fee (`10` or `0`) overrides the default."
+            },
+            {
+              "type": "info",
+              "title": "Small single-purpose helpers",
+              "body": "Clean programs break big tasks into small, focused helper functions—each doing **one job well**. One helper can also call another helper to build larger behavior cleanly.",
+              "example": "`add_tax(price)` + `format_total(amount)`"
+            },
+            {
+              "type": "fill",
+              "text": "In `def greet(name=\"friend\"):`, calling `greet()` uses the {{default}} value, while `greet(\"Leo\")` {{overrides}} it.",
+              "distractors": [
+                "local",
+                "deletes"
+              ],
+              "explanation": "Default values act as a fallback when an argument is omitted, and any passed argument replaces them."
+            },
+            {
+              "type": "build",
+              "question": "Build the header `def tag(text, mark=\"!\"):`.",
+              "answer": [
+                "def",
+                "tag(text,",
+                "mark=\"!\")",
+                ":"
+              ],
+              "distractors": [
+                "return",
+                "=="
+              ],
+              "accept": [],
+              "explanation": "Put the required parameter `text` before the default parameter `mark=\"!\"`, and close with `:`."
+            },
+            {
+              "type": "type",
+              "question": "What exact string prints on screen (without quotes)?\n```python\ndef welcome(user=\"Guest\"):\n    return f\"Hi {user}\"\n\nprint(welcome())\n```",
+              "answer": "Hi Guest",
+              "accept": [
+                "hi guest"
+              ],
+              "explanation": "Calling `welcome()` with no arguments uses `user=\"Guest\"`, returning `\"Hi Guest\"`."
+            },
+            {
+              "type": "number",
+              "question": "Trace one helper calling another: what does `final_price(10)` return?\n```python\ndef add_tax(p, rate=2):\n    return p + rate\n\ndef final_price(item):\n    return add_tax(item) * 2\n```",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "`add_tax(10)` uses default `rate=2` to return `12`, and `12 * 2 = 24`.",
+              "hint": "First evaluate `add_tax(10)` with its default `rate`, then multiply by `2`.",
+              "solution": "1. Call `final_price(10)`\n2. Inside: `add_tax(10)` uses `rate = 2` → returns `12`\n3. Return `12 * 2 = 24`"
+            },
+            {
+              "type": "multi",
+              "question": "Which two practices keep helper functions clean and reliable?",
+              "answers": [
+                "Give each helper one clear, focused job",
+                "Place default parameters after required parameters"
+              ],
+              "distractors": [
+                "Pack the entire program into one giant function",
+                "Use print() instead of return for math helpers"
+              ],
+              "explanation": "Focused helpers with valid parameter ordering and `return` values are easy to read, test, and reuse."
+            },
+            {
+              "type": "number",
+              "question": "Trace `count_high([3, 8, 5, 9])` using the default `limit=5`.\n```python\ndef count_high(nums, limit=5):\n    c = 0\n    for n in nums:\n        if n > limit:\n            c = c + 1\n    return c\n```",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Only `8` and `9` are strictly greater than `5` (`5 > 5` is `False`), so `c` reaches `2`.",
+              "hint": "Check `5 > 5` carefully—greater-than `>` does not include `5` itself.",
+              "solution": "1. `3 > 5` False\n2. `8 > 5` True → `c = 1`\n3. `5 > 5` False\n4. `9 > 5` True → `c = 2`"
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Reading Code & Mini Project",
+          "context": "Maya built a tiny café checkout script uniting all 5 units:\n```python\nmenu = {\"coffee\": 4, \"tea\": 3, \"cake\": 5}\n\ndef checkout(order, vip=False):\n    total = 0\n    for item in order:\n        if item not in menu:\n            continue\n        total = total + menu[item]\n    if vip and total >= 10:\n        total = total - 2\n    elif total >= 12:\n        total = total - 1\n    return total\n\nbill = checkout([\"coffee\", \"cake\", \"cookie\", \"coffee\"], True)\nprint(f\"Total: {bill} EUR\")\n```",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mini project: Café Checkout",
+              "body": "Above is Maya's full **Café Checkout** script. It combines a dictionary menu, an order list, a `for` loop with `continue`, `if`/`elif` discounts, an f-string, and a function with a default parameter.",
+              "example": "Read each line top to bottom to trace how `bill` is computed!"
+            },
+            {
+              "type": "choice",
+              "question": "In `checkout`, why did Maya write `if item not in menu: continue`?",
+              "answer": "To skip unknown items without a KeyError",
+              "distractors": [
+                "To stop the entire checkout loop immediately",
+                "To add unknown items to menu automatically",
+                "To reset total back to 0 on unknown items"
+              ],
+              "explanation": "`continue` safely skips items missing from `menu` (like `\"cookie\"`) so `menu[item]` never crashes."
+            },
+            {
+              "type": "truefalse",
+              "statement": "When `vip` is `True` and `total` hits `13`, Python subtracts **both** `2` (in `if`) and `1` (in `elif`).",
+              "answer": false,
+              "explanation": "In an `if`/`elif` chain, only the first matching branch runs—so `elif` is skipped once `if` subtracts `2`."
+            },
+            {
+              "type": "match",
+              "question": "Match each line from Maya's script to the Python concept it uses.",
+              "pairs": [
+                [
+                  "menu = {\"coffee\": 4, ...}",
+                  "Dictionary of item prices"
+                ],
+                [
+                  "[\"coffee\", \"cake\", ...]",
+                  "List of ordered items"
+                ],
+                [
+                  "vip=False",
+                  "Default function parameter"
+                ],
+                [
+                  "f\"Total: {bill} EUR\"",
+                  "f-string output formatting"
+                ]
+              ],
+              "explanation": "Real programs weave collections, functions, and formatted strings together cleanly."
+            },
+            {
+              "type": "number",
+              "question": "Trace Maya's call `checkout([\"coffee\", \"cake\", \"cookie\", \"coffee\"], True)`. What number is stored in `bill`?",
+              "answer": 11,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "Coffee (`4`) + cake (`5`) + coffee (`4`) = `13` (`cookie` is skipped), and the VIP discount subtracts `2` to return `11`.",
+              "hint": "Skip `\"cookie\"`, sum the three valid items, then apply the matching discount branch.",
+              "solution": "1. `coffee` (4) + `cake` (5) = 9\n2. `cookie` not in `menu` → `continue` skips\n3. `coffee` (4) → `total = 13`\n4. `vip` is `True` and `13 >= 10` → `13 - 2 = 11`"
+            },
+            {
+              "type": "type",
+              "question": "Look at the last line of Maya's script: what exact message prints on screen (without quotes)?",
+              "answer": "Total: 11 EUR",
+              "accept": [
+                "total: 11 eur"
+              ],
+              "explanation": "With `bill` equal to `11`, the f-string substitutes `{bill}` to print `Total: 11 EUR`.",
+              "solution": "1. `bill = 11`\n2. f-string inserts `11` into `\"Total: {bill} EUR\"`\n3. Prints `Total: 11 EUR`"
+            },
+            {
+              "type": "number",
+              "question": "Suppose a non-VIP customer runs `checkout([\"cake\", \"cake\", \"tea\"])` using the default `vip=False`. What does it return?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "EUR",
+              "explanation": "Cake (`5`) + cake (`5`) + tea (`3`) = `13`. With `vip=False`, `if` fails, `elif 13 >= 12` runs, returning `13 - 1 = 12`.",
+              "hint": "Because `vip` defaults to `False`, check whether the `elif` discount applies to `13`.",
+              "solution": "1. Loop sum: `5 + 5 + 3 = 13`\n2. `vip` is `False` → `if` fails\n3. `elif 13 >= 12` True → `13 - 1 = 12`"
+            },
+            {
+              "type": "fill",
+              "text": "If Maya replaced `continue` with {{break}}, the loop would stop at `\"cookie\"` and skip the second {{\"coffee\"}}.",
+              "distractors": [
+                "return",
+                "\"tea\""
+              ],
+              "explanation": "`break` exits the entire loop early, whereas `continue` only skips the missing `\"cookie\"` pass."
+            },
+            {
+              "type": "order",
+              "question": "Order the 4 stages of running `checkout([\"tea\", \"cake\"])` from start to finish.",
+              "items": [
+                "Initialize total to 0 with vip defaulting to False",
+                "Loop over \"tea\" and \"cake\" to accumulate total = 8",
+                "Test if and elif conditions (neither discount matches)",
+                "Return total (8) back to the caller"
+              ],
+              "explanation": "First initialize `total`, next loop to sum valid items (`3 + 5 = 8`), then check discounts, and finally `return`."
+            },
+            {
+              "type": "build",
+              "question": "Build a valid call to `checkout` that orders one `\"tea\"` as a VIP customer.",
+              "answer": [
+                "checkout(",
+                "[\"tea\"],",
+                "True",
+                ")"
+              ],
+              "distractors": [
+                "\"tea\"",
+                "False"
+              ],
+              "accept": [],
+              "explanation": "Pass the order as a list `[\"tea\"]` for `order`, followed by `True` for `vip`."
+            },
+            {
+              "type": "flashcard",
+              "front": "You finished Python Programming! How do all 5 units connect?",
+              "back": "Store data in variables, lists, and dictionaries; steer logic with `if`/`elif`/`else`; automate repetition with `for`/`while`; and bundle reusable behavior in `def`/`return` functions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

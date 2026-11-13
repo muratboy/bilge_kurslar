@@ -1,0 +1,1605 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "mutfak-kimyasi",
+  "title": "Mutfak Bilimi: Pişirmenin Kimyası",
+  "description": "Kaynama noktasından Maillard tepkimesine, mayalanmadan emülsiyonlara: mutfaktaki lezzetlerin arkasındaki bilimi çöz.",
+  "emoji": "🍳",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Su, Isı ve Pişirme",
+    "Karbonhidratlar ve Fermantasyon",
+    "Proteinler ve Maillard Tepkimesi",
+    "Asitler, Bazlar ve Emülsiyonlar",
+    "Tat, Koku ve Mutfak Matematiği"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Su, Isı ve Pişirme",
+      "description": "Kaynama, basınç, buharlaşma ve ısı aktarımını mutfak tenceresinde incele.",
+      "emoji": "🔥",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kaynama ve Düdüklü Tencere",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Altını sonuna kadar açmak suyu 120 °C yapar mı?",
+              "body": "Deniz seviyesinde saf su **100 °C** sıcaklıkta kaynamaya başlar. Ocağın altını ne kadar açarsan aç, sıvı su 100 °C’nin üstüne çıkmaz; verilen ek enerji suyu daha hızlı **buhara** çevirir.\n\nAncak **düdüklü tencere** buharı içeride hapsedip basıncı yükselttiği için suyun kaynama noktasını yaklaşık **120 °C** düzeyine çıkarır ve yemek çok daha hızlı pişer.",
+              "example": "Tam tersine yüksek bir dağ yaylasında atmosfer basıncı düştüğü için su yaklaşık 93–94 °C’de kaynar ve kuru fasulyenin haşlanması uzar."
+            },
+            {
+              "type": "choice",
+              "question": "Açık bir tencerede makarna suyu zaten fokur fokur kaynıyorken ocağı sonuna kadar açmak yerine orta ateşte kaynamayı sürdürürsen ne olur?",
+              "answer": "Su sıcaklığı aynı 100 °C kalır, makarna aynı sürede pişer ve enerji tasarrufu sağlanır",
+              "distractors": [
+                "Su sıcaklığı 130 °C’ye çıkıp makarnayı yarı sürede pişirir",
+                "Su hemen donmaya başlar",
+                "Nişasta hiç çözülmez"
+              ],
+              "explanation": "Kaynayan sıvı hal değiştirirken sıcaklığını sabit tutar; gereksiz yüksek ateş yalnızca suyu hızla buharlaştırıp yakıt harcar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yüksek rakımlı bir şehirde (örneğin 2.000 m yükseklikte) hava basıncı daha düşük olduğu için açık tenceredeki su 100 °C’nin biraz altında kaynar.",
+              "answer": true,
+              "explanation": "Üzerindeki hava sütunu basıncı azalınca su moleküllerinin buhar fazına kaçması kolaylaşır ve kaynama sıcaklığı düşer."
+            },
+            {
+              "type": "number",
+              "question": "Deniz seviyesinde açık tencerede 100 °C’de kaynayan su, kapalı düdüklü tencerede artan basınçla 121 °C’de kaynamaktadır. Pişirme sıcaklığı kaç °C yükselmiştir?",
+              "answer": 21,
+              "tolerance": 0,
+              "unit": "°C",
+              "explanation": "$121 - 100 = 21$ °C artış kimyasal yumuşama tepkimelerini birkaç kat hızlandırır.",
+              "solution": "1. Düdüklü içi sıcaklık: 121 °C\n2. Açık tencere sıcaklığı: 100 °C\n3. Fark: $121 - 100 = 21$ °C"
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Düdüklü tencerenin yemekleri çok hızlı pişirmesinin temel nedeni içerideki yüksek {{basınç}} sayesinde suyun kaynama noktasının yükselmesidir.",
+              "distractors": [
+                "vakum",
+                "tuzluluk"
+              ],
+              "explanation": "Buhar dışarı kaçamadıkça kap içi basınç yükselir ve sıvı su 100 °C’nin üstünde sıvı kalabilir."
+            },
+            {
+              "type": "match",
+              "question": "Su ve sıcaklık durumlarını mutfak sonuçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Fokurdayan açık tencere",
+                  "Sıcaklık 100 °C’de sabit kalır"
+                ],
+                [
+                  "Düdüklü tencere",
+                  "Basınçla kaynama ~120 °C’ye çıkar"
+                ],
+                [
+                  "2.000 m yaylada haşlama",
+                  "Düşük basınç yüzünden ~93 °C’de kaynama"
+                ],
+                [
+                  "Buharlaşma gizli ısısı",
+                  "Suyu ısıtmadan gaz faza geçiren enerji"
+                ]
+              ],
+              "explanation": "Aynı miktardaki 100 °C buhar, yoğunlaşırken verdiği gizli ısı nedeniyle 100 °C sudan çok daha fazla enerji taşır."
+            },
+            {
+              "type": "order",
+              "question": "Düdüklü tencerenin güvenli kullanım aşamalarını başlangıçtan sona sırala.",
+              "items": [
+                "Malzemeyi ve gereken suyu maksimum çizgisini aşmadan ekle",
+                "Kapağı kilitleyip ocağı yakarak basıncın yükselmesini bekle",
+                "Pişme bitince ocağı kapat ve basıncın düşmesini bekle",
+                "Emniyet göstergesi tamamen indikten sonra kapağı aç"
+              ],
+              "explanation": "İçeride hâlâ basınç varken kapağı zorlamak kızgın suyun ani basınç düşüşüyle taşmasına yol açar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kaynayan açık tencerede ocağı kısmak neden pişirmeyi yavaşlatmaz?",
+              "back": "Atmosfer basıncında kaynayan su zaten **100 °C üst sınırına** ulaşmıştır; kısık fokurtu da aynı 100 °C sıcaklığı korur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kuru Isı vs Nemli Isı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Haşlama mı, fırın mı, mühürleme mi?",
+              "body": "Pişirme yöntemleri gıdaya ulaşabileceği en yüksek sıcaklığa göre iki ana aileye ayrılır:\n\n- **Nemli ısı (haşlama, buharda pişirme):** Su varlığı nedeniyle sıcaklık **100 °C** civarıyla sınırlıdır; yumuşatma için idealdir ama kızarma yapmaz.\n- **Kuru ısı (fırın, ızgara, tava mühürleme):** Yüzey suyu kurudukça sıcaklık **150–230 °C** arasına çıkar; çıtır doku ve kavruk aroma doğar.",
+              "example": "Aşağıdaki grafik mutfaktaki yaygın tekniklerin tipik çalışma sıcaklıklarını karşılaştırıyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Pişirme Tekniklerinde Tipik Sıcaklık (°C)",
+                "labels": [
+                  "Haşlama",
+                  "Buhar",
+                  "Kızartma",
+                  "Fırın",
+                  "Tavada Mühür"
+                ],
+                "values": [
+                  100,
+                  100,
+                  175,
+                  190,
+                  220
+                ],
+                "x": "Yöntem",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre yalnızca suyun kaynama noktasını aşabildikleri için yüzeyde altın kahverengi kabuk oluşturabilen yöntemler hangi gruptadır?",
+              "answer": "Kızartma, fırın ve tavada mühürleme",
+              "distractors": [
+                "Yalnızca haşlama",
+                "Yalnızca buharla pişirme",
+                "Soğuk suda bekletme"
+              ],
+              "explanation": "Kahverengileşme tepkimeleri 140 °C üzerini istediğinden suyla çevrili 100 °C’lik haşlamada kabuk oluşmaz.",
+              "chart": {
+                "type": "bar",
+                "title": "Pişirme Tekniklerinde Tipik Sıcaklık (°C)",
+                "labels": [
+                  "Haşlama",
+                  "Buhar",
+                  "Kızartma",
+                  "Fırın",
+                  "Tavada Mühür"
+                ],
+                "values": [
+                  100,
+                  100,
+                  175,
+                  190,
+                  220
+                ],
+                "x": "Yöntem",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "categorize",
+              "question": "Pişirme yöntemlerini nemli ısı ve kuru ısı ailelerine yerleştir.",
+              "categories": [
+                {
+                  "name": "Nemli ısı (~100 °C)",
+                  "items": [
+                    "Suda haşlama",
+                    "Buharda sebze pişirme",
+                    "Poşeleme (hafif kaynar suda)"
+                  ]
+                },
+                {
+                  "name": "Kuru ısı (140+ °C)",
+                  "items": [
+                    "Tavada yüksek ısıda mühürleme",
+                    "Fırında kızartma",
+                    "Izgarada közleme"
+                  ]
+                }
+              ],
+              "explanation": "İlginç şekilde derin yağda kızartma da su değil sıcak yağ kullanıldığı ve yüzey kuruduğu için “kuru ısı” davranışı gösterir."
+            },
+            {
+              "type": "multi",
+              "question": "Sebzeleri suda haşlamak yerine **buharda pişirmenin** mutfak bilimi açısından başlıca üstünlükleri hangileridir?",
+              "answers": [
+                "Suda çözünen C ve B vitamini gibi bileşenler haşlama suyuna dökülüp kaybolmaz",
+                "Sebzenin doğal rengi ve diri dokusu daha iyi korunur"
+              ],
+              "distractors": [
+                "Buhar 250 °C olduğu için sebzeyi kömürleştirir",
+                "Hiç ısı enerjisi harcamadan çalışır"
+              ],
+              "explanation": "Sebze suyun içine batmadığı için suda çözünen vitamin ve aroma molekülleri yemeğin içinde kalır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Bir malzemenin içindeki sert bağ dokusunu yumuşatmak için önce mühürleyip sonra az sıvıda kısık ateşte uzun süre pişirmeye {{ağır pişirme}} (braising) tekniği denir.",
+              "distractors": [
+                "şok soğutma",
+                "dondurma"
+              ],
+              "explanation": "Önce kuru ısıyla lezzet kabuğu kurulur, ardından uzun süreli nemli ısıyla kolajen ipeksi jelatine dönüşür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Derin yağda kızartmada (175 °C) patatesin etrafındaki fokurdamayı yaratan şey yağın kaynaması değil, patatesin içinden çıkan suyun hızla buharlaşmasıdır.",
+              "answer": true,
+              "explanation": "Yemeklik yağlar ~300 °C’ye dek kaynamaz; gördüğümüz kabarcıklar patates yüzeyindeki suyun 100 °C’de buharlaşmasıdır ve bu buhar çıkışı yağı dışarıda tutar."
+            },
+            {
+              "type": "build",
+              "question": "Mühürleme öncesi yüzey hazırlığı kuralını kur.",
+              "answer": [
+                "Kızartmadan",
+                "önce",
+                "yüzeyi",
+                "iyice",
+                "kurula"
+              ],
+              "distractors": [
+                "suda",
+                "ıslat"
+              ],
+              "accept": [],
+              "explanation": "Yüzeydeki ıslaklık 100 °C’de buharlaşıp gidene kadar sıcaklık 140 °C’lik kızarma eşiğine çıkamaz."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kızartma yağındaki kabarcıklar neden çıkar?",
+              "back": "Yağ kaynadığı için değil, gıdanın içindeki **suyun 100 °C üstünde hızla buhara dönüşüp** dışarı kaçması yüzünden."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Isı Aktarımı ve Tencere Seçimi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Isı yemeğe üç yoldan ulaşır",
+              "body": "- **İletim (Konduksiyon):** Tavadan ete doğrudan temasla.\n- **Taşınım (Konveksiyon):** Fırındaki sıcak havanın veya tenceredeki suyun dolaşımıyla.\n- **Işınım (Radyasyon):** Kızarmış ızgara telinden veya güneşten gelen kızılötesi dalgalarla.\n\n**Dökme demir** ısıyı yavaş alır ama yüksek **ısı kapasitesiyle** soğuk eti koyunca sıcaklığını kaybetmez; **bakır ve alüminyum** ise ısıyı hızla her noktaya eşit dağıtır.",
+              "example": "Fanlı (konveksiyonlu) fırın, sıcak havayı tepsi etrafında dolaştırarak yemek yüzeyindeki soğuk hava yastığını sıyırır ve pişirmeyi hızlandırır."
+            },
+            {
+              "type": "match",
+              "question": "Mutfak olaylarını baskın ısı aktarım yoluyla eşleştir.",
+              "pairs": [
+                [
+                  "İletim (Konduksiyon)",
+                  "Kızgın döküm tava tabanından bifteğe geçen ısı"
+                ],
+                [
+                  "Taşınım (Konveksiyon)",
+                  "Fanlı fırında dolaşan sıcak hava akımı"
+                ],
+                [
+                  "Işınım (Radyasyon)",
+                  "Üst ızgara (broiler) rezistansının kaşarı kızartması"
+                ],
+                [
+                  "Mikrodalga",
+                  "Su moleküllerini titreştirerek içten sürtünmeyle ısıtma"
+                ]
+              ],
+              "explanation": "Gerçek mutfakta genellikle üç mekanizma bir arada çalışır; biri baskın rol oynar."
+            },
+            {
+              "type": "categorize",
+              "question": "Tencere malzemelerini termal davranışlarına göre ayır.",
+              "categories": [
+                {
+                  "name": "Yüksek termal iletkenlik (Hızlı ısınır/soğur)",
+                  "items": [
+                    "Bakır sos tenceresi",
+                    "Kalın alüminyum çekirdekli tava"
+                  ]
+                },
+                {
+                  "name": "Yüksek ısı kapasitesi (Geç ısınır, ısıyı tutar)",
+                  "items": [
+                    "Ağır dökme demir tava",
+                    "Kalın toprak güveç"
+                  ]
+                }
+              ],
+              "explanation": "İnce paslanmaz çelik tek başına ısıyı düzensiz ilettiği için iyi tencerelerin tabanına alüminyum veya bakır katman sandviç edilir."
+            },
+            {
+              "type": "choice",
+              "question": "Buzdolabından yeni çıkmış kalın bir dilim eti veya köfteyi tavaya koyduğunda tava sıcaklığının aniden düşmemesini istiyorsan hangi tencere-tava özelliğini seçersin?",
+              "answer": "Yüksek ısı kapasiteli ağır dökme demir tava",
+              "distractors": [
+                "Çok ince hafif alüminyum tek kullanımlık kap",
+                "Plastik saplı cam kâse",
+                "Su dolu sığ tabak"
+              ],
+              "explanation": "Ağır dökme demir büyük miktarda ısı enerjisi depolar; soğuk yiyecekle temas ettiğinde sıcaklığını kolayca kaybetmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tahta kaşığın metal kaşığa göre sıcak çorbada elimizi yakmamasının sebebi ahşabın termal iletkenliğinin metale göre çok düşük olmasıdır.",
+              "answer": true,
+              "explanation": "Metaldeki serbest elektronlar ısıyı milisaniyeler içinde sap ucuna taşırken ahşap güçlü bir ısı yalıtkanıdır."
+            },
+            {
+              "type": "type",
+              "question": "Fanlı fırında sıcak havanın veya kaynar tenceredeki suyun akışkan hareketiyle ısı taşımasına ne ad verilir? (İletim / Taşınım / Işınım)",
+              "answer": "taşınım",
+              "accept": [
+                "tasinim",
+                "konveksiyon"
+              ],
+              "explanation": "Taşınım (konveksiyon), ısınan akışkanın yükselip soğuk olanın yer değiştirmesiyle ısıyı eşit dağıtır."
+            },
+            {
+              "type": "order",
+              "question": "Fırınlanmış bir kekin ısınmasını dıştan içe doğru ısı akışına göre sırala.",
+              "items": [
+                "Fırın rezistansı havayı ısıtır ve kıpkırmızı ışınım yayar",
+                "Sıcak hava taşınım yoluyla metal kek kalıbının dışına çarpar",
+                "Metal kalıp iletim yoluyla ısıyı doğrudan hamura geçirir",
+                "Hamurun merkezine doğru nem ve ısı yavaşça ilerler"
+              ],
+              "explanation": "Kalıp duvarı iletimle kenarı pişirirken orta kısmın ısınması daha uzun sürer."
+            },
+            {
+              "type": "flashcard",
+              "front": "Paslanmaz çelik tavalarda neden alüminyum veya bakır taban kullanılır?",
+              "back": "Çelik dayanıklı ve tepkimesizdir ama ısıyı kötü dağıtır; iç katmana konan **alüminyum/bakır** tabanda sıcak noktaları önler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Karbonhidratlar ve Fermantasyon",
+      "description": "Nişastanın kıvam vermesini, karamelizasyonu ve ekmek mayasının kimyasını keşfet.",
+      "emoji": "🍞",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Nişasta Jelatinleşmesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bir kaşık nişasta koca tencere sosu nasıl koyulaştırır?",
+              "body": "Mısır nişastası veya un içindeki nişasta tanecikleri soğuk suda çözünmez. Ancak suyla birlikte ısıtılıp **60–85 °C** aralığına gelindiğinde tanecikler su emip şişer, patlar ve içindeki uzun amiloz-amilopektin zincirleri serbest kalır.\n\nBu zincirler suyu hapseden üç boyutlu bir ağ kurar: buna **nişasta jelatinleşmesi** denir.",
+              "example": "Sıcak çorbaya kuru unu veya mısır nişastasını doğrudan dökersen dışı aniden jelatinleşip içi kuru kalmış topaklar oluşur; bu yüzden önce soğuk suda açılır."
+            },
+            {
+              "type": "order",
+              "question": "Mısır nişastasıyla pürüzsüz bir puding veya sos kıvamlandırma sırasını diz.",
+              "items": [
+                "Nişastayı az miktarda soğuk suyla karıştırarak pürüzsüz bulamaç yap",
+                "Karışımı sürekli karıştırarak ısıtılan sosa veya suya ekle",
+                "Sıcaklık 60–85 °C’ye çıktıkça taneciklerin su çekip şişmesini izle",
+                "Kıvam bağlanıp parlaklaşınca aşırı kaynatıp inceltmeden ocaktan al"
+              ],
+              "explanation": "Soğuk suda açılan nişasta tanecikleri birbirinden ayrıldığı için topaklanmaz; ancak çok uzun ve sert kaynatmak veya aşırı asitle bekletmek ağı parçalayıp sosu geri sulandırabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Ertesi gün buzdolabında kalan pilavın tanelerinin sertleşip birbirinden ayrılmasının (**bayatlama / retrogradasyon**) nedeni nedir?",
+              "answer": "Soğuyup dinlendikçe jelatinleşmiş nişasta zincirlerinin yeniden sıkı kristalli düzene geçip suyu dışarı itmesi",
+              "distractors": [
+                "Pilavın bütün tuzunun şekere dönüşmesi",
+                "Yağ moleküllerinin buharlaşıp uçması",
+                "Pirinçteki proteinlerin çözünmesi"
+              ],
+              "explanation": "Ekmek ve pilavın dolapta hızlı bayatlamasının sebebi nem kaybından çok nişastanın **retrogradasyon** adı verilen yeniden kristalleşmesidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ekmeği oda sıcaklığında saklamak yerine buzdolabına (+4 °C) koymak ekmek içi nişastasının bayatlamasını yavaşlatır.",
+              "answer": false,
+              "explanation": "Tam tersine, +2 ila +6 °C arası nişasta retrogradasyonunu en çok hızlandıran sıcaklıktır! Uzun saklama için ekmeği dondurucuya (-18 °C) koymak ve sonra ısıtmak doğrudur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Sıcak sosa doğrudan nişasta atılırsa dış kabuk hemen {{jelatinleşir}} ve içinde kuru nişasta kalmış topaklar oluşur.",
+              "distractors": [
+                "karamelize olur",
+                "fermente olur"
+              ],
+              "explanation": "Önce soğuk sıvıyla ya da un-yağ kavurması (**meyane / roux**) ile tanecikleri tek tek ayırmak topaklanmayı kesin önler."
+            },
+            {
+              "type": "match",
+              "question": "Mutfaktaki nişasta tekniklerini açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Bulamaç (Slurry)",
+                  "Nişastayı eklemeden önce soğuk suda açmak"
+                ],
+                [
+                  "Meyane (Roux)",
+                  "Unu yağda kavurup topaksız kıvam verici hazırlamak"
+                ],
+                [
+                  "Jelatinleşme",
+                  "Nişastanın sıcak suda şişip kıvam ağı kurması"
+                ],
+                [
+                  "Retrogradasyon",
+                  "Soğuyan ekmek ve pilavdaki nişastanın yeniden sertleşmesi"
+                ]
+              ],
+              "explanation": "Bayatlamış ekmeği kısa süre ısıtınca eski yumuşaklığına kısmen dönmesinin sebebi o kristalleri yeniden gevşetmektir."
+            },
+            {
+              "type": "build",
+              "question": "Sos koyulaştırma sırrını özetle.",
+              "answer": [
+                "Nişastayı",
+                "önce",
+                "soğuk",
+                "sıvıda",
+                "aç"
+              ],
+              "distractors": [
+                "kaynar",
+                "suda"
+              ],
+              "accept": [],
+              "explanation": "Soğuk suda granüller şişmeden dağılır; sıcak sosun içinde ise her tanecik eşit alan bulur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ekmeği neden buzdolabı (+4 °C) yerine dondurucuda saklamalıyız?",
+              "back": "+4 °C nişasta **retrogradasyonunu** (bayatlama kristalleşmesini) hızlandırır; -18 °C ise su hareketini dondurduğu için ekmeği taze tutar."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Karamelizasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sadece şeker ve ısı yeter",
+              "body": "**Karamelizasyon**, herhangi bir protein veya amino asit olmadan yalnızca şekerlerin yüksek ısıda (yaklaşık **160–170 °C** ve üstü; fruktoz ~110 °C’de başlar) parçalanıp yüzlerce yeni aroma ve altın-kehribar renk bileşiği oluşturmasıdır.\n\nDikkat: Şekerin suda eritildiği aşamada su bitip 100 °C geçilmeden karamelizasyon başlamaz!",
+              "example": "Kuru tavada şeker eritirken kenarların yanıp ortanın beyaz kalmaması için tabana eşit yaymak veya başta birkaç kaşık suyla çözüp homojen ısıtmak işe yarar."
+            },
+            {
+              "type": "choice",
+              "question": "Karamelizasyonu Maillard tepkimesinden ayıran en temel kimyasal fark hangisidir?",
+              "answer": "Karamelizasyon yalnızca şekerlerin termal parçalanmasıdır; Maillard tepkimesi şeker ile amino asitlerin (protein) buluşmasını gerektirir",
+              "distractors": [
+                "Karamelizasyon yalnızca 0 °C altında olur",
+                "Karamelizasyonda mutlaka et veya yumurta proteini şarttır",
+                "Maillard tepkimesi sadece saf şekerde gerçekleşir"
+              ],
+              "explanation": "Sade şekerden karamel yaparken protein yoktur; bifteğin veya ekmeğin kabuğunun kızarmasında ise hem Maillard hem de karamelizasyon çalışabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Kahverengileşme örneklerini ana tepkime türüne göre ayır.",
+              "categories": [
+                {
+                  "name": "Ağırlıklı Karamelizasyon",
+                  "items": [
+                    "Tavada yalnızca toz şekerden karamel sos yapmak",
+                    "Elmalı tart üstüne serpilen şekerin kehribarlaşması"
+                  ]
+                },
+                {
+                  "name": "Ağırlıklı Maillard Tepkimesi",
+                  "items": [
+                    "Tavada dana bonfile mühürlemek",
+                    "Kızarmış ekmek ve kavrulmuş kahve aromaları"
+                  ]
+                }
+              ],
+              "explanation": "İkisi de ısı ister ama şeker + amino asit ortaklığı Maillard’ın imzasıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Şerbet kaynatırken tencerede hâlâ bol su varsa şeker sıcaklığı 160 °C’ye ulaşabilir.",
+              "answer": false,
+              "explanation": "Serbest su tamamen buharlaşmaya yaklaşmadıkça sıcaklık 100–115 °C bandını zor aşar; gerçek karamel su uçup şeker yoğunlaştıktan sonra başlar."
+            },
+            {
+              "type": "number",
+              "question": "Sakarozun (çay şekerinin) karamelizasyonu yaklaşık **160 °C** sıcaklıkta hızlanır. Suyun deniz seviyesindeki kaynama noktası olan **100 °C** ile karamelizasyon başlangıç eşiği arasında kaç °C fark vardır?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "°C",
+              "explanation": "$160 - 100 = 60$ °C fark vardır; işte bu yüzden ıslak yüzeyde karamelizasyon gerçekleşmez.",
+              "solution": "1. Sakaroz karamelizasyonu: 160 °C\n2. Suyun kaynaması: 100 °C\n3. Fark: $160 - 100 = 60$ °C"
+            },
+            {
+              "type": "match",
+              "question": "Şeker ısıtma aşamalarını özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "105–115 °C (Şurup)",
+                  "Su hâlâ yüksek; şerbet ve yumuşak reçel evresi"
+                ],
+                [
+                  "160–170 °C (Açık karamel)",
+                  "Altın kehribar renk ve tatlı fındıksı aromalar"
+                ],
+                [
+                  "180–190 °C (Koyu karamel)",
+                  "Tatlılık azalır, kompleks acımsı derin tat artar"
+                ],
+                [
+                  "200+ °C (Yanık karbon)",
+                  "Acılaşma ve dumanlanma; lezzet kaybı"
+                ]
+              ],
+              "explanation": "Karamel koyulaştıkça şeker parçalandığı için tatlılığı aslında azalır, acımsı karmaşıklık artar."
+            },
+            {
+              "type": "type",
+              "question": "Protein gerektirmeden yalnızca şekerin yüksek sıcaklıkta (yaklaşık 160 °C+) parçalanarak altın kahverengi ve zengin aroma kazanması olayına ne denir?",
+              "answer": "karamelizasyon",
+              "accept": [
+                "karamelizasyon",
+                "karamelleşme"
+              ],
+              "explanation": "Karamelizasyon ısıya bağlı bir şeker dönüşümüdür ve 140+ °C’lik kuru ısı koşulları ister."
+            },
+            {
+              "type": "flashcard",
+              "front": "Karamel sosunda koyu renk neden daha az tatlıdır?",
+              "back": "Sıcaklık yükseldikçe şeker molekülleri daha fazla parçalanıp **acımsı, kavruk aroma** moleküllerine dönüştüğü için tatlılık algısı düşer."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Maya ve Ekmek Fermantasyonu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Canlı minik fırıncılar: Mayalar",
+              "body": "Ekmek mayası (*Saccharomyces cerevisiae*) tek hücreli canlı bir mantardır. Hamurdaki basit şekerleri tüketerek fermantasyon yapar:\n\n$$\\text{Şeker} \\longrightarrow \\text{Etil Alkol} + \\text{CO}_2\\text{ (gaz)}$$\n\nBuğday unundaki gliadin ve glutenin proteinleri suyla yoğrulduğunda esnek bir **gluten ağı** oluşturur; mayanın ürettiği $\\text{CO}_2$ balonları bu ağın içinde hapsedilince ekmek kabarır!",
+              "example": "Fırına girince etil alkol buharlaşır, $\\text{CO}_2$ genleşir ve nişasta-protein duvarları pişerek gözenekli yapıyı sabitler."
+            },
+            {
+              "type": "multi",
+              "question": "Hamurda **tuzun** doğru miktarda (örneğin un ağırlığının %2’si) kullanılmasının iki temel bilimsel nedeni hangileridir?",
+              "answers": [
+                "Gluten protein ağını sıkılaştırıp gaz tutma gücünü artırır",
+                "Maya çalışmasını hafifçe frenleyerek aşırı hızlı ve kontrolsüz kabarmayı dengeler"
+              ],
+              "distractors": [
+                "Hamurdaki bütün suyu dondurur",
+                "Unu karamelize şekere dönüştürür"
+              ],
+              "explanation": "Tuzsuzluk hamuru cıvıklaştırır ve mayanın şekeri çok erken tüketmesine yol açar; öte yandan aşırı tuz doğrudan mayayı öldürebilir."
+            },
+            {
+              "type": "order",
+              "question": "Ekmek hamurunun karışımdan fırına kadar geçirdiği bilimsel aşamaları sırala.",
+              "items": [
+                "Un ve su buluşur; proteinler esnek gluten ağını örmeye başlar",
+                "Maya şekeri tüketerek CO2 gazı ve lezzet alkolleri üretir",
+                "Gluten balonları CO2 gazını tutup hamuru hacimce şişirir",
+                "Fırın ısısıyla gaz genişler, nişasta jelatinleşir ve kabuk Maillard’la kızarır"
+              ],
+              "explanation": "Soğukta uzun mayalanma (gece dolapta) bakterilere ve mayalara daha kompleks aroma asitleri üretme şansı verir."
+            },
+            {
+              "type": "choice",
+              "question": "Ekmeğin içindeki gözenekleri oluşturan karbondioksit ($\\text{CO}_2$) gazının hamurdan kaçıp sönmesini engelleyen esnek protein ağı hangisidir?",
+              "answer": "Gluten",
+              "distractors": [
+                "Nişasta",
+                "Lesitin",
+                "Kazein"
+              ],
+              "explanation": "Yoğurma ve dinlendirme (otoliz) sayesinde gelişen gluten ağı tıpkı minik balonlar gibi gazı tutar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Ekmek mayası anaerobik fermantasyon sırasında hamurdaki şekeri tüketerek etil alkol ve ekmeği kabartan {{karbondioksit}} gazı üretir.",
+              "distractors": [
+                "oksijen",
+                "azot"
+              ],
+              "explanation": "Fırın sıcağında alkolün büyük kısmı buharlaşır, kalan aroma izleri taze ekmek kokusunu oluşturur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Mayayı aktif hâle getirmek için kullanılan suyun sıcaklığı 60 °C üzerinde olursa maya daha hızlı kabarır.",
+              "answer": false,
+              "explanation": "Maya canlı bir organizmadır! 55–60 °C üstünde maya hücreleri ölür; ideal ılık su genellikle 30–38 °C civarıdır."
+            },
+            {
+              "type": "build",
+              "question": "Maya fermantasyonunun ürünlerini kur.",
+              "answer": [
+                "Maya",
+                "şekerden",
+                "CO2",
+                "ve",
+                "alkol",
+                "üretir"
+              ],
+              "distractors": [
+                "oksijen",
+                "tuz"
+              ],
+              "accept": [],
+              "explanation": "Üretilen karbondioksit hamurun içinde kalırken alkol ve organik asitler lezzet derinliği katar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ekşi mayalı ekmekte uzun soğuk mayalanma ne kazandırır?",
+              "back": "Düşük sıcaklık maya şişmesini yavaşlatırken laktik asit bakterilerinin daha zengin **aroma**, daha kolay sindirilebilir yapı ve uzun tazelik geliştirmesine zaman tanır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Proteinler ve Maillard Tepkimesi",
+      "description": "Protein katlanmasının bozulmasını, Maillard kabuğunu ve tavada nem tuzağını öğren.",
+      "emoji": "🥩",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Yumurta Denatürasyonu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yumak nasıl açılıp ağ örer?",
+              "body": "Çiğ yumurtadaki proteinler suyun içinde yüzen sıkıca katlanmış minik yumaklar gibidir. Isı (veya çırpma / asit) uygulandığında zayıf bağlar kopar ve yumaklar açılır (**denatürasyon**).\n\nAçılan uzun protein zincirleri birbiriyle yeni bağlar kurarak suyu hapseden bir jel ağı örer (**koagülasyon / pıhtılaşma**): yumurta akı saydamdan beyaza döner.",
+              "example": "Yumurta **akı ~62–65 °C’de** katılaşmaya başlarken **sarısı ~68–70 °C’ye** kadar akışkan kalabilir!"
+            },
+            {
+              "type": "order",
+              "question": "Çırpılmış veya haşlanmış yumurta proteininin ısınırken geçirdiği adımları sırala.",
+              "items": [
+                "Çiğ hâlde katlanmış bağımsız protein yumakları su içinde serbestçe yüzer",
+                "Isı yükseldikçe titreşim zayıf bağları koparır ve yumaklar açılır (denatürasyon)",
+                "Açılan zincirler yan yana gelip birbirine bağlanarak üç boyutlu ağ kurar (koagülasyon)",
+                "Aşırı pişirilirse ağ aşırı sıkışır ve aradaki suyu dışarı sıkıp sertleşir"
+              ],
+              "explanation": "Tavada omleti veya haşlama yumurtayı aşırı pişirince kenarların sünger gibi sertleşip su bırakmasının nedeni protein ağının fazla sıkışmasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Beze (mereng) yapmak için çiğ yumurta akını mikserle çırptığımızda köpüğün sertleşmesi neden gerçekleşir?",
+              "answer": "Mekanik çırpma protein yumaklarını açarak hava kabarcıklarının etrafında koruyucu protein ağı kurdurur",
+              "distractors": [
+                "Mikser şekeri karamelize eder",
+                "Yumurta akı bu sırada mayalanıp CO2 üretir",
+                "Yağ molekülleri donar"
+              ],
+              "explanation": "Sadece ısı değil mekanik çırpma ve limon/sirke gibi asitler de proteinleri denatüre edebilir; yağ damlası bulaşırsa protein ağını bozduğu için ak kabarmaz!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Haşlanmış yumurtanın sarısının etrafında oluşan yeşilimsi-gri halka zehirli değildir; aşırı uzun ve sıcak pişirmede ak ve sarının kükürt-demir birleşiminden oluşur.",
+              "answer": true,
+              "explanation": "Yumurtayı fokurtuyla aşırı pişirip sıcak bırakmak $\\text{H}_2\\text{S}$ ile demiri birleştirip demir sülfür halkası yapar; pişince hemen soğuk suya almak bunu önler."
+            },
+            {
+              "type": "match",
+              "question": "Protein denatürasyonu tetikleyicilerini mutfak örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Isı ile denatürasyon",
+                  "Tavada yumurtanın saydamdan mat beyaza dönüşmesi"
+                ],
+                [
+                  "Mekanik çırpma",
+                  "Yumurta akının kar gibi kabaran beze köpüğüne dönüşmesi"
+                ],
+                [
+                  "Asit ile denatürasyon",
+                  "Süte limon sıkılınca kesilip lor peyniri oluşması"
+                ],
+                [
+                  "Aşırı sıkışma",
+                  "Fazla pişen yumurtanın sulanıp kauçuklaşması"
+                ]
+              ],
+              "explanation": "Evde süt keserek peynir veya yoğurt mayalarken asit (laktik asit veya limon) protein pıhtılaşmasını sağlar."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Katlanmış protein molekülünün ısı, asit veya çırpma etkisiyle açılıp şeklini kaybetmesine {{denatürasyon}} denir.",
+              "distractors": [
+                "karamelizasyon",
+                "süblimleşme"
+              ],
+              "explanation": "Ardından açılan iplikçiklerin birleşip katı bir ağ örmesi ise koagülasyon (pıhtılaşma) aşamasıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Yumurta akından kusursuz kabarık beze (mereng) elde etmek için mutfak bilimi açısından hangileri doğrudur?",
+              "answers": [
+                "Kâsede hiç yağ ve yumurta sarısı kalıntısı olmamalıdır",
+                "Bir damla limon suyu veya krem tartar eklemek protein ağını stabilize eder"
+              ],
+              "distractors": [
+                "İçine mutlaka iki kaşık zeytinyağı eklenmelidir",
+                "Tuzu baştan 150 °C’de kaynar yağa dökmek gerekir"
+              ],
+              "explanation": "Yağ molekülleri hava kabarcığı duvarına girip protein bağlarını kırar; asit ise proteinlerin aşırı toplanmasını önleyip dengeli ağ kurar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Denatürasyon ve koagülasyon farkı nedir?",
+              "back": "**Denatürasyon** protein yumağının açılmasıdır; **koagülasyon** ise o açılan protein iplikçiklerinin birbirine bağlanarak suyu tutan katı-jel ağ oluşturmasıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Maillard Tepkimesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mutfaktaki lezzetin gizli imza reaksiyonu",
+              "body": "Ekmek kabuğu kızarırken, kahve kavrulurken, soğan altın rengi alırken ve et mühürlenirken yüzlerce yeni tat-koku molekülü üreten tepkime **Maillard tepkimesidir**.\n\n1912’de Louis-Camille Maillard tarafından tanımlanan bu tepkime için iki malzeme (indirgen **şekerler + amino asitler**) ve genellikle **140 °C üstü** sıcaklık gerekir.",
+              "example": "Aşağıdaki grafik mutfaktaki kritik dönüşüm sıcaklık eşiklerini bir arada gösteriyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Mutfakta Kritik Kimyasal Sıcaklık Eşikleri (°C)",
+                "labels": [
+                  "Nişasta Jelatin.",
+                  "Su Kaynama",
+                  "Maillard Başlangıcı",
+                  "Karamelizasyon"
+                ],
+                "values": [
+                  75,
+                  100,
+                  140,
+                  165
+                ],
+                "x": "Tepkime",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte **140 °C** eşiğinde hızlanan Maillard tepkimesinin ortaya çıkması için gıdanın yüzeyinde hangi iki bileşen bulunmalıdır?",
+              "answer": "Amino asitler (protein) ve indirgen şekerler",
+              "distractors": [
+                "Yalnızca saf su ve tuz",
+                "Saf zeytinyağı ve sirke",
+                "Yalnızca saf selüloz ve buz"
+              ],
+              "explanation": "Hem protein yapıtaşı amino asitler hem de indirgen şekerler sıcak ortamda birleşip kademeli tepkimelerle melanoidin ve aroma üretir.",
+              "chart": {
+                "type": "bar",
+                "title": "Mutfakta Kritik Kimyasal Sıcaklık Eşikleri (°C)",
+                "labels": [
+                  "Nişasta Jelatin.",
+                  "Su Kaynama",
+                  "Maillard Başlangıcı",
+                  "Karamelizasyon"
+                ],
+                "values": [
+                  75,
+                  100,
+                  140,
+                  165
+                ],
+                "x": "Tepkime",
+                "y": "Sıcaklık (°C)"
+              }
+            },
+            {
+              "type": "match",
+              "question": "Maillard ile ilgili etkenleri sonuçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Yüksek sıcaklık (140–175 °C)",
+                  "Altın kahverengi kabuk ve kızarmış aroma üretir"
+                ],
+                [
+                  "Yüzeydeki fazla su",
+                  "Sıcaklığı 100 °C’de tutup tepkimeyi geciktirir"
+                ],
+                [
+                  "Hafif alkali ortam (az karbonat)",
+                  "Soğanda Maillard tepkimesini belirgin biçimde hızlandırır"
+                ],
+                [
+                  "200+ °C aşırı sıcaklık",
+                  "Lezzetli kızarmadan acı kömürleşmeye (piroliz) geçer"
+                ]
+              ],
+              "explanation": "Çin ve sokak mutfaklarında et marine ederken veya soğan karamelleştirirken çok az karbonat kullanmanın sırrı pH yükselince Maillard’ın hızlanmasıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Durumları Maillard’ı hızlandıran veya yavaşlatan etkenlere göre ayır.",
+              "categories": [
+                {
+                  "name": "Maillard’ı hızlandırır",
+                  "items": [
+                    "Yüzeyi kâğıt havluyla kurulamak",
+                    "Hafif alkali (yüksek pH) ortam",
+                    "150–175 °C sıcak tava"
+                  ]
+                },
+                {
+                  "name": "Maillard’ı yavaşlatır",
+                  "items": [
+                    "Tavayı su salan malzemeyle tepeleme doldurmak",
+                    "Asidik (düşük pH) ortamda uzun süre sıvıda kaynatmak"
+                  ]
+                }
+              ],
+              "explanation": "Yüksek asit ve su birikimi tepkimeyi frenler; kuru yüzey ve yeterli sıcaklık altın renk getirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Düdüklü tencere 120 °C civarına çıktığı için sebze veya et haşlanırken belirgin biçimde haşlama tenceresinden daha hızlı hafif kızarma-kavruk aroma geliştirebilir, ancak 160 °C’lik fırın kabuğu vermez.",
+              "answer": true,
+              "explanation": "120 °C’de Maillard yine de çok yavaş başlayabilir ama hızlı ve yoğun kabuk oluşumu için 140–175 °C kuru ısı gerekir."
+            },
+            {
+              "type": "build",
+              "question": "Maillard tepkimesinin iki ana ortağını kur.",
+              "answer": [
+                "Amino asitler",
+                "ve",
+                "şekerler",
+                "140 °C’de",
+                "birleşir"
+              ],
+              "distractors": [
+                "100 °C’de",
+                "buzda"
+              ],
+              "accept": [],
+              "explanation": "140 °C üzerindeki sıcaklıkta protein yapıtaşları ve şekerler yüzlerce yeni lezzet bileşiği oluşturur."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Mutfakta pek çok kızarmış aroma üreten Maillard tepkimesinin hızlanması için yüzey sıcaklığının en az {{140}} °C civarına çıkması gerekir.",
+              "distractors": [
+                "65",
+                "90"
+              ],
+              "explanation": "100 °C suda haşlama sırasında Maillard neredeyse hiç yaşanmaz; su buharlaşıp sıcaklık 140 °C’yi geçince hızlanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Maillard tepkimesi ile karamelizasyon arasındaki temel fark nedir?",
+              "back": "**Karamelizasyon** yalnızca şekerlerin ~160 °C’de parçalanmasıdır; **Maillard** ise **amino asitler ile şekerlerin** ~140 °C+ sıcaklıkta tepkimeye girip ekmek kabuğu ve mühürlü et aromaları üretmesidir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Tavada Nem Tuzağı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mantar neden tavada kızarmaz da suyunu salıp grileşir?",
+              "body": "Mantarların ve sebzelerin ağırlığının **%85–90’ı sudur**. Tavayı bir kerede mantar veya küp etle tıka basa doldurursan malzemelerin saldığı su hızlıca buharlaşıp uçamaz.\n\nSonuçta tavanın dibi 100 °C’de kaynayan su gölüne döner (**nem tuzağı**): su bitene kadar sıcaklık 140 °C Maillard eşiğine hiç çıkamaz ve yemeğin haşlanmış gibi gri kalır!",
+              "example": "Çözüm basit ama kritiktir: **geniş tava** kullan, malzemeyi **tek kat** ser (aralarında boşluk bırak) ve gerekirse iki partide pişir."
+            },
+            {
+              "type": "choice",
+              "question": "Tavada altın kahverengi, çıtır mühürlü mantar yapmak isteyen bir aşçı tavaya tüm yarım kilo mantarı aynı anda üst üste döktüğünde ne yaşanır?",
+              "answer": "Mantarların saldığı su buharlaşamayıp tavayı 100 °C’de tutar; mantarlar kızarmak yerine kendi suyunda haşlanır",
+              "distractors": [
+                "Tava bir anda 300 °C’ye fırlayıp kömür olur",
+                "Mantarlar hemen şekere dönüşür",
+                "Yağ aniden katılaşır"
+              ],
+              "explanation": "Buhar çıkışına yer bırakmayan sıkışıklık nem tuzağı yaratır; su buharlaşana dek Maillard başlayamaz."
+            },
+            {
+              "type": "order",
+              "question": "Kalın bir sebze veya et parçasında kusursuz kızarmış yüzey elde etmek için doğru mutfak sırasını kur.",
+              "items": [
+                "Malzemenin dış yüzeyindeki nemi mutfak havlusuyla kurula",
+                "Geniş tavayı iyice ısıtıp yüksek dumanlanma noktalı yağ gezdir",
+                "Parçaları birbirine değmeyecek şekilde tek kat hâlinde yerleştir",
+                "Kabuk oluşana kadar karıştırmayıp yüzeyde Maillard tepkimesine zaman ver"
+              ],
+              "explanation": "Durmadan karıştırmak yüzeyin sıcak metalle temas edip kurumasını ve kabuk bağlamasını engeller."
+            },
+            {
+              "type": "multi",
+              "question": "Tavadaki **nem tuzağını** önlemek için uygulanabilecek iki pratik çözüm nedir?",
+              "answers": [
+                "Kalabalık malzemeyi iki ayrı parti (batch) hâlinde pişirmek",
+                "Soğuk et yerine oda sıcaklığına yaklaşmış ve kurulanmış malzeme kullanmak"
+              ],
+              "distractors": [
+                "Tavanın kapağını sıkıca kapatıp bütün buharı içeride hapsetmek",
+                "Tavaya pişme başında bir bardak soğuk su eklemek"
+              ],
+              "explanation": "Kapak kapatmak buharı içeride tutup ortamı buharda pişirmeye (100 °C) çevirir; çıtır kabuk için buharın kaçması gerekir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sürekli yüksek ısıda kızaran patates veya soğanın tencere kapağını kapatmak, onları daha çıtır yapar.",
+              "answer": false,
+              "explanation": "Kapak yükselen buharı yoğuşturup yemeğin üstüne geri damlatır; bu yüzden çıtırlık isteniyorsa kapak açık bırakılmalıdır."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Tavayı aşırı doldurmak çıkan suyun buharlaşmasını engeller; tavanın dibindeki sıcaklık {{100}} °C civarında takılı kalır ve kızarma başlamaz.",
+              "distractors": [
+                "180",
+                "220"
+              ],
+              "explanation": "Sıvı su ortamda durduğu sürece gizli buharlaşma ısısı sıcaklığı 100 °C’de kilitler."
+            },
+            {
+              "type": "type",
+              "question": "Tavaya tek seferde çok fazla malzeme koyunca buharlaşamayan su nedeniyle yemeğin kızarmak yerine haşlanmasına ne tuzak denir? (“_____ tuzağı”)",
+              "answer": "nem",
+              "accept": [
+                "nem tuzağı",
+                "nem tuzagi",
+                "su tuzağı"
+              ],
+              "explanation": "Tavada nem tuzağından kaçınmanın altın kuralı: tavayı kalabalıklaştırma ve yüzeyi kuru tut."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kızartma ve sotelemede “tavayı kalabalıklaştırma” kuralı neden vardır?",
+              "back": "Parçalar sıkışık olursa çıkan **buhar kaçamaz** ve su gölü sıcaklığı 100 °C’de kilitleyerek 140 °C Maillard kızarmasını engeller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Asitler, Bazlar ve Emülsiyonlar",
+      "description": "Mutfakta pH dengesini, kabartma tepkimelerini ve yağ-su karışımlarını kavra.",
+      "emoji": "🍋",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Mutfakta pH Ölçeği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ekşi, nötr ve alkali mutfak kimyası",
+              "body": "**pH ölçeği** 0 ile 14 arasında bir çözeltinin asitlik veya bazlık (alkali) derecesini ölçer:\n\n- **pH < 7 (Asidik):** Limon suyu, sirke, yoğurt, domates — ekşi tat verir, bakterileri frenler ve yemeğe canlılık katar.\n- **pH = 7 (Nötr):** Saf su.\n- **pH > 7 (Bazik/Alkali):** Yumurta akı, karbonat çözeltisi — Maillard kahverengileşmesini hızlandırır.",
+              "example": "Aşağıdaki grafik mutfaktaki yaygın malzemelerin tipik pH değerlerini gösteriyor.",
+              "chart": {
+                "type": "bar",
+                "title": "Mutfaktaki Malzemelerin Tipik pH Değerleri",
+                "labels": [
+                  "Limon",
+                  "Sirke",
+                  "Domates",
+                  "Saf Su",
+                  "Yumurta Akı",
+                  "Karbonat"
+                ],
+                "values": [
+                  2.2,
+                  2.8,
+                  4.3,
+                  7.0,
+                  8.0,
+                  8.5
+                ],
+                "x": "Malzeme",
+                "y": "pH"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre incelenen malzemeler arasında en kuvvetli asitlik özellik gösteren (en düşük pH) malzeme hangisidir?",
+              "answer": "Limon suyu (pH 2.2)",
+              "distractors": [
+                "Domates (pH 4.3)",
+                "Saf Su (pH 7.0)",
+                "Yumurta Akı (pH 8.0)"
+              ],
+              "explanation": "pH düştükçe asitlik artar (ve logaritmik olduğu için 1 birimlik düşüş hidrojen iyonu derişimini 10 kat artırır).",
+              "chart": {
+                "type": "bar",
+                "title": "Mutfaktaki Malzemelerin Tipik pH Değerleri",
+                "labels": [
+                  "Limon",
+                  "Sirke",
+                  "Domates",
+                  "Saf Su",
+                  "Yumurta Akı",
+                  "Karbonat"
+                ],
+                "values": [
+                  2.2,
+                  2.8,
+                  4.3,
+                  7.0,
+                  8.0,
+                  8.5
+                ],
+                "x": "Malzeme",
+                "y": "pH"
+              }
+            },
+            {
+              "type": "categorize",
+              "question": "Mutfak malzemelerini pH skalasındaki yerine göre ayır.",
+              "categories": [
+                {
+                  "name": "Asidik (pH < 7)",
+                  "items": [
+                    "Limon suyu",
+                    "Elma sirkesi",
+                    "Domates püresi",
+                    "Yoğurt"
+                  ]
+                },
+                {
+                  "name": "Alkali / Bazik (pH > 7)",
+                  "items": [
+                    "Karbonatlı su",
+                    "Taze yumurta akı"
+                  ]
+                }
+              ],
+              "explanation": "Tatlılar, sebzeler ve soslar çok büyük oranda asidik veya nötr taraftadır; mutfaktaki nadir alkali örnekler yumurta akı ve karbonattır."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte karbonatlı suyun pH değeri **8.5**, saf suyun pH değeri **7.0** olarak verilmiştir. İkisinin arasındaki pH farkı kaçtır?",
+              "answer": 1.5,
+              "tolerance": 0.1,
+              "unit": "",
+              "explanation": "$8.5 - 7.0 = 1.5$ birim fark vardır.",
+              "solution": "1. Karbonat çözeltisi pH: 8.5\n2. Saf su pH: 7.0\n3. Fark: $8.5 - 7.0 = 1.5$"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kırmızı lahana suyuna limon sıkıldığında rengin mordan parlak pembeye, karbonat eklendiğinde ise mavi-yeşile dönmesi antosiyanin pigmentinin doğal pH göstergesi olmasındandır.",
+              "answer": true,
+              "explanation": "Mutfaktaki pek çok doğal bitki pigmenti (kırmızı lahana, böğürtlen) pH değiştikçe elektron yapısını değiştirip renk değiştirir."
+            },
+            {
+              "type": "match",
+              "question": "Asidin mutfaktaki pratik etkilerini örneklerle eşleştir.",
+              "pairs": [
+                [
+                  "Kızarmayı/bayıklığı dengelemek",
+                  "Ağır yağlı yemeğe servis anında limon sıkmak"
+                ],
+                [
+                  "Bakteri gelişimini önlemek",
+                  "Sirke ile turşuda düşük pH kurmak"
+                ],
+                [
+                  "Kararmayı yavaşlatmak",
+                  "Kesilmiş elmaya limon suyu sürmek"
+                ],
+                [
+                  "Baklagil sertleşme tuzağı",
+                  "Nohut haşlamaya baştan domates/sirke eklemek"
+                ]
+              ],
+              "explanation": "Asidik ortam kuru fasulye ve nohudun hücre duvarındaki pektinin çözünmesini yavaşlatır; domates salçasını baklagil yumuşadıktan sonra eklemek gerekir!"
+            },
+            {
+              "type": "order",
+              "question": "Grafikteki maddeleri en asidikten (en düşük pH) en alkaliye (en yüksek pH) doğru sırala.",
+              "items": [
+                "Limon suyu (pH 2.2)",
+                "Domates (pH 4.3)",
+                "Saf su (pH 7.0)",
+                "Karbonat çözeltisi (pH 8.5)"
+              ],
+              "explanation": "pH düştükçe asitlik artar, pH 7 nötrdür ve pH yükseldikçe baziklik (alkalilik) artar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kuru baklagiller pişerken domates veya limon neden en son eklenir?",
+              "back": "Asidik (düşük pH) ortam pektin liflerinin çözünmesini **frenlediği** için fasulye veya nohut saatlerce haşlansa da sert kalır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kabartma Tozu ve Marinasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kek neden kabarır: Karbonat vs Kabartma Tozu",
+              "body": "**Yemeklik karbonat (sodyum bikarbonat, $\\text{NaHCO}_3$)** bir bazdır. Kabartıcı $\\text{CO}_2$ gazı çıkarabilmesi için tarifte mutlaka **asidik bir malzeme** (yoğurt, limon, kefir, esmer şeker) bulunmalıdır.\n\n**Kabartma tozu** ise zaten hem sodyum bikarbonat hem de kuru asit tuzu içerir; yalnızca **nem ve fırın ısısı** gördüğünde tepkimeye girip iki aşamalı $\\text{CO}_2$ üretir.",
+              "example": "Sadece süt ve şeker olan bir keke asitsiz saf karbonat koyarsan yeterince kabarmaz ve ağızda sabunsu-metalik bir tat bırakır!"
+            },
+            {
+              "type": "choice",
+              "question": "Hamurunda yoğurt, limon veya pekmez gibi hiçbir asidik malzeme bulunmayan sade bir vanilyalı kekte kabarma sağlamak için hangisini kullanmak kimyasal olarak doğrudur?",
+              "answer": "Kabartma tozu (kendi içinde hem baz hem kuru asit içerir)",
+              "distractors": [
+                "Tek başına bol saf karbonat",
+                "Yalnızca yemek tuzu",
+                "Kuru nişasta"
+              ],
+              "explanation": "Kabartma tozundaki asit tuzu ıslanıp ısınınca karbonatla nötrleşerek temiz $\\text{CO}_2$ kabarcıkları çıkarır."
+            },
+            {
+              "type": "match",
+              "question": "Kimyasal kabartıcıları çalışma şartlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Yemeklik karbonat",
+                  "Tepkime için tarifte ek yoğurt veya limon gibi asit ister"
+                ],
+                [
+                  "Çift etkili kabartma tozu",
+                  "Hem karıştırırken nemle hem fırında ısıyla CO2 üretir"
+                ],
+                [
+                  "Limon + Karbonat tepkimesi",
+                  "Hızla köpürerek karbondioksit gazı çıkarır"
+                ],
+                [
+                  "Fazla karbonat hatası",
+                  "Nötrleşmeyen bazın verdiği sabunsu acı tat"
+                ]
+              ],
+              "explanation": "Karbonat + yoğurt karıştırıldıktan sonra tepsiyi uzun süre bekletirsen gaz kaçacağı için kek sönük kalır; hemen fırına verilmelidir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Karbonat ile asit bir araya geldiğinde nötrleşme tepkimesiyle hamuru şişiren {{karbondioksit}} gazı açığa çıkar.",
+              "distractors": [
+                "hidrojen",
+                "metan"
+              ],
+              "explanation": "Aynı tepkime çikolatalı keklerde karbonatın pH’ı yükseltip kakao rengini koyulaştırmasını da sağlar."
+            },
+            {
+              "type": "multi",
+              "question": "Asidik marinasyonların (örneğin yoğurt, sirke veya limonlu sos) gıda üzerindeki etkileri hakkında hangileri doğrudur?",
+              "answers": [
+                "Etin yalnızca dış birkaç milimetrelik yüzeyinde proteinleri gevşetir ve tat taşır",
+                "Çok uzun süre çok güçlü asitte bekletilen balık veya tavuk yüzeyi sertleşip haşlanmış gibi beyazlaşabilir"
+              ],
+              "distractors": [
+                "Bir saatte koca bütün et parçasının tam merkezine işler",
+                "Eti doğrudan 200 °C’ye ısıtır"
+              ],
+              "explanation": "Güney Amerika mutfağındaki *ceviche* yemeği çiğ balığı hiç ateş değdirmeden yalnızca turunçgil asidinin denatürasyonu ile “pişirir”!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "İçinde asidik kabartma tozu kullanılan hamur karıştırıldıktan hemen sonra fırına verilmezse ilk aşama gaz kabarcıklarının bir kısmı havaya kaçar.",
+              "answer": true,
+              "explanation": "İlk aşama oda sıcaklığında suyla başlar; bekletildikçe kabarcıklar büyüyüp yüzeye patlar."
+            },
+            {
+              "type": "build",
+              "question": "Kabartma tepkimesi kuralını kur.",
+              "answer": [
+                "Bazik",
+                "karbonat",
+                "asitle",
+                "karışınca",
+                "CO2",
+                "çıkarır"
+              ],
+              "distractors": [
+                "tuzla",
+                "donar"
+              ],
+              "accept": [],
+              "explanation": "Hem maya biyolojik yoldan hem kabartma tozu kimyasal yoldan aynı gazı (CO₂) üretir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kabartma tozu ve karbonat arasındaki temel fark nedir?",
+              "back": "**Karbonat** saf bazdır ve çalışmak için tarifte yoğurt/limon gibi ekstra **asit** ister; **kabartma tozu** ise hem karbonat hem kuru asit karışımı olduğu için yalnızca nem ve ısıyla çalışır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Emülsiyon: Yağ ve Su Nasıl Barışır?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Birbirini iten iki sıvıyı köprülemek",
+              "body": "Su polar, yağ ise apolar moleküler yapıya sahiptir; şişede çalkalasan bile kısa süre sonra tekrar iki ayrı katmana ayrılırlar.\n\n**Emülsiyon**, bu iki karışmaz sıvıdan birinin diğerinin içinde minik damlacıklar hâlinde asılı kalmasıdır (örneğin mayonez, salata sosu, süt).\n\nBunu mümkün kılan aracı moleküllere **emülgatör** denir: bir ucu suyu sever (**hidrofilik**), öbür ucu yağı sever (**hidrofobik**) ve iki faz arasında köprü kurar!",
+              "example": "Yumurta sarısındaki **lesitin**, hardal tanecikleri ve sarımsaktaki bileşikler mutfağın en güçlü doğal emülgatörleridir."
+            },
+            {
+              "type": "match",
+              "question": "Emülsiyon dünyası kavramlarını açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Hidrofilik uç",
+                  "Su moleküllerine tutunan polar kısım"
+                ],
+                [
+                  "Hidrofobik (Lipofilik) uç",
+                  "Yağ damlacığına tutunan apolar kısım"
+                ],
+                [
+                  "Lesitin",
+                  "Yumurta sarısında bulunan doğal emülgatör"
+                ],
+                [
+                  "Emülsiyonun kesilmesi",
+                  "Yağ damlacıklarının yeniden birleşip üste çıkması"
+                ]
+              ],
+              "explanation": "Kesilmiş bir mayonez bile birkaç damla ılık su veya yeni bir yumurta sarısına yavaşça çırpılarak emülsiyon hâline geri kurtarılabilir!"
+            },
+            {
+              "type": "order",
+              "question": "Ev yapımı mayonezde (su içinde yağ emülsiyonu) yağın kesilmemesi için doğru adımları sırala.",
+              "items": [
+                "Yumurta sarısı, limon suyu (veya sirke) ile hardalı kâsede çırparak baz suyu ve emülgatörü hazırla",
+                "Yağı başta tek seferde dökmek yerine damla damla akıtarak sürekli çırp",
+                "Yağ damlacıkları küçülüp kıvam koyulaşınca akışı yavaşça ince bir ipe dönüştür",
+                "İhtiyaç olursa kıvamı açmak ve kararlılığı korumak için birkaç damla su ekle"
+              ],
+              "explanation": "Başlangıçta sıvı yağ miktarı mevcut su-emülgatör fazına ağır basarsa damlacıklar sarılmadan birleşir ve mayonez “kesilir”."
+            },
+            {
+              "type": "choice",
+              "question": "Sirkeli zeytinyağlı salata sosunu kavanozda çalkalayınca kısa süre sonra yağın üste çıkmasını geciktirip sosun marula daha kıvamlı tutunmasını sağlayan ekleme hangisidir?",
+              "answer": "Bir çay kaşığı hardal (doğal emülgatör ve ince lifler içerir)",
+              "distractors": [
+                "Bir bardak ekstra tuzsuz soğuk su",
+                "Büyük buz küpleri",
+                "Bütün karabiber tanesi"
+              ],
+              "explanation": "Hardaldaki müsilaj ve bileşikler yağ ile sirke arasındaki yüzey gerilimini düşürerek geçici emülsiyonu kararlı kılar."
+            },
+            {
+              "type": "categorize",
+              "question": "Mutfaktaki ürünleri emülsiyon yapısına veya emülgatör rolüne göre ayır.",
+              "categories": [
+                {
+                  "name": "Başlıca Emülsiyonlar",
+                  "items": [
+                    "Mayonez",
+                    "Tereyağı",
+                    "Doğal süt"
+                  ]
+                },
+                {
+                  "name": "Başlıca Emülgatör / Köprüler",
+                  "items": [
+                    "Yumurta sarısı lesitini",
+                    "Sert hardal ezmesi"
+                  ]
+                }
+              ],
+              "explanation": "İlginç fark: süt ve mayonez su içinde yağ damlacıklarıyken, tereyağı az miktarda su damlacığının katı yağ içinde dağıldığı ters emülsiyondur!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıradan doğal inek sütü aslında minik yağ küreciklerinin su bazlı faz içinde protein kılıflarıyla asılı durduğu bir emülsiyondur.",
+              "answer": true,
+              "explanation": "Homojenize edilmemiş sütte büyük yağ kürecikleri zamanla yukarı çıkıp kaymak tabakası oluşturur; homojenizasyon damlacıkları küçülterek ayrışmayı önler."
+            },
+            {
+              "type": "type",
+              "question": "Yağ ve su gibi normalde birbirine karışmayan iki sıvıyı köprüleyerek tek kıvamlı emülsiyonda tutan yardımcı maddeye ne denir? (Örn. yumurta sarısındaki lesitin)",
+              "answer": "emülgatör",
+              "accept": [
+                "emulgator",
+                "emülgatör madde",
+                "lesitin"
+              ],
+              "explanation": "Emülgatörler bir ucu suya diğer ucu yağa bağlanan çift karakterli yüzey aktif moleküllerdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Mayonez yaparken yağ neden başta damla damla eklenir?",
+              "back": "Emülgatörlerin (lesitin) büyük su fazında her yağ damlasını sarabilmesi için; baştan dökülen bol yağ emülgatörü boğup karışımı **keser**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Tat, Koku ve Mutfak Matematiği",
+      "description": "Tat-koku birlikteliğini, osmozla tuzlamayı ve fırıncı yüzdelerini uygula.",
+      "emoji": "🧂",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Beş Tat ve Koku Ortaklığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Lezzet neden dilde değil burunda doğar?",
+              "body": "Dilimizdeki tat tomurcukları yalnızca **beş temel tadı** seçer: **tatlı, tuzlu, ekşi, acı ve umami** (glutamat kaynaklı derin et/mantar lezzeti).\n\nAncak tarçın, vanilya, fesleğen veya kavruk kahve gibi binlerce incelik, çiğnerken ağzın arkasından buruna yükselen uçucu kokularla (**retronasal koku**) algılanır!",
+              "example": "Nezle olup burnun tıkandığında sıcak çorbanın hâlâ tuzlu geldiğini ama bütün aromasının “yavan” göründüğünü fark etmenin nedeni budur."
+            },
+            {
+              "type": "multi",
+              "question": "Dil reseptörlerimizin doğrudan algıladığı **beş temel tat** arasında hangileri yer alır?",
+              "answers": [
+                "Tatlı, tuzlu ve ekşi",
+                "Acı ve umami"
+              ],
+              "distractors": [
+                "Acı biber yakıcılığı (kapsaisin ağrı/ısı reseptörü)",
+                "Nane ferahlığı (mentol soğuk reseptörü)"
+              ],
+              "explanation": "İlginç gerçek: Biberin “acılığı” bir tat değil, kapsaisinin sıcaklık-ağrı sinirlerini uyarmasıdır; nane serinliği ise soğuk algılayıcılarını kandırır!"
+            },
+            {
+              "type": "choice",
+              "question": "Eski parmesan peyniri, olgun domates, kurutulmuş mantar ve soya sosunda yoğun olarak bulunan ve “beşinci tat” diye bilinen derin dolgun tat hangisidir?",
+              "answer": "Umami",
+              "distractors": [
+                "Ekşi",
+                "Burukluk (tannin)",
+                "Yakıcılık"
+              ],
+              "explanation": "Japon kimyager Kikunae Ikeda’nın 1908’de adını verdiği umami, serbest glutamat amino asidinin ve nükleotidlerin verdiği zengin lezzettir."
+            },
+            {
+              "type": "match",
+              "question": "Duyusal algı örneklerini gerçek biyolojik kanallarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Umami",
+                  "Domates ve mantar birleşince artan derin lezzet"
+                ],
+                [
+                  "Retronasal koku",
+                  "Çiğnerken ağzın arkasından buruna ulaşan çilek aroması"
+                ],
+                [
+                  "Kapsaisin (Acı biber)",
+                  "Tat değil, ısı ve ağrı siniri (TRPV1) uyarımı"
+                ],
+                [
+                  "Mentol (Nane)",
+                  "Soğuk sıcaklık reseptörünün kimyasal uyarılması"
+                ]
+              ],
+              "explanation": "Soğuk içeceklerde tatlılık algısı azaldığı için dondurmalar oda sıcaklığındaki tatlılara göre daha çok şeker gerektirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Dondurma eridiğinde donmuş hâline göre çok daha şekerli tatmasının sebebi, soğuğun dildeki tatlı reseptörlerinin duyarlılığını azaltmasıdır.",
+              "answer": true,
+              "explanation": "Bu yüzden sıcak veya ılık iken hafif şekerli olan erimiş dondurma karışımı eksi derecede dondurulunca tam dengeli tat verir."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Yemeği çiğnerken uçucu aromaların geniz yoluyla burun boşluğuna çıkıp bize “tarçın veya kavun lezzetini” vermesine {{retronasal}} koku algısı denir.",
+              "distractors": [
+                "mekanik",
+                "ortostatik"
+              ],
+              "explanation": "“Lezzet” aslında dildeki 5 tat ile retronasal kokunun beyindeki birleşimidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Bileşenleri “Temel tat” ve “Tat dışı duyusal uyarı” olarak grupla.",
+              "categories": [
+                {
+                  "name": "Dil tomurcuğunun 5 temel tadı",
+                  "items": [
+                    "Sofra tuzu (Tuzlu)",
+                    "Sitrik asit (Ekşi)",
+                    "Glutamat (Umami)"
+                  ]
+                },
+                {
+                  "name": "Tat dışı koku/sinir uyarımı",
+                  "items": [
+                    "Kapsaisin (Isı yakıcılığı)",
+                    "Vanilya aroması (Uçucu koku)"
+                  ]
+                }
+              ],
+              "explanation": "Tuz, asit ve umami uyumu yemeğin temel dengesini kurarken uçucu baharatlar aromatik katmanı ekler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Acı biberdeki “acı” neden 5 temel tattan biri değildir?",
+              "back": "Bitter çikolatadaki acılık (bitter) tat tomurcuğudur; biberdeki yakıcılık ise **kapsaisinin ağrı ve sıcaklık reseptörlerini** uyarmasıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tuz, Şeker ve Osmoz",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Salatalığa tuz serpince neden su çıkar?",
+              "body": "**Osmoz**, su moleküllerinin yarı geçirgen hücre zarından geçerek çözünen madde (tuz veya şeker) derişiminin **daha yüksek olduğu tarafa** doğru akmasıdır.\n\nDoğranmış salatalık veya patlıcan tuzlandığında dış ortam çok tuzlu hâle gelir; hücrelerin içindeki su osmozla dışarı çekilir.\n\nEtte **kuru tuzlama (dry brining)** yaparken ilk başta tuz etin suyunu çıkarır ama sonra tuzlu su eti yumuşatıp içeri geri emilir!",
+              "example": "Reçel ve salamura turşunun bozulmamasının sırrı da osmozdur: yoğun şeker veya tuz bakterilerin kendi içindeki suyu dışarı çekerek onları etkisiz kılar."
+            },
+            {
+              "type": "order",
+              "question": "Büyük bir parça etin pişirilmeden önce buzdolabında **kuru tuzlanması (dry brining)** sürecinde yaşanan olayları sırala.",
+              "items": [
+                "Yüzeye serpilen tuz etin en dışındaki nemi osmozla küçük damlalar hâlinde dışarı çeker",
+                "Tuz bu çıkan su damlalarında çözünerek yoğun bir tuzlu çözelti tabakası oluşturur",
+                "Çözünmüş tuz difüzyonla etin içine nüfuz eder ve kas proteinlerini kısmen çözüp gevşetir",
+                "Yüzey suyu geri emilir ve dolap havasında dış yüzey tekrar kuruyarak mühürlemeye hazır olur"
+              ],
+              "explanation": "En az 12–24 saat beklenen kuru tuzlama hem iç katmanları tatlandırır hem de dışı kupkuru kaldığı için tavada harika kabuk tutar."
+            },
+            {
+              "type": "choice",
+              "question": "Patates kızartması yapmadan 15 dakika önce çiğ patates dilimlerine bol tuz serpmek yerine kızarttıktan hemen sonra tuzlamak neden daha çıtır sonuç verir?",
+              "answer": "Çiğ patatese tuz serpince osmozla yüzeyine ekstra su çıkıp kızarma kabuğunu yumuşatır",
+              "distractors": [
+                "Tuz çiğ patatesteki nişastayı hemen buza dönüştürür",
+                "Kızgın patates tuzu kimyasal olarak altın yapar",
+                "Yağ tuzla birleşip mayalanır"
+              ],
+              "explanation": "Pişme bittikten hemen sonra sıcak yağın üzerinde tuzlamak tuzu yapıştırır ve nem çekmeden çıtırlığı korur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Közleme veya kızartma öncesi doğranmış patlıcanları tuzlamak içindeki bir miktar suyu osmozla çıkararak sünger dokunun yağ çekmesini azaltabilir.",
+              "answer": true,
+              "explanation": "Hücreler bir miktar su kaybettiğinde büzüşüp gözenekleri daraltır ve ardından kurulanıp pişirildiğinde daha az yağ emer."
+            },
+            {
+              "type": "fill",
+              "question": "",
+              "text": "Suyun yarı geçirgen bir hücre zarından geçerek tuz veya şeker yoğunluğunun daha yüksek olduğu tarafa akmasına {{osmoz}} denir.",
+              "distractors": [
+                "difraksiyon",
+                "karamelizasyon"
+              ],
+              "explanation": "Yüksek şekerli reçellerin oda sıcaklığında aylarca küflenmemesi mikropların suyunun osmozla çekilmesi sayesindedir."
+            },
+            {
+              "type": "match",
+              "question": "Osmoz ve difüzyon olaylarını mutfak sonuçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Kızarmış sebzeye başta tuz",
+                  "Osmozla fazla su salınımına yol açar"
+                ],
+                [
+                  "Yoğun şekerli reçel",
+                  "Mikroplardan osmozla su çekip bozulmayı önler"
+                ],
+                [
+                  "Kuru tuzlama (Dry brine)",
+                  "Tuz içeri girerken etin su tutma kapasitesini artırır"
+                ],
+                [
+                  "Cacıkta salatalık suyu",
+                  "Tuzla sebzenin diriliğini kaybedip su bırakması"
+                ]
+              ],
+              "explanation": "Tuzun zamanlaması yemeğin hem sululuğunu hem de yüzey çıtırlığını belirleyen ince bir ayardır."
+            },
+            {
+              "type": "build",
+              "question": "Osmozun akış yönünü özetleyen kuralı kur.",
+              "answer": [
+                "Su",
+                "daima",
+                "daha",
+                "yoğun",
+                "tarafa",
+                "akar"
+              ],
+              "distractors": [
+                "seyreltik",
+                "kaçar"
+              ],
+              "accept": [],
+              "explanation": "Dışarıda tuz veya şeker yoğunlaştığında hücre içindeki su dışarıya doğru denge kurmak için göç eder."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yüksek şekerli reçel veya bol tuzlu salamura neden kolay bozulmaz?",
+              "back": "Yoğun şeker ve tuz, ortama düşen bakteri ve küf hücrelerinin içindeki suyu **osmozla dışarı çekerek** çoğalmalarını engeller."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Şefin Tarif Ölçekleme Atölyesi",
+          "context": "Bir ekmek atölyesinde fırıncının standart tarifi şudur: Un = %100 (ana referans), Su = %65 (hidrasyon), Tuz = %2 ve Instant Maya = %1. Yani her 100 g un için 65 g su, 2 g tuz ve 1 g maya tartılır.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vaka analizi: Fırıncı yüzdeleri",
+              "body": "Fırıncılar tarifleri bardakla değil kütleyle (**fırıncı yüzdesi**) yazar: **un her zaman %100 kabul edilir** ve diğer tüm malzemeler unun ağırlığına oranlanır.\n\nBu final dersinde yukarıdaki temel ekmek formülünü kullanarak mutfak matematiği yapacağız.",
+              "example": "Ağırlık bazlı oran kurduğunda 1 ekmek için de 100 ekmek için de kıvam birebir aynı kalır!"
+            },
+            {
+              "type": "number",
+              "question": "Formüle göre **500 g** unla hamur yoğurmak isteyen bir fırıncı %65 hidrasyon oranına göre kaç gram su kullanmalıdır?",
+              "answer": 325,
+              "tolerance": 0,
+              "unit": "g",
+              "explanation": "Unun %65’i su olacaktır: $500 \\times 0.65 = 325$ g su.",
+              "solution": "1. Un miktarı: 500 g (%100)\n2. Su oranı: %65\n3. Su = $500 \\times 0.65 = 325$ g"
+            },
+            {
+              "type": "choice",
+              "question": "Fırıncı aynı un karışımında su oranını %65’ten %75’e çıkarırsa hamur ve pişen ekmek nasıl değişir?",
+              "answer": "Hamur daha yumuşak ve ele yapışkan olur; piştiğinde ise daha iri gözenekli açık bir iç doku verir",
+              "distractors": [
+                "Ekmek taş gibi kuruyup hiç kabarmaz",
+                "Tuz kendiliğinden sıfırlanır",
+                "Gluten ağı hiç oluşmaz"
+              ],
+              "explanation": "Yüksek hidrasyon (su oranı) buhar basıncını ve maya hareketini artırarak ciabatta benzeri iri gözenekler oluşturur."
+            },
+            {
+              "type": "number",
+              "question": "Aynı tarifle **1.000 g** (1 kg) un kullanırsak **%2 tuz** oranına göre kaç gram tuz eklenmelidir?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "g",
+              "explanation": "$1000 \\times 0.02 = 20$ g tuz gerekir.",
+              "solution": "1. Un: 1.000 g\n2. Tuz oranı: %2\n3. Tuz = $1000 \\times 0.02 = 20$ g"
+            },
+            {
+              "type": "multi",
+              "question": "Tarifleri su bardağı veya kaşık yerine **mutfak terazisi (gram)** ile ölçmenin sağladığı iki net bilimsel avantaj nedir?",
+              "answers": [
+                "Un sıkışmasına bağlı ölçüm hatası ortadan kalkar; sonuç her seferinde aynı çıkar",
+                "Farklı boyutlarda ölçek büyütüp küçültmek yüzde oranlarıyla kolaylaşır"
+              ],
+              "distractors": [
+                "Fırının elektrik tüketimini yarıya indirir",
+                "Nişastanın jelatinleşme sıcaklığını düşürür"
+              ],
+              "explanation": "Bir su bardağı elenmiş un ile kaşıkla sıkıştırılmış un arasında %30’a varan ağırlık farkı olabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Ekmek malzemelerini hamurdaki başrol görevine göre ayır.",
+              "categories": [
+                {
+                  "name": "Yapı ve gaz tutma",
+                  "items": [
+                    "Buğday unu (Gluten + Nişasta)",
+                    "Su (%65 hidrasyon)"
+                  ]
+                },
+                {
+                  "name": "Fermantasyon ve denge",
+                  "items": [
+                    "Yaş/kuru maya (%1)",
+                    "Sofra tuzu (%2)"
+                  ]
+                }
+              ],
+              "explanation": "Dört basit malzeme doğru oran ve sıcaklıkla birleştiğinde bambaşka ekmek dokuları doğar."
+            },
+            {
+              "type": "order",
+              "question": "Temel %65 hidrasyonlu hamurun hazırlanma ve pişme sırasını baştan sona sırala.",
+              "items": [
+                "500 g un ve 325 g ılık suyu karıştırarak ilk gluten bağlarını kur",
+                "Maya ve tuzu ekleyip esnek, pürüzsüz hamur elde edene dek yoğur",
+                "Hamur hacmi yaklaşık iki katına çıkana dek mayalanmaya bırak",
+                "Önceden ısıtılmış sıcak fırında iç doku sabitlenip kabuk kızarana dek pişir"
+              ],
+              "explanation": "Önceden iyice ısınmış fırına sokmak ilk birkaç dakikadaki hızlı fırın sıçraması (**oven spring**) için kritiktir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Fırıncı yüzdesi (baker’s percentage) nasıl okunur?",
+              "back": "Her zaman **toplam un kütlesi %100** kabul edilir; su, tuz ve maya gramajları hamurun toplamına değil, **un ağırlığına oranla** yüzde olarak yazılır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

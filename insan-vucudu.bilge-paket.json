@@ -1,0 +1,3980 @@
+{
+  "format": "bilge-pack",
+  "version": 1,
+  "title": "İnsan Vücudu",
+  "description": "Hücreden bağışıklığa insan vücudu, üç kursta: hareket ve dolaşım, enerji ve denge, kontrol ve savunma.",
+  "author": "Bilge",
+  "courses": [
+    {
+      "format": "bilge-course",
+      "version": 1,
+      "id": "insan-vucudu-1",
+      "title": "İnsan Vücudu 1: Hareket ve Dolaşım",
+      "description": "Hücrelerden kemiklere, kaslardan kalbe: vücudun nasıl ayakta durduğunu ve hareket ettiğini öğren.",
+      "emoji": "🦴",
+      "language": "tr",
+      "author": "Bilge",
+      "outline": [
+        "Hücreden Vücuda",
+        "İskelet",
+        "Kaslar",
+        "Dolaşım"
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "Hücreden Vücuda",
+          "description": "Vücudun yapı taşları ve nasıl örgütlendikleri.",
+          "emoji": "🔬",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Yapı Taşı: Hücre",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Canlılığın en küçük birimi",
+                  "body": "Vücudun on trilyonlarca **hücreden** oluşur. Hücre, canlılık özelliklerini taşıyan en küçük birimdir: beslenir, enerji üretir, çoğalır. Çoğu, ancak mikroskopla görülebilecek kadar küçüktür.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Canlılık özelliklerini taşıyan en küçük birim hangisidir?",
+                  "answer": "Hücre",
+                  "distractors": [
+                    "Organ",
+                    "Doku",
+                    "Kemik"
+                  ],
+                  "explanation": "Dokular ve organlar hücrelerin bir araya gelmesiyle oluşur."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "İnsan vücudundaki hücrelerin çoğu çıplak gözle görülebilir.",
+                  "answer": false,
+                  "explanation": "Hücrelerin neredeyse tamamı mikroskobiktir; görmek için mikroskop gerekir."
+                },
+                {
+                  "type": "info",
+                  "title": "Hücrenin içi",
+                  "body": "Hücreyi **hücre zarı** sarar ve içeri neyin girip çıkacağını denetler. **Çekirdek**, kalıtım bilgisini (DNA) saklayan yönetim merkezidir. **Mitokondri** besinden enerji üretir; **ribozom** protein yapar.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Hücre parçasını göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Çekirdek",
+                      "DNA'yı saklar ve hücreyi yönetir"
+                    ],
+                    [
+                      "Mitokondri",
+                      "Enerji üretir"
+                    ],
+                    [
+                      "Ribozom",
+                      "Protein yapar"
+                    ],
+                    [
+                      "Hücre zarı",
+                      "Giriş çıkışı denetler"
+                    ]
+                  ],
+                  "explanation": "Her parçanın ayrı bir işi vardır; hücre küçük bir fabrika gibidir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Hücrenin enerji santrali {{mitokondri}}dir.",
+                  "distractors": [
+                    "çekirdek",
+                    "ribozom"
+                  ],
+                  "explanation": "Çok enerji harcayan kas hücrelerinde binlerce mitokondri bulunur."
+                },
+                {
+                  "type": "choice",
+                  "question": "Bir koşucunun bacak kası hücrelerinde hangisinden özellikle çok bulunmasını beklersin?",
+                  "answer": "Mitokondri",
+                  "distractors": [
+                    "Çekirdek",
+                    "Hücre zarı",
+                    "DNA"
+                  ],
+                  "explanation": "Kas hücreleri çok enerji harcar; enerjiyi mitokondriler üretir."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Hücre",
+                  "back": "Canlılık özelliklerini taşıyan **en küçük birim**."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Dokular ve Organlar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Benzer hücreler, ortak iş",
+                  "body": "Aynı işi yapan benzer hücreler bir araya gelerek **doku** oluşturur. İnsanda dört temel doku vardır: **epitel** (örter ve korur), **bağ** (destekler, bağlar), **kas** (hareket ettirir) ve **sinir** (haber taşır).",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Dokuyu göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Epitel doku",
+                      "Yüzeyleri örter"
+                    ],
+                    [
+                      "Bağ doku",
+                      "Destekler ve bağlar"
+                    ],
+                    [
+                      "Kas doku",
+                      "Kasılıp hareket ettirir"
+                    ],
+                    [
+                      "Sinir doku",
+                      "Haber taşır"
+                    ]
+                  ],
+                  "explanation": "Kemik, kıkırdak ve kan da bağ doku çeşitleridir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kan, bir bağ doku çeşididir.",
+                  "answer": true,
+                  "explanation": "Şaşırtıcı ama doğru: kan, hücreleri bir sıvının içinde yüzen bir bağ dokudur."
+                },
+                {
+                  "type": "info",
+                  "title": "Dokulardan organa",
+                  "body": "Farklı dokular bir araya gelip belirli bir işi yapan **organı** oluşturur. Kalp bir organdır: kas dokuyla kasılır, sinir dokuyla uyarılır, bağ dokuyla şekil alır. Vücudun en büyük organı ise **deridir**.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Vücudun en büyük organı hangisidir?",
+                  "answer": "Deri",
+                  "distractors": [
+                    "Karaciğer",
+                    "Beyin",
+                    "Akciğer"
+                  ],
+                  "explanation": "Deri bir yetişkinde yaklaşık 2 metrekarelik alanı kaplar."
+                },
+                {
+                  "type": "categorize",
+                  "question": "Doku mu, organ mı?",
+                  "categories": [
+                    {
+                      "name": "Doku",
+                      "items": [
+                        "Kas doku",
+                        "Sinir doku",
+                        "Epitel doku"
+                      ]
+                    },
+                    {
+                      "name": "Organ",
+                      "items": [
+                        "Kalp",
+                        "Mide",
+                        "Böbrek"
+                      ]
+                    }
+                  ],
+                  "explanation": "Organlar birden çok dokudan yapılır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Aynı işi yapan benzer hücreler bir araya gelerek {{doku}} oluşturur.",
+                  "distractors": [],
+                  "explanation": "Dokular da birleşerek organları kurar."
+                },
+                {
+                  "type": "type",
+                  "question": "DNA'yı saklayan ve hücreyi yöneten yapının adı nedir?",
+                  "answer": "Çekirdek",
+                  "accept": [],
+                  "explanation": "İlk dersten: çekirdek hücrenin yönetim merkezidir."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Sistemler Birlikte Çalışır",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Küçükten büyüğe",
+                  "body": "Birlikte çalışan organlar bir **sistemi**, sistemlerin tamamı da **organizmayı**, yani seni oluşturur. Sıralama hep aynıdır: hücre → doku → organ → sistem → organizma.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Küçükten büyüğe sırala.",
+                  "items": [
+                    "Hücre",
+                    "Doku",
+                    "Organ",
+                    "Sistem",
+                    "Organizma"
+                  ],
+                  "explanation": "Her basamak, bir öncekinin birleşmesiyle oluşur."
+                },
+                {
+                  "type": "match",
+                  "question": "Sistemi başlıca organıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Dolaşım",
+                      "Kalp"
+                    ],
+                    [
+                      "Solunum",
+                      "Akciğer"
+                    ],
+                    [
+                      "Sindirim",
+                      "Mide"
+                    ],
+                    [
+                      "Sinir",
+                      "Beyin"
+                    ]
+                  ],
+                  "explanation": "Bu dört sistemi bu kurs dizisinde tek tek tanıyacaksın."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Sistemler birbirinden bağımsız çalışır; biri bozulursa diğerleri etkilenmez.",
+                  "answer": false,
+                  "explanation": "Koşarken kasların çalışır, solunumun hızlanır, kalbin daha hızlı atar: sistemler hep birlikte çalışır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Koşarken nefesinin ve nabzının birlikte hızlanması neyi gösterir?",
+                  "answer": "Sistemlerin birlikte çalıştığını",
+                  "distractors": [
+                    "Akciğerlerin yorulduğunu",
+                    "Kalbin tek başına çalıştığını",
+                    "Kasların oksijen kullanmadığını"
+                  ],
+                  "explanation": "Kaslar daha çok oksijen ister; solunum onu alır, dolaşım taşır."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri bir sistemdir?",
+                  "answers": [
+                    "Dolaşım",
+                    "Sindirim",
+                    "Solunum"
+                  ],
+                  "distractors": [
+                    "Mitokondri",
+                    "Kas doku"
+                  ],
+                  "explanation": "Mitokondri bir hücre parçası, kas doku ise bir dokudur."
+                },
+                {
+                  "type": "fill",
+                  "text": "Birlikte çalışan organlar bir {{sistem}} oluşturur.",
+                  "distractors": [
+                    "hücre",
+                    "doku"
+                  ],
+                  "explanation": "Örneğin ağız, mide ve bağırsaklar sindirim sistemini oluşturur."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Organizma",
+                  "back": "Bütün sistemlerin birlikte oluşturduğu **canlının tamamı**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "İskelet",
+          "description": "Kemikler, eklemler ve içlerindeki fabrika.",
+          "emoji": "🦴",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "206 Kemik",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Vücudun çatısı",
+                  "body": "Yetişkin bir insanda **206** kemik vardır. İskelet vücuda şekil verir, onu dik tutar ve hassas organları korur: kafatası beyni, göğüs kafesi kalbi ve akciğerleri, omurga omuriliği korur.",
+                  "example": "",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Yetişkinde kemikler nerede?",
+                    "labels": [
+                      "Baş",
+                      "Omurga",
+                      "Göğüs",
+                      "Kollar",
+                      "Bacaklar"
+                    ],
+                    "values": [
+                      29,
+                      26,
+                      25,
+                      64,
+                      62
+                    ],
+                    "y": "Kemik sayısı"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre en çok kemik hangi bölgededir?",
+                  "answer": "Kollar",
+                  "distractors": [
+                    "Baş",
+                    "Omurga",
+                    "Göğüs"
+                  ],
+                  "explanation": "İki kol ve iki elde toplam 64 kemik vardır; yalnızca bir elde 27 kemik bulunur.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Yetişkinde kemikler nerede?",
+                    "labels": [
+                      "Baş",
+                      "Omurga",
+                      "Göğüs",
+                      "Kollar",
+                      "Bacaklar"
+                    ],
+                    "values": [
+                      29,
+                      26,
+                      25,
+                      64,
+                      62
+                    ],
+                    "y": "Kemik sayısı"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre kollar ve bacaklarda toplam kaç kemik vardır?",
+                  "answer": 126,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "Kemiklerin yarısından fazlası kol ve bacaklardadır.",
+                  "hint": "Kollar ve Bacaklar sütunlarına dokunup değerleri topla.",
+                  "solution": "1. Kollar: 64\n2. Bacaklar: 62\n3. $64 + 62 = 126$",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Yetişkinde kemikler nerede?",
+                    "labels": [
+                      "Baş",
+                      "Omurga",
+                      "Göğüs",
+                      "Kollar",
+                      "Bacaklar"
+                    ],
+                    "values": [
+                      29,
+                      26,
+                      25,
+                      64,
+                      62
+                    ],
+                    "y": "Kemik sayısı"
+                  }
+                },
+                {
+                  "type": "match",
+                  "question": "Kemiği koruduğu organla eşleştir.",
+                  "pairs": [
+                    [
+                      "Kafatası",
+                      "Beyin"
+                    ],
+                    [
+                      "Göğüs kafesi",
+                      "Kalp ve akciğerler"
+                    ],
+                    [
+                      "Omurga",
+                      "Omurilik"
+                    ]
+                  ],
+                  "explanation": "İskeletin görevlerinden biri de zırh olmaktır."
+                },
+                {
+                  "type": "info",
+                  "title": "Bebekler daha çok kemiklidir",
+                  "body": "Yeni doğan bir bebekte yaklaşık **300** kemik ve kıkırdak parçası bulunur. Büyüdükçe bunların bir kısmı birbiriyle kaynaşır ve sayı 206'ya iner. En uzun kemik **uyluk kemiği**, en küçüğü ise kulaktaki **üzengi kemiğidir**.",
+                  "example": ""
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Yetişkinlerde bebeklerden daha fazla kemik vardır.",
+                  "answer": false,
+                  "explanation": "Tam tersi: bebekteki yaklaşık 300 parça kaynaşarak 206'ya iner."
+                },
+                {
+                  "type": "type",
+                  "question": "Vücudun en uzun kemiği hangisidir?",
+                  "answer": "Uyluk kemiği",
+                  "accept": [
+                    "uyluk",
+                    "femur"
+                  ],
+                  "explanation": "Uyluk kemiği, boyunun yaklaşık dörtte biri kadardır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Yetişkin bir insanda {{206}} kemik vardır.",
+                  "distractors": [
+                    "106",
+                    "306"
+                  ],
+                  "explanation": "Bu sayının 126'sı kollarda ve bacaklardadır."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Eklemler",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Kemiklerin buluşma yeri",
+                  "body": "İki kemiğin birleştiği yere **eklem** denir. Eklemler üç türdür: **oynamaz** (kafatası kemikleri arasında), **yarı oynar** (omurlar arasında) ve **oynar** (diz, dirsek, omuz). Oynar eklemlerde kemik uçlarını kaygan **kıkırdak** kaplar.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Bu eklem hangi türdür?",
+                  "categories": [
+                    {
+                      "name": "Oynar",
+                      "items": [
+                        "Diz",
+                        "Omuz",
+                        "Dirsek"
+                      ]
+                    },
+                    {
+                      "name": "Oynamaz",
+                      "items": [
+                        "Kafatası eklemleri"
+                      ]
+                    },
+                    {
+                      "name": "Yarı oynar",
+                      "items": [
+                        "Omurlar arası"
+                      ]
+                    }
+                  ],
+                  "explanation": "Hareket ne kadar gerekliyse eklem o kadar serbesttir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Oynar eklemlerde kemik uçlarını kaplayıp sürtünmeyi azaltan yapı hangisidir?",
+                  "answer": "Kıkırdak",
+                  "distractors": [
+                    "Kas",
+                    "Sinir",
+                    "Damar"
+                  ],
+                  "explanation": "Kıkırdak kaygan ve esnektir; kemiklerin birbirine sürtünmesini önler."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kafatası kemikleri arasındaki eklemler hareket etmez.",
+                  "answer": true,
+                  "explanation": "Böylece beyin sağlam, kıpırdamayan bir kutunun içinde korunur."
+                },
+                {
+                  "type": "info",
+                  "title": "Omurga",
+                  "body": "Omurga, üst üste dizilmiş **33 omurdan** oluşur. Omurların arasındaki kıkırdak **diskler** darbeleri emer ve eğilip bükülmeni sağlar. Omurganın içindeki kanaldan omurilik geçer.",
+                  "example": ""
+                },
+                {
+                  "type": "number",
+                  "question": "Omurga kaç omurdan oluşur?",
+                  "answer": 33,
+                  "tolerance": 0,
+                  "unit": "omur",
+                  "explanation": "En alttaki 9 omur kaynaşarak kuyruk sokumu ve sağrı kemiğini oluşturur."
+                },
+                {
+                  "type": "fill",
+                  "text": "Omurların arasındaki kıkırdak {{diskler}} darbeleri emer.",
+                  "distractors": [
+                    "kaslar",
+                    "damarlar"
+                  ],
+                  "explanation": "Zıplarken ya da koşarken omurganı bu diskler korur."
+                },
+                {
+                  "type": "choice",
+                  "question": "Kafatası hangi organı korur?",
+                  "answer": "Beyin",
+                  "distractors": [
+                    "Kalp",
+                    "Mide",
+                    "Akciğer"
+                  ],
+                  "explanation": "Önceki dersten: iskelet hassas organlara zırh olur."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Kemiğin İçi",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Canlı bir doku",
+                  "body": "Kemik cansız bir sopa değildir; kan damarları olan canlı bir dokudur ve kırılınca kendini onarır. Bazı kemiklerin içindeki **kırmızı kemik iliği** her saniye milyonlarca kan hücresi üretir. Kemikler aynı zamanda vücudun **kalsiyum** deposudur.",
+                  "example": ""
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri iskeletin görevidir?",
+                  "answers": [
+                    "Vücudu dik tutmak",
+                    "Organları korumak",
+                    "Kan hücresi üretmek"
+                  ],
+                  "distractors": [
+                    "Besinleri sindirmek",
+                    "Sinir iletimi yapmak"
+                  ],
+                  "explanation": "Kemikler ayrıca kalsiyum gibi mineralleri depolar."
+                },
+                {
+                  "type": "choice",
+                  "question": "Kan hücreleri nerede üretilir?",
+                  "answer": "Kırmızı kemik iliğinde",
+                  "distractors": [
+                    "Kalpte",
+                    "Kıkırdakta",
+                    "Deride"
+                  ],
+                  "explanation": "Kalp kanı yalnızca pompalar; kan hücrelerinin fabrikası kemik iliğidir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kırılan bir kemik kendini onarabilir.",
+                  "answer": true,
+                  "explanation": "Kemik canlı bir dokudur; alçı, kemiğin doğru biçimde kaynaması için onu sabit tutar."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kemikler vücudun {{kalsiyum}} deposudur.",
+                  "distractors": [
+                    "oksijen",
+                    "şeker"
+                  ],
+                  "explanation": "Süt, yoğurt ve peynir gibi besinler kalsiyum bakımından zengindir."
+                },
+                {
+                  "type": "match",
+                  "question": "Kavramı açıklamasıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Kırmızı kemik iliği",
+                      "Kan hücresi üretir"
+                    ],
+                    [
+                      "Kıkırdak",
+                      "Eklemde sürtünmeyi azaltır"
+                    ],
+                    [
+                      "Disk",
+                      "Omurlar arasında darbeyi emer"
+                    ],
+                    [
+                      "Kalsiyum",
+                      "Kemiğe sertlik verir"
+                    ]
+                  ],
+                  "explanation": "İskelet ünitesinin dört anahtar kavramı."
+                },
+                {
+                  "type": "order",
+                  "question": "Kırılan bir kemiğin iyileşme sürecini sırala.",
+                  "items": [
+                    "Kemik kırılır",
+                    "Kırık bölge alçıyla sabitlenir",
+                    "Yeni kemik dokusu oluşur",
+                    "Kemik kaynar ve alçı çıkarılır"
+                  ],
+                  "explanation": "İyileşme çoğunlukla birkaç hafta sürer."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Eklem",
+                  "back": "İki kemiğin **birleştiği** yer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Kaslar",
+          "description": "Hareketi sağlayan 600'den fazla motor.",
+          "emoji": "💪",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Üç Kas Türü",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Kaslar olmadan kıpırdayamazdın",
+                  "body": "Vücudunda **600'den fazla** kas vardır. Üç türdür: **iskelet kası** kemiklere bağlıdır ve isteyerek çalıştırılır. **Düz kas** mide ve damar gibi iç organlarda bulunur, kendiliğinden çalışır. **Kalp kası** yalnızca kalpte bulunur ve hiç durmadan çalışır.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Kas türünü bulunduğu yerle eşleştir.",
+                  "pairs": [
+                    [
+                      "İskelet kası",
+                      "Kol ve bacak"
+                    ],
+                    [
+                      "Düz kas",
+                      "Mide ve damarlar"
+                    ],
+                    [
+                      "Kalp kası",
+                      "Kalp"
+                    ]
+                  ],
+                  "explanation": "Üç tür de kasılarak iş görür, ama denetimleri farklıdır."
+                },
+                {
+                  "type": "categorize",
+                  "question": "İsteyerek mi, kendiliğinden mi çalışır?",
+                  "categories": [
+                    {
+                      "name": "İstemli",
+                      "items": [
+                        "Kol kası",
+                        "Bacak kası"
+                      ]
+                    },
+                    {
+                      "name": "İstemsiz",
+                      "items": [
+                        "Mide kası",
+                        "Kalp kası",
+                        "Damar kası"
+                      ]
+                    }
+                  ],
+                  "explanation": "Kolunu sen oynatırsın; midenin kasılmasına karışamazsın."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kalp kası, dinlenmek için günde birkaç saat durur.",
+                  "answer": false,
+                  "explanation": "Kalp kası ömür boyu durmadan çalışır; yalnızca iki atım arasında kısa bir an gevşer."
+                },
+                {
+                  "type": "choice",
+                  "question": "Yemeği yemek borusunda mideye doğru iten kas hangi türdür?",
+                  "answer": "Düz kas",
+                  "distractors": [
+                    "İskelet kası",
+                    "Kalp kası",
+                    "Çene kası"
+                  ],
+                  "explanation": "İç organlardaki kaslar düz kastır ve sen farkında olmadan çalışır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kemiklere bağlı olan ve isteyerek çalıştırılan kas türü {{iskelet}} kasıdır.",
+                  "distractors": [
+                    "düz",
+                    "kalp"
+                  ],
+                  "explanation": "Yürümek, yazmak, gülmek: hepsi iskelet kaslarıyla yapılır."
+                },
+                {
+                  "type": "number",
+                  "question": "Kaç tür kas vardır?",
+                  "answer": 3,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "İskelet kası, düz kas ve kalp kası."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "İstemsiz kas",
+                  "back": "Sen karar vermeden, **kendiliğinden** çalışan kas (düz kas ve kalp kası)."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Kaslar Nasıl Çalışır?",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Kaslar yalnızca çeker",
+                  "body": "Bir kas **kasılarak kısalır** ve bağlı olduğu kemiği çeker; **itemez**. Bu yüzden kaslar **çiftler hâlinde** çalışır: kolunu bükerken ön taraftaki pazı kası kasılır, arkadaki kas gevşer. Kolunu açarken tam tersi olur.",
+                  "example": ""
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kaslar kemikleri hem çekebilir hem itebilir.",
+                  "answer": false,
+                  "explanation": "Kaslar yalnızca çeker. Zıt yöndeki hareketi, karşı taraftaki kas yapar."
+                },
+                {
+                  "type": "choice",
+                  "question": "Kolunu dirsekten bükerken pazı kasına ne olur?",
+                  "answer": "Kasılır ve kısalır",
+                  "distractors": [
+                    "Gevşer ve uzar",
+                    "Hiç değişmez",
+                    "Kemiği iter"
+                  ],
+                  "explanation": "Kasılan kas kısalır ve ön kol kemiğini yukarı çeker."
+                },
+                {
+                  "type": "info",
+                  "title": "Tendon ve bağ",
+                  "body": "Kası kemiğe bağlayan sağlam şeride **tendon** (kiriş) denir. Kemiği kemiğe bağlayan şeritler ise **bağdır**. Topuğunun arkasındaki kalın şerit, vücudun en güçlü tendonu olan Aşil tendonudur.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Yapıyı bağladığı şeyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Tendon",
+                      "Kası kemiğe bağlar"
+                    ],
+                    [
+                      "Bağ",
+                      "Kemiği kemiğe bağlar"
+                    ],
+                    [
+                      "Kıkırdak",
+                      "Kemik uçlarını kaplar"
+                    ]
+                  ],
+                  "explanation": "Üçü de bağ doku çeşididir, ama işleri farklıdır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kası kemiğe bağlayan yapıya {{tendon}} denir.",
+                  "distractors": [
+                    "bağ",
+                    "disk"
+                  ],
+                  "explanation": "Bileğinin iç yüzünde parmaklarını oynatırken kıpırdayan şeritler tendonlardır."
+                },
+                {
+                  "type": "order",
+                  "question": "Kolunu bükme hareketini sırala.",
+                  "items": [
+                    "Beyin kasa sinyal gönderir",
+                    "Pazı kası kasılır",
+                    "Tendon ön kol kemiğini çeker",
+                    "Dirsek bükülür"
+                  ],
+                  "explanation": "Sinir, kas, tendon, kemik ve eklem tek bir harekette birlikte çalışır."
+                },
+                {
+                  "type": "choice",
+                  "question": "İki kemiğin birleştiği yere ne denir?",
+                  "answer": "Eklem",
+                  "distractors": [
+                    "Tendon",
+                    "İlik",
+                    "Disk"
+                  ],
+                  "explanation": "İskelet ünitesinden: eklemler hareketi mümkün kılar."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Kasların Bakımı",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Kullan ya da kaybet",
+                  "body": "Düzenli çalıştırılan kasın lifleri kalınlaşır ve kas güçlenir. Hiç kullanılmayan kas ise zayıflar ve incelir. Kaslar çalışırken **ısı** üretir: üşüyünce titremenin nedeni, kasların ısınmak için hızlı hızlı kasılmasıdır.",
+                  "example": ""
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Titremek, kasların ısı üretmek için hızlıca kasılmasıdır.",
+                  "answer": true,
+                  "explanation": "Vücut ısındığında titreme kendiliğinden durur."
+                },
+                {
+                  "type": "choice",
+                  "question": "Bir bacağı haftalarca alçıda kalan birinin o bacağındaki kaslara ne olur?",
+                  "answer": "Zayıflar ve incelir",
+                  "distractors": [
+                    "Güçlenir",
+                    "Kemiğe dönüşür",
+                    "Hiç değişmez"
+                  ],
+                  "explanation": "Kullanılmayan kas küçülür; alçı çıktıktan sonra egzersizle yeniden güçlenir."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri kasların yaptığı iştir?",
+                  "answers": [
+                    "Hareket ettirmek",
+                    "Isı üretmek",
+                    "Duruşu korumak"
+                  ],
+                  "distractors": [
+                    "Kan hücresi üretmek",
+                    "Kalsiyum depolamak"
+                  ],
+                  "explanation": "Kan üretimi ve kalsiyum deposu iskeletin işidir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kaslar çalışırken {{ısı}} üretir.",
+                  "distractors": [
+                    "kemik",
+                    "kalsiyum"
+                  ],
+                  "explanation": "Spor yaparken ısınmanın nedeni budur."
+                },
+                {
+                  "type": "categorize",
+                  "question": "İskeletin mi, kasların mı işi?",
+                  "categories": [
+                    {
+                      "name": "İskelet",
+                      "items": [
+                        "Organları korumak",
+                        "Kan hücresi üretmek"
+                      ]
+                    },
+                    {
+                      "name": "Kaslar",
+                      "items": [
+                        "Kemikleri çekmek",
+                        "Isı üretmek"
+                      ]
+                    }
+                  ],
+                  "explanation": "İkisi birlikte hareket sistemini oluşturur."
+                },
+                {
+                  "type": "type",
+                  "question": "Kemiği kemiğe bağlayan yapıya ne denir?",
+                  "answer": "Bağ",
+                  "accept": [
+                    "bağ doku",
+                    "ligament"
+                  ],
+                  "explanation": "Tendon kası kemiğe, bağ kemiği kemiğe bağlar."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Tendon",
+                  "back": "**Kası kemiğe** bağlayan sağlam şerit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u4",
+          "title": "Dolaşım",
+          "description": "Kalp, damarlar ve kan.",
+          "emoji": "❤️",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Kalp",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Dört odacıklı pompa",
+                  "body": "Kalp, yumruğun büyüklüğünde bir kastır ve **dört odacığı** vardır: üstte iki **kulakçık**, altta iki **karıncık**. Sağ taraf kanı akciğerlere, sol taraf bütün vücuda pompalar. Odacıkların arasındaki **kapakçıklar** kanın geri akmasını önler.",
+                  "example": ""
+                },
+                {
+                  "type": "number",
+                  "question": "Kalbin kaç odacığı vardır?",
+                  "answer": 4,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "İki kulakçık ve iki karıncık."
+                },
+                {
+                  "type": "choice",
+                  "question": "Kalbin sol tarafı kanı nereye pompalar?",
+                  "answer": "Bütün vücuda",
+                  "distractors": [
+                    "Yalnızca akciğerlere",
+                    "Yalnızca beyne",
+                    "Mideye"
+                  ],
+                  "explanation": "Sol karıncığın duvarı bu yüzden en kalın olanıdır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Kapakçıklar kanın geri akmasını önler.",
+                  "answer": true,
+                  "explanation": "Doktorun stetoskopla dinlediği “lab-dap” sesi, kapakçıkların kapanma sesidir."
+                },
+                {
+                  "type": "info",
+                  "title": "İki dolaşım",
+                  "body": "**Küçük dolaşım**: kalp → akciğerler → kalp. Kan burada karbondioksiti bırakır, oksijen alır. **Büyük dolaşım**: kalp → vücut → kalp. Kan oksijeni ve besini hücrelere bırakır, atıkları toplar.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Kavramı açıklamasıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Küçük dolaşım",
+                      "Kalp ile akciğerler arasında"
+                    ],
+                    [
+                      "Büyük dolaşım",
+                      "Kalp ile bütün vücut arasında"
+                    ],
+                    [
+                      "Kapakçık",
+                      "Kanın geri akmasını önler"
+                    ]
+                  ],
+                  "explanation": "Kan, bir turunda kalpten iki kez geçer."
+                },
+                {
+                  "type": "order",
+                  "question": "Kanın yolculuğunu sırala (akciğerlerden başlayarak).",
+                  "items": [
+                    "Akciğerlerde oksijen alır",
+                    "Kalbin sol tarafına gelir",
+                    "Vücuda pompalanır",
+                    "Kalbin sağ tarafına döner",
+                    "Yeniden akciğerlere gider"
+                  ],
+                  "explanation": "Sol taraf oksijenli, sağ taraf oksijeni azalmış kanı taşır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kalbin alttaki iki odacığına {{karıncık}} denir.",
+                  "distractors": [
+                    "kulakçık",
+                    "kapakçık"
+                  ],
+                  "explanation": "Karıncıklar kanı kalpten dışarı pompalar; kulakçıklar gelen kanı karşılar."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Damarlar ve Kan",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Üç tür damar",
+                  "body": "**Atardamarlar** kanı kalpten götürür; duvarları kalın ve esnektir. **Toplardamarlar** kanı kalbe geri getirir. İkisinin arasındaki kıl kadar ince **kılcal damarlarda** kan ile hücreler arasında madde alışverişi yapılır.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Damarı göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Atardamar",
+                      "Kanı kalpten götürür"
+                    ],
+                    [
+                      "Toplardamar",
+                      "Kanı kalbe getirir"
+                    ],
+                    [
+                      "Kılcal damar",
+                      "Hücrelerle madde alışverişi yapar"
+                    ]
+                  ],
+                  "explanation": "Nabzını hissettiğin damarlar atardamarlardır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Hücrelerle madde alışverişi atardamarlarda yapılır.",
+                  "answer": false,
+                  "explanation": "Alışveriş, duvarı tek hücre kalınlığında olan kılcal damarlarda yapılır."
+                },
+                {
+                  "type": "info",
+                  "title": "Kanın içinde ne var?",
+                  "body": "Yetişkin bir insanda yaklaşık **5 litre** kan bulunur. **Alyuvarlar** oksijen taşır, **akyuvarlar** mikroplarla savaşır, **trombositler** kanamayı durdurur. Hepsi **plazma** denen sarımsı sıvının içinde yüzer.",
+                  "example": "",
+                  "chart": {
+                    "type": "pie",
+                    "title": "Kanın bileşimi",
+                    "labels": [
+                      "Plazma",
+                      "Alyuvarlar",
+                      "Akyuvar ve trombosit"
+                    ],
+                    "values": [
+                      55,
+                      44,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre kanın en büyük bölümünü ne oluşturur?",
+                  "answer": "Plazma",
+                  "distractors": [
+                    "Alyuvarlar",
+                    "Akyuvarlar",
+                    "Trombositler"
+                  ],
+                  "explanation": "Kanın yarısından fazlası, büyük bölümü su olan plazmadır.",
+                  "chart": {
+                    "type": "pie",
+                    "title": "Kanın bileşimi",
+                    "labels": [
+                      "Plazma",
+                      "Alyuvarlar",
+                      "Akyuvar ve trombosit"
+                    ],
+                    "values": [
+                      55,
+                      44,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "type": "match",
+                  "question": "Kan hücresini göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Alyuvar",
+                      "Oksijen taşır"
+                    ],
+                    [
+                      "Akyuvar",
+                      "Mikroplarla savaşır"
+                    ],
+                    [
+                      "Trombosit",
+                      "Kanamayı durdurur"
+                    ]
+                  ],
+                  "explanation": "Alyuvarlara kırmızı rengini, oksijeni bağlayan demirli hemoglobin verir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Bir yeri kesildiğinde kanamanın durmasını {{trombositler}} sağlar.",
+                  "distractors": [
+                    "alyuvarlar",
+                    "akyuvarlar"
+                  ],
+                  "explanation": "Trombositler yaranın üzerinde pıhtı oluşturur."
+                },
+                {
+                  "type": "number",
+                  "question": "Yetişkin bir insanda yaklaşık kaç litre kan vardır?",
+                  "answer": 5,
+                  "tolerance": 1,
+                  "unit": "litre",
+                  "explanation": "Bu, vücut ağırlığının yaklaşık on üçte biridir."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Nabız ve Sayılar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Nabız",
+                  "body": "Kalbin her atışında atardamarlarda bir basınç dalgası oluşur: buna **nabız** denir. Dinlenen bir yetişkinde nabız dakikada **60–100** arasındadır. Hareket edince kaslar daha çok oksijen ister ve kalp hızlanır.",
+                  "example": "",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Örnek bir yetişkinin nabzı",
+                    "labels": [
+                      "Uyku",
+                      "Dinlenme",
+                      "Yürüyüş",
+                      "Koşu"
+                    ],
+                    "values": [
+                      55,
+                      70,
+                      100,
+                      150
+                    ],
+                    "y": "Atım/dakika"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre nabız en çok ne zaman yükselir?",
+                  "answer": "Koşarken",
+                  "distractors": [
+                    "Uyurken",
+                    "Dinlenirken",
+                    "Yürürken"
+                  ],
+                  "explanation": "Koşan kaslar çok oksijen harcar; kalp bunu karşılamak için hızlanır.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Örnek bir yetişkinin nabzı",
+                    "labels": [
+                      "Uyku",
+                      "Dinlenme",
+                      "Yürüyüş",
+                      "Koşu"
+                    ],
+                    "values": [
+                      55,
+                      70,
+                      100,
+                      150
+                    ],
+                    "y": "Atım/dakika"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafikteki kişinin nabzı, dinlenirken dakikada 70'tir. Kalbi bir **saatte** kaç kez atar?",
+                  "answer": 4200,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "Bir saatte 4200, bir günde yaklaşık 100 bin atım!",
+                  "hint": "Bir saat 60 dakikadır.",
+                  "solution": "1. Dakikada 70 atım\n2. $70 \\cdot 60 = 4200$ atım",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Örnek bir yetişkinin nabzı",
+                    "labels": [
+                      "Uyku",
+                      "Dinlenme",
+                      "Yürüyüş",
+                      "Koşu"
+                    ],
+                    "values": [
+                      55,
+                      70,
+                      100,
+                      150
+                    ],
+                    "y": "Atım/dakika"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre koşarken nabız, uykudakinden kaç atım fazladır?",
+                  "answer": 95,
+                  "tolerance": 0,
+                  "unit": "atım",
+                  "explanation": "$150 - 55 = 95$.",
+                  "hint": "Koşu ve Uyku sütunlarının değerlerini bul, farkını al.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Örnek bir yetişkinin nabzı",
+                    "labels": [
+                      "Uyku",
+                      "Dinlenme",
+                      "Yürüyüş",
+                      "Koşu"
+                    ],
+                    "values": [
+                      55,
+                      70,
+                      100,
+                      150
+                    ],
+                    "y": "Atım/dakika"
+                  }
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Egzersiz sırasında nabzın yükselmesi bir hastalık belirtisidir.",
+                  "answer": false,
+                  "explanation": "Bu tamamen normaldir: kasların artan oksijen ihtiyacını kalp böyle karşılar."
+                },
+                {
+                  "type": "info",
+                  "title": "Kan grupları",
+                  "body": "Alyuvarların yüzeyindeki işaretlere göre dört kan grubu vardır: **A, B, AB ve 0**. Bir de Rh işareti bulunur: varsa (+), yoksa (−). Kan nakli yapılırken grupların uyumlu olması gerekir; uyumsuz kan hayati tehlike yaratır.",
+                  "example": ""
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri bir kan grubudur?",
+                  "answers": [
+                    "A",
+                    "AB",
+                    "0"
+                  ],
+                  "distractors": [
+                    "C",
+                    "D"
+                  ],
+                  "explanation": "Dört grup vardır: A, B, AB ve 0."
+                },
+                {
+                  "type": "match",
+                  "question": "Büyük final: yapıyı işiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Mitokondri",
+                      "Hücrede enerji üretir"
+                    ],
+                    [
+                      "Kırmızı kemik iliği",
+                      "Kan hücresi üretir"
+                    ],
+                    [
+                      "Tendon",
+                      "Kası kemiğe bağlar"
+                    ],
+                    [
+                      "Kılcal damar",
+                      "Madde alışverişi yapar"
+                    ],
+                    [
+                      "Karıncık",
+                      "Kanı kalpten pompalar"
+                    ]
+                  ],
+                  "explanation": "Birinci kursu tamamladın: hareket ve dolaşım artık sende!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "bilge-course",
+      "version": 1,
+      "id": "insan-vucudu-2",
+      "title": "İnsan Vücudu 2: Enerji ve Denge",
+      "description": "Nefes, besin ve su: vücudun enerjisini nasıl aldığını ve dengesini nasıl koruduğunu öğren.",
+      "emoji": "🫁",
+      "language": "tr",
+      "author": "Bilge",
+      "outline": [
+        "Solunum",
+        "Sindirim",
+        "Boşaltım",
+        "Denge"
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "Solunum",
+          "description": "Havanın yolu ve hücrelerde enerji.",
+          "emoji": "🫁",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Havanın Yolu",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Burundan akciğere",
+                  "body": "Soluduğun hava sırasıyla **burun**, **yutak**, **gırtlak** ve **soluk borusundan** geçer. Soluk borusu iki **bronşa** ayrılır; bronşlar akciğerlerin içinde dallana dallana incelir ve **alveol** denen minik hava keseciklerinde son bulur.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Havanın yolunu sırala.",
+                  "items": [
+                    "Burun",
+                    "Yutak",
+                    "Gırtlak",
+                    "Soluk borusu",
+                    "Bronşlar",
+                    "Alveoller"
+                  ],
+                  "explanation": "Hava bu yolda ısınır, nemlenir ve tozdan arınır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Burun, soluduğumuz havayı ısıtır, nemlendirir ve temizler.",
+                  "answer": true,
+                  "explanation": "Burundaki kıllar ve mukus tozu tutar; bu yüzden burundan solumak ağızdan solumaktan iyidir."
+                },
+                {
+                  "type": "info",
+                  "title": "Diyafram",
+                  "body": "Akciğerlerin kendi kası yoktur. Göğüs boşluğunun altındaki **diyafram** kası kasılıp düzleşince göğüs genişler ve hava içeri dolar: **soluk alırsın**. Diyafram gevşeyip kubbeleşince hava dışarı itilir: **soluk verirsin**.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Soluk alırken diyaframa ne olur?",
+                  "answer": "Kasılır ve düzleşir",
+                  "distractors": [
+                    "Gevşer ve kubbeleşir",
+                    "Hiç hareket etmez",
+                    "Akciğere dönüşür"
+                  ],
+                  "explanation": "Diyafram düzleşince göğüs boşluğu büyür ve hava içeri çekilir."
+                },
+                {
+                  "type": "match",
+                  "question": "Yapıyı göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Burun",
+                      "Havayı ısıtır ve temizler"
+                    ],
+                    [
+                      "Soluk borusu",
+                      "Havayı akciğerlere taşır"
+                    ],
+                    [
+                      "Diyafram",
+                      "Soluk alıp vermeyi sağlayan kas"
+                    ],
+                    [
+                      "Alveol",
+                      "Gaz alışverişinin yapıldığı kesecik"
+                    ]
+                  ],
+                  "explanation": "Solunum sisteminin dört önemli parçası."
+                },
+                {
+                  "type": "fill",
+                  "text": "Soluk alıp vermeyi sağlayan başlıca kas {{diyafram}}dır.",
+                  "distractors": [
+                    "mide",
+                    "kalp"
+                  ],
+                  "explanation": "Hıçkırık, diyaframın istemsizce kasılmasıdır."
+                },
+                {
+                  "type": "number",
+                  "question": "Soluk borusu kaç bronşa ayrılır?",
+                  "answer": 2,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "Her akciğere bir bronş gider."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Gaz Alışverişi",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Alveoller",
+                  "body": "Akciğerlerinde **yüz milyonlarca** alveol vardır. Her birini kılcal damarlar sarar. Alveoldeki **oksijen** kana geçer, kandaki **karbondioksit** alveole geçer. İki gaz yer değiştirir: buna **gaz alışverişi** denir.",
+                  "example": "",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Soluk alınan ve verilen hava",
+                    "labels": [
+                      "Oksijen",
+                      "Karbondioksit"
+                    ],
+                    "series": [
+                      {
+                        "name": "Alınan hava",
+                        "values": [
+                          21,
+                          0.04
+                        ]
+                      },
+                      {
+                        "name": "Verilen hava",
+                        "values": [
+                          16,
+                          4
+                        ]
+                      }
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre verdiğimiz solukta hangi gaz, aldığımız soluğa göre azalmıştır?",
+                  "answer": "Oksijen",
+                  "distractors": [
+                    "Karbondioksit",
+                    "İkisi de",
+                    "Hiçbiri"
+                  ],
+                  "explanation": "Oksijenin bir bölümü kana geçtiği için %21'den %16'ya düşer.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Soluk alınan ve verilen hava",
+                    "labels": [
+                      "Oksijen",
+                      "Karbondioksit"
+                    ],
+                    "series": [
+                      {
+                        "name": "Alınan hava",
+                        "values": [
+                          21,
+                          0.04
+                        ]
+                      },
+                      {
+                        "name": "Verilen hava",
+                        "values": [
+                          16,
+                          4
+                        ]
+                      }
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre soluk alıp verirken havadaki oksijen oranı kaç puan düşer?",
+                  "answer": 5,
+                  "tolerance": 0,
+                  "unit": "puan",
+                  "explanation": "Verdiğimiz solukta hâlâ %16 oksijen vardır; suni solunum bu sayede işe yarar.",
+                  "hint": "Alınan ve verilen havadaki oksijen yüzdelerinin farkını al.",
+                  "solution": "1. Alınan hava: %21 oksijen\n2. Verilen hava: %16 oksijen\n3. $21 - 16 = 5$",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Soluk alınan ve verilen hava",
+                    "labels": [
+                      "Oksijen",
+                      "Karbondioksit"
+                    ],
+                    "series": [
+                      {
+                        "name": "Alınan hava",
+                        "values": [
+                          21,
+                          0.04
+                        ]
+                      },
+                      {
+                        "name": "Verilen hava",
+                        "values": [
+                          16,
+                          4
+                        ]
+                      }
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Verdiğimiz solukta hiç oksijen kalmaz.",
+                  "answer": false,
+                  "explanation": "Grafikte görüldüğü gibi verdiğimiz soluğun yaklaşık %16'sı hâlâ oksijendir.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Soluk alınan ve verilen hava",
+                    "labels": [
+                      "Oksijen",
+                      "Karbondioksit"
+                    ],
+                    "series": [
+                      {
+                        "name": "Alınan hava",
+                        "values": [
+                          21,
+                          0.04
+                        ]
+                      },
+                      {
+                        "name": "Verilen hava",
+                        "values": [
+                          16,
+                          4
+                        ]
+                      }
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "fill",
+                  "text": "Alveollerde oksijen kana, {{karbondioksit}} ise alveole geçer.",
+                  "distractors": [
+                    "azot",
+                    "su"
+                  ],
+                  "explanation": "Karbondioksit, hücrelerin enerji üretirken çıkardığı atık gazdır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Alveollerin sayısının bu kadar çok olması ne işe yarar?",
+                  "answer": "Gaz alışverişi için çok geniş bir yüzey sağlar",
+                  "distractors": [
+                    "Akciğeri ağırlaştırır",
+                    "Havayı ısıtır",
+                    "Sesi güçlendirir"
+                  ],
+                  "explanation": "Bütün alveoller açılıp yayılsa yaklaşık 70 metrekare, yani küçük bir daire kadar yer kaplar."
+                },
+                {
+                  "type": "match",
+                  "question": "Gazı yolculuğuyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Oksijen",
+                      "Alveolden kana geçer"
+                    ],
+                    [
+                      "Karbondioksit",
+                      "Kandan alveole geçer"
+                    ],
+                    [
+                      "Azot",
+                      "Değişmeden geri verilir"
+                    ]
+                  ],
+                  "explanation": "Oksijen ve karbondioksit zıt yönlerde hareket eder; havanın çoğunu oluşturan azot ise kullanılmaz."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Gaz alışverişi",
+                  "back": "Alveollerde **oksijenin kana**, **karbondioksitin havaya** geçmesi."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Hücresel Solunum",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Asıl solunum hücrede",
+                  "body": "Oksijeni neden alıyoruz? Çünkü hücreler besini oksijenle “yakarak” enerji üretir. Buna **hücresel solunum** denir ve mitokondrilerde gerçekleşir.",
+                  "example": "$C_6H_{12}O_6 + 6O_2 \\to 6CO_2 + 6H_2O + \\text{enerji}$"
+                },
+                {
+                  "type": "choice",
+                  "question": "Hücresel solunum hücrenin neresinde gerçekleşir?",
+                  "answer": "Mitokondride",
+                  "distractors": [
+                    "Çekirdekte",
+                    "Hücre zarında",
+                    "Ribozomda"
+                  ],
+                  "explanation": "Birinci kurstan hatırla: mitokondri hücrenin enerji santralidir."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hücresel solunumda neler **kullanılır**?",
+                  "answers": [
+                    "Glikoz (şeker)",
+                    "Oksijen"
+                  ],
+                  "distractors": [
+                    "Karbondioksit",
+                    "Su"
+                  ],
+                  "explanation": "Karbondioksit ve su, tepkimenin ürünleridir."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hücresel solunumda neler **oluşur**?",
+                  "answers": [
+                    "Karbondioksit",
+                    "Su",
+                    "Enerji"
+                  ],
+                  "distractors": [
+                    "Oksijen",
+                    "Glikoz"
+                  ],
+                  "explanation": "Oluşan karbondioksiti kan akciğerlere taşır ve solukla dışarı veririz."
+                },
+                {
+                  "type": "number",
+                  "question": "Denkleme göre bir glikoz molekülünü yakmak için kaç oksijen molekülü gerekir?",
+                  "answer": 6,
+                  "tolerance": 0,
+                  "unit": "",
+                  "explanation": "$C_6H_{12}O_6 + 6O_2$: bir glikoza altı oksijen.",
+                  "hint": "Denklemde $O_2$'nin önündeki sayıya bak."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Egzersiz yaparken daha hızlı solumamızın nedeni, kasların daha çok oksijen istemesidir.",
+                  "answer": true,
+                  "explanation": "Daha çok enerji için daha çok oksijen gerekir; daha çok karbondioksit de atılmalıdır."
+                },
+                {
+                  "type": "build",
+                  "question": "Hücresel solunumu sözcüklerle kur.",
+                  "answer": [
+                    "Glikoz",
+                    "+",
+                    "oksijen",
+                    "→",
+                    "karbondioksit",
+                    "+",
+                    "su",
+                    "+",
+                    "enerji"
+                  ],
+                  "distractors": [
+                    "azot"
+                  ],
+                  "accept": [
+                    "oksijen + Glikoz → karbondioksit + su + enerji",
+                    "Glikoz + oksijen → su + karbondioksit + enerji"
+                  ],
+                  "explanation": "Bitkilerin fotosentezi bunun tam tersidir: karbondioksit ve sudan glikoz ve oksijen üretir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Hücreler besini oksijenle yakarak {{enerji}} üretir.",
+                  "distractors": [],
+                  "explanation": "Bu enerji olmadan ne kasların kasılır ne beynin çalışır."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "Sindirim",
+          "description": "Besinin ağızdan hücreye yolculuğu.",
+          "emoji": "🍎",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Ağızdan Mideye",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "İki tür sindirim",
+                  "body": "**Mekanik sindirim** besini parçalar: dişler çiğner, mide çalkalar. **Kimyasal sindirim** besini **enzimlerle** yapı taşlarına ayırır. Sindirim ağızda başlar: tükürükteki bir enzim, nişastayı daha çiğnerken şekere çevirmeye başlar.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Mekanik mi, kimyasal mı?",
+                  "categories": [
+                    {
+                      "name": "Mekanik sindirim",
+                      "items": [
+                        "Dişlerin çiğnemesi",
+                        "Midenin çalkalaması"
+                      ]
+                    },
+                    {
+                      "name": "Kimyasal sindirim",
+                      "items": [
+                        "Tükürük enziminin nişastayı parçalaması",
+                        "Mide asidinin proteini parçalaması"
+                      ]
+                    }
+                  ],
+                  "explanation": "Mekanik sindirim parçaları küçültür; kimyasal sindirim molekülleri değiştirir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Sindirim midede başlar.",
+                  "answer": false,
+                  "explanation": "Sindirim ağızda başlar: hem dişlerle (mekanik) hem tükürükle (kimyasal)."
+                },
+                {
+                  "type": "info",
+                  "title": "Mide",
+                  "body": "Yuttuğun lokma **yemek borusundan** geçip **mideye** ulaşır. Mide kasları besini çalkalar; salgıladığı çok güçlü **asit** mikropları öldürür ve **proteinlerin** sindirimini başlatır. Midenin iç yüzü, asitten korunmak için kalın bir mukus tabakasıyla kaplıdır.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Mide asidinin görevlerinden biri hangisidir?",
+                  "answer": "Mikropları öldürmek",
+                  "distractors": [
+                    "Yağları depolamak",
+                    "Kanı pompalamak",
+                    "Su emmek"
+                  ],
+                  "explanation": "Asit aynı zamanda proteini sindiren enzimin çalışmasını sağlar."
+                },
+                {
+                  "type": "choice",
+                  "question": "Ekmeği ağzında uzun süre çiğneyince tatlımsı bir tat almanın nedeni nedir?",
+                  "answer": "Tükürük enzimi nişastayı şekere çevirir",
+                  "distractors": [
+                    "Ekmeğe şeker eklenmiştir",
+                    "Dişler şeker üretir",
+                    "Mide asidi ağza gelir"
+                  ],
+                  "explanation": "Kimyasal sindirimin ağızda başladığının küçük bir kanıtı."
+                },
+                {
+                  "type": "order",
+                  "question": "Lokmanın yolunu sırala.",
+                  "items": [
+                    "Ağız",
+                    "Yutak",
+                    "Yemek borusu",
+                    "Mide"
+                  ],
+                  "explanation": "Yemek borusundaki düz kaslar lokmayı mideye doğru iter."
+                },
+                {
+                  "type": "fill",
+                  "text": "Besinleri kimyasal olarak parçalayan maddelere {{enzim}} denir.",
+                  "distractors": [
+                    "hormon",
+                    "asit"
+                  ],
+                  "explanation": "Her enzim belirli bir besin türü üzerinde çalışır."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Bağırsaklar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "İnce bağırsak: asıl iş burada",
+                  "body": "Yaklaşık **6–7 metre** uzunluğundaki **ince bağırsakta** sindirim tamamlanır ve besinler kana **emilir**. İç yüzeyindeki milyonlarca parmaksı çıkıntı (**villus**) emilim yüzeyini çok büyütür. **Kalın bağırsak** ise kalan **suyu** emer.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Besinlerin kana emildiği başlıca yer neresidir?",
+                  "answer": "İnce bağırsak",
+                  "distractors": [
+                    "Mide",
+                    "Kalın bağırsak",
+                    "Yemek borusu"
+                  ],
+                  "explanation": "Sindirilmiş besinler villuslardaki kılcal damarlara geçer."
+                },
+                {
+                  "type": "match",
+                  "question": "Organı göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Mide",
+                      "Proteinin sindirimini başlatır"
+                    ],
+                    [
+                      "İnce bağırsak",
+                      "Besinleri kana emer"
+                    ],
+                    [
+                      "Kalın bağırsak",
+                      "Suyu emer"
+                    ]
+                  ],
+                  "explanation": "Her organ sindirimin ayrı bir aşamasını üstlenir."
+                },
+                {
+                  "type": "info",
+                  "title": "Yardımcı organlar",
+                  "body": "Besin içlerinden geçmez, ama onlarsız sindirim olmaz. **Karaciğer**, yağları küçük damlacıklara ayıran **safrayı** üretir; safra **safra kesesinde** depolanır. **Pankreas** ise karbonhidrat, protein ve yağ sindiren enzimleri ince bağırsağa gönderir.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Safranın görevi nedir?",
+                  "answer": "Yağları küçük damlacıklara ayırmak",
+                  "distractors": [
+                    "Proteini parçalamak",
+                    "Suyu emmek",
+                    "Mikropları öldürmek"
+                  ],
+                  "explanation": "Bulaşık deterjanının yağı dağıtması gibi: küçük damlacıkları enzimler daha kolay sindirir."
+                },
+                {
+                  "type": "categorize",
+                  "question": "Besin içinden geçer mi?",
+                  "categories": [
+                    {
+                      "name": "Geçer",
+                      "items": [
+                        "Mide",
+                        "İnce bağırsak",
+                        "Kalın bağırsak"
+                      ]
+                    },
+                    {
+                      "name": "Geçmez (yardımcı organ)",
+                      "items": [
+                        "Karaciğer",
+                        "Pankreas",
+                        "Safra kesesi"
+                      ]
+                    }
+                  ],
+                  "explanation": "Yardımcı organlar salgılarını kanallarla ince bağırsağa gönderir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Villuslar, ince bağırsağın emilim yüzeyini büyütür.",
+                  "answer": true,
+                  "explanation": "Alveollerle aynı fikir: çok sayıda küçük yapı, çok geniş yüzey demektir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Safrayı {{karaciğer}} üretir, safra kesesi depolar.",
+                  "distractors": [
+                    "mide",
+                    "böbrek"
+                  ],
+                  "explanation": "Karaciğer vücudun en büyük iç organıdır ve yüzlerce işi vardır."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Besinler ve Enerji",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Üç enerji kaynağı",
+                  "body": "**Karbonhidratlar** hızlı enerji verir (ekmek, makarna, meyve). **Proteinler** yapım ve onarımda kullanılır (et, yumurta, baklagil). **Yağlar** en yoğun enerji deposudur. Vitaminler, mineraller ve su enerji vermez ama onlarsız yaşanmaz.",
+                  "example": "",
+                  "chart": {
+                    "type": "bar",
+                    "title": "1 gram besinin verdiği enerji",
+                    "labels": [
+                      "Karbonhidrat",
+                      "Protein",
+                      "Yağ"
+                    ],
+                    "values": [
+                      4,
+                      4,
+                      9
+                    ],
+                    "y": "kcal"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre gram başına en çok enerjiyi hangi besin verir?",
+                  "answer": "Yağ",
+                  "distractors": [
+                    "Karbonhidrat",
+                    "Protein",
+                    "Üçü de eşit"
+                  ],
+                  "explanation": "Yağ, gram başına karbonhidrat ve proteinin iki katından fazla enerji verir.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "1 gram besinin verdiği enerji",
+                    "labels": [
+                      "Karbonhidrat",
+                      "Protein",
+                      "Yağ"
+                    ],
+                    "values": [
+                      4,
+                      4,
+                      9
+                    ],
+                    "y": "kcal"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre 10 gram yağ kaç kcal enerji verir?",
+                  "answer": 90,
+                  "tolerance": 0,
+                  "unit": "kcal",
+                  "explanation": "$10 \\cdot 9 = 90$ kcal.",
+                  "hint": "1 gram yağ 9 kcal verir.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "1 gram besinin verdiği enerji",
+                    "labels": [
+                      "Karbonhidrat",
+                      "Protein",
+                      "Yağ"
+                    ],
+                    "values": [
+                      4,
+                      4,
+                      9
+                    ],
+                    "y": "kcal"
+                  }
+                },
+                {
+                  "type": "match",
+                  "question": "Besini başlıca işiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Karbonhidrat",
+                      "Hızlı enerji"
+                    ],
+                    [
+                      "Protein",
+                      "Yapım ve onarım"
+                    ],
+                    [
+                      "Yağ",
+                      "Yoğun enerji deposu"
+                    ]
+                  ],
+                  "explanation": "Dengeli beslenme üçünü de içerir."
+                },
+                {
+                  "type": "info",
+                  "title": "Bir öğünü hesaplayalım",
+                  "body": "Bir öğünün enerjisini bulmak için her besinin gramını, gram başına verdiği enerjiyle çarpıp toplarsın. Sıradaki sorular Elif'in öğle yemeğiyle ilgili; metin sorunun üstünde duruyor.",
+                  "example": ""
+                },
+                {
+                  "type": "number",
+                  "question": "Elif'in öğünündeki **karbonhidratlar** kaç kcal enerji verir?",
+                  "answer": 240,
+                  "tolerance": 0,
+                  "unit": "kcal",
+                  "explanation": "$60 \\cdot 4 = 240$ kcal.",
+                  "hint": "1 gram karbonhidrat 4 kcal verir.",
+                  "context": "**Elif'in öğle yemeği**\n\nElif bir tabak makarna, yanında yoğurt ve bir avuç ceviz yedi. Etiketlere göre bu öğünde toplam **60 g karbonhidrat**, **20 g protein** ve **10 g yağ** vardı."
+                },
+                {
+                  "type": "number",
+                  "question": "Elif'in öğünü **toplam** kaç kcal enerji verir?",
+                  "answer": 410,
+                  "tolerance": 0,
+                  "unit": "kcal",
+                  "explanation": "Yağ yalnızca 10 gramdı ama 90 kcal ile toplamın beşte birinden fazlasını verdi.",
+                  "hint": "Üç besinin enerjisini ayrı ayrı bul, sonra topla.",
+                  "solution": "1. Karbonhidrat: $60 \\cdot 4 = 240$\n2. Protein: $20 \\cdot 4 = 80$\n3. Yağ: $10 \\cdot 9 = 90$\n4. Toplam: $240 + 80 + 90 = 410$ kcal",
+                  "context": "**Elif'in öğle yemeği**\n\nElif bir tabak makarna, yanında yoğurt ve bir avuç ceviz yedi. Etiketlere göre bu öğünde toplam **60 g karbonhidrat**, **20 g protein** ve **10 g yağ** vardı."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Vitaminler vücuda enerji verir.",
+                  "answer": false,
+                  "explanation": "Vitaminler enerji vermez; ama vücuttaki pek çok tepkimenin yürümesi için gereklidir."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Boşaltım",
+          "description": "Kanı temizleyen süzgeçler ve su dengesi.",
+          "emoji": "💧",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Böbrekler",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "İki süzgeç",
+                  "body": "Hücreler çalışırken atık üretir. **Böbrekler** kanı süzerek bu atıkları ve fazla suyu **idrar** olarak dışarı atar. Her böbrekte yaklaşık **bir milyon** süzme birimi (**nefron**) bulunur. Fasulye biçimli iki böbrek, belinin iki yanında durur.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Böbreklerin başlıca görevi nedir?",
+                  "answer": "Kanı süzüp atıkları idrarla atmak",
+                  "distractors": [
+                    "Besinleri sindirmek",
+                    "Kan hücresi üretmek",
+                    "Havayı temizlemek"
+                  ],
+                  "explanation": "Böbrekler aynı zamanda vücuttaki su ve tuz dengesini ayarlar."
+                },
+                {
+                  "type": "order",
+                  "question": "İdrarın yolunu sırala.",
+                  "items": [
+                    "Böbrek",
+                    "İdrar borusu (üreter)",
+                    "İdrar kesesi (mesane)",
+                    "İdrar kanalı (üretra)"
+                  ],
+                  "explanation": "İdrar böbrekte oluşur, mesanede birikir."
+                },
+                {
+                  "type": "info",
+                  "title": "Büyük geri kazanım",
+                  "body": "Böbrekler günde yaklaşık **180 litre** sıvı süzer; ama bunun neredeyse tamamını, içindeki yararlı maddelerle birlikte **geri emer**. Sonunda yalnızca yaklaşık **1,5 litre** idrar oluşur.",
+                  "example": ""
+                },
+                {
+                  "type": "number",
+                  "question": "Böbrekler günde 180 litre süzüp 1,5 litre idrar oluşturuyorsa kaç litre sıvı kana geri emilir?",
+                  "answer": 178.5,
+                  "tolerance": 0.5,
+                  "unit": "litre",
+                  "explanation": "Süzülen sıvının %99'undan fazlası geri kazanılır.",
+                  "hint": "Süzülenden atılanı çıkar.",
+                  "solution": "1. $180 - 1{,}5 = 178{,}5$ litre"
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Böbreklerin süzdüğü sıvının büyük bölümü idrar olarak atılır.",
+                  "answer": false,
+                  "explanation": "Tam tersi: yaklaşık 180 litrenin yalnızca 1,5 litresi atılır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Böbreğin süzme birimine {{nefron}} denir.",
+                  "distractors": [
+                    "alveol",
+                    "villus"
+                  ],
+                  "explanation": "Alveol akciğerde, villus ince bağırsakta, nefron böbrekte bulunur."
+                },
+                {
+                  "type": "match",
+                  "question": "Küçük yapıyı bulunduğu organla eşleştir.",
+                  "pairs": [
+                    [
+                      "Alveol",
+                      "Akciğer"
+                    ],
+                    [
+                      "Villus",
+                      "İnce bağırsak"
+                    ],
+                    [
+                      "Nefron",
+                      "Böbrek"
+                    ]
+                  ],
+                  "explanation": "Üçü de aynı fikre dayanır: çok sayıda küçük birim, çok geniş çalışma yüzeyi."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Su Dengesi",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Vücudun çoğu su",
+                  "body": "Yetişkin bir insanın ağırlığının yaklaşık **%60'ı sudur**. Su kanı akışkan tutar, besinleri taşır ve vücut ısısını ayarlar. Her gün idrar, ter ve solukla su kaybederiz; kaybettiğimizi içerek ve yiyerek geri almamız gerekir.",
+                  "example": "",
+                  "chart": {
+                    "type": "pie",
+                    "title": "Günlük su kaybı (örnek)",
+                    "labels": [
+                      "İdrar",
+                      "Ter ve deri",
+                      "Soluk",
+                      "Dışkı"
+                    ],
+                    "values": [
+                      60,
+                      22,
+                      14,
+                      4
+                    ]
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre vücut suyu en çok hangi yolla kaybeder?",
+                  "answer": "İdrar",
+                  "distractors": [
+                    "Ter ve deri",
+                    "Soluk",
+                    "Dışkı"
+                  ],
+                  "explanation": "Bu örnekte kaybın %60'ı idrarladır; sıcak havada terin payı büyür.",
+                  "chart": {
+                    "type": "pie",
+                    "title": "Günlük su kaybı (örnek)",
+                    "labels": [
+                      "İdrar",
+                      "Ter ve deri",
+                      "Soluk",
+                      "Dışkı"
+                    ],
+                    "values": [
+                      60,
+                      22,
+                      14,
+                      4
+                    ]
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre idrar **dışındaki** yollarla kaybedilen su, toplamın yüzde kaçıdır?",
+                  "answer": 40,
+                  "tolerance": 0,
+                  "unit": "%",
+                  "explanation": "$22 + 14 + 4 = 40$.",
+                  "hint": "İdrar dışındaki üç dilimi topla ya da 100'den idrarın payını çıkar.",
+                  "chart": {
+                    "type": "pie",
+                    "title": "Günlük su kaybı (örnek)",
+                    "labels": [
+                      "İdrar",
+                      "Ter ve deri",
+                      "Soluk",
+                      "Dışkı"
+                    ],
+                    "values": [
+                      60,
+                      22,
+                      14,
+                      4
+                    ]
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "60 kg gelen bir yetişkinin vücudunda yaklaşık kaç kg su vardır?",
+                  "answer": 36,
+                  "tolerance": 1,
+                  "unit": "kg",
+                  "explanation": "$60 \\cdot \\frac{60}{100} = 36$ kg.",
+                  "hint": "Ağırlığın %60'ını bul.",
+                  "solution": "1. $60 \\cdot 0{,}60$\n2. $= 36$ kg"
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Soluk verirken de su kaybederiz.",
+                  "answer": true,
+                  "explanation": "Soğuk havada soluğunun buhar gibi görünmesinin nedeni içindeki su buharıdır."
+                },
+                {
+                  "type": "info",
+                  "title": "Susuzluk alarmı",
+                  "body": "Vücut su kaybedince beyin bunu fark eder: **susarsın** ve böbrekler daha az, daha koyu renkli idrar üretir. Bol su içtiğinde ise idrar çoğalır ve rengi açılır.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Sıcak bir günde uzun süre su içmeyen birinin idrarı nasıl olur?",
+                  "answer": "Az ve koyu renkli",
+                  "distractors": [
+                    "Çok ve açık renkli",
+                    "Hiç değişmez",
+                    "Renksiz"
+                  ],
+                  "explanation": "Böbrekler suyu vücutta tutmak için idrarı yoğunlaştırır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Yetişkin bir insanın ağırlığının yaklaşık %{{60}}'ı sudur.",
+                  "distractors": [
+                    "20",
+                    "90"
+                  ],
+                  "explanation": "Bebeklerde bu oran daha da yüksektir."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Diğer Boşaltım Yolları",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Yalnızca böbrekler değil",
+                  "body": "Atıklardan kurtulmanın başka yolları da vardır. **Akciğerler** karbondioksiti ve su buharını solukla atar. **Deri** terle su ve tuz atar. **Karaciğer** zararlı maddeleri zararsız hâle getirir.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Organı attığı şeyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Böbrek",
+                      "İdrar"
+                    ],
+                    [
+                      "Akciğer",
+                      "Karbondioksit"
+                    ],
+                    [
+                      "Deri",
+                      "Ter"
+                    ]
+                  ],
+                  "explanation": "Boşaltım tek bir organın değil, birkaç organın ortak işidir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Terlemek hem atık atmaya hem serinlemeye yarar.",
+                  "answer": true,
+                  "explanation": "Ter buharlaşırken deriden ısı alır; vücut böylece soğur."
+                },
+                {
+                  "type": "choice",
+                  "question": "Karbondioksit vücuttan hangi yolla atılır?",
+                  "answer": "Solukla",
+                  "distractors": [
+                    "İdrarla",
+                    "Terle",
+                    "Dışkıyla"
+                  ],
+                  "explanation": "Hücresel solunumun atığı olan karbondioksiti kan akciğerlere taşır."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri boşaltıma yardım eder?",
+                  "answers": [
+                    "Böbrekler",
+                    "Akciğerler",
+                    "Deri"
+                  ],
+                  "distractors": [
+                    "Kemikler",
+                    "Kaslar"
+                  ],
+                  "explanation": "Üçü de vücuttaki atıkları dışarı atar."
+                },
+                {
+                  "type": "categorize",
+                  "question": "Hangi sistemin parçası?",
+                  "categories": [
+                    {
+                      "name": "Solunum",
+                      "items": [
+                        "Alveol",
+                        "Bronş"
+                      ]
+                    },
+                    {
+                      "name": "Sindirim",
+                      "items": [
+                        "Villus",
+                        "Mide"
+                      ]
+                    },
+                    {
+                      "name": "Boşaltım",
+                      "items": [
+                        "Nefron",
+                        "Mesane"
+                      ]
+                    }
+                  ],
+                  "explanation": "Bu kursta şimdiye kadar tanıdığın üç sistem."
+                },
+                {
+                  "type": "fill",
+                  "text": "Terleyince vücuttan su ve {{tuz}} atılır.",
+                  "distractors": [
+                    "şeker",
+                    "yağ"
+                  ],
+                  "explanation": "Bu yüzden çok terleyen sporcular su kadar mineral de almalıdır."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Boşaltım",
+                  "back": "Hücrelerin ürettiği **atıkların vücuttan uzaklaştırılması**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u4",
+          "title": "Denge",
+          "description": "Vücut iç ortamını nasıl sabit tutar?",
+          "emoji": "⚖️",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Vücut Isısı",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Hep 37 derece",
+                  "body": "Dışarısı ister kar ister kavurucu sıcak olsun, vücudunun iç sıcaklığı yaklaşık **37 °C**'de kalır. Vücudun iç ortamını böyle sabit tutmasına **homeostaz** (iç denge) denir.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Vücut bunu ısınmak için mi, serinlemek için mi yapar?",
+                  "categories": [
+                    {
+                      "name": "Serinlemek için",
+                      "items": [
+                        "Terlemek",
+                        "Derideki damarları genişletmek"
+                      ]
+                    },
+                    {
+                      "name": "Isınmak için",
+                      "items": [
+                        "Titremek",
+                        "Derideki damarları daraltmak"
+                      ]
+                    }
+                  ],
+                  "explanation": "Sıcakta yüzünün kızarması, damarların genişleyip ısıyı dışarı vermesindendir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Üşüdüğümüzde titrememiz, kasların ısı üretmesini sağlar.",
+                  "answer": true,
+                  "explanation": "Birinci kurstan hatırla: kaslar çalışırken ısı üretir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Sağlıklı bir insanın iç sıcaklığı yaklaşık kaç derecedir?",
+                  "answer": "37 °C",
+                  "distractors": [
+                    "27 °C",
+                    "42 °C",
+                    "32 °C"
+                  ],
+                  "explanation": "Birkaç derecelik sapma bile vücut için tehlikelidir."
+                },
+                {
+                  "type": "info",
+                  "title": "Geri bildirim",
+                  "body": "Denge bir termostat gibi çalışır: bir değer normalden saparsa vücut onu **geri çevirecek** yönde tepki verir. Isı artarsa terlersin, ısı düşer; düşerse titrersin, ısı artar. Buna **negatif geri bildirim** denir.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Sıcak bir günde olanları sırala.",
+                  "items": [
+                    "Vücut ısısı yükselir",
+                    "Beyin bunu algılar",
+                    "Ter bezleri çalışır",
+                    "Ter buharlaşır ve vücut serinler"
+                  ],
+                  "explanation": "Sapma, kendisini düzelten tepkiyi başlatır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Vücudun iç ortamını sabit tutmasına {{homeostaz}} denir.",
+                  "distractors": [
+                    "sindirim",
+                    "boşaltım"
+                  ],
+                  "explanation": "Sıcaklık, su, şeker, tuz… hepsi dar sınırlar içinde tutulur."
+                },
+                {
+                  "type": "choice",
+                  "question": "Aşağıdakilerden hangisi negatif geri bildirim örneğidir?",
+                  "answer": "Isınınca terleyip serinlemek",
+                  "distractors": [
+                    "Koşunca yorulmak",
+                    "Yemek yiyince doymak",
+                    "Uyuyunca dinlenmek"
+                  ],
+                  "explanation": "Sapma (ısınma), kendisini azaltan bir tepkiyi (terleme) başlatır."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Kan Şekeri",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "İki hormon, bir denge",
+                  "body": "Kandaki şeker (**glikoz**) hücrelerin yakıtıdır ve dar bir aralıkta tutulur. Yemekten sonra şeker yükselince **pankreas** **insülin** salgılar: şeker hücrelere girer ve fazlası depolanır. Açken şeker düşerse **glukagon** depoları açar.",
+                  "example": "",
+                  "chart": {
+                    "type": "line",
+                    "title": "Örnek: yemekten sonra kan şekeri",
+                    "labels": [
+                      "0",
+                      "30",
+                      "60",
+                      "90",
+                      "120"
+                    ],
+                    "values": [
+                      90,
+                      140,
+                      120,
+                      100,
+                      90
+                    ],
+                    "y": "mg/dL",
+                    "x": "Yemekten sonra geçen dakika"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre kan şekeri yemekten kaç dakika sonra en yüksek düzeye çıkıyor?",
+                  "answer": "30",
+                  "distractors": [
+                    "0",
+                    "90",
+                    "120"
+                  ],
+                  "explanation": "Yemekten yarım saat sonra tepe yapıyor, sonra insülin sayesinde düşüyor.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Örnek: yemekten sonra kan şekeri",
+                    "labels": [
+                      "0",
+                      "30",
+                      "60",
+                      "90",
+                      "120"
+                    ],
+                    "values": [
+                      90,
+                      140,
+                      120,
+                      100,
+                      90
+                    ],
+                    "y": "mg/dL",
+                    "x": "Yemekten sonra geçen dakika"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre kan şekeri en yüksek noktada, başlangıçtakinden kaç mg/dL fazladır?",
+                  "answer": 50,
+                  "tolerance": 0,
+                  "unit": "mg/dL",
+                  "explanation": "$140 - 90 = 50$.",
+                  "hint": "0. ve 30. dakikadaki değerlere dokunup farkı al.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Örnek: yemekten sonra kan şekeri",
+                    "labels": [
+                      "0",
+                      "30",
+                      "60",
+                      "90",
+                      "120"
+                    ],
+                    "values": [
+                      90,
+                      140,
+                      120,
+                      100,
+                      90
+                    ],
+                    "y": "mg/dL",
+                    "x": "Yemekten sonra geçen dakika"
+                  }
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Grafiğe göre kan şekeri iki saatin sonunda başlangıç düzeyine döner.",
+                  "answer": true,
+                  "explanation": "120. dakikada yeniden 90'dır: denge sağlanmıştır.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Örnek: yemekten sonra kan şekeri",
+                    "labels": [
+                      "0",
+                      "30",
+                      "60",
+                      "90",
+                      "120"
+                    ],
+                    "values": [
+                      90,
+                      140,
+                      120,
+                      100,
+                      90
+                    ],
+                    "y": "mg/dL",
+                    "x": "Yemekten sonra geçen dakika"
+                  }
+                },
+                {
+                  "type": "match",
+                  "question": "Kavramı açıklamasıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "İnsülin",
+                      "Kan şekerini düşürür"
+                    ],
+                    [
+                      "Glukagon",
+                      "Kan şekerini yükseltir"
+                    ],
+                    [
+                      "Pankreas",
+                      "İki hormonu da salgılar"
+                    ]
+                  ],
+                  "explanation": "İki hormon birbirinin tersine çalışır."
+                },
+                {
+                  "type": "choice",
+                  "question": "İnsülin yeterince üretilmezse ne olur?",
+                  "answer": "Kan şekeri yüksek kalır",
+                  "distractors": [
+                    "Kan şekeri sıfıra iner",
+                    "Vücut ısısı düşer",
+                    "Böbrekler durur"
+                  ],
+                  "explanation": "Bu duruma şeker hastalığı (diyabet) denir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Kan şekerini düşüren hormon {{insülin}}dir.",
+                  "distractors": [
+                    "glukagon",
+                    "adrenalin"
+                  ],
+                  "explanation": "İnsülini pankreas üretir."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Glukagon",
+                  "back": "Açlıkta depoları açarak **kan şekerini yükselten** hormon."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Büyük Resim",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Hepsi birbirine bağlı",
+                  "body": "Yediğin besin **sindirimle** yapı taşlarına ayrılır, **dolaşımla** hücrelere taşınır, **solunumla** gelen oksijenle yakılıp enerjiye dönüşür; atıklar **boşaltımla** atılır. Bu döngü durmadan çalışır ve iç dengeyi korur.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Bir lokma ekmeğin hikâyesini sırala.",
+                  "items": [
+                    "Ağızda çiğnenir",
+                    "İnce bağırsakta kana emilir",
+                    "Kanla hücrelere taşınır",
+                    "Hücrede oksijenle yakılır",
+                    "Oluşan karbondioksit solukla atılır"
+                  ],
+                  "explanation": "Dört sistem tek bir lokma için birlikte çalışır."
+                },
+                {
+                  "type": "match",
+                  "question": "Sistemi görevine eşleştir.",
+                  "pairs": [
+                    [
+                      "Sindirim",
+                      "Besini yapı taşlarına ayırır"
+                    ],
+                    [
+                      "Solunum",
+                      "Oksijen alır, karbondioksit verir"
+                    ],
+                    [
+                      "Dolaşım",
+                      "Maddeleri taşır"
+                    ],
+                    [
+                      "Boşaltım",
+                      "Atıkları uzaklaştırır"
+                    ]
+                  ],
+                  "explanation": "Enerji ve denge kursunun özeti."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Hücrede besinin yakılabilmesi için solunum ve dolaşım sistemleri de gereklidir.",
+                  "answer": true,
+                  "explanation": "Oksijeni solunum alır, hücreye dolaşım taşır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Uzun bir koşudan sonra hem susarsın hem acıkırsın. Bunun nedeni nedir?",
+                  "answer": "Terle su, hareketle enerji harcanmıştır",
+                  "distractors": [
+                    "Mide küçülmüştür",
+                    "Böbrekler durmuştur",
+                    "Kan azalmıştır"
+                  ],
+                  "explanation": "Vücut, eksilenleri yerine koymak için seni uyarır: bu da bir denge mekanizmasıdır."
+                },
+                {
+                  "type": "categorize",
+                  "question": "Bu değer artınca vücut ne yapar?",
+                  "categories": [
+                    {
+                      "name": "Düşürmeye çalışır",
+                      "items": [
+                        "Vücut ısısı yükselince terlemek",
+                        "Kan şekeri yükselince insülin salgılamak"
+                      ]
+                    },
+                    {
+                      "name": "Yükseltmeye çalışır",
+                      "items": [
+                        "Üşüyünce titremek",
+                        "Kan şekeri düşünce glukagon salgılamak"
+                      ]
+                    }
+                  ],
+                  "explanation": "Hepsi negatif geri bildirimdir: sapma, kendi tersini başlatır."
+                },
+                {
+                  "type": "type",
+                  "question": "Besinlerin kana emildiği organın adı nedir?",
+                  "answer": "İnce bağırsak",
+                  "accept": [],
+                  "explanation": "Villuslar sayesinde çok geniş bir emilim yüzeyi vardır."
+                },
+                {
+                  "type": "match",
+                  "question": "Büyük final: yapıyı işiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Alveol",
+                      "Gaz alışverişi"
+                    ],
+                    [
+                      "Villus",
+                      "Besin emilimi"
+                    ],
+                    [
+                      "Nefron",
+                      "Kanı süzme"
+                    ],
+                    [
+                      "İnsülin",
+                      "Kan şekerini düşürme"
+                    ],
+                    [
+                      "Diyafram",
+                      "Soluk alıp verme"
+                    ]
+                  ],
+                  "explanation": "İkinci kursu tamamladın: enerji ve denge artık sende!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "bilge-course",
+      "version": 1,
+      "id": "insan-vucudu-3",
+      "title": "İnsan Vücudu 3: Kontrol ve Savunma",
+      "description": "Sinirler, duyular, hormonlar ve bağışıklık: vücudu kimin yönettiğini ve koruduğunu öğren.",
+      "emoji": "🧠",
+      "language": "tr",
+      "author": "Bilge",
+      "outline": [
+        "Sinir Sistemi",
+        "Duyular",
+        "Hormonlar",
+        "Bağışıklık"
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "Sinir Sistemi",
+          "description": "Vücudun hızlı haberleşme ağı.",
+          "emoji": "🧠",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Nöronlar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Sinir hücresi",
+                  "body": "Sinir sisteminin yapı taşı **nöron** denen sinir hücresidir; beyninde yaklaşık **86 milyar** nöron vardır. Bir nöron uyarıyı **dendritleriyle** alır, uzun **aksonu** boyunca elektrik sinyali olarak iletir ve ucundan bir sonraki hücreye aktarır.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Nöronun parçasını göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Dendrit",
+                      "Uyarıyı alır"
+                    ],
+                    [
+                      "Akson",
+                      "Sinyali uzağa iletir"
+                    ],
+                    [
+                      "Hücre gövdesi",
+                      "Çekirdeği barındırır"
+                    ]
+                  ],
+                  "explanation": "Bazı aksonlar bir metreden uzundur: omurilikten ayak parmağına kadar uzanır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Bir nöronda sinyal hangi yönde ilerler?",
+                  "answer": "Dendritten aksona",
+                  "distractors": [
+                    "Aksondan dendrite",
+                    "İki yönde birden",
+                    "Yalnızca gövdenin içinde"
+                  ],
+                  "explanation": "Sinyal dendritlerle alınır, akson boyunca iletilir."
+                },
+                {
+                  "type": "info",
+                  "title": "Sinaps",
+                  "body": "İki nöron birbirine değmez; aralarında **sinaps** denen çok küçük bir boşluk vardır. Elektrik sinyali aksonun ucuna gelince buradan **kimyasal haberciler** salınır; bunlar boşluğu geçip sonraki nöronu uyarır.",
+                  "example": ""
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Nöronlar birbirine doğrudan yapışıktır; aralarında boşluk yoktur.",
+                  "answer": false,
+                  "explanation": "Aralarında sinaps boşluğu vardır; sinyal burayı kimyasal habercilerle geçer."
+                },
+                {
+                  "type": "fill",
+                  "text": "İki nöron arasındaki boşluğa {{sinaps}} denir.",
+                  "distractors": [
+                    "akson",
+                    "nefron"
+                  ],
+                  "explanation": "Öğrenme, sinapsların güçlenmesi ve yenilerinin kurulmasıyla olur."
+                },
+                {
+                  "type": "order",
+                  "question": "Bir sinyalin yolunu sırala.",
+                  "items": [
+                    "Dendrit uyarıyı alır",
+                    "Sinyal akson boyunca ilerler",
+                    "Akson ucundan kimyasal haberci salınır",
+                    "Sonraki nöron uyarılır"
+                  ],
+                  "explanation": "Nöron içinde elektrik, nöronlar arasında kimya çalışır."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Nöron",
+                  "back": "Sinir sisteminin yapı taşı olan **sinir hücresi**."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Beyin",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Merkez ve çevre",
+                  "body": "**Merkezî sinir sistemi** beyin ve omurilikten oluşur. Buradan bütün vücuda dağılan sinirler ise **çevresel sinir sistemidir**. Beyin yaklaşık 1,4 kg gelir; vücut ağırlığının küçük bir parçasıdır ama enerjinin büyük bir bölümünü harcar.",
+                  "example": "",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Beynin payı",
+                    "labels": [
+                      "Vücut ağırlığındaki payı",
+                      "Harcanan enerjideki payı"
+                    ],
+                    "values": [
+                      2,
+                      20
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre beynin enerjideki payı, ağırlıktaki payının kaç katıdır?",
+                  "answer": 10,
+                  "tolerance": 0,
+                  "unit": "kat",
+                  "explanation": "$20 \\div 2 = 10$: beyin, ağırlığına göre on kat fazla enerji harcar.",
+                  "hint": "İki sütunun değerlerini birbirine böl.",
+                  "chart": {
+                    "type": "bar",
+                    "title": "Beynin payı",
+                    "labels": [
+                      "Vücut ağırlığındaki payı",
+                      "Harcanan enerjideki payı"
+                    ],
+                    "values": [
+                      2,
+                      20
+                    ],
+                    "y": "%"
+                  }
+                },
+                {
+                  "type": "info",
+                  "title": "Beynin bölümleri",
+                  "body": "**Beyin (büyük beyin)** düşünme, hafıza, konuşma ve istemli hareketlerin merkezidir. **Beyincik** dengeyi ve hareketlerin uyumunu sağlar. **Beyin sapı** soluk alma ve kalp atışı gibi yaşamsal işleri kendiliğinden yönetir.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Bölümü göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Büyük beyin",
+                      "Düşünme ve hafıza"
+                    ],
+                    [
+                      "Beyincik",
+                      "Denge ve hareket uyumu"
+                    ],
+                    [
+                      "Beyin sapı",
+                      "Soluk alma ve kalp atışı"
+                    ]
+                  ],
+                  "explanation": "Üç bölüm birlikte çalışır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Bisiklet sürerken dengeni sağlayan bölüm hangisidir?",
+                  "answer": "Beyincik",
+                  "distractors": [
+                    "Beyin sapı",
+                    "Omurilik",
+                    "Büyük beyin"
+                  ],
+                  "explanation": "Beyincik kaslardan gelen bilgiyi sürekli denetleyip hareketleri düzeltir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Uyurken soluk almamızı beyin sapı sağlar.",
+                  "answer": true,
+                  "explanation": "Yaşamsal işler bilincimize bırakılmayacak kadar önemlidir."
+                },
+                {
+                  "type": "categorize",
+                  "question": "Merkezî mi, çevresel mi?",
+                  "categories": [
+                    {
+                      "name": "Merkezî sinir sistemi",
+                      "items": [
+                        "Beyin",
+                        "Omurilik"
+                      ]
+                    },
+                    {
+                      "name": "Çevresel sinir sistemi",
+                      "items": [
+                        "Koldaki sinirler",
+                        "Bacaktaki sinirler"
+                      ]
+                    }
+                  ],
+                  "explanation": "Merkez karar verir; çevresel sinirler haberi taşır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Beyin ve omurilik birlikte {{merkezî}} sinir sistemini oluşturur.",
+                  "distractors": [
+                    "çevresel",
+                    "sindirim"
+                  ],
+                  "explanation": "Omurilik, omurganın içindeki kanalda korunur."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Refleksler",
+              "context": "**Sıcak tencere**\n\nDefne mutfakta dalgınlıkla sıcak tencereye dokundu. Daha “ah!” diyemeden eli geri çekilmişti. Acıyı ise elini çektikten **sonra** hissetti. Çünkü uyarı önce **omuriliğe** ulaştı ve omurilik, beyne sormadan kola “çek” emrini verdi; haber beyne ancak ondan sonra vardı.",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Beyne sormadan",
+                  "body": "Bazı tepkiler düşünmeyi bekleyemez. **Refleks**, bir uyarıya karşı kendiliğinden ve çok hızlı verilen tepkidir. Çoğu refleksi beyin değil **omurilik** yönetir: böylece yol kısalır ve zaman kazanılır. Metni oku, sonra soruları cevapla.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Metne göre Defne'nin elini çekme emrini hangi yapı verdi?",
+                  "answer": "Omurilik",
+                  "distractors": [
+                    "Beyin",
+                    "Kalp",
+                    "Kol kası"
+                  ],
+                  "explanation": "Uyarı omuriliğe ulaşınca karar hemen orada verildi."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Metne göre Defne acıyı, elini çekmeden önce hissetti.",
+                  "answer": false,
+                  "explanation": "Haber beyne ulaşana kadar el çoktan çekilmişti; acı sonradan hissedildi."
+                },
+                {
+                  "type": "order",
+                  "question": "Metindeki refleksi sırala.",
+                  "items": [
+                    "Deri sıcaklığı algılar",
+                    "Uyarı omuriliğe ulaşır",
+                    "Omurilik kola “çek” emrini verir",
+                    "El geri çekilir",
+                    "Haber beyne ulaşır ve acı hissedilir"
+                  ],
+                  "explanation": "Bu yola refleks yayı denir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Reflekslerin beyne uğramadan gerçekleşmesinin yararı nedir?",
+                  "answer": "Tepki süresini kısaltır",
+                  "distractors": [
+                    "Enerji tasarrufu sağlar",
+                    "Acıyı önler",
+                    "Hafızayı güçlendirir"
+                  ],
+                  "explanation": "Saniyenin kesirleri, ciddi bir yanığı önleyebilir."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri reflekstir?",
+                  "answers": [
+                    "Sıcak cisimden eli çekmek",
+                    "Göze bir şey yaklaşınca göz kırpmak",
+                    "Diz altına vurulunca bacağın sekmesi"
+                  ],
+                  "distractors": [
+                    "Kitap okumak",
+                    "Bisiklet sürmeye karar vermek"
+                  ],
+                  "explanation": "Refleksler istem dışıdır ve öğrenilmeden yapılır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Uyarıya karşı kendiliğinden ve çok hızlı verilen tepkiye {{refleks}} denir.",
+                  "distractors": [],
+                  "explanation": "Doktorun dizine küçük çekiçle vurması, bu yolu denetlemek içindir."
+                },
+                {
+                  "type": "type",
+                  "question": "Denge ve hareket uyumunu sağlayan beyin bölümü hangisidir?",
+                  "answer": "Beyincik",
+                  "accept": [],
+                  "explanation": "Önceki dersten hatırla."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "Duyular",
+          "description": "Dünyayı algılayan beş pencere.",
+          "emoji": "👁️",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Görme",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Gözün yapısı",
+                  "body": "Işık saydam **korneadan** girer, **göz bebeğinden** geçer. Renkli **iris**, göz bebeğini küçültüp büyüterek giren ışığı ayarlar. **Mercek** ışığı arkadaki **retinaya** odaklar. Retinadaki hücreler ışığı sinir sinyaline çevirir ve **görme siniri** bunu beyne taşır.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Işığın gözdeki yolunu sırala.",
+                  "items": [
+                    "Kornea",
+                    "Göz bebeği",
+                    "Mercek",
+                    "Retina",
+                    "Görme siniri"
+                  ],
+                  "explanation": "Görüntü retinada ters oluşur; beyin onu düzeltir."
+                },
+                {
+                  "type": "match",
+                  "question": "Gözün parçasını göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "İris",
+                      "Giren ışık miktarını ayarlar"
+                    ],
+                    [
+                      "Mercek",
+                      "Işığı retinaya odaklar"
+                    ],
+                    [
+                      "Retina",
+                      "Işığı sinir sinyaline çevirir"
+                    ],
+                    [
+                      "Görme siniri",
+                      "Sinyali beyne taşır"
+                    ]
+                  ],
+                  "explanation": "Göz, bir kameraya çok benzer."
+                },
+                {
+                  "type": "choice",
+                  "question": "Karanlık bir odaya girince göz bebeğine ne olur?",
+                  "answer": "Büyür",
+                  "distractors": [
+                    "Küçülür",
+                    "Kapanır",
+                    "Renk değiştirir"
+                  ],
+                  "explanation": "İris gevşer, göz bebeği büyür ve içeri daha çok ışık girer."
+                },
+                {
+                  "type": "info",
+                  "title": "Çubuklar ve koniler",
+                  "body": "Retinada iki tür ışık algılayıcı hücre vardır. **Koni hücreleri** renkleri ve ayrıntıyı algılar, aydınlıkta çalışır. **Çubuk hücreleri** loş ışıkta çalışır ama renk ayırt edemez. Gece her şeyin gri görünmesinin nedeni budur.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Bu özellik hangi hücrenin?",
+                  "categories": [
+                    {
+                      "name": "Koni hücreleri",
+                      "items": [
+                        "Renkleri algılar",
+                        "Aydınlıkta çalışır"
+                      ]
+                    },
+                    {
+                      "name": "Çubuk hücreleri",
+                      "items": [
+                        "Loş ışıkta çalışır",
+                        "Renk ayırt edemez"
+                      ]
+                    }
+                  ],
+                  "explanation": "İkisi birlikte gece gündüz görmemizi sağlar."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Görüntü retinada ters oluşur.",
+                  "answer": true,
+                  "explanation": "Mercek görüntüyü baş aşağı çevirir; beyin onu doğru yönde yorumlar."
+                },
+                {
+                  "type": "fill",
+                  "text": "Renkleri algılayan retina hücrelerine {{koni}} hücreleri denir.",
+                  "distractors": [
+                    "çubuk",
+                    "sinir"
+                  ],
+                  "explanation": "Üç tür koni vardır: kırmızıya, yeşile ve maviye duyarlı."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "İşitme ve Denge",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Ses nasıl duyulur?",
+                  "body": "Ses dalgaları **kulak zarını** titretir. Titreşim, orta kulaktaki üç minik kemikle (**çekiç, örs, üzengi**) güçlenerek iç kulaktaki salyangoz biçimli **kokleaya** ulaşır. Buradaki tüy hücreleri titreşimi sinir sinyaline çevirir.",
+                  "example": ""
+                },
+                {
+                  "type": "order",
+                  "question": "Sesin kulaktaki yolunu sırala.",
+                  "items": [
+                    "Kulak zarı",
+                    "Çekiç, örs ve üzengi",
+                    "Koklea",
+                    "İşitme siniri"
+                  ],
+                  "explanation": "Dış kulak toplar, orta kulak güçlendirir, iç kulak sinyale çevirir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Titreşimi sinir sinyaline çeviren yapı hangisidir?",
+                  "answer": "Koklea",
+                  "distractors": [
+                    "Kulak zarı",
+                    "Kulak kepçesi",
+                    "Çekiç kemiği"
+                  ],
+                  "explanation": "Kokleanın içindeki tüy hücreleri bu işi yapar."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Vücudun en küçük kemiği kulaktadır.",
+                  "answer": true,
+                  "explanation": "Birinci kurstan: üzengi kemiği, pirinç tanesinden bile küçüktür."
+                },
+                {
+                  "type": "info",
+                  "title": "Denge organı",
+                  "body": "İç kulakta işitmeyle ilgisi olmayan bir yapı daha vardır: içi sıvı dolu **yarım daire kanalları**. Başını çevirdiğinde sıvı hareket eder ve beyin, başının konumunu öğrenir. Kendi çevrende dönüp durunca başının dönmesi, sıvının bir süre daha hareket etmesindendir.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Dengeyi sağlayan yarım daire kanalları nerededir?",
+                  "answer": "İç kulakta",
+                  "distractors": [
+                    "Gözde",
+                    "Burunda",
+                    "Beyincikte"
+                  ],
+                  "explanation": "Kanallardan gelen bilgiyi beyincik kullanır."
+                },
+                {
+                  "type": "match",
+                  "question": "Yapıyı göreviyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Kulak zarı",
+                      "Ses dalgasıyla titrer"
+                    ],
+                    [
+                      "Koklea",
+                      "Titreşimi sinyale çevirir"
+                    ],
+                    [
+                      "Yarım daire kanalları",
+                      "Dengeyi algılar"
+                    ]
+                  ],
+                  "explanation": "Kulak iki duyunun birden organıdır: işitme ve denge."
+                },
+                {
+                  "type": "fill",
+                  "text": "Orta kulaktaki üç kemik: çekiç, örs ve {{üzengi}}.",
+                  "distractors": [
+                    "koklea",
+                    "kornea"
+                  ],
+                  "explanation": "Adlarını biçimlerinden alırlar."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Tat, Koku, Dokunma",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Kimyasal duyular",
+                  "body": "**Tat** ve **koku**, kimyasal maddeleri algılar. Dildeki tat tomurcukları beş temel tadı ayırt eder: **tatlı, ekşi, tuzlu, acı ve umami** (et suyu tadı). Burnun üst kısmındaki koku hücreleri ise binlerce farklı kokuyu tanır.",
+                  "example": ""
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangileri temel tatlardandır?",
+                  "answers": [
+                    "Tatlı",
+                    "Ekşi",
+                    "Umami"
+                  ],
+                  "distractors": [
+                    "Sıcak",
+                    "Sert"
+                  ],
+                  "explanation": "Beş temel tat: tatlı, ekşi, tuzlu, acı ve umami."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Dilin her bölgesi yalnızca tek bir tadı alır.",
+                  "answer": false,
+                  "explanation": "Ünlü “dil haritası” bir yanılgıdır: dilin tat alan her bölgesi beş tadı da algılar."
+                },
+                {
+                  "type": "choice",
+                  "question": "Nezle olunca yemeklerin tadının azalmasının nedeni nedir?",
+                  "answer": "Lezzetin büyük bölümü kokudan gelir",
+                  "distractors": [
+                    "Dil şişer",
+                    "Tükürük kurur",
+                    "Tat tomurcukları ölür"
+                  ],
+                  "explanation": "Burun tıkalıyken burnunu kapatıp yediğin elma ile patatesi ayırt etmek zorlaşır."
+                },
+                {
+                  "type": "info",
+                  "title": "Deri",
+                  "body": "Deri en büyük duyu organıdır. İçindeki farklı algılayıcılar **dokunmayı, basıncı, sıcağı, soğuğu ve acıyı** ayrı ayrı algılar. Algılayıcılar her yerde eşit sıklıkta değildir: parmak uçlarında ve dudaklarda çok, sırtta azdır.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Aşağıdakilerden hangisinde dokunma algılayıcıları en sıktır?",
+                  "answer": "Parmak uçları",
+                  "distractors": [
+                    "Sırt",
+                    "Dirsek",
+                    "Baldır"
+                  ],
+                  "explanation": "Bu yüzden nesneleri parmak uçlarımızla yoklarız."
+                },
+                {
+                  "type": "match",
+                  "question": "Duyuyu organıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Görme",
+                      "Göz"
+                    ],
+                    [
+                      "İşitme",
+                      "Kulak"
+                    ],
+                    [
+                      "Koku",
+                      "Burun"
+                    ],
+                    [
+                      "Tat",
+                      "Dil"
+                    ],
+                    [
+                      "Dokunma",
+                      "Deri"
+                    ]
+                  ],
+                  "explanation": "Beş duyu, beş organ."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Umami",
+                  "back": "Beş temel tattan biri: et suyu, peynir ve domatesteki **doyurucu tat**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Hormonlar",
+          "description": "Kanla taşınan kimyasal haberciler.",
+          "emoji": "🧪",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "Kimyasal Haberciler",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Yavaş ama kalıcı",
+                  "body": "**Hormonlar**, **iç salgı bezlerinin** ürettiği ve **kanla** taşınan kimyasal habercilerdir. Sinir sinyali kadar hızlı değildirler; ama etkileri dakikalarca, saatlerce, hatta yıllarca sürebilir. Büyüme, uyku, açlık ve ruh hâli hormonlarla ayarlanır.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Hormonlar hedeflerine nasıl ulaşır?",
+                  "answer": "Kanla taşınarak",
+                  "distractors": [
+                    "Sinirler boyunca",
+                    "Havayla",
+                    "Kemiklerin içinden"
+                  ],
+                  "explanation": "Bez hormonu kana bırakır; kan onu bütün vücuda dolaştırır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Hormonların etkisi, sinir sinyallerine göre daha uzun sürer.",
+                  "answer": true,
+                  "explanation": "Sinir sinyali bir anlıktır; hormonun etkisi saatler, hatta yıllar sürebilir."
+                },
+                {
+                  "type": "info",
+                  "title": "Kilit ve anahtar",
+                  "body": "Bir hormon kanla her yere gider ama yalnızca **hedef hücreleri** etkiler. Çünkü yalnızca bu hücrelerde o hormona uyan **almaç** bulunur: anahtarın yalnızca kendi kilidini açması gibi.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Bir hormon neden yalnızca belirli hücreleri etkiler?",
+                  "answer": "Yalnızca o hücrelerde uygun almaç vardır",
+                  "distractors": [
+                    "Yalnızca o hücrelere gider",
+                    "Diğer hücreler onu yok eder",
+                    "Hormon çok ağırdır"
+                  ],
+                  "explanation": "Hormon her yere ulaşır, ama yalnızca kilidi olan hücre onu “duyar”."
+                },
+                {
+                  "type": "fill",
+                  "text": "Hormonları üreten organlara iç salgı {{bezi}} denir.",
+                  "distractors": [
+                    "kası",
+                    "siniri"
+                  ],
+                  "explanation": "Tiroit, pankreas ve böbrek üstü bezleri bunlara örnektir."
+                },
+                {
+                  "type": "match",
+                  "question": "Kavramı açıklamasıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Hormon",
+                      "Kimyasal haberci"
+                    ],
+                    [
+                      "İç salgı bezi",
+                      "Hormonu üretir"
+                    ],
+                    [
+                      "Almaç",
+                      "Hormonu tanıyan kilit"
+                    ],
+                    [
+                      "Kan",
+                      "Hormonu taşır"
+                    ]
+                  ],
+                  "explanation": "Hormon sisteminin dört parçası."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Hormon",
+                  "back": "İç salgı bezlerinin ürettiği, **kanla taşınan** kimyasal haberci."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Önemli Bezler",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Orkestra şefi: hipofiz",
+                  "body": "Beynin altındaki nohut büyüklüğündeki **hipofiz**, başka bezleri yöneten hormonlar ve **büyüme hormonunu** salgılar. Boyundaki **tiroit** metabolizmanın hızını ayarlar. **Böbrek üstü bezleri** tehlike anında **adrenalin** salgılar.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Bezi salgısıyla ya da işiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Hipofiz",
+                      "Büyüme hormonu"
+                    ],
+                    [
+                      "Tiroit",
+                      "Metabolizma hızını ayarlar"
+                    ],
+                    [
+                      "Böbrek üstü bezi",
+                      "Adrenalin"
+                    ],
+                    [
+                      "Pankreas",
+                      "İnsülin"
+                    ]
+                  ],
+                  "explanation": "İkinci kurstan hatırla: insülin kan şekerini düşürür."
+                },
+                {
+                  "type": "info",
+                  "title": "Savaş ya da kaç",
+                  "body": "Korktuğunda ya da heyecanlandığında **adrenalin** kana karışır: kalbin hızlanır, soluğun sıklaşır, kaslarına daha çok kan gider, göz bebeklerin büyür. Vücut birkaç saniyede savaşmaya ya da kaçmaya hazır olur.",
+                  "example": ""
+                },
+                {
+                  "type": "multi",
+                  "question": "Adrenalin salgılanınca hangileri olur?",
+                  "answers": [
+                    "Kalp hızlanır",
+                    "Soluk sıklaşır",
+                    "Göz bebekleri büyür"
+                  ],
+                  "distractors": [
+                    "Sindirim hızlanır",
+                    "Uyku gelir"
+                  ],
+                  "explanation": "Acil durumda sindirim gibi ertelenebilir işler yavaşlatılır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Sınavdan hemen önce kalbinin hızla çarpmasına hangi hormon yol açar?",
+                  "answer": "Adrenalin",
+                  "distractors": [
+                    "İnsülin",
+                    "Büyüme hormonu",
+                    "Melatonin"
+                  ],
+                  "explanation": "Heyecan da vücut için bir “hazır ol” durumudur."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Büyüme hormonunu tiroit bezi salgılar.",
+                  "answer": false,
+                  "explanation": "Büyüme hormonunu hipofiz salgılar; tiroit metabolizmayı ayarlar."
+                },
+                {
+                  "type": "fill",
+                  "text": "Geceleri salgılanan ve uykuyu düzenleyen hormon {{melatonin}}dir.",
+                  "distractors": [
+                    "adrenalin",
+                    "insülin"
+                  ],
+                  "explanation": "Karanlık melatonini artırır; gece ekran ışığına bakmak uykuyu bu yüzden zorlaştırır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Kan şekerini düşüren insülini hangi organ üretir?",
+                  "answer": "Pankreas",
+                  "distractors": [
+                    "Tiroit",
+                    "Hipofiz",
+                    "Karaciğer"
+                  ],
+                  "explanation": "Pankreas hem sindirim enzimi hem hormon üretir."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Sinir mi, Hormon mu?",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "İki haberleşme sistemi",
+                  "body": "Vücudun iki haberleşme ağı vardır. **Sinir sistemi** telefon gibidir: mesaj belirli bir yere, saniyenin kesri içinde gider ve etkisi kısa sürer. **Hormon sistemi** radyo yayını gibidir: mesaj kanla her yere yayılır, yavaş ulaşır ama etkisi uzun sürer.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Bu özellik hangi sistemin?",
+                  "categories": [
+                    {
+                      "name": "Sinir sistemi",
+                      "items": [
+                        "Çok hızlıdır",
+                        "Etkisi kısa sürer",
+                        "Sinyal sinirlerle gider"
+                      ]
+                    },
+                    {
+                      "name": "Hormon sistemi",
+                      "items": [
+                        "Daha yavaştır",
+                        "Etkisi uzun sürer",
+                        "Haberci kanla gider"
+                      ]
+                    }
+                  ],
+                  "explanation": "İki sistem birbirini tamamlar."
+                },
+                {
+                  "type": "choice",
+                  "question": "Sıcak sobadan elini çekmeyi hangi sistem sağlar?",
+                  "answer": "Sinir sistemi",
+                  "distractors": [
+                    "Hormon sistemi",
+                    "Sindirim sistemi",
+                    "Boşaltım sistemi"
+                  ],
+                  "explanation": "Böyle ani tepkiler için hormonlar çok yavaş kalır."
+                },
+                {
+                  "type": "choice",
+                  "question": "Ergenlikte boyun yıllar içinde uzamasını hangi sistem yönetir?",
+                  "answer": "Hormon sistemi",
+                  "distractors": [
+                    "Sinir sistemi",
+                    "Solunum sistemi",
+                    "Dolaşım sistemi"
+                  ],
+                  "explanation": "Uzun süreli, yavaş değişiklikler hormonların işidir."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Sinir sistemi ile hormon sistemi birbirinden tamamen bağımsız çalışır.",
+                  "answer": false,
+                  "explanation": "Beyindeki hipotalamus hipofizi yönetir: iki sistem burada birbirine bağlanır."
+                },
+                {
+                  "type": "multi",
+                  "question": "Hangilerini hormon sistemi yönetir?",
+                  "answers": [
+                    "Büyüme",
+                    "Kan şekerinin ayarlanması",
+                    "Uyku düzeni"
+                  ],
+                  "distractors": [
+                    "Göz kırpma refleksi",
+                    "Elini sıcaktan çekme"
+                  ],
+                  "explanation": "Hızlı ve kısa: sinir. Yavaş ve uzun: hormon."
+                },
+                {
+                  "type": "fill",
+                  "text": "Hormonlar hedeflerine {{kan}} yoluyla ulaşır.",
+                  "distractors": [
+                    "sinir",
+                    "hava"
+                  ],
+                  "explanation": "Bu yüzden etkilerinin başlaması saniyeler ya da dakikalar alır."
+                },
+                {
+                  "type": "type",
+                  "question": "Tehlike anında böbrek üstü bezlerinin salgıladığı hormon hangisidir?",
+                  "answer": "Adrenalin",
+                  "accept": [],
+                  "explanation": "“Savaş ya da kaç” hormonu."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u4",
+          "title": "Bağışıklık",
+          "description": "Mikroplara karşı üç katmanlı savunma.",
+          "emoji": "🛡️",
+          "lessons": [
+            {
+              "id": "l1",
+              "title": "İlk Savunma Hattı",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Surlar",
+                  "body": "Vücudun mikroplara karşı ilk savunması onları **içeri sokmamaktır**. **Deri** sağlam bir duvardır. Burun ve soluk yolundaki yapışkan **mukus** mikropları tutar. **Mide asidi** yutulanları öldürür. **Gözyaşı ve tükürükteki** maddeler bakterileri parçalar.",
+                  "example": ""
+                },
+                {
+                  "type": "match",
+                  "question": "Engeli çalışma biçimiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Deri",
+                      "Mikropların geçemediği duvar"
+                    ],
+                    [
+                      "Mukus",
+                      "Mikropları yapışıp tutar"
+                    ],
+                    [
+                      "Mide asidi",
+                      "Yutulan mikropları öldürür"
+                    ]
+                  ],
+                  "explanation": "Bu engeller her mikroba karşı aynı biçimde çalışır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Sağlam deri, mikropların çoğunun geçemeyeceği bir engeldir.",
+                  "answer": true,
+                  "explanation": "Bu yüzden yaralar temiz tutulmalıdır: kesik, surda açılmış bir gediktir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Deride bir kesik olduğunda enfeksiyon riski neden artar?",
+                  "answer": "İlk savunma hattı delinmiştir",
+                  "distractors": [
+                    "Kan azalmıştır",
+                    "Kemik açığa çıkmıştır",
+                    "Deri yenilenemez"
+                  ],
+                  "explanation": "Mikroplar kesikten içeri girebilir."
+                },
+                {
+                  "type": "info",
+                  "title": "İkinci hat: yangı",
+                  "body": "Mikrop içeri girerse o bölge **kızarır, şişer ve ısınır**: buna **yangı (iltihap)** denir. Damarlar genişler, bölgeye çok sayıda **akyuvar** gelir ve mikropları yutar. **Ateş** de bir savunmadır: yüksek ısı birçok mikrobun çoğalmasını yavaşlatır.",
+                  "example": ""
+                },
+                {
+                  "type": "multi",
+                  "question": "Yangının belirtileri hangileridir?",
+                  "answers": [
+                    "Kızarıklık",
+                    "Şişlik",
+                    "Isı artışı"
+                  ],
+                  "distractors": [
+                    "Solukluk",
+                    "Soğuma"
+                  ],
+                  "explanation": "Hepsi, bölgeye daha çok kan ve akyuvar gelmesinin sonucudur."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Ateş, vücudun mikroplarla savaşmasına yardım eden bir tepkidir.",
+                  "answer": true,
+                  "explanation": "Yine de çok yüksek ya da uzun süren ateşte doktora gidilmelidir."
+                },
+                {
+                  "type": "fill",
+                  "text": "Mikropları yutarak yok eden kan hücreleri {{akyuvarlar}}dır.",
+                  "distractors": [
+                    "alyuvarlar",
+                    "trombositler"
+                  ],
+                  "explanation": "Birinci kurstan hatırla: alyuvar oksijen taşır, trombosit kanamayı durdurur."
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "title": "Akyuvarlar ve Antikorlar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Hedefe özel savunma",
+                  "body": "Üçüncü hat her mikrobu **tek tek tanır**. Mikrobun yüzeyindeki tanıtıcı işarete **antijen** denir. Bazı akyuvarlar bu işarete tam uyan **antikorlar** üretir; antikorlar mikroba yapışıp onu etkisiz kılar. Savaş bitince **hafıza hücreleri** kalır.",
+                  "example": "",
+                  "chart": {
+                    "type": "line",
+                    "title": "Antikor düzeyi (örnek)",
+                    "labels": [
+                      "0",
+                      "5",
+                      "10",
+                      "15",
+                      "20",
+                      "25"
+                    ],
+                    "series": [
+                      {
+                        "name": "İlk karşılaşma",
+                        "values": [
+                          0,
+                          1,
+                          4,
+                          6,
+                          4,
+                          3
+                        ]
+                      },
+                      {
+                        "name": "İkinci karşılaşma",
+                        "values": [
+                          3,
+                          12,
+                          24,
+                          28,
+                          26,
+                          22
+                        ]
+                      }
+                    ],
+                    "y": "Antikor (birim)",
+                    "x": "Gün"
+                  }
+                },
+                {
+                  "type": "choice",
+                  "question": "Grafiğe göre hangi karşılaşmada antikor düzeyi daha hızlı ve daha çok yükselir?",
+                  "answer": "İkinci karşılaşmada",
+                  "distractors": [
+                    "İlk karşılaşmada",
+                    "İkisinde eşit",
+                    "Hiçbirinde yükselmez"
+                  ],
+                  "explanation": "Hafıza hücreleri mikrobu tanır ve çok daha hızlı, çok daha güçlü tepki verir.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Antikor düzeyi (örnek)",
+                    "labels": [
+                      "0",
+                      "5",
+                      "10",
+                      "15",
+                      "20",
+                      "25"
+                    ],
+                    "series": [
+                      {
+                        "name": "İlk karşılaşma",
+                        "values": [
+                          0,
+                          1,
+                          4,
+                          6,
+                          4,
+                          3
+                        ]
+                      },
+                      {
+                        "name": "İkinci karşılaşma",
+                        "values": [
+                          3,
+                          12,
+                          24,
+                          28,
+                          26,
+                          22
+                        ]
+                      }
+                    ],
+                    "y": "Antikor (birim)",
+                    "x": "Gün"
+                  }
+                },
+                {
+                  "type": "number",
+                  "question": "Grafiğe göre 15. günde ikinci karşılaşmadaki antikor düzeyi, ilkinden kaç birim fazladır?",
+                  "answer": 22,
+                  "tolerance": 0,
+                  "unit": "birim",
+                  "explanation": "$28 - 6 = 22$ birim.",
+                  "hint": "15. güne dokun; iki çizginin değerini oku ve farkını al.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Antikor düzeyi (örnek)",
+                    "labels": [
+                      "0",
+                      "5",
+                      "10",
+                      "15",
+                      "20",
+                      "25"
+                    ],
+                    "series": [
+                      {
+                        "name": "İlk karşılaşma",
+                        "values": [
+                          0,
+                          1,
+                          4,
+                          6,
+                          4,
+                          3
+                        ]
+                      },
+                      {
+                        "name": "İkinci karşılaşma",
+                        "values": [
+                          3,
+                          12,
+                          24,
+                          28,
+                          26,
+                          22
+                        ]
+                      }
+                    ],
+                    "y": "Antikor (birim)",
+                    "x": "Gün"
+                  }
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Grafiğe göre ikinci karşılaşma başladığında (0. gün) kanda hâlâ antikor vardır.",
+                  "answer": true,
+                  "explanation": "İlk karşılaşmadan kalan antikorlar ve hafıza hücreleri hazır beklemektedir.",
+                  "chart": {
+                    "type": "line",
+                    "title": "Antikor düzeyi (örnek)",
+                    "labels": [
+                      "0",
+                      "5",
+                      "10",
+                      "15",
+                      "20",
+                      "25"
+                    ],
+                    "series": [
+                      {
+                        "name": "İlk karşılaşma",
+                        "values": [
+                          0,
+                          1,
+                          4,
+                          6,
+                          4,
+                          3
+                        ]
+                      },
+                      {
+                        "name": "İkinci karşılaşma",
+                        "values": [
+                          3,
+                          12,
+                          24,
+                          28,
+                          26,
+                          22
+                        ]
+                      }
+                    ],
+                    "y": "Antikor (birim)",
+                    "x": "Gün"
+                  }
+                },
+                {
+                  "type": "match",
+                  "question": "Kavramı açıklamasıyla eşleştir.",
+                  "pairs": [
+                    [
+                      "Antijen",
+                      "Mikrobun tanıtıcı işareti"
+                    ],
+                    [
+                      "Antikor",
+                      "İşarete yapışan savunma proteini"
+                    ],
+                    [
+                      "Hafıza hücresi",
+                      "Mikrobu yıllarca hatırlar"
+                    ]
+                  ],
+                  "explanation": "Suçiçeğini bir kez geçirenin çoğunlukla bir daha geçirmemesi hafıza hücreleri sayesindedir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Bir hastalığı geçiren kişinin aynı hastalığa çoğunlukla yeniden yakalanmamasını ne sağlar?",
+                  "answer": "Hafıza hücreleri",
+                  "distractors": [
+                    "Alyuvarlar",
+                    "Mide asidi",
+                    "Trombositler"
+                  ],
+                  "explanation": "Hafıza hücreleri aynı mikrobu görünce savunmayı hemen başlatır."
+                },
+                {
+                  "type": "fill",
+                  "text": "Mikrobun yüzeyindeki tanıtıcı işarete {{antijen}} denir.",
+                  "distractors": [
+                    "antikor",
+                    "hormon"
+                  ],
+                  "explanation": "Antikor, antijene anahtarın kilide uyması gibi uyar."
+                },
+                {
+                  "type": "flashcard",
+                  "front": "Antikor",
+                  "back": "Belirli bir mikroba **yapışıp onu etkisiz kılan** savunma proteini."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "title": "Aşılar ve İlaçlar",
+              "exercises": [
+                {
+                  "type": "info",
+                  "title": "Aşı: zararsız bir prova",
+                  "body": "**Aşı**, mikrobun zayıflatılmış ya da öldürülmüş hâlini ya da yalnızca bir parçasını vücuda tanıtır. Hastalık oluşmaz, ama bağışıklık sistemi **hafıza hücreleri** üretir. Gerçek mikrop gelirse savunma hazırdır. İlk aşıyı 1796'da Edward Jenner çiçek hastalığına karşı uyguladı.",
+                  "example": ""
+                },
+                {
+                  "type": "choice",
+                  "question": "Aşı vücutta neyin oluşmasını sağlar?",
+                  "answer": "Hafıza hücrelerinin",
+                  "distractors": [
+                    "Yeni alyuvarların",
+                    "Mide asidinin",
+                    "Kemik iliğinin"
+                  ],
+                  "explanation": "Aşı, grafikte gördüğün “ilk karşılaşmayı” hastalanmadan yaşatır."
+                },
+                {
+                  "type": "truefalse",
+                  "statement": "Aşı, hastalığı geçirmeden bağışıklık kazandırır.",
+                  "answer": true,
+                  "explanation": "Çiçek hastalığı, aşılama sayesinde 1980'de dünyadan tamamen silindi."
+                },
+                {
+                  "type": "info",
+                  "title": "Antibiyotik her mikroba işlemez",
+                  "body": "**Antibiyotikler** yalnızca **bakterileri** öldürür; **virüslere** etki etmez. Nezle ve grip virüs hastalıklarıdır: antibiyotik işe yaramaz. Gereksiz kullanılan antibiyotik, bakterilerin ilaca **direnç** kazanmasına yol açar.",
+                  "example": ""
+                },
+                {
+                  "type": "categorize",
+                  "question": "Antibiyotik işe yarar mı?",
+                  "categories": [
+                    {
+                      "name": "Yarar (bakteri)",
+                      "items": [
+                        "Bakteriyel boğaz enfeksiyonu",
+                        "İdrar yolu enfeksiyonu"
+                      ]
+                    },
+                    {
+                      "name": "Yaramaz (virüs)",
+                      "items": [
+                        "Nezle",
+                        "Grip"
+                      ]
+                    }
+                  ],
+                  "explanation": "Hangisinin gerektiğine doktor karar verir."
+                },
+                {
+                  "type": "choice",
+                  "question": "Nezle olan Can “antibiyotik içeyim, çabuk geçsin” diyor. Doğrusu nedir?",
+                  "answer": "Nezle virüs hastalığıdır; antibiyotik işe yaramaz",
+                  "distractors": [
+                    "Antibiyotik nezleyi bir günde geçirir",
+                    "İki kat doz almalıdır",
+                    "Antibiyotik virüsleri de öldürür"
+                  ],
+                  "explanation": "Gereksiz antibiyotik hem işe yaramaz hem dirençli bakterilerin çoğalmasına yol açar."
+                },
+                {
+                  "type": "order",
+                  "question": "Aşının nasıl koruduğunu sırala.",
+                  "items": [
+                    "Aşı yapılır",
+                    "Bağışıklık sistemi antijeni tanır",
+                    "Hafıza hücreleri oluşur",
+                    "Gerçek mikrop gelir",
+                    "Savunma hızla ve güçlü biçimde başlar"
+                  ],
+                  "explanation": "Aşı, vücuda zararsız bir prova yaptırır."
+                },
+                {
+                  "type": "match",
+                  "question": "Büyük final: kavramı işiyle eşleştir.",
+                  "pairs": [
+                    [
+                      "Nöron",
+                      "Sinir sinyali iletir"
+                    ],
+                    [
+                      "Retina",
+                      "Işığı sinyale çevirir"
+                    ],
+                    [
+                      "Adrenalin",
+                      "Vücudu tehlikeye hazırlar"
+                    ],
+                    [
+                      "Antikor",
+                      "Mikrobu etkisiz kılar"
+                    ],
+                    [
+                      "Aşı",
+                      "Hafıza hücresi oluşturur"
+                    ]
+                  ],
+                  "explanation": "Üç kursu da tamamladın: insan vücudunu baştan sona tanıyorsun!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
