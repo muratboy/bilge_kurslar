@@ -2,34 +2,65 @@
 
 **Türkçe** · [English](README.en.md)
 
-Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen **İngilizce** ve **Türkçe** örnek kursları ve kurs paketlerini içerir. Kurslar uygulamanın desteklediği 12 etkileşimli alıştırma türünün tamamını (seçenekli, çoklu seçim, doğru/yanlış, boşluk doldurma, yazma, sayısal çözüm, eşleştirme, sıralama, cümle/formül kurma, gruplama, ezber kartı ve öğretici kart), grafikleri, formül gösterimini ve dil kurslarında sesli okumayı kullanır.
+Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil (`en/`, `tr/`) ve seviye klasörlerine ayrılmış örnek kursları ve kurs paketlerini içerir. Kurslar uygulamanın desteklediği 12 etkileşimli alıştırma türünün tamamını (seçenekli, çoklu seçim, doğru/yanlış, boşluk doldurma, yazma, sayısal çözüm, eşleştirme, sıralama, cümle/formül kurma, gruplama, ezber kartı ve öğretici kart), grafikleri, formül gösterimini ve dil kurslarında sesli okumayı kullanır.
+
+## Dizin Yapısı
+
+- [`en/beginner/`](en/beginner/) — İngilizce başlangıç kursları (3 kurs)
+- [`tr/temel/`](tr/temel/) — Türkçe temel seviye kurslar ve paketler (11 kurs + 1 paket)
+- [`tr/orta/`](tr/orta/) — Türkçe orta seviye kurslar (5 kurs)
+- [`tr/ileri/`](tr/ileri/) — Türkçe ileri seviye 3 kısımlık yoğun paketler (5 paket)
 
 ## Kurslar
 
 ### İngilizce Kurslar (`language: en`)
 
+#### Başlangıç Seviyesi ([`en/beginner/`](en/beginner/))
+
 | Emoji | Kurs Adı | Dosya | Boyut | Özet |
 | :---: | :--- | :--- | :--- | :--- |
-| 🐍 | **Python Programming** | [`python-programming.bilge.json`](python-programming.bilge.json) | 5 ünite · 20 ders · 220 adım | Değişkenlerden ve döngülerden listelere, sözlüklere ve fonksiyonlara: adım adım Python programlamayı öğren. |
-| 🗣️ | **Everyday Turkish** | [`everyday-turkish.bilge.json`](everyday-turkish.bilge.json) | 5 ünite · 20 ders · 220 adım | Selamlaşmadan çay siparişine, yön sormadan alışverişe: dinleyerek ve kurarak günlük Türkçe pratik yap (`sayLang: tr`). |
-| 💰 | **Economics and Personal Finance** | [`economics-and-personal-finance.bilge.json`](economics-and-personal-finance.bilge.json) | 5 ünite · 20 ders · 220 adım | Fırsat maliyetinden bütçeye, enflasyondan bileşik getiriye: ekonomi ve kişisel finansı gerçek sayılar ve grafiklerle yönet. |
+| 🐍 | **Python Programming** | [`en/beginner/python-programming.bilge.json`](en/beginner/python-programming.bilge.json) | 5 ünite · 20 ders · 220 adım | Değişkenlerden ve döngülerden listelere, sözlüklere ve fonksiyonlara: adım adım Python programlamayı öğren. |
+| 🗣️ | **Everyday Turkish** | [`en/beginner/everyday-turkish.bilge.json`](en/beginner/everyday-turkish.bilge.json) | 5 ünite · 20 ders · 220 adım | Selamlaşmadan çay siparişine, yön sormadan alışverişe: dinleyerek ve kurarak günlük Türkçe pratik yap (`sayLang: tr`). |
+| 💰 | **Economics and Personal Finance** | [`en/beginner/economics-and-personal-finance.bilge.json`](en/beginner/economics-and-personal-finance.bilge.json) | 5 ünite · 20 ders · 220 adım | Fırsat maliyetinden bütçeye, enflasyondan bileşik getiriye: ekonomi ve kişisel finansı gerçek sayılar ve grafiklerle yönet. |
 
 ### Türkçe Kurslar (`language: tr`)
 
+#### Temel Seviye Kurslar ([`tr/temel/`](tr/temel/))
+
 | Emoji | Kurs Adı | Dosya | Boyut | Özet |
 | :---: | :--- | :--- | :--- | :--- |
-| 🐍 | **Python ile Programlama** | [`python-ile-programlama.bilge.json`](python-ile-programlama.bilge.json) | 5 ünite · 15 ders · 120 adım | Değişkenlerden fonksiyonlara: adım adım kod yazmayı ve algoritmik düşünmeyi öğren. |
-| 🗣️ | **Günlük İngilizce** | [`gunluk-ingilizce.bilge.json`](gunluk-ingilizce.bilge.json) | 5 ünite · 15 ders · 120 adım | Selamlaşmadan siparişe, yol tarifinden seyahate: dinleyerek ve kurarak pratik yap (`sayLang: en`). |
-| 🏛️ | **Antik Uygarlıklar** | [`antik-uygarliklar.bilge.json`](antik-uygarliklar.bilge.json) | 5 ünite · 15 ders · 120 adım | Göbeklitepe’den Roma’ya: insanlığın ilk şehirlerini, yazılarını ve buluşlarını keşfet. |
-| 🎵 | **Müziğin Dili: Nota, Ritim ve Armoni** | [`muzik-teorisi.bilge.json`](muzik-teorisi.bilge.json) | 5 ünite · 15 ders · 120 adım | Ses dalgalarından notalara, ritim matematiğinden akorlara müziğin temel düzenini öğren. |
-| ⚡ | **Günlük Hayatın Fiziği** | [`gunluk-hayatin-fizigi.bilge.json`](gunluk-hayatin-fizigi.bilge.json) | 5 ünite · 15 ders · 120 adım | Bisikletten çaydanlığa, prizden gökkuşağına: etrafındaki doğa yasalarını formüller ve grafiklerle keşfet. |
-| 💰 | **Ekonomi ve Kişisel Finans** | [`ekonomi-ve-finans.bilge.json`](ekonomi-ve-finans.bilge.json) | 5 ünite · 15 ders · 120 adım | Fırsat maliyetinden enflasyona, bütçeden bileşik getiriye: paranı ve ekonomik kararları sayılarla yönet. |
-| 🧠 | **Beyin, Hafıza ve Karar Verme** | [`zihin-ve-psikoloji.bilge.json`](zihin-ve-psikoloji.bilge.json) | 5 ünite · 15 ders · 120 adım | Algı tuzaklarından unutma eğrisine, iki düşünme sisteminden alışkanlık döngüsüne: zihninin çalışma kurallarını keşfet. |
-| 🌿 | **Dünya’nın Dengesi: Ekoloji ve İklim** | [`ekoloji-ve-iklim.bilge.json`](ekoloji-ve-iklim.bilge.json) | 5 ünite · 15 ders · 120 adım | Besin piramidinden karbon döngüsüne, biyoçeşitlilikten sera etkisine: gezegenimizin yaşamsal dengesini keşfet. |
-| 🍳 | **Mutfak Bilimi: Pişirmenin Kimyası** | [`mutfak-kimyasi.bilge.json`](mutfak-kimyasi.bilge.json) | 5 ünite · 15 ders · 120 adım | Kaynama noktasından Maillard tepkimesine, mayalanmadan emülsiyonlara: mutfaktaki lezzetlerin arkasındaki bilimi çöz. |
-| 🧭 | **Eleştirel Düşünme ve Mantık** | [`mantik-ve-safsatalar.bilge.json`](mantik-ve-safsatalar.bilge.json) | 5 ünite · 15 ders · 120 adım | Argüman kurmadan mantık hatalarını yakalamaya, korelasyondan kanıt değerlendirmeye: sağlam akıl yürütme sanatı. |
-| 🎲 | **Olasılık: Şansın Matematiği** | [`olasilik-sansin-matematigi.bilge.json`](olasilik-sansin-matematigi.bilge.json) | 5 ünite · 20 ders · 224 adım | Zardan piyangoya, hava durumundan test sonuçlarına: şansı sayıya dökmeyi öğren. |
-| 🦴 | **İnsan Vücudu** *(3 kursluk paket)* | [`insan-vucudu.bilge-paket.json`](insan-vucudu.bilge-paket.json) | 3 kurs · 12 ünite · 36 ders · 288 adım | Hücreden bağışıklığa insan vücudu: *Hareket ve Dolaşım*, *Enerji ve Denge*, *Kontrol ve Savunma*. |
+| 🐍 | **Python ile Programlama** | [`tr/temel/python-ile-programlama.bilge.json`](tr/temel/python-ile-programlama.bilge.json) | 5 ünite · 15 ders · 120 adım | Değişkenlerden fonksiyonlara: adım adım kod yazmayı ve algoritmik düşünmeyi öğren. |
+| 🗣️ | **Günlük İngilizce** | [`tr/temel/gunluk-ingilizce.bilge.json`](tr/temel/gunluk-ingilizce.bilge.json) | 5 ünite · 15 ders · 120 adım | Selamlaşmadan siparişe, yol tarifinden seyahate: dinleyerek ve kurarak pratik yap (`sayLang: en`). |
+| 🏛️ | **Antik Uygarlıklar** | [`tr/temel/antik-uygarliklar.bilge.json`](tr/temel/antik-uygarliklar.bilge.json) | 5 ünite · 15 ders · 120 adım | Göbeklitepe’den Roma’ya: insanlığın ilk şehirlerini, yazılarını ve buluşlarını keşfet. |
+| 🎵 | **Müziğin Dili: Nota, Ritim ve Armoni** | [`tr/temel/muzik-teorisi.bilge.json`](tr/temel/muzik-teorisi.bilge.json) | 5 ünite · 15 ders · 120 adım | Ses dalgalarından notalara, ritim matematiğinden akorlara müziğin temel düzenini öğren. |
+| ⚡ | **Günlük Hayatın Fiziği** | [`tr/temel/gunluk-hayatin-fizigi.bilge.json`](tr/temel/gunluk-hayatin-fizigi.bilge.json) | 5 ünite · 15 ders · 120 adım | Bisikletten çaydanlığa, prizden gökkuşağına: etrafındaki doğa yasalarını formüller ve grafiklerle keşfet. |
+| 💰 | **Ekonomi ve Kişisel Finans** | [`tr/temel/ekonomi-ve-finans.bilge.json`](tr/temel/ekonomi-ve-finans.bilge.json) | 5 ünite · 15 ders · 120 adım | Fırsat maliyetinden enflasyona, bütçeden bileşik getiriye: paranı ve ekonomik kararları sayılarla yönet. |
+| 🧠 | **Beyin, Hafıza ve Karar Verme** | [`tr/temel/zihin-ve-psikoloji.bilge.json`](tr/temel/zihin-ve-psikoloji.bilge.json) | 5 ünite · 15 ders · 120 adım | Algı tuzaklarından unutma eğrisine, iki düşünme sisteminden alışkanlık döngüsüne: zihninin çalışma kurallarını keşfet. |
+| 🌿 | **Dünya’nın Dengesi: Ekoloji ve İklim** | [`tr/temel/ekoloji-ve-iklim.bilge.json`](tr/temel/ekoloji-ve-iklim.bilge.json) | 5 ünite · 15 ders · 120 adım | Besin piramidinden karbon döngüsüne, biyoçeşitlilikten sera etkisine: gezegenimizin yaşamsal dengesini keşfet. |
+| 🍳 | **Mutfak Bilimi: Pişirmenin Kimyası** | [`tr/temel/mutfak-kimyasi.bilge.json`](tr/temel/mutfak-kimyasi.bilge.json) | 5 ünite · 15 ders · 120 adım | Kaynama noktasından Maillard tepkimesine, mayalanmadan emülsiyonlara: mutfaktaki lezzetlerin arkasındaki bilimi çöz. |
+| 🧭 | **Eleştirel Düşünme ve Mantık** | [`tr/temel/mantik-ve-safsatalar.bilge.json`](tr/temel/mantik-ve-safsatalar.bilge.json) | 5 ünite · 15 ders · 120 adım | Argüman kurmadan mantık hatalarını yakalamaya, korelasyondan kanıt değerlendirmeye: sağlam akıl yürütme sanatı. |
+| 🎲 | **Olasılık: Şansın Matematiği** | [`tr/temel/olasilik-sansin-matematigi.bilge.json`](tr/temel/olasilik-sansin-matematigi.bilge.json) | 5 ünite · 20 ders · 224 adım | Zardan piyangoya, hava durumundan test sonuçlarına: şansı sayıya dökmeyi öğren. |
+| 🦴 | **İnsan Vücudu** *(3 kursluk paket)* | [`tr/temel/insan-vucudu.bilge-paket.json`](tr/temel/insan-vucudu.bilge-paket.json) | 3 kurs · 12 ünite · 36 ders · 288 adım | Hücreden bağışıklığa insan vücudu: *Hareket ve Dolaşım*, *Enerji ve Denge*, *Kontrol ve Savunma*. |
+
+#### Orta Seviye Kurslar ([`tr/orta/`](tr/orta/))
+
+| Emoji | Kurs Adı | Dosya | Boyut | Özet |
+| :---: | :--- | :--- | :--- | :--- |
+| 🧬 | **Moleküler Biyoloji ve Genetik** | [`tr/orta/molekuler-biyoloji-ve-genetik.bilge.json`](tr/orta/molekuler-biyoloji-ve-genetik.bilge.json) | 5 ünite · 20 ders · 240 adım | DNA replikasyonu ve epigenetikten mRNA işlemeye, protein sentezinden qPCR ve CRISPR-Cas9 gen düzenlemeye uzanan moleküler genetik kursu. |
+| 🏛️ | **Makroekonomi, Para Politikası ve Yatırım Analizi** | [`tr/orta/makroekonomi-ve-yatirim-analizi.bilge.json`](tr/orta/makroekonomi-ve-yatirim-analizi.bilge.json) | 5 ünite · 20 ders · 240 adım | Milli gelir ve IS-LM’den merkez bankası politikalarına, tahvil-hisse değerlemesine, CAPM’e ve portföy yönetimine sayısal bakış. |
+| ⚗️ | **Organik Kimya ve Metabolik Biyokimya** | [`tr/orta/organik-kimya-ve-biyokimya.bilge.json`](tr/orta/organik-kimya-ve-biyokimya.bilge.json) | 5 ünite · 20 ders · 240 adım | Hibritleşme, stereokimya ve `SN1/SN2` mekanizmalarından karbonil-enolat tepkimelerine, enzim kinetiğine ve merkezi metabolizmaya yolculuk. |
+| ✍️ | **İleri Türkçe Dil Bilimi ve Retorik** | [`tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json`](tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json) | 5 ünite · 20 ders · 240 adım | Ses ve biçim bilimi inceliklerinden sözdizimi, anlatım bozukluğu, noktalama mühendisliği, edimbilim ve ikna edici retoriğe derinleşme. |
+| 🖥️ | **Bilgisayar Sistemleri, Ağlar ve Dağıtık Mimari** | [`tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json`](tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json) | 5 ünite · 20 ders · 240 adım | İşletim sistemleri, sanal bellek ve önbellek hiyerarşisinden TCP/TLS ağlarına, B+Tree/LSM-Tree motorlarına ve Raft konsensüsüne sistem tasarımı. |
+
+#### İleri Seviye Kapsamlı Paketler ([`tr/ileri/`](tr/ileri/))
+
+| Emoji | Kurs Paketi Adı | Dosya | Boyut | Özet |
+| :---: | :--- | :--- | :--- | :--- |
+| ⚙️ | **Algoritmalar ve Veri Yapıları** *(3 kursluk paket)* | [`tr/ileri/algoritmalar-ve-veri-yapilari.bilge-paket.json`](tr/ileri/algoritmalar-ve-veri-yapilari.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Analiz ve Doğrusal Yapılar*, *Ağaçlar ve Graf Algoritmaları*, *Dinamik Programlama ve Karmaşıklık*. |
+| 📐 | **Lineer Cebir ve Çok Değişkenli Analiz** *(3 kursluk paket)* | [`tr/ileri/lineer-cebir-ve-kalkulus.bilge-paket.json`](tr/ileri/lineer-cebir-ve-kalkulus.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Vektör Uzayları ve Dönüşümler*, *Özdeğerler, Ortogonallik ve Ayrışımlar*, *Çok Değişkenli Türev ve Optimizasyon*. |
+| 📊 | **İleri İstatistik ve Çıkarımsal Analiz** *(3 kursluk paket)* | [`tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json`](tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Dağılımlar, Örnekleme ve Olabilirlik*, *Hipotez Testleri, Güç ve Deney Tasarımı*, *Regresyon, Nedensellik ve Bayesçi Çıkarım*. |
+| 🤖 | **Makine Öğrenmesi ve Derin Öğrenme** *(3 kursluk paket)* | [`tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json`](tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Denetimli Öğrenme ve Düzenlileştirme*, *Ağaç Toplulukları, Çekirdekler ve Kümeleme*, *Sinir Ağları, Geri Yayılım ve Öz-Dikkat*. |
+| ⚛️ | **Görelilik, Termodinamik ve Kuantum Fiziği** *(3 kursluk paket)* | [`tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json`](tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *İstatistiksel Termodinamik ve Entropi*, *Özel ve Genel Görelilik*, *Kuantum Mekaniği ve Dolaşıklık*. |
 
 ## Bilge’de Nasıl Açılır?
 
