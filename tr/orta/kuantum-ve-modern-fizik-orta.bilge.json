@@ -1,0 +1,2782 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "kuantum-ve-modern-fizik-orta",
+  "title": "Termodinamik, Görelilik ve Kuantum Fiziği: Orta Seviye",
+  "description": "Termodinamik yasaları ve Carnot veriminden Lorentz faktörüne, fotoelektrik ve Compton saçılmasına, 1B kuantum kuyusuna ve radyoaktif bozunmaya orta seviye modern fizik.",
+  "emoji": "⚛️",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Termodinamik Yasaları, Isı Makineleri ve Entropi",
+    "Özel Görelilik Matematiği ve Göreli Dinamik",
+    "Kuantumlaşmış Işınım, Fotoelektrik, Compton ve Madde Dalgaları",
+    "Atom Tayfları, Belirsizlik ve 1B Kuantum Kuyusu",
+    "Kuantum Sayıları, Çekirdek Fiziği ve Genel Görelilik Uygulamaları"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Termodinamik Yasaları, Isı Makineleri ve Entropi",
+      "description": "İdeal gaz süreçlerinde birinci yasa hesapları, Carnot verim sınırı, tersinir ve tersinmez entropi değişimleri ile Boltzmann mikrodurum istatistiği.",
+      "emoji": "🔥",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Birinci Yasa ve İdeal Gaz Süreçleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Termodinamiğin Birinci Yasası",
+              "body": "Birinci yasa enerjinin korunumudur: $\\Delta U = Q - W$. Burada $Q$ sistemin aldığı ısı, $W = \\int P\\,dV$ ise sistemin dışarıya yaptığı iştir. Tek atomlu ideal gazın iç enerjisi yalnızca sıcaklığa bağlıdır: $U = \\frac{3}{2}nRT$ ve molar ısı sığaları $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$ olur.",
+              "example": "Gaz genleştiğinde $W > 0$, sıkıştırıldığında $W < 0$ alınır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İdeal bir gazın iç enerji değişimi $\\Delta U$, yalnızca başlangıç ve bitiş sıcaklıklarına bağlı olan bir durum fonksiyonudur.",
+              "answer": true,
+              "explanation": "İdeal gazda moleküller arası potansiyel enerji ihmal edildiğinden iç enerji $U(T)$ yalnızca sıcaklığa bağlıdır; izlenen yoldan bağımsızdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ideal gaz dışarıya $300\\text{ J}$ iş yaparken iç enerjisi değişmiyorsa ($\\Delta U = 0$), gazın ısı alışverişi nasıldır?",
+              "answer": "Sisteme $300\\text{ J}$ ısı girmiştir.",
+              "distractors": [
+                "Sistemden $300\\text{ J}$ ısı çıkmıştır.",
+                "Sistemle ısı alışverişi olmamıştır ($Q = 0$).",
+                "Sisteme $600\\text{ J}$ ısı girmiştir."
+              ],
+              "explanation": "$\\Delta U = Q - W = 0$ olduğundan $Q = W = +300\\text{ J}$ olur; yani gaz izotermal genleşirken dışarıdan $300\\text{ J}$ ısı almıştır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tek atomlu ideal gazda sabit hacim ve sabit basınç molar ısı sığaları nedir?",
+              "back": "$C_V = \\frac{3}{2}R$ ve $C_P = \\frac{5}{2}R$ olup Mayer bağıntısı $C_P - C_V = R$ her ideal gaz için geçerlidir."
+            },
+            {
+              "type": "info",
+              "title": "Dört Temel İdeal Gaz Süreci",
+              "body": "İdeal gazlar dört temel yolla evrilir: İzotermalde $T$ sabittir ($\\Delta U = 0$, $Q = W$). İzokorikte $V$ sabittir ($W = 0$, $\\Delta U = Q = nC_V\\Delta T$). İzobarikte $P$ sabittir ($W = P\\Delta V$, $Q = nC_P\\Delta T$). Adyabatikte ısı alışverişi yoktur ($Q = 0$, $\\Delta U = -W$, $PV^\\gamma = \\text{sabit}$).",
+              "example": "Tek atomlu gaz için adyabatik üs $\\gamma = C_P / C_V = 5/3 \\approx 1.67$ değerindedir."
+            },
+            {
+              "type": "match",
+              "question": "Her termodinamik süreci ayırt edici bağıntısıyla eşleştirin.",
+              "pairs": [
+                [
+                  "İzotermal süreç",
+                  "$\\Delta U = 0$ ve $Q = W$"
+                ],
+                [
+                  "İzokorik süreç",
+                  "$W = 0$ ve $\\Delta U = Q$"
+                ],
+                [
+                  "İzobarik süreç",
+                  "$W = P\\Delta V$ ve $Q = nC_P\\Delta T$"
+                ],
+                [
+                  "Adyabatik süreç",
+                  "$Q = 0$ ve $\\Delta U = -W$"
+                ]
+              ],
+              "explanation": "Sabit tutulan büyüklük ($T, V, P$ veya $Q=0$) birinci yasada farklı terimleri sıfırlar ya da basitleştirir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki büyüklükleri durum fonksiyonu veya yola bağlı büyüklük olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Durum Fonksiyonu",
+                  "items": [
+                    "İç enerji (U)",
+                    "Sıcaklık (T)",
+                    "Basınç (P)"
+                  ]
+                },
+                {
+                  "name": "Yola Bağlı Büyüklük",
+                  "items": [
+                    "Isı (Q)",
+                    "Yapılan iş (W)"
+                  ]
+                }
+              ],
+              "explanation": "$U$, $T$ ve $P$ yalnızca sistemin anlık dengesine bağlıdır; $Q$ ve $W$ ise $P$-$V$ diyagramında izlenen eğriye bağlıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Hızlı gerçekleştiği için ısı alışverişine fırsat kalmayan {{adyabatik}} genleşmede $Q = 0$ olduğundan gazın yaptığı iş iç enerjiden karşılanır ve gazın sıcaklığı {{azalır}}.",
+              "distractors": [
+                "izotermal",
+                "artar",
+                "izobarik"
+              ],
+              "explanation": "Adyabatik genleşmede $Q = 0$ ve $W > 0$ olduğu için $\\Delta U = -W < 0$ olur; iç enerjiyle birlikte sıcaklık düşer."
+            },
+            {
+              "type": "multi",
+              "question": "Bir ideal gazın sabit basınçta (izobarik) genleşmesi için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Gazın yaptığı iş $W = P\\Delta V > 0$ olur.",
+                "Gazın sıcaklığı ve iç enerjisi artar.",
+                "Alınan ısı hem iç enerjiyi artırır hem iş üretir ($Q > W$)."
+              ],
+              "distractors": [
+                "İç enerji değişimi sıfırdır ($\\Delta U = 0$).",
+                "Sistemle ısı alışverişi olmaz ($Q = 0$)."
+              ],
+              "explanation": "İdeal gaz yasası $PV = nRT$ gereği $P$ sabitken $V$ artarsa $T$ de artar; dolayısıyla $\\Delta U > 0$, $W > 0$ ve $Q = \\Delta U + W > W$ olur."
+            },
+            {
+              "type": "type",
+              "question": "Sabit hacimde gerçekleşen ve işin sıfır ($W = 0$) olduğu termodinamik sürecin adı nedir?",
+              "answer": "izokorik",
+              "accept": [
+                "izokorik",
+                "izokorik süreç",
+                "eşhacimli",
+                "sabit hacimli"
+              ],
+              "explanation": "Hacim değişimi $\\Delta V = 0$ olan süreçlere izokorik (eşhacimli) süreç denir ve $P\\,dV$ işi sıfırdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir silindirdeki ideal gaz $450\\text{ J}$ ısı alırken pistonu iterek $180\\text{ J}$ iş yapıyor. Gazın iç enerji değişimi $\\Delta U$ kaç $\\text{J}$ olur?",
+              "answer": 270,
+              "tolerance": 0,
+              "unit": "J",
+              "hint": "Birinci yasayı $\\Delta U = Q - W$ işaret kuralıyla uygulayın.",
+              "solution": "Verilenler: Q = +450 J, W = +180 J\nBirinci yasa: ΔU = Q - W\nΔU = 450 - 180 = 270 J",
+              "explanation": "Sisteme giren ısı pozitif, sistemin yaptığı iş pozitif olduğundan net iç enerji artışı $270\\text{ J}$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Bir ideal gaz $P = 200\\text{ kPa}$ sabit basınç altında $0.010\\text{ m}^3$ hacimden $0.025\\text{ m}^3$ hacme genleşiyor. Gazın yaptığı iş kaç $\\text{kJ}$ olur?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "kJ",
+              "hint": "İzobarik süreçte $W = P(V_2 - V_1)$ formülünü kullanın ($1\\text{ kPa}\\cdot\\text{m}^3 = 1\\text{ kJ}$).",
+              "solution": "ΔV = V_2 - V_1 = 0.025 - 0.010 = 0.015 m³\nW = P · ΔV = 200 kPa × 0.015 m³\nW = 3.0 kJ",
+              "explanation": "Sabit basınçlı genleşmede $P$-$V$ eğrisi altındaki alan dikdörtgendir: $200\\text{ kPa} \\times 0.015\\text{ m}^3 = 3\\text{ kJ}$."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "İkinci Yasa, Isı Makineleri ve Carnot Verimi",
+          "context": "Bir enerji mühendisliği ekibi, soğuk kaynağı $T_C = 300\\text{ K}$ ($27^\\circ\\text{C}$) olan akarsu suyuna bağlı yeni bir buhar santrali tasarlıyor. Ekip, kazan sıcaklığını $T_H$ artırarak ulaşılabilecek en yüksek kuramsal termik verimi, çevrim başına elde edilebilecek net işi ve atık ısı miktarını Carnot modeliyle kıyaslıyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İkinci Yasa ve Carnot Verim Sınırı",
+              "body": "İkinci yasa, ısının kendiliğinden soğuktan sıcağa akamayacağını ve bir çevrimde tüm ısının işe dönüştürülemeyeceğini söyler. Bir ısı makinesinin verimi $\\eta = \\frac{W}{Q_H} = 1 - \\frac{Q_C}{Q_H}$ olur. Tersinir Carnot makinesi, mutlak Kelvin sıcaklıkları $T_H$ ve $T_C$ arasında ulaşılabilen en yüksek verimi verir: $\\eta_C = 1 - \\frac{T_C}{T_H}$.",
+              "example": "$T_H = 600\\text{ K}$ ve $T_C = 300\\text{ K}$ için $\\eta_C = 1 - 300/600 = 0.50$ ($\\%50$)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Carnot verimi $\\eta_C = 1 - T_C/T_H$ formülünde sıcaklıklar doğrudan Celsius ($^\\circ\\text{C}$) cinsinden yerine yazılabilir.",
+              "answer": false,
+              "explanation": "Sıcaklık oranı yalnızca mutlak Kelvin ölçeğinde ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$) fiziksel olarak doğrudur; Celsius kullanmak büyük hata yaratır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre soğuk kaynağı $T_C = 300\\text{ K}$ olan bir Carnot santralinde $\\%60$ verime ulaşmak için sıcak kaynak $T_H$ en az kaç Kelvin olmalıdır?",
+              "chart": {
+                "type": "line",
+                "title": "Soğuk Kaynak T_C = 300 K İçin Carnot Verimi (%)",
+                "labels": [
+                  "400 K",
+                  "500 K",
+                  "600 K",
+                  "750 K",
+                  "1000 K",
+                  "1200 K"
+                ],
+                "values": [
+                  25,
+                  40,
+                  50,
+                  60,
+                  70,
+                  75
+                ],
+                "y": "Carnot Verimi (%)"
+              },
+              "answer": "$750\\text{ K}$",
+              "distractors": [
+                "$600\\text{ K}$",
+                "$500\\text{ K}$",
+                "$1000\\text{ K}$"
+              ],
+              "explanation": "Grafikten $\\%60$ verim değeri $T_H = 750\\text{ K}$ noktasında okunur. Formülle de $1 - 300/750 = 0.60$ doğrulanır."
+            },
+            {
+              "type": "order",
+              "question": "Bir Carnot ısı makinesi çevriminin dört tersinir aşamasını başlangıçtan çevrim kapanışına doğru sıralayın.",
+              "items": [
+                "Yüksek sıcaklıkta ($T_H$) izotermal genleşme ile $Q_H$ ısısı alınır",
+                "Adyabatik genleşme ile gaz $T_H$'den $T_C$'ye soğur",
+                "Düşük sıcaklıkta ($T_C$) izotermal sıkıştırma ile $Q_C$ ısısı atılır",
+                "Adyabatik sıkıştırma ile gaz yeniden $T_H$'ye ısınarak çevrimi kapatır"
+              ],
+              "explanation": "Carnot çevrimi iki izotermal ve iki adyabatik basamaktan oluşur; genleşmeler sıcaklıktan soğuğa, sıkıştırmalar soğuktan sıcağa taşır."
+            },
+            {
+              "type": "info",
+              "title": "Soğutucular ve Performans Katsayısı (COP)",
+              "body": "Ters yönde çalıştırılan bir ısı makinesi soğutucu olur: dışarıdan $W$ işi harcanarak soğuk ortamdan $Q_C$ ısısı çekilir ve sıcak ortama $Q_H = Q_C + W$ atılır. Soğutma performans katsayısı $\\text{COP}_{\\text{soğ}} = \\frac{Q_C}{W}$ olup tersinir Carnot üst sınırı $\\text{COP}_{\\text{Carnot}} = \\frac{T_C}{T_H - T_C}$ değerindedir.",
+              "example": "Sıcaklık farkı $T_H - T_C$ küçüldükçe soğutucunun COP değeri $1$'in çok üzerine çıkabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki ideal gaz süreçlerini hatırlayın: Carnot çevriminin iki adyabatik basamağı boyunca gazın net ısı alışverişi nedir?",
+              "answer": "Sıfırdır ($Q = 0$); yalnızca sıcaklık ve iç enerji değişir.",
+              "distractors": [
+                "Sıcak kaynaktan alınan $Q_H$ kadardır.",
+                "Net işin yarısına eşittir.",
+                "İç enerji değişimi sıfır olduğu için $Q = W$ olur."
+              ],
+              "explanation": "Adyabatik süreçte sisteme ısı girmez veya çıkmaz ($Q = 0$); sıcaklık değişimi $\\Delta U = -W$ üzerinden gerçekleşir."
+            },
+            {
+              "type": "multi",
+              "question": "Aynı $T_H$ ve $T_C$ sıcaklıkları arasında çalışan bir ısı makinesi için aşağıdakilerden hangileri 2. yasa ile tutarlıdır?",
+              "answers": [
+                "Gerçek bir makinenin verimi $\\eta < 1 - T_C/T_H$ olur.",
+                "$T_C$ sabitken $T_H$ artırılırsa Carnot verim sınırı yükselir.",
+                "Çevrim başına $Q_C > 0$ atık ısı mutlaka soğuk kaynağa verilir."
+              ],
+              "distractors": [
+                "Sürtünme azaltılırsa verim $\\%100$'e ulaşabilir.",
+                "İyi bir akışkan seçimiyle Carnot verimi aşılabilir."
+              ],
+              "explanation": "Carnot verimi yalnızca sıcaklıklara bağlı evrensel üst sınırdır; $T_C > 0\\text{ K}$ olduğu sürece $\\eta < 1$ kalır ve atık ısı kaçınılmazdır."
+            },
+            {
+              "type": "fill",
+              "text": "Carnot verimini artırmak için sıcaklık farkını büyütmek gerekir; $T_C$'yi $50\\text{ K}$ {{düşürmek}}, $T_H$'yi $50\\text{ K}$ {{artırmaktan}} daha büyük verim kazancı sağlar.",
+              "distractors": [
+                "artırmak",
+                "düşürmekten",
+                "sabitlemek"
+              ],
+              "explanation": "$\\eta_C = 1 - T_C/T_H$ ifadesinde $T_C < T_H$ olduğundan paydaki $T_C$'yi azaltmak oranı paydadaki $T_H$'yi aynı miktar artırmaktan daha fazla küçültür."
+            },
+            {
+              "type": "build",
+              "question": "Bir ısı makinesinin soğuk kaynağa attığı ısı $Q_C$'yi, sıcak kaynaktan aldığı $Q_H$ ve verimi $\\eta$ cinsinden veren ifadeyi kurun.",
+              "answer": [
+                "Q_C",
+                "=",
+                "Q_H",
+                "· (1 - η)"
+              ],
+              "distractors": [
+                "· (1 + η)",
+                "/ η"
+              ],
+              "explanation": "$\\eta = 1 - Q_C/Q_H$ bağıntısından $Q_C/Q_H = 1 - \\eta$, dolayısıyla $Q_C = Q_H(1 - \\eta)$ elde edilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kelvin-Planck ifadesi termodinamiğin ikinci yasasını nasıl tanımlar?",
+              "back": "Tek bir ısı kaynağından ısı çekip bunu çevrim boyunca tamamen işe dönüştüren bir ısı makinesi üretmek imkansızdır."
+            },
+            {
+              "type": "number",
+              "question": "Tersinir bir Carnot santrali $327^\\circ\\text{C}$ kazan sıcaklığı ile $27^\\circ\\text{C}$ nehir suyu arasında çalışıyor. Çevrim başına $Q_H = 800\\text{ J}$ ısı alıyorsa en fazla kaç $\\text{J}$ net iş üretebilir?",
+              "answer": 400,
+              "tolerance": 0,
+              "unit": "J",
+              "hint": "Önce sıcaklıkları $+273$ ekleyerek Kelvin'e çevirin, sonra $W = \\eta_C Q_H$ hesaplayın.",
+              "solution": "T_H = 327 + 273 = 600 K, T_C = 27 + 273 = 300 K\nη_C = 1 - T_C / T_H = 1 - 300/600 = 0.50\nW = η_C × Q_H = 0.50 × 800 = 400 J",
+              "explanation": "Mutlak sıcaklıklara çevrildiğinde verim $\\%50$ çıkar; $800\\text{ J}$ ısının $400\\text{ J}$'ü işe, $400\\text{ J}$'ü atık ısıya gider."
+            },
+            {
+              "type": "number",
+              "question": "İç sıcaklığı $T_C = 250\\text{ K}$ olan bir soğutma odasından $T_H = 300\\text{ K}$ dış ortama ısı aktaran ideal Carnot soğutucusunun performans katsayısı ($\\text{COP}_{\\text{soğ}}$) kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\text{COP}_{\\text{Carnot}} = T_C / (T_H - T_C)$ bağıntısını uygulayın.",
+              "solution": "COP = T_C / (T_H - T_C)\nCOP = 250 / (300 - 250) = 250 / 50 = 5",
+              "explanation": "Bu soğutucu harcadığı her $1\\text{ J}$ elektrik işi karşılığında soğuk odadan en fazla $5\\text{ J}$ ısı çekebilir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Entropi Değişimi: Tersinir ve Tersinmez Süreçler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Clausius Entropisi ve İkinci Yasa",
+              "body": "Entropi $S$ bir durum fonksiyonudur ve tersinir bir süreçte $dS = \\frac{\\delta Q_{\\text{rev}}}{T}$ ile tanımlanır. Sabit $T$ sıcaklığındaki faz geçişi veya ısı deposu için $\\Delta S = \\frac{Q_{\\text{rev}}}{T}$ olur. Yalıtılmış bir sistemde veya evrende $\\Delta S_{\\text{evren}} = \\Delta S_{\\text{sistem}} + \\Delta S_{\\text{çevre}} \\ge 0$ eşitsizliği daima geçerlidir.",
+              "example": "Tersinir süreçlerde $\\Delta S_{\\text{evren}} = 0$, gerçek (tersinmez) süreçlerde $\\Delta S_{\\text{evren}} > 0$ olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir soğutucu bir şişe suyu soğuturken suyun entropisi azalır; ancak çevrenin entropisi daha fazla arttığı için evrenin toplam entropisi yine artar.",
+              "answer": true,
+              "explanation": "İkinci yasa yerel bir alt sistemin entropisinin azalmasını yasaklamaz; toplam $\\Delta S_{\\text{su}} + \\Delta S_{\\text{çevre}} \\ge 0$ olmasını gerektirir."
+            },
+            {
+              "type": "choice",
+              "question": "Sıcaklığı $T_H$ olan bir depodan $T_C < T_H$ olan soğuk bir depoya kendiliğinden $Q > 0$ ısısı aktığında evrenin toplam entropi değişimi nedir?",
+              "answer": "$\\Delta S_{\\text{evren}} = Q\\left(\\frac{1}{T_C} - \\frac{1}{T_H}\\right) > 0$",
+              "distractors": [
+                "$\\Delta S_{\\text{evren}} = Q\\left(\\frac{1}{T_H} - \\frac{1}{T_C}\\right) < 0$",
+                "$\\Delta S_{\\text{evren}} = 0$",
+                "$\\Delta S_{\\text{evren}} = \\frac{Q}{T_H + T_C}$"
+              ],
+              "explanation": "Sıcak depo $-Q/T_H$ entropi kaybederken soğuk depo $+Q/T_C$ entropi kazanır; $T_C < T_H$ olduğundan net değişim kesinlikle pozitiftir."
+            },
+            {
+              "type": "flashcard",
+              "front": "İdeal gazın vakuma serbest genleşmesinde entropi nasıl hesaplanır?",
+              "back": "Serbest genleşme tersinmezdir ($Q=0, W=0, \\Delta T=0$), ancak $S$ durum fonksiyonu olduğu için aynı ilk ve son durumları bağlayan tersinir izotermal yoldan $\\Delta S = nR\\ln(V_2/V_1) > 0$ hesaplanır."
+            },
+            {
+              "type": "info",
+              "title": "Durum Fonksiyonu Gücü ve Serbest Genleşme",
+              "body": "Yalıtılmış bir kaptaki ideal gaz, aradaki bölme kırılınca $V_1$'den $V_2$'ye vakuma genleşirse $Q = 0$ ve $W = 0$ olduğu için $\\Delta U = 0$ ve sıcaklık sabit kalır. Süreç tersinmezdir; yine de entropi yoldan bağımsız olduğundan tersinir izotermal genleşmeyle aynı $\\Delta S = nR\\ln\\left(\\frac{V_2}{V_1}\\right)$ değerini verir.",
+              "example": "Tersinir bir Carnot çevrimi kapandığında $\\Delta S_{\\text{çevrim}} = \\frac{Q_H}{T_H} - \\frac{Q_C}{T_C} = 0$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki tersinir Carnot makinesinde bir tam çevrim sonunda hem çalışma gazının hem de evrenin net entropi değişimi nedir?",
+              "answer": "İkisi de sıfırdır ($\\Delta S_{\\text{gaz}} = 0$ ve $\\Delta S_{\\text{evren}} = 0$).",
+              "distractors": [
+                "$\\Delta S_{\\text{gaz}} > 0$ ve $\\Delta S_{\\text{evren}} = 0$",
+                "$\\Delta S_{\\text{gaz}} = 0$ ve $\\Delta S_{\\text{evren}} > 0$",
+                "$\\Delta S_{\\text{gaz}} < 0$ ve $\\Delta S_{\\text{evren}} < 0$"
+              ],
+              "explanation": "Çevrim başlangıç durumuna döndüğü için $\\Delta S_{\\text{gaz}} = 0$ olur; Carnot çevrimi tamamen tersinir olduğundan evrende de net entropi üretilmez."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki süreçleri evren entropi değişimine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "ΔS_evren = 0 (Tersinir)",
+                  "items": [
+                    "İdeal Carnot çevrimi",
+                    "Denge sıcaklığında çok yavaş faz geçişi"
+                  ]
+                },
+                {
+                  "name": "ΔS_evren > 0 (Tersinmez)",
+                  "items": [
+                    "İdeal gazın vakuma serbest genleşmesi",
+                    "Sıcak çayın oda havasına soğuması",
+                    "Sürtünmeli piston hareketi"
+                  ]
+                }
+              ],
+              "explanation": "Yalnızca sonsuz yavaş ve sürtünmesiz ideal tersinir süreçlerde $\\Delta S_{\\text{evren}} = 0$ olur; tüm gerçek doğal süreçler entropi üretir."
+            },
+            {
+              "type": "fill",
+              "text": "Sabit $T$ sıcaklığında eriyen bir buz kütlesi ısı {{aldığı}} için entropisi {{artar}} ve bu artış $\\Delta S = Q/T$ ile hesaplanır.",
+              "distractors": [
+                "verdiği",
+                "azalır",
+                "değişmez"
+              ],
+              "explanation": "Erime endotermiktir ($Q > 0$); düzenli kristal yapıdan daha düzensiz sıvı faza geçerken entropi $+Q/T$ kadar artar."
+            },
+            {
+              "type": "match",
+              "question": "Süreç türlerini uygun entropi değişimi ifadesiyle eşleştirin.",
+              "pairs": [
+                [
+                  "Sabit sıcaklıkta erime",
+                  "$\\Delta S = +Q/T$"
+                ],
+                [
+                  "Tersinir adyabatik (izentropik) süreç",
+                  "$\\Delta S = 0$"
+                ],
+                [
+                  "İdeal gazın $V_1 \\to V_2$ izotermal genleşmesi",
+                  "$\\Delta S = nR\\ln(V_2/V_1)$"
+                ],
+                [
+                  "İki depo arasında ısı iletimi",
+                  "$\\Delta S_{\\text{evren}} = Q(1/T_C - 1/T_H)$"
+                ]
+              ],
+              "explanation": "Tersinir adyabatik süreçte $\\delta Q_{\\text{rev}} = 0$ olduğundan entropi değişmez; bu nedenle izentropik süreç olarak da adlandırılır."
+            },
+            {
+              "type": "type",
+              "question": "Entropinin sabit kaldığı tersinir adyabatik süreçlere verilen tek kelimelik fiziksel terim nedir?",
+              "answer": "izentropik",
+              "accept": [
+                "izentropik",
+                "eşentropili",
+                "eşentropik"
+              ],
+              "explanation": "$\\delta Q_{\\text{rev}} = 0$ olduğundan $dS = 0$ kalan tersinir adyabatik süreçler izentropik (sabit entropili) süreçlerdir."
+            },
+            {
+              "type": "number",
+              "question": "$0^\\circ\\text{C}$ ($273\\text{ K}$) sıcaklığındaki buz kütlesi sabit sıcaklıkta tersinir olarak $5460\\text{ J}$ ısı alarak eriyor. Buzun entropi değişimi $\\Delta S$ kaç $\\text{J/K}$ olur?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "J/K",
+              "hint": "Sabit sıcaklıkta $\\Delta S = Q / T$ formülünü Kelvin cinsinden uygulayın.",
+              "solution": "T = 0 + 273 = 273 K\nQ = +5460 J\nΔS = Q / T = 5460 / 273 = 20 J/K",
+              "explanation": "Katı fazdan sıvı faza geçerken her $273\\text{ J}$ ısı $1\\text{ J/K}$ entropi artışı yaratır; toplamda $+20\\text{ J/K}$ elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "$T_H = 600\\text{ K}$ sıcaklığındaki bir depodan $T_C = 300\\text{ K}$ sıcaklığındaki depoya kendiliğinden $Q = 1200\\text{ J}$ ısı akıyor. Evrenin toplam entropi değişimi $\\Delta S_{\\text{evren}}$ kaç $\\text{J/K}$ olur?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "J/K",
+              "hint": "Sıcak ve soğuk depoların entropi değişimlerini ($-Q/T_H$ ve $+Q/T_C$) toplayın.",
+              "solution": "ΔS_H = -1200 / 600 = -2 J/K\nΔS_C = +1200 / 300 = +4 J/K\nΔS_evren = -2 + 4 = +2 J/K",
+              "explanation": "Soğuk deponun kazandığı entropi ($+4\\text{ J/K}$), sıcak deponun kaybettiğinden ($-2\\text{ J/K}$) büyük olduğu için evrende $+2\\text{ J/K}$ net entropi üretilir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Boltzmann Entropisi ve Mikrodurum Sayma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Makrodurum, Mikrodurum ve Boltzmann Denklemi",
+              "body": "Bir sistemin basınç ve hacim gibi ölçülebilir genel haline makrodurum, parçacıkların tek tek konum ve hız düzenlemelerine mikrodurum denir. Bir makroduruma karşılık gelen mikrodurum sayısı $\\Omega$ olmak üzere Boltzmann entropisi $S = k_B \\ln \\Omega$ ile verilir; burada $k_B = 1.38 \\times 10^{-23}\\text{ J/K}$ Boltzmann sabitidir.",
+              "example": "$N$ ayırt edilebilir parçacığın iki eşit bölmede ($n_1$ solda, $N-n_1$ sağda) dizilimi $\\Omega(n_1) = \\binom{N}{n_1}$ kadardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yalıtılmış dengedeki bir sistemde tüm erişilebilir mikrodurumlar eşit olasılıklıdır; en olası makrodurum en fazla mikroduruma ($\\Omega$) sahip olandır.",
+              "answer": true,
+              "explanation": "İstatistiksel mekaniğin temel varsayımı gereği tüm mikrodurumlar eş olasılıklıdır; bu yüzden en büyük $\\Omega$'lı makrodurum baskın biçimde gözlenir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kutuda $4$ ayırt edilebilir molekül iki eşit bölmeye dağılmaktadır. Toplam $2^4 = 16$ mikrodurumdan hangisi en yüksek entropili makrodurumu oluşturur?",
+              "answer": "$2$ molekül solda, $2$ molekül sağda ($\\Omega = 6$)",
+              "distractors": [
+                "$4$ molekül solda, $0$ molekül sağda ($\\Omega = 1$)",
+                "$3$ molekül solda, $1$ molekül sağda ($\\Omega = 4$)",
+                "$0$ molekül solda, $4$ molekül sağda ($\\Omega = 1$)"
+              ],
+              "explanation": "Binom katsayısı $\\binom{4}{2} = 6$ en büyük $\\Omega$ değerini verir; dolayısıyla $S = k_B\\ln \\Omega$ en büyük dengeli dağılımdır."
+            },
+            {
+              "type": "order",
+              "question": "$4$ molekülün iki eşit bölmedeki makrodurumlarını entropisi en düşükten en yükseğe doğru sıralayın.",
+              "items": [
+                "(4 sol, 0 sağ) — Ω = 1",
+                "(3 sol, 1 sağ) — Ω = 4",
+                "(2 sol, 2 sağ) — Ω = 6"
+              ],
+              "explanation": "$S = k_B\\ln \\Omega$ artan bir fonksiyon olduğundan $\\Omega$ arttıkça ($1 < 4 < 6$) makrodurumun entropisi de artar."
+            },
+            {
+              "type": "info",
+              "title": "Boltzmann ile Clausius Entropisinin Birleşimi",
+              "body": "$N$ parçacıklı ideal gazın hacmi serbest genleşmeyle $V_1$'den $V_2 = 2V_1$'e çıkarsa her parçacığın erişebileceği konum sayısı $2$ katına çıkar: $\\frac{\\Omega_2}{\\Omega_1} = 2^N$. Boltzmann denkleminden $\\Delta S = k_B \\ln(2^N) = N k_B \\ln 2$ elde edilir. $N k_B = n R$ olduğundan bu sonuç tam olarak Clausius'un $\\Delta S = nR\\ln 2$ ifadesiyle özdeştir!",
+              "example": "$N = 10^{23}$ mertebesinde tüm gazın tek yarıya kendiliğinden toplanma olasılığı $2^{-10^{23}}$ olup pratikte sıfırdır."
+            },
+            {
+              "type": "choice",
+              "question": "İki bağımsız sistemin mikrodurum sayıları $\\Omega_A$ ve $\\Omega_B$ ise birleşik sistemin toplam entropisinin $S_{AB} = S_A + S_B$ toplamsal olmasını sağlayan matematiksel özellik nedir?",
+              "answer": "Birleşik mikrodurumların $\\Omega_{AB} = \\Omega_A \\cdot \\Omega_B$ çarpılması ve logaritmanın çarpımı toplama çevirmesi",
+              "distractors": [
+                "Birleşik mikrodurumların $\\Omega_{AB} = \\Omega_A + \\Omega_B$ toplanması",
+                "Boltzmann sabitinin sıcaklığa bölünmesi",
+                "Mikrodurum sayısının hacimle ters orantılı olması"
+              ],
+              "explanation": "$\\Omega_{AB} = \\Omega_A \\Omega_B$ olduğundan $S_{AB} = k_B \\ln(\\Omega_A \\Omega_B) = k_B\\ln\\Omega_A + k_B\\ln\\Omega_B = S_A + S_B$ toplamsallığı sağlanır."
+            },
+            {
+              "type": "fill",
+              "text": "Hacmi $3$ katına serbestçe genleşen $N$ parçacıklı ideal gazda mikrodurum sayısı {{3^N}} katına çıkar ve entropi artışı $\\Delta S = N k_B \\ln(3)$ yani {{nR ln 3}} olur.",
+              "distractors": [
+                "3N",
+                "3^2",
+                "nR / 3"
+              ],
+              "explanation": "Her bir parçacık $3$ kat daha fazla konuma eriştiği için $N$ bağımsız parçacıkta $\\Omega_2/\\Omega_1 = 3^N$ ve $\\Delta S = N k_B \\ln 3 = nR\\ln 3$ bulunur."
+            },
+            {
+              "type": "multi",
+              "question": "Bu ünitenin tamamını özetleyelim: Aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "Bir sistemin tek bir olası mikrodurumu varsa ($\\Omega = 1$) Boltzmann entropisi $S = 0$ olur.",
+                "Carnot verimi yalnızca mutlak $T_H$ ve $T_C$ sıcaklıklarına bağlıdır.",
+                "İdeal gazın serbest genleşmesinde $\\Delta U = 0$ olmasına karşın $\\Delta S > 0$ olur."
+              ],
+              "distractors": [
+                "Adyabatik her süreçte entropi değişimi mutlaka sıfırdır.",
+                "Birinci yasa ısının kendiliğinden soğuktan sıcağa akmasını yasaklar."
+              ],
+              "explanation": "Tersinmez adyabatik süreçte (ör. serbest genleşme) $Q=0$ olsa da $\\Delta S > 0$ olur; akış yönünü belirleyen 1. yasa değil 2. yasadır."
+            },
+            {
+              "type": "build",
+              "question": "İstatistiksel entropiyi makroskopik gaz sabitine bağlayan $N k_B = n R$ ilişkisini kullanarak $\\Delta S$'yi $\\Omega_1$ ve $\\Omega_2$ cinsinden kurun.",
+              "answer": [
+                "ΔS",
+                "=",
+                "k_B",
+                "· ln(Ω_2 / Ω_1)"
+              ],
+              "distractors": [
+                "· (Ω_2 - Ω_1)",
+                "/ ln(Ω_2)"
+              ],
+              "explanation": "$S_2 - S_1 = k_B \\ln \\Omega_2 - k_B \\ln \\Omega_1 = k_B \\ln(\\Omega_2 / \\Omega_1)$ entropi farkını mikrodurum oranına bağlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Boltzmann sabiti k_B ile evrensel gaz sabiti R arasındaki bağıntı nedir?",
+              "back": "$R = N_A k_B$ ($N_A \\approx 6.02 \\times 10^{23}\\text{ mol}^{-1}$); bu nedenle $N$ molekül için $N k_B = n R$ eşitliği geçerlidir."
+            },
+            {
+              "type": "number",
+              "question": "İki eşit bölmeli bir kutuda $4$ ayırt edilebilir molekül bulunuyor. Tam olarak $2$ molekülün sol bölmede, $2$ molekülün sağ bölmede yer aldığı makrodurum kaç farklı mikrodurum ($\\Omega$) içerir?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Kombinasyon formülü $\\Omega = \\binom{N}{n_1} = \\frac{N!}{n_1!(N-n_1)!}$ ile hesaplayın.",
+              "solution": "N = 4, n_1 = 2\nΩ = 4! / (2! × 2!)\nΩ = 24 / (2 × 2) = 6",
+              "explanation": "Dört molekülden ikisini sol bölmeye seçmenin $6$ farklı yolu vardır; toplam $16$ durumun $\\%37.5$'ini oluşturur."
+            },
+            {
+              "type": "number",
+              "question": "$1\\text{ mol}$ ideal gaz vakuma serbestçe genleşerek hacmini $2$ katına çıkarıyor. $R = 8.31\\text{ J/(mol}\\cdot\\text{K)}$ ve $\\ln 2 \\approx 0.693$ alarak gazın entropi artışını $\\text{J/K}$ cinsinden hesaplayın.",
+              "answer": 5.76,
+              "tolerance": 0.05,
+              "unit": "J/K",
+              "hint": "$\\Delta S = n R \\ln(V_2/V_1) = 1 \\times 8.31 \\times 0.693$ çarpımını yapın.",
+              "solution": "n = 1 mol, V_2 / V_1 = 2\nΔS = n · R · ln(2)\nΔS = 1 × 8.31 × 0.693 ≈ 5.76 J/K",
+              "explanation": "Hem Clausius ($nR\\ln 2$) hem Boltzmann ($N k_B \\ln 2$) yaklaşımı $1\\text{ mol}$ gaz için aynı $+5.76\\text{ J/K}$ sonucunu verir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Özel Görelilik Matematiği ve Göreli Dinamik",
+      "description": "Lorentz faktörüyle zaman genişlemesi ve uzunluk büzülmesi, göreli hız toplama, Doppler kayması, eşzamanlılık ve göreli enerji-momentum hesapları.",
+      "emoji": "🚀",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lorentz Faktörü, Zaman Genişlemesi ve Uzunluk Büzülmesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Einstein Postülaları ve Lorentz Faktörü",
+              "body": "Özel görelilik iki postülaya dayanır: fizik yasaları tüm eylemsiz çerçevelerde aynıdır ve boşluktaki ışık hızı $c \\approx 3.0 \\times 10^8\\text{ m/s}$ tüm gözlemciler için sabittir. Boyutsuz hız $\\beta = v/c$ olmak üzere Lorentz faktörü $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}} \\ge 1$ şeklinde tanımlanır.",
+              "example": "Pratik değerler: $v = 0.6c \\implies \\gamma = 1.25$; $v = 0.8c \\implies \\gamma = 5/3 \\approx 1.67$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir cismin hızı $v$ ışık hızı $c$'nin çok altındayken ($v \\ll c$) Lorentz faktörü $\\gamma$ değeri $1$'e çok yakın kalır.",
+              "answer": true,
+              "explanation": "$v/c \\ll 1$ iken $v^2/c^2 \\approx 0$ olduğundan $\\gamma = 1/\\sqrt{1 - v^2/c^2} \\approx 1$ olur ve klasik mekaniğe indirgenir."
+            },
+            {
+              "type": "choice",
+              "question": "Lorentz faktörü $\\gamma(v/c)$ grafiğine göre hız oranı $v/c$ arttıkça $\\gamma$ nasıl davranır?",
+              "chart": {
+                "type": "function",
+                "title": "Hız Oranına (v/c) Göre Lorentz Faktörü γ",
+                "fn": "1/sqrt(1-x^2)",
+                "from": 0,
+                "to": 0.95,
+                "x": "v/c",
+                "y": "Lorentz Faktörü (γ)"
+              },
+              "answer": "Düşük hızlarda $1$'e yakın kalır, $v/c \\to 1$ yaklaşırken dik biçimde büyüyerek $v = 0.95c$'de $3$'ü aşar.",
+              "distractors": [
+                "$v/c$ ile doğrusal artar ve $v = c$'de sonlu olarak $2$'ye ulaşır.",
+                "$v/c$ arttıkça $1$'den $0$'a doğru azalır.",
+                "Yalnızca $v/c > 0.5$ olduğunda $1$'in üzerine çıkar, öncesinde tam $1$ kalır."
+              ],
+              "explanation": "Eğri başlangıçta yataya yakındır ($\\gamma \\approx 1$), ancak $x = v/c$ değeri $1$'e yaklaştıkça payda $\\sqrt{1-x^2} \\to 0$ olduğu için $\\gamma$ hızla büyür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Öz zaman (Δt_0) ve öz uzunluk (L_0) hangi referans çerçevesinde ölçülür?",
+              "back": "Öz zaman $\\Delta t_0$, iki olayın aynı konumda gerçekleştiği (saatin durgun olduğu) çerçevede; öz uzunluk $L_0$, ölçülen çubuğun durgun olduğu çerçevede ölçülür."
+            },
+            {
+              "type": "info",
+              "title": "Zaman Genişlemesi ve Uzunluk Büzülmesi",
+              "body": "Hareketli bir saatin iki tıkı arasındaki süre dış gözlemci tarafından daha uzun ölçülür: $\\Delta t = \\gamma \\Delta t_0$ (zaman genişlemesi). Aynı hızla hareket eden bir cismin hareket doğrultusundaki boyu ise kısalır: $L = \\frac{L_0}{\\gamma}$ (uzunluk büzülmesi). Harekete dik boyutlar değişmez.",
+              "example": "Atmosferin üst katmanında doğan müonların yeryüzüne ulaşması, Dünya çerçevesinde zaman genişlemesiyle; müon çerçevesinde atmosfer kalınlığının büzülmesiyle açıklanır."
+            },
+            {
+              "type": "choice",
+              "question": "Öz boyu $L_0$, yüksekliği $H_0$ olan bir vagon $x$ ekseni boyunca $v = 0.8c$ hızıyla gidiyor. Durgun gözlemci vagonun boyutlarını nasıl ölçer?",
+              "answer": "Boyu $0.6 L_0$'a kısalır, yüksekliği $H_0$ olarak değişmez.",
+              "distractors": [
+                "Hem boyu hem yüksekliği $0.6$ katına kısalır.",
+                "Boyu $(5/3) L_0$'a uzar, yüksekliği değişmez.",
+                "Boyu değişmez, yalnızca yüksekliği $0.6 H_0$ olur."
+              ],
+              "explanation": "Lorentz büzülmesi yalnızca bağıl hız vektörüne paralel doğrultuda gerçekleşir ($L = L_0/\\gamma = 0.6 L_0$); dik boyut $H_0$ sabit kalır."
+            },
+            {
+              "type": "fill",
+              "text": "Hareketli bir saat durgun gözlemciye göre daha {{yavaş}} işler ($\\Delta t = \\gamma \\Delta t_0$) ve hareket doğrultusundaki çubuk daha {{kısa}} ölçülür ($L = L_0/\\gamma$).",
+              "distractors": [
+                "hızlı",
+                "uzun",
+                "aynı"
+              ],
+              "explanation": "$\\gamma > 1$ olduğundan dış gözlemci hareketli saatte daha uzun aralık ($\\Delta t > \\Delta t_0$, yani saat yavaşlar) ve daha kısa boy ($L < L_0$) ölçer."
+            },
+            {
+              "type": "match",
+              "question": "Görelilik hız oranlarını doğru Lorentz faktörü $\\gamma$ değerleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$v = 0$",
+                  "$\\gamma = 1$"
+                ],
+                [
+                  "$v = 0.6c$",
+                  "$\\gamma = 1.25$"
+                ],
+                [
+                  "$v = 0.8c$",
+                  "$\\gamma = 5/3 \\approx 1.67$"
+                ],
+                [
+                  "$v = \\frac{\\sqrt{3}}{2}c \\approx 0.866c$",
+                  "$\\gamma = 2$"
+                ]
+              ],
+              "explanation": "$\\gamma = 1/\\sqrt{1 - \\beta^2}$ hesabında $0.6^2 = 0.36$, $0.8^2 = 0.64$ ve $(\\sqrt{3}/2)^2 = 0.75$ temiz karekökler verir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki üniteyi hatırlayın: Termodinamiğin 2. yasasına göre $T_H = 800\\text{ K}$ ve $T_C = 200\\text{ K}$ arasındaki bir Carnot makinesinin verimi nedir?",
+              "answer": "$\\%75$",
+              "distractors": [
+                "$\\%25$",
+                "$\\%50$",
+                "$\\%80$"
+              ],
+              "explanation": "$\\eta_C = 1 - T_C/T_H = 1 - 200/800 = 1 - 0.25 = 0.75$, yani $\\%75$ olur."
+            },
+            {
+              "type": "type",
+              "question": "Atmosferin üst tabakasında oluşup zaman genişlemesi sayesinde yeryüzüne ulaşabilen kararsız temel parçacığın adı nedir?",
+              "answer": "müon",
+              "accept": [
+                "müon",
+                "muon",
+                "müonlar"
+              ],
+              "explanation": "Kozmik ışınlarla oluşan müonların durgun ömrü yaklaşık $2.2\\text{ }\\mu\\text{s}$'dir; $v \\approx 0.995c$ hızlarında büyük $\\gamma$ sayesinde bozunmadan yere ulaşırlar."
+            },
+            {
+              "type": "number",
+              "question": "$v = 0.6c$ sabit hızıyla yolculuk yapan bir uzay gemisindeki saat $\\Delta t_0 = 8\\text{ yıl}$ geçtiğini gösteriyor. Dünya'daki eylemsiz gözlemcilere göre bu yolculuk kaç yıl sürmüştür?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "yıl",
+              "hint": "Önce $v = 0.6c$ için $\\gamma = 1/\\sqrt{1 - 0.6^2}$ hesaplayın, ardından $\\Delta t = \\gamma \\Delta t_0$ uygulayın.",
+              "solution": "β = 0.6 ⇒ 1 - β² = 1 - 0.36 = 0.64\nγ = 1 / √0.64 = 1 / 0.8 = 1.25\nΔt = γ · Δt_0 = 1.25 × 8 = 10 yıl",
+              "explanation": "$v = 0.6c$ hızında $\\gamma = 1.25$ olduğundan gemide geçen $8$ öz yıl Dünya'da $10$ yıl olarak ölçülür."
+            },
+            {
+              "type": "number",
+              "question": "Durgun (öz) uzunluğu $L_0 = 100\\text{ m}$ olan bir uzay aracı Dünya'ya göre $v = 0.8c$ hızla geçiyor. Dünya'dan ölçülen boyu $L$ kaç $\\text{m}$ olur?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "m",
+              "hint": "$v = 0.8c$ için $\\sqrt{1 - 0.8^2} = 0.6$ değerini kullanarak $L = L_0 / \\gamma = L_0\\sqrt{1 - v^2/c^2}$ hesaplayın.",
+              "solution": "√(1 - v²/c²) = √(1 - 0.64) = √0.36 = 0.6\nγ = 1 / 0.6 = 5/3\nL = L_0 / γ = 100 × 0.6 = 60 m",
+              "explanation": "Hareket doğrultusundaki uzunluk $\\gamma = 5/3$ oranında büzülür ve $100\\text{ m}$ yerine $60\\text{ m}$ ölçülür."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Göreli Hız Toplama ve Işık Hızı Sınırı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Lorentz Hız Toplama Yasası",
+              "body": "Klasik Galilei toplama kuralı $u = u' + v$, $v = 0.7c$ ve $u' = 0.7c$ iken $1.4c$ vererek ışık hızı postülasıyla çelişir. Özel görelilikte $S'$ çerçevesi $S$'ye göre $+x$ yönünde $v$ hızıyla giderken $S'$ içindeki $u'$ hızının $S$'deki değeri $u = \\frac{u' + v}{1 + u'v/c^2}$ ile verilir.",
+              "example": "Ters dönüşüm $v \\to -v$ değişimiyle elde edilir: $u' = \\frac{u - v}{1 - uv/c^2}$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$0.9c$ hızla giden bir uzay gemisinden ileri doğru yakılan fenerin ışığı, dışarıdaki durgun gözlemci tarafından $1.9c$ değil tam olarak $c$ hızıyla ölçülür.",
+              "answer": true,
+              "explanation": "$u' = c$ koyulduğunda $u = \\frac{c + v}{1 + cv/c^2} = \\frac{c + v}{(c + v)/c} = c$ çıkar; ışık hızı her çerçevede değişmez."
+            },
+            {
+              "type": "choice",
+              "question": "Göreli hız toplama formülü $u = \\frac{u' + v}{1 + u'v/c^2}$ hangi koşulda klasik $u \\approx u' + v$ ifadesine indirgenir?",
+              "answer": "$|u'v| \\ll c^2$ olduğunda (gündelik düşük hızlarda)",
+              "distractors": [
+                "$u' = c$ veya $v = c$ olduğunda",
+                "Yalnızca $u'$ ve $v$ zıt yönlü olduğunda",
+                "Cisimlerin kütlesi sıfır olduğunda"
+              ],
+              "explanation": "Paydadaki $u'v/c^2$ terimi düşük hızlarda sıfıra çok yakın olduğundan $1 + u'v/c^2 \\approx 1$ ve $u \\approx u' + v$ olur."
+            },
+            {
+              "type": "build",
+              "question": "Göreli hız toplama yasasını $u$ cinsinden doğru parça sırasıyla oluşturun.",
+              "answer": [
+                "u =",
+                "(u' + v)",
+                "/",
+                "(1 + u'v / c²)"
+              ],
+              "distractors": [
+                "(1 - v² / c²)",
+                "· γ"
+              ],
+              "explanation": "Payda $1 + u'v/c^2$ düzeltmesi, iki hız $c$'nin altında olduğu sürece bileşke hızın $c$'yi aşmasını engeller."
+            },
+            {
+              "type": "info",
+              "title": "Aynı ve Zıt Yönlü Göreli Hızlar",
+              "body": "Hız toplama formülünde işaretlere dikkat etmek kritiktir: $u'$ ve $v$ aynı yöndeyse $u'v > 0$ olduğundan payda $1$'den büyüktür ve $u < u' + v$ çıkar. $u'$ geriye doğruysa ($u' < 0$), payda $1 + u'v/c^2 < 1$ olur. İki cisim birbirine $0.8c$ ile yaklaşsa bile birinin diğerine göre ölçtüğü bağıl hız $c$'yi aşamaz.",
+              "example": "Birbirine göre $0.8c$ ve $-0.8c$ ile yaklaşan iki parçacığın bağıl hızı $\\frac{1.6c}{1 + 0.64} \\approx 0.976c < c$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Laboratuvara göre A parçacığı $+0.6c$, B parçacığı $-0.6c$ hızıyla birbirine yaklaşıyor. A parçacığının çerçevesinde B'nin sürati nedir?",
+              "answer": "$\\frac{1.2}{1.36}c \\approx 0.882c$",
+              "distractors": [
+                "$1.2c$",
+                "$c$",
+                "$0.6c$"
+              ],
+              "explanation": "A'nın çerçevesine geçerken $v = +0.6c$ ve $u = -0.6c$ alınır: $u' = \\frac{-0.6 - 0.6}{1 - (-0.6)(0.6)}c = -\\frac{1.2}{1.36}c \\approx -0.882c$."
+            },
+            {
+              "type": "multi",
+              "question": "Göreli hız toplama ve önceki dersteki Lorentz faktörü için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "$|u'| < c$ ve $|v| < c$ ise bileşke hız mutlaka $|u| < c$ kalır.",
+                "Bir fotonun ($u' = c$) hızı tüm eylemsiz çerçevelerde tam $c$ olarak ölçülür.",
+                "Kütlesi olan bir cismin hızı $c$'ye yaklaştıkça $\\gamma$ sınırsız büyür."
+              ],
+              "distractors": [
+                "İki cismin laboratuvarda ölçülen kapanma hızı asla $c$'yi geçemez.",
+                "Zıt yöndeki hızlarda klasik $u = u' + v$ her hızda tam doğrudur."
+              ],
+              "explanation": "Laboratuvarda iki fotonun arası $2c$ hızla kapanabilir (bu bir cismin hızı değildir), ancak herhangi bir cismin çerçevesinde diğerinin hızı daima $c$'yi geçemez."
+            },
+            {
+              "type": "fill",
+              "text": "$0.6c$ hızla giden bir gemiden ileri yönde $0.6c$ ile atılan bir cismin laboratuvar hızı klasik toplam $1.2c$'den {{küçük}} ve ışık hızı $c$'den {{düşük}} olur.",
+              "distractors": [
+                "büyük",
+                "yüksek",
+                "eşit"
+              ],
+              "explanation": "Paydadaki $1 + 0.36 = 1.36$ çarpanı sonucu $1.2c/1.36 \\approx 0.882c$'ye çeker; hem $1.2c$'den hem $c$'den küçüktür."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki hız hesaplarını klasik (Galilei) yaklaşımla mı yoksa göreli (Lorentz) yasayla mı çözmek gerektiğini ayırın.",
+              "categories": [
+                {
+                  "name": "Klasik Yaklaşım Yeterli (v ≪ c)",
+                  "items": [
+                    "$100\\text{ km/sa}$ tren içinde $5\\text{ km/sa}$ yürüyen yolcu",
+                    "$300\\text{ m/s}$ uçaktan atılan cisim"
+                  ]
+                },
+                {
+                  "name": "Göreli Hız Toplama Gerekli",
+                  "items": [
+                    "$0.7c$ roketten $0.5c$ ile fırlatılan sonda",
+                    "$0.9c$ jet içindeki protona göre foton hızı",
+                    "Çarpıştırıcıda birbirine $0.99c$ ile yaklaşan iki demet"
+                  ]
+                }
+              ],
+              "explanation": "Gündelik hızlarda $u'v/c^2 < 10^{-12}$ olduğundan Galilei toplama kusursuz işler; $v \\gtrsim 0.1c$ ve fotonlarda Lorentz yasası zorunludur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir uzay gemisi 0.8c ile giderken geriye doğru ışık tutarsa, laboratuvardan ölçülen ışık hızı ne olur?",
+              "back": "$u = \\frac{-c + 0.8c}{1 + (-c)(0.8c)/c^2} = \\frac{-0.2c}{0.2} = -c$; yani yönü eksi olsa da sürati tam olarak $c$ kalır."
+            },
+            {
+              "type": "number",
+              "question": "Dünya'ya göre $v = 0.5c$ hızıyla uzaklaşan bir uzay gemisi, kendi çerçevesine göre ileri yönde $u' = 0.5c$ hızıyla bir kapsül fırlatıyor. Dünya'dan ölçülen kapsül hızı $u$ kaç $c$ olur?",
+              "answer": 0.8,
+              "tolerance": 0,
+              "unit": "c",
+              "hint": "$u = (u' + v) / (1 + u'v/c^2)$ formülüne $u' = 0.5c$ ve $v = 0.5c$ yazın.",
+              "solution": "u = (0.5c + 0.5c) / (1 + 0.5 × 0.5)\nu = 1.0c / 1.25\nu = 0.8 c",
+              "explanation": "Klasik olarak $1.0c$ beklenecek bu durumda göreli payda $1.25$ sonucu tam olarak $0.8c$'ye düşürür."
+            },
+            {
+              "type": "number",
+              "question": "Laboratuvara göre $+x$ yönünde $v = 0.8c$ hızıyla ilerleyen bir gemiden, gemi çerçevesine göre geriye doğru ($u' = -0.5c$) bir ölçüm sondası bırakılıyor. Laboratuvardan ölçülen sonda hızı $u$ kaç $c$ olur?",
+              "answer": 0.5,
+              "tolerance": 0,
+              "unit": "c",
+              "hint": "Geri yön için $u' = -0.5c$ işaretini koruyarak $u = (u' + v)/(1 + u'v/c^2)$ uygulayın.",
+              "solution": "u = (-0.5c + 0.8c) / (1 + (-0.5)(0.8))\nu = 0.3c / (1 - 0.4) = 0.3c / 0.6\nu = 0.5 c",
+              "explanation": "Klasik fark $0.3c$ olurdu; göreli paydadaki $1 - 0.4 = 0.6$ düzeltmesi sondanın laboratuvara göre $+0.5c$ hızla ilerlediğini gösterir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Eşzamanlılığın Göreliliği ve Göreli Doppler Etkisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Lorentz Zaman Dönüşümü ve Eşzamanlılık",
+              "body": "Lorentz dönüşümlerine göre $S'$ çerçevesindeki zaman $t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right)$ şeklinde yalnızca $t$'ye değil $x$ konumuna da bağlıdır. Bu nedenle $S$'de farklı konumlarda ($\\Delta x \\ne 0$) eşzamanlı ($\\Delta t = 0$) gerçekleşen iki olay, $S'$ çerçevesinde eşzamanlı değildir: $\\Delta t' = -\\frac{\\gamma v \\Delta x}{c^2}$.",
+              "example": "Hareket yönünde önde olan saat ($\\Delta x > 0$), hareketli gözlemciye göre arkadakinden daha geride ($\\Delta t' < 0$) görünür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı uzay noktasında ($\\Delta x = 0$) ve aynı anda ($\\Delta t = 0$) gerçekleşen iki olay tüm eylemsiz referans çerçevelerinde eşzamanlıdır.",
+              "answer": true,
+              "explanation": "$\\Delta x = 0$ ve $\\Delta t = 0$ olduğunda $\\Delta t' = \\gamma(\\Delta t - v\\Delta x/c^2) = 0$ çıkar; yerel çakışmalar tüm gözlemciler için mutlaktır."
+            },
+            {
+              "type": "choice",
+              "question": "Ray kenarındaki gözlemciye göre hareket halindeki bir trenin önüne ve arkasına aynı anda iki yıldırım düşüyor. Trenin tam ortasındaki yolcu hangi olayı önce algılar?",
+              "answer": "Trenin önüne düşen yıldırımın ışığını önce algılar; çünkü öne doğru hareket etmektedir.",
+              "distractors": [
+                "İki yıldırımın ışığını da aynı anda algılar.",
+                "Trenin arkasına düşen yıldırımın ışığını önce algılar.",
+                "Işık hızı sabit olduğu için trenin hızı algı sırasını etkilemez."
+              ],
+              "explanation": "Işık her iki uçtan aynı $c$ hızıyla gelirken yolcu ön uca yaklaşıp arka uçtan uzaklaşır; bu yüzden öndeki yıldırımın tren çerçevesinde daha önce düştüğü sonucuna varır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Eşzamanlılığın göreliliği nedensellik (sebep-sonuç sırası) ilkesini bozar mı?",
+              "back": "Hayır. Bir olay diğerini ışık hızı veya daha yavaş bir sinyalle etkileyebiliyorsa ($c|\\Delta t| \\ge |\\Delta x|$) tüm eylemsiz çerçevelerde neden daima sonuçtan önce gelir."
+            },
+            {
+              "type": "info",
+              "title": "Göreli Boylamasına Doppler Etkisi",
+              "body": "Işık ortam gerektirmediğinden Doppler kayması yalnızca kaynak ile gözlemci arasındaki bağıl sürate ($\\beta = v/c$) bağlıdır ve zaman genişlemesini de içerir. Kaynak gözlemciye yaklaşırken $f_{\\text{göz}} = f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$ (maviye kayma); uzaklaşırken $f_{\\text{göz}} = f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}$ ve $\\lambda_{\\text{göz}} = \\lambda_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$ (kırmızıya kayma) olur.",
+              "example": "$\\beta = 0.6$ için Doppler çarpanı $\\sqrt{1.6/0.4} = \\sqrt{4} = 2$ gibi tam bir sayıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Uzak bir galaksiden gelen hidrojen tayf çizgilerinin dalga boyu laboratuvar değerine göre daha uzun ($\\lambda_{\\text{göz}} > \\lambda_0$) ölçülüyor. Bu neyi gösterir?",
+              "answer": "Galaksi bizden uzaklaşmaktadır (kırmızıya kayma).",
+              "distractors": [
+                "Galaksi bize doğru yaklaşmaktadır (maviye kayma).",
+                "Işık boşlukta $c$'den daha yavaş ilerlemektedir.",
+                "Galaksinin sıcaklığı sıfıra yakındır."
+              ],
+              "explanation": "Dalga boyunun uzaması frekansın düşmesi demektir ($c = \\lambda f$); bu durum kaynağın uzaklaşmasıyla oluşan kırmızıya kaymayı gösterir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ifadeleri maviye kayma (yaklaşma) veya kırmızıya kayma (uzaklaşma) kategorisine ayırın.",
+              "categories": [
+                {
+                  "name": "Maviye Kayma (Yaklaşan Kaynak)",
+                  "items": [
+                    "$f_{\\text{göz}} > f_0$",
+                    "$\\lambda_{\\text{göz}} < \\lambda_0$",
+                    "$f_{\\text{göz}} = f_0\\sqrt{(1+\\beta)/(1-\\beta)}$"
+                  ]
+                },
+                {
+                  "name": "Kırmızıya Kayma (Uzaklaşan Kaynak)",
+                  "items": [
+                    "$f_{\\text{göz}} < f_0$",
+                    "$\\lambda_{\\text{göz}} > \\lambda_0$",
+                    "$\\lambda_{\\text{göz}} = \\lambda_0\\sqrt{(1+\\beta)/(1-\\beta)}$"
+                  ]
+                }
+              ],
+              "explanation": "Yaklaşmada dalga cepheleri sıkışarak frekansı yükseltir ve dalga boyunu kısaltır; uzaklaşmada ise dalga boyu uzar ve frekans düşer."
+            },
+            {
+              "type": "fill",
+              "text": "Klasik ses Doppler'inden farklı olarak ışıkta yalnızca {{bağıl}} hız önemlidir ve kaynağın hareketi doğrudan bakış hattına dik olsa bile zaman genişlemesi yüzünden {{enine}} Doppler kırmızıya kayması gözlenir.",
+              "distractors": [
+                "ortama göre",
+                "boylamasına",
+                "sıfır"
+              ],
+              "explanation": "Işık için ayrıcalıklı bir ortam yoktur; ayrıca hareket bakış hattına dikken bile hareketli kaynak saati $\\gamma$ kat yavaşladığından $f_{\\text{göz}} = f_0/\\gamma$ enine Doppler etkisi oluşur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki hız toplamayı hatırlayın: Bir uzay aracı Dünya'dan $0.5c$ ile uzaklaşıyor ve Dünya'ya doğru bir lazer sinyali gönderiyor. Dünya'daki alıcı bu lazerin hızını ne ölçer?",
+              "answer": "Tam $c$ hızında, ancak kırmızıya kaymış daha düşük frekansta ölçer.",
+              "distractors": [
+                "$0.5c$ hızında ve aynı frekansta ölçer.",
+                "$1.5c$ hızında ve maviye kaymış ölçer.",
+                "$0.5c$ hızında ve kırmızıya kaymış ölçer."
+              ],
+              "explanation": "Işığın hızı her çerçevede tam $c$'dir; kaynağın uzaklaşması hızı değil frekans ve dalga boyunu (Doppler kayması) değiştirir."
+            },
+            {
+              "type": "type",
+              "question": "Uzaklaşan bir ışık kaynağının dalga boyunun uzayarak görünür tayfın uzun dalga boylu ucuna kayması olayının yaygın adı nedir?",
+              "answer": "kırmızıya kayma",
+              "accept": [
+                "kırmızıya kayma",
+                "kızıla kayma",
+                "redshift"
+              ],
+              "explanation": "Dalga boyu uzadıkça tayf çizgileri kırmızı tarafa doğru kaydığı için bu olguya kırmızıya kayma (kızıla kayma) denir."
+            },
+            {
+              "type": "number",
+              "question": "Durgun frekansı $f_0 = 500\\text{ THz}$ olan bir lazer kaynağı gözlemciye doğru $v = 0.6c$ hızıyla yaklaşıyor. Gözlemlenen göreli Doppler frekansı $f_{\\text{göz}}$ kaç $\\text{THz}$ olur?",
+              "answer": 1000,
+              "tolerance": 0,
+              "unit": "THz",
+              "hint": "Yaklaşan kaynak için $f_{\\text{göz}} = f_0\\sqrt{(1+\\beta)/(1-\\beta)}$ formülünde $\\beta = 0.6$ kullanın.",
+              "solution": "β = 0.6\n√((1 + 0.6) / (1 - 0.6)) = √(1.6 / 0.4) = √4 = 2\nf_göz = 500 × 2 = 1000 THz",
+              "explanation": "$\\beta = 0.6$ hızında Doppler çarpanı tam $2$ olduğundan frekans $500\\text{ THz}$'den $1000\\text{ THz}$'e iki katına çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Laboratuvarda dalga boyu $\\lambda_0 = 400\\text{ nm}$ olan bir emisyon çizgisi, bizden $v = 0.6c$ hızla uzaklaşan bir kuazardan geliyor. Teleskopla ölçülen dalga boyu $\\lambda_{\\text{göz}}$ kaç $\\text{nm}$ olur?",
+              "answer": 800,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "Uzaklaşan kaynakta dalga boyu $\\lambda_{\\text{göz}} = \\lambda_0\\sqrt{(1+\\beta)/(1-\\beta)}$ ile büyür.",
+              "solution": "β = 0.6\n√((1 + 0.6) / (1 - 0.6)) = √4 = 2\nλ_göz = 400 × 2 = 800 nm",
+              "explanation": "Uzaklaşan kuazardan gelen $400\\text{ nm}$ mor ışık iki katına uzayarak $800\\text{ nm}$ yakın kızılötesi bölgeye kayar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Göreli Momentum, Kinetik Enerji ve Enerji-Momentum Bağıntısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Göreli Momentum, Durgun Enerji ve Kinetik Enerji",
+              "body": "Momentum korunumunun tüm eylemsiz çerçevelerde geçerli kalması için göreli momentum $p = \\gamma m v$ olarak tanımlanır. Bir cismin durgun enerjisi $E_0 = mc^2$, toplam göreli enerjisi $E = \\gamma mc^2$, göreli kinetik enerjisi ise $K = E - E_0 = (\\gamma - 1)mc^2$ olur. Elektron için $m_e c^2 \\approx 0.511\\text{ MeV}$ değerindedir.",
+              "example": "Hız $c$'ye yaklaşırken $\\gamma \\to \\infty$ olduğundan kütlesi olan bir cismi $c$'ye çıkarmak sonsuz enerji gerektirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Klasik kinetik enerji formülü $K = \\frac{1}{2}mv^2$, göreli $K = (\\gamma - 1)mc^2$ ifadesinin düşük hızlardaki ($v \\ll c$) yaklaşımıdır.",
+              "answer": true,
+              "explanation": "$\\gamma = (1 - v^2/c^2)^{-1/2} \\approx 1 + \\frac{1}{2}v^2/c^2$ açılımı yerine konduğunda $K = (\\gamma - 1)mc^2 \\approx \\frac{1}{2}mv^2$ elde edilir."
+            },
+            {
+              "type": "choice",
+              "question": "Durgun kütlesi $m$ olan bir parçacığın toplam enerjisi durgun enerjisinin tam $3$ katı ($E = 3mc^2$) ise kinetik enerjisi $K$ nedir?",
+              "answer": "$2mc^2$",
+              "distractors": [
+                "$3mc^2$",
+                "$mc^2$",
+                "$4mc^2$"
+              ],
+              "explanation": "$E = \\gamma mc^2 = 3mc^2$ olduğundan $\\gamma = 3$ ve $K = (\\gamma - 1)mc^2 = 2mc^2$ bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Durgun kütlesi sıfır olan bir fotonun enerjisi ile momentumu arasındaki bağıntı nedir?",
+              "back": "$E^2 = (pc)^2 + (mc^2)^2$ denkleminde $m = 0$ alındığında $E = pc$, yani $p = E/c$ elde edilir."
+            },
+            {
+              "type": "info",
+              "title": "Evrensel Enerji-Momentum Bağıntısı",
+              "body": "$E = \\gamma mc^2$ ve $p = \\gamma mv$ ifadelerinden hız $v$ yok edildiğinde göreliliğin temel değişmezi elde edilir: $E^2 = (pc)^2 + (mc^2)^2$. Dik üçgendeki Pisagor bağıntısına benzeyen bu formül hem kütleli parçacıklar hem de kütlesiz fotonlar ($m = 0 \\implies E = pc$) için tam doğrudur.",
+              "example": "$pc = 4\\text{ MeV}$ ve $mc^2 = 3\\text{ MeV}$ ise $E = \\sqrt{4^2 + 3^2} = 5\\text{ MeV}$ olur."
+            },
+            {
+              "type": "match",
+              "question": "Göreli dinamik büyüklüklerini doğru matematiksel ifadeleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Durgun enerji",
+                  "$E_0 = mc^2$"
+                ],
+                [
+                  "Göreli momentum",
+                  "$p = \\gamma m v$"
+                ],
+                [
+                  "Göreli kinetik enerji",
+                  "$K = (\\gamma - 1)mc^2$"
+                ],
+                [
+                  "Kütlesiz foton enerjisi",
+                  "$E = pc$"
+                ]
+              ],
+              "explanation": "Tüm bu büyüklükler $E^2 = (pc)^2 + (mc^2)^2$ temel bağıntısının tutarlı bileşenleridir."
+            },
+            {
+              "type": "multi",
+              "question": "Göreli enerji-momentum bağıntısı $E^2 = (pc)^2 + (mc^2)^2$ için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Parçacık durgunken ($p = 0$) denklem $E = mc^2$ olur.",
+                "Yüksek enerjide $pc \\gg mc^2$ ise $E \\approx pc$ yaklaşımı geçerlidir.",
+                "$E^2 - (pc)^2 = (mc^2)^2$ farkı tüm eylemsiz çerçevelerde aynı değeri korur."
+              ],
+              "distractors": [
+                "Fotonun kütlesi sıfır olduğu için momentumu da sıfırdır.",
+                "Enerji ve momentum değerleri ayrı ayrı tüm gözlemciler için değişmezdir."
+              ],
+              "explanation": "$E$ ve $p$ gözlemciye göre değişir, ancak $E^2 - (pc)^2 = (mc^2)^2$ kombinasyonu Lorentz değişmezidir; fotonun $m=0$ olsa da $p = E/c$ momentumu vardır."
+            },
+            {
+              "type": "order",
+              "question": "Aynı $m$ durgun kütlesine sahip bir parçacığın durumlarını toplam enerjisi en düşükten en yükseğe doğru sıralayın.",
+              "items": [
+                "Durgun halde (v = 0, γ = 1)",
+                "v = 0.6c hızında (γ = 1.25)",
+                "v = 0.8c hızında (γ = 5/3)",
+                "Kinetik enerjisi durgun enerjisine eşitken (K = mc², γ = 2)"
+              ],
+              "explanation": "$E = \\gamma mc^2$ olduğundan $\\gamma$ değerlerinin $1 < 1.25 < 1.67 < 2$ sıralaması toplam enerjinin de artan sırasıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Hızlandırıcıda bir elektronun kinetik enerjisi durgun enerjisine ($K = m_e c^2$) eşitlendiğinde Lorentz faktörü $\\gamma = $ {{2}} olur ve toplam enerjisi {{2 m_e c^2}} değerine ulaşır.",
+              "distractors": [
+                "1",
+                "3",
+                "m_e c^2"
+              ],
+              "explanation": "$K = (\\gamma - 1)m_e c^2 = m_e c^2 \\implies \\gamma - 1 = 1 \\implies \\gamma = 2$; böylece $E = \\gamma m_e c^2 = 2 m_e c^2$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Bu ünitede öğrendiklerimizi bağlayalım: Bir parçacık $v = 0.8c$ ($\\gamma = 5/3$) hızıyla hareket ederken klasik $p_{\\text{kl}} = mv$ tahmini gerçek göreli momentumun kaç katıdır?",
+              "answer": "$0.6$ katı (gerçek momentum klasik değerden $\\%67$ daha büyüktür)",
+              "distractors": [
+                "$1.67$ katı",
+                "$0.8$ katı",
+                "$1.0$ katı (momentum hızla değişmez)"
+              ],
+              "explanation": "$p_{\\text{göreli}} = \\gamma mv = (5/3)mv$ olduğundan klasik değer $mv = (3/5)p_{\\text{göreli}} = 0.6 p_{\\text{göreli}}$ olarak gerçek momentumu ciddi biçimde küçümser."
+            },
+            {
+              "type": "number",
+              "question": "Durgun enerjisi $mc^2 = 100\\text{ MeV}$ olan bir parçacık $v = 0.6c$ ($\\gamma = 1.25$) hızıyla ilerliyor. Bu parçacığın göreli kinetik enerjisi $K$ kaç $\\text{MeV}$ olur?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "MeV",
+              "hint": "$K = (\\gamma - 1)mc^2$ formülünde $\\gamma = 1.25$ ve $mc^2 = 100\\text{ MeV}$ değerlerini kullanın.",
+              "solution": "γ = 1 / √(1 - 0.6²) = 1.25\nK = (γ - 1) · mc²\nK = (1.25 - 1) × 100 = 0.25 × 100 = 25 MeV",
+              "explanation": "Toplam enerji $125\\text{ MeV}$, durgun enerji $100\\text{ MeV}$ olduğundan kinetik enerji farkı $25\\text{ MeV}$ çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Durgun enerjisi $mc^2 = 3\\text{ MeV}$ ve göreli momentumu $pc = 4\\text{ MeV}$ olan bir parçacığın toplam enerjisi $E$ kaç $\\text{MeV}$ olur?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "MeV",
+              "hint": "$E = \\sqrt{(pc)^2 + (mc^2)^2}$ bağıntısını uygulayın.",
+              "solution": "E² = (pc)² + (mc²)²\nE² = 4² + 3² = 16 + 9 = 25 MeV²\nE = √25 = 5 MeV",
+              "explanation": "Enerji-momentum dik üçgeninde $(3, 4, 5)$ oranıyla toplam enerji $5\\text{ MeV}$, kinetik enerji ise $5 - 3 = 2\\text{ MeV}$ bulunur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Kuantumlaşmış Işınım, Fotoelektrik, Compton ve Madde Dalgaları",
+      "description": "Kara cisim ışınımı ve Planck kuantizasyonu, fotoelektrik durdurma potansiyeli, Compton dalga boyu kayması ve de Broglie elektron kırınımı.",
+      "emoji": "💡",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kara Cisim Işınımı, Wien Yasası ve Planck Kuantizasyonu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kara Cisim, Wien ve Stefan-Boltzmann Yasaları",
+              "body": "Sıcak $T$ Kelvin'deki ideal kara cismin birim alandan yaydığı toplam güç Stefan-Boltzmann yasasına uyar: $I = \\sigma T^4$. En yoğun ışınım dalga boyu ise Wien yer değiştirme yasasıyla sıcaklıkla ters orantılıdır: $\\lambda_{\\max} T = b \\approx 2.90 \\times 10^{-3}\\text{ m}\\cdot\\text{K} = 2.90 \\times 10^6\\text{ nm}\\cdot\\text{K}$. Sıcaklık arttıkça tepe kısa dalga boyuna (maviye) kayar.",
+              "example": "Sıcaklık $2$ katına çıkarsa toplam ışınım gücü $2^4 = 16$ katına çıkar, $\\lambda_{\\max}$ yarıya iner."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Klasik Rayleigh-Jeans yasası kısa dalga boylarında (yüksek frekanslarda) ışınım yoğunluğunun sonsuza gitmesini öngörerek deneylerle çelişmiştir.",
+              "answer": true,
+              "explanation": "Klasik eşbölüşüm kuramı her titreşim moduna $k_B T$ enerji verir; yüksek frekansta mod sayısı sınırsız arttığı için 'morötesi felaket' doğar."
+            },
+            {
+              "type": "choice",
+              "question": "A yıldızının yüzey sıcaklığı $6000\\text{ K}$, B yıldızınınki $3000\\text{ K}$'dir. İki yıldızın tepe dalga boyları ve birim alan ışınım güçleri nasıl kıyaslanır?",
+              "answer": "A yıldızının $\\lambda_{\\max}$ değeri B'nin yarısı, birim alandan yaydığı güç ise $16$ katıdır.",
+              "distractors": [
+                "A yıldızının $\\lambda_{\\max}$ değeri B'nin $2$ katı, ışınım gücü $4$ katıdır.",
+                "A yıldızının $\\lambda_{\\max}$ değeri B'nin yarısı, ışınım gücü $2$ katıdır.",
+                "Her iki yıldız aynı $\\lambda_{\\max}$ değerine sahiptir, yalnızca A daha parlaktır."
+              ],
+              "explanation": "Wien yasasına göre $\\lambda_{\\max} \\propto 1/T$ (yarıya iner), Stefan-Boltzmann yasasına göre $I \\propto T^4$ ($2^4 = 16$ kat artar)."
+            },
+            {
+              "type": "flashcard",
+              "front": "Max Planck morötesi felaketi çözmek için hangi devrimci enerji varsayımını öne sürdü?",
+              "back": "Kara cisim duvarındaki salınıcıların enerjisinin sürekli değil, yalnızca $E_n = n h f$ ($n = 0, 1, 2, \\dots$) şeklinde kesikli paketler (kuantalar) halinde değişebileceğini varsaydı."
+            },
+            {
+              "type": "info",
+              "title": "Planck Kuantizasyonu ve Foton Enerjisi",
+              "body": "Planck ve Einstein ışığın $f$ frekansına bağlı enerji paketleriyle (foton) etkileştiğini gösterdi: $E = hf = \\frac{hc}{\\lambda}$. Burada $h \\approx 6.63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ Planck sabitidir. Atom ve optik hesaplarında en pratik dönüştürme çarpımı $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$ değeridir ($1\\text{ eV} = 1.60 \\times 10^{-19}\\text{ J}$).",
+              "example": "$\\lambda = 620\\text{ nm}$ kırmızı ışığın tek foton enerjisi $E = 1240 / 620 = 2.0\\text{ eV}$ olur."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki elektromanyetik ışınımları tek bir fotonun enerjisi en düşükten en yükseğe doğru sıralayın.",
+              "items": [
+                "Kızılötesi (λ = 1240 nm)",
+                "Kırmızı görünür ışık (λ = 620 nm)",
+                "Mor görünür ışık (λ = 400 nm)",
+                "X-ışını (λ = 0.1 nm)"
+              ],
+              "explanation": "$E = hc/\\lambda$ gereği dalga boyu kısaldıkça tek fotonun enerjisi artar: $1\\text{ eV} < 2\\text{ eV} < 3.1\\text{ eV} < 12.4\\text{ keV}$."
+            },
+            {
+              "type": "fill",
+              "text": "Planck modelinde yüksek frekanslarda bir fotonun enerjisi $hf$, ısıl enerji {{k_B T}} değerini çok aştığı için o modların uyarılma olasılığı üstel biçimde {{bastırılır}} ve morötesi felaket önlenir.",
+              "distractors": [
+                "mc^2",
+                "artırılır",
+                "sabitlenir"
+              ],
+              "explanation": "$hf \\gg k_B T$ olduğunda Boltzmann çarpanı $e^{-hf/(k_B T)}$ hızla sıfıra yaklaşır ve yüksek frekanslı ışınım yoğunluğu sıfıra düşer."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki ünitedeki göreli enerji-momentum bağıntısını hatırlayın: Enerjisi $E = 3.1\\text{ eV}$ olan bir fotonun göreli momentumu $p$ hangi bağıntıyla verilir?",
+              "answer": "$p = \\frac{E}{c} = \\frac{h}{\\lambda}$",
+              "distractors": [
+                "$p = 0$ (çünkü fotonun durgun kütlesi sıfırdır)",
+                "$p = \\frac{1}{2}mc$",
+                "$p = E \\cdot c$"
+              ],
+              "explanation": "Kütlesiz parçacıkta $E^2 = (pc)^2 + (mc^2)^2$ bağıntısı $E = pc$ verir; $E = hc/\\lambda$ ile birleşince $p = h/\\lambda$ bulunur."
+            },
+            {
+              "type": "match",
+              "question": "Kara cisim ve foton fiziği yasalarını matematiksel ifadeleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Wien yer değiştirme yasası",
+                  "$\\lambda_{\\max} T = 2.90 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$"
+                ],
+                [
+                  "Stefan-Boltzmann yasası",
+                  "$I = \\sigma T^4$"
+                ],
+                [
+                  "Planck foton enerjisi",
+                  "$E = hf = hc/\\lambda$"
+                ],
+                [
+                  "Elektron-volt dönüşümü",
+                  "$1\\text{ eV} = 1.60 \\times 10^{-19}\\text{ J}$"
+                ]
+              ],
+              "explanation": "Bu dört temel bağıntı termal ışınım tayfından tek foton enerji hesaplarına geçişi sağlar."
+            },
+            {
+              "type": "type",
+              "question": "Klasik kara cisim kuramının kısa dalga boylarında sonsuz enerji öngörmesiyle ortaya çıkan fizik krizinin adı nedir?",
+              "answer": "morötesi felaket",
+              "accept": [
+                "morötesi felaket",
+                "morotesi felaket",
+                "ultraviyole felaketi",
+                "morötesi felaketi"
+              ],
+              "explanation": "Rayleigh-Jeans yasasının ultraviyole (morötesi) bölgede sonsuza ıraksaması fizik tarihinde 'morötesi felaket' olarak adlandırılmıştır."
+            },
+            {
+              "type": "number",
+              "question": "Güneş'in yüzey sıcaklığı $T = 5800\\text{ K}$ olarak alınırsa, Wien yasasına ($\\lambda_{\\max} T = 2.90 \\times 10^6\\text{ nm}\\cdot\\text{K}$) göre Güneş ışınımının tepe dalga boyu $\\lambda_{\\max}$ kaç $\\text{nm}$ olur?",
+              "answer": 500,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "$\\lambda_{\\max} = (2.90 \\times 10^6) / 5800$ bölme işlemini yapın.",
+              "solution": "b = 2.90 × 10⁶ nm·K, T = 5800 K\nλ_max = 2.90 × 10⁶ / 5800\nλ_max = 500 nm",
+              "explanation": "$500\\text{ nm}$ görünür tayfın yeşil-mavi bölgesine karşılık gelir; insan gözünün en duyarlı olduğu aralık tam bu bölgedir."
+            },
+            {
+              "type": "number",
+              "question": "Dalga boyu $\\lambda = 400\\text{ nm}$ olan mor lazer ışığının tek bir fotonunun enerjisi ($hc = 1240\\text{ eV}\\cdot\\text{nm}$) kaç $\\text{eV}$ olur?",
+              "answer": 3.1,
+              "tolerance": 0.05,
+              "unit": "eV",
+              "hint": "$E = hc / \\lambda = 1240 / 400$ işlemini uygulayın.",
+              "solution": "hc = 1240 eV·nm, λ = 400 nm\nE = 1240 / 400\nE = 3.1 eV",
+              "explanation": "$400\\text{ nm}$ dalga boyundaki her mor foton $3.1\\text{ eV}$ enerji taşır; bu değer birçok alkali metalden elektron koparmaya yeterlidir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Fotoelektrik Etki ve Durdurma Potansiyeli",
+          "context": "Modern fizik laboratuvarında bir öğrenci, vakumlu fotosel tüpündeki Potasyum ($\\phi = 2.3\\text{ eV}$) ve Çinko ($\\phi = 4.3\\text{ eV}$) katotlarını farklı enerjili monokromatik ışıkla aydınlatıyor. Anot-katot arasına uygulanan ters gerilimi artırarak fotoakımın tam sıfırlandığı durdurma potansiyelini ($V_s$) ölçüyor ve $K_{\\max} = e V_s$ değerlerini grafiğe döküyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Einstein Fotoelektrik Denklemi",
+              "body": "Bir metal yüzeye düşen fotonun enerjisi $hf$, metalin iş fonksiyonu $\\phi$'den büyükse tek bir foton tek bir elektronu anında koparır. Kopan elektronun maksimum kinetik enerjisi $K_{\\max} = hf - \\phi = eV_s$ olur; burada $V_s$ fotoakımı sıfırlayan durdurma potansiyelidir. $f < f_0 = \\phi/h$ eşik frekansının altında ışık ne kadar parlak olursa olsun elektron kopmaz.",
+              "example": "Enerji $\\text{eV}$ cinsinden verildiğinde $K_{\\max} = 2.5\\text{ eV}$ doğrudan $V_s = 2.5\\text{ V}$ durdurma potansiyeline eşittir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Eşik frekansının ($f > f_0$) üzerinde sabit dalga boylu ışığın şiddeti (parlaklığı) iki katına çıkarılırsa kopan elektronların maksimum kinetik enerjisi $K_{\\max}$ de iki katına çıkar.",
+              "answer": false,
+              "explanation": "Işık şiddeti artınca birim zamanda düşen foton sayısı ve dolayısıyla fotoakım iki katına çıkar; ancak tek foton enerjisi $hf$ değişmediği için $K_{\\max}$ ve $V_s$ sabit kalır."
+            },
+            {
+              "type": "choice",
+              "question": "Laboratuvar grafiğine göre foton enerjisi $hf = 5.3\\text{ eV}$ olan ışık Potasyum ve Çinko katotlarına ayrı ayrı düşürülürse kopan elektronların $K_{\\max}$ değerleri nedir?",
+              "chart": {
+                "type": "scatter",
+                "title": "Potasyum ve Çinko İçin K_max ve Foton Enerjisi (hf)",
+                "x": "Foton Enerjisi hf (eV)",
+                "y": "K_max (eV)",
+                "series": [
+                  {
+                    "name": "Potasyum (φ = 2.3 eV)",
+                    "points": [
+                      [
+                        2.3,
+                        0.0
+                      ],
+                      [
+                        3.3,
+                        1.0
+                      ],
+                      [
+                        4.3,
+                        2.0
+                      ],
+                      [
+                        5.3,
+                        3.0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "Çinko (φ = 4.3 eV)",
+                    "points": [
+                      [
+                        4.3,
+                        0.0
+                      ],
+                      [
+                        5.3,
+                        1.0
+                      ],
+                      [
+                        6.3,
+                        2.0
+                      ],
+                      [
+                        7.3,
+                        3.0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "answer": "Potasyum için $3.0\\text{ eV}$, Çinko için $1.0\\text{ eV}$",
+              "distractors": [
+                "Potasyum için $1.0\\text{ eV}$, Çinko için $3.0\\text{ eV}$",
+                "Her iki metal için de $5.3\\text{ eV}$",
+                "Potasyum için $2.0\\text{ eV}$, Çinko için $0.0\\text{ eV}$"
+              ],
+              "explanation": "Grafikte $hf = 5.3\\text{ eV}$ apsisinde Potasyum noktası $(5.3, 3.0)$, Çinko noktası $(5.3, 1.0)$ değerindedir; bu $5.3 - 2.3 = 3.0$ ve $5.3 - 4.3 = 1.0\\text{ eV}$ ile tam örtüşür."
+            },
+            {
+              "type": "choice",
+              "question": "Yukarıdaki $K_{\\max}$ - frekans $f$ grafiğinde farklı metaller için çizilen doğrular neden birbirine paraleldir?",
+              "answer": "Çünkü tüm doğruların eğimi metalden bağımsız evrensel Planck sabiti $h$'ye eşittir.",
+              "distractors": [
+                "Çünkü tüm metallerin iş fonksiyonu $\\phi$ aynıdır.",
+                "Çünkü doğruların eğimi elektronun kütlesi $m_e$'ye eşittir.",
+                "Çünkü ışık şiddeti tüm metallerde sabit tutulmuştur."
+              ],
+              "explanation": "$K_{\\max} = hf - \\phi$ doğrusal denkleminde eğim $h$ (evrensel sabit), yatay eksen kesimi ise metale özgü $f_0 = \\phi/h$ eşik frekansıdır."
+            },
+            {
+              "type": "info",
+              "title": "Klasik Dalga Kuramının Fotoelektrikte Çöküşü",
+              "body": "Klasik elektromanyetik dalga kuramı ışığın enerjisinin yüzeye sürekli yayıldığını söyler. Bu görüşe göre çok zayıf ışıkta elektron kopması saatler sürmeli, yeterince parlak kırmızı ışık her metalden elektron koparmalı ve parlaklık arttıkça $K_{\\max}$ yükselmelidir. Deneyler bu üç öngörünün de yanlış olduğunu kanıtlayarak ışığın tanecikli (foton) yapısını doğruladı.",
+              "example": "Eşik dalga boyu $\\lambda_0 = hc/\\phi$ üst sınırını aşan ($\\lambda > \\lambda_0$) ışık asla fotoelektron koparamaz."
+            },
+            {
+              "type": "categorize",
+              "question": "Fotoelektrik deney parametrelerinin etkilerini doğru sonuca göre sınıflandırın ($f > f_0$ varsayımıyla).",
+              "categories": [
+                {
+                  "name": "Yalnızca V_s ve K_max'ı Artırır",
+                  "items": [
+                    "Işığın frekansını artırmak",
+                    "Işığın dalga boyunu kısaltmak",
+                    "Daha düşük iş fonksiyonlu katot kullanmak"
+                  ]
+                },
+                {
+                  "name": "Doyma Fotoakımını Artırır (V_s Değişmez)",
+                  "items": [
+                    "Sabit frekansta ışık şiddetini artırmak",
+                    "Birim zamanda yüzeye düşen foton sayısını artırmak"
+                  ]
+                }
+              ],
+              "explanation": "Tek elektronun enerjisini belirleyen nicelikler $f$ (veya $\\lambda$) ile $\\phi$'dir; ışık şiddeti ise kopan elektron sayısını (akımı) belirler."
+            },
+            {
+              "type": "multi",
+              "question": "İş fonksiyonu $\\phi = 4.3\\text{ eV}$ olan Çinko yüzeye sırasıyla farklı ışınlar düşürülüyor. Hangileri elektron koparabilir? ($hc = 1240\\text{ eV}\\cdot\\text{nm}$)",
+              "answers": [
+                "$\\lambda = 200\\text{ nm}$ morötesi ışık ($E = 6.2\\text{ eV}$)",
+                "$\\lambda = 250\\text{ nm}$ morötesi ışık ($E = 4.96\\text{ eV}$)"
+              ],
+              "distractors": [
+                "$\\lambda = 400\\text{ nm}$ mor görünür ışık ($E = 3.1\\text{ eV}$)",
+                "$\\lambda = 620\\text{ nm}$ çok parlak kırmızı lazer ($E = 2.0\\text{ eV}$)"
+              ],
+              "explanation": "Elektron kopması için $E = hc/\\lambda \\ge 4.3\\text{ eV}$ gerekir; $200\\text{ nm}$ ve $250\\text{ nm}$ ışınlar bu eşiği aşarken $400\\text{ nm}$ ve $620\\text{ nm}$ aşamaz."
+            },
+            {
+              "type": "fill",
+              "text": "Fotoelektrik olayda elektronun metalden kopabilmesi için fotonun dalga boyu eşik dalga boyu $\\lambda_0$'dan {{küçük}} olmalı, durdurma potansiyeli ise $V_s = (hf - \\phi)/e$ bağıntısıyla {{frekansla}} doğrusal artmalıdır.",
+              "distractors": [
+                "büyük",
+                "şiddetle",
+                "yüzey alanıyla"
+              ],
+              "explanation": "Kısa dalga boyu yüksek enerji demektir ($\\lambda < \\lambda_0 \\iff E > \\phi$); $V_s$ frekansla doğrusal artar, ışık şiddetinden bağımsızdır."
+            },
+            {
+              "type": "build",
+              "question": "Durdurma potansiyeli $V_s$'yi Planck sabiti $h$, frekans $f$, iş fonksiyonu $\\phi$ ve elektron yükü $e$ cinsinden kuran ifadeyi oluşturun.",
+              "answer": [
+                "V_s =",
+                "(hf - φ)",
+                "/",
+                "e"
+              ],
+              "distractors": [
+                "(hf + φ)",
+                "· c"
+              ],
+              "explanation": "$e V_s = K_{\\max} = hf - \\phi$ denkleminde her iki taraf $e$'ye bölündüğünde $V_s = (hf - \\phi)/e$ bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "İş fonksiyonu (φ) fiziksel olarak neyi ifade eder?",
+              "back": "Bir metal yüzeyindeki en gevşek bağlı elektronu metalden serbest bırakmak için gereken minimum bağlanma enerjisidir."
+            },
+            {
+              "type": "number",
+              "question": "Dalga boyu $\\lambda = 200\\text{ nm}$ olan morötesi ışık ($hc = 1240\\text{ eV}\\cdot\\text{nm}$), iş fonksiyonu $\\phi = 4.3\\text{ eV}$ olan Çinko katoda düşürülüyor. Fotoakımı kesen durdurma potansiyeli $V_s$ kaç $\\text{V}$ olur?",
+              "answer": 1.9,
+              "tolerance": 0.05,
+              "unit": "V",
+              "hint": "Önce $E = 1240 / 200$ ile foton enerjisini $\\text{eV}$ bulun, sonra $K_{\\max} = E - \\phi$ ve $V_s = K_{\\max}/e$ hesaplayın.",
+              "solution": "E = hc / λ = 1240 / 200 = 6.2 eV\nK_max = E - φ = 6.2 - 4.3 = 1.9 eV\nV_s = K_max / e = 1.9 V",
+              "explanation": "Fotonun $4.3\\text{ eV}$'si elektronu koparmaya harcanır; kalan $1.9\\text{ eV}$ kinetik enerjiyi durdurmak için $1.9\\text{ V}$ ters gerilim gerekir."
+            },
+            {
+              "type": "number",
+              "question": "İş fonksiyonu $\\phi = 2.48\\text{ eV}$ olan bir alkali metalden elektron koparabilecek en uzun (eşik) dalga boyu $\\lambda_0$ kaç $\\text{nm}$ olur? ($hc = 1240\\text{ eV}\\cdot\\text{nm}$)",
+              "answer": 500,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "Eşik koşulu $hc / \\lambda_0 = \\phi$ denkleminden $\\lambda_0 = 1240 / 2.48$ hesaplayın.",
+              "solution": "φ = hc / λ_0 ⇒ λ_0 = hc / φ\nλ_0 = 1240 / 2.48\nλ_0 = 500 nm",
+              "explanation": "$500\\text{ nm}$'den daha uzun dalga boylu ışıkların foton enerjisi $2.48\\text{ eV}$'nin altında kaldığından bu metalde fotoelektrik akım oluşturamaz."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Compton Saçılması ve Foton Momentumu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Compton Saçılması ve Dalga Boyu Kayması",
+              "body": "Arthur Compton, yüksek enerjili X-ışını fotonlarının serbest elektronlarla tıpkı bilardo topları gibi çarpıştığını gösterdi. Enerji ve göreli momentum korunumu uygulandığında saçılan fotonun dalga boyundaki artış $\\Delta\\lambda = \\lambda' - \\lambda = \\lambda_C (1 - \\cos\\theta)$ olur. Burada $\\lambda_C = \\frac{h}{m_e c} \\approx 2.43\\text{ pm}$ elektronun Compton dalga boyudur.",
+              "example": "Gelen foton elektronu geri teptirdiği için enerji kaybeder; dolayısıyla saçılan fotonun dalga boyu daima uzar ($\\lambda' \\ge \\lambda$)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Compton saçılmasında dalga boyu kayması $\\Delta\\lambda$, gelen X-ışınının başlangıç dalga boyu $\\lambda$'ya değil yalnızca saçılma açısı $\\theta$'ya bağlıdır.",
+              "answer": true,
+              "explanation": "$\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta)$ formülünde $\\lambda$ yer almaz; kayma yalnızca $\\theta$ açısı ve hedef parçacığın kütlesine bağlıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir X-ışını fotonu serbest bir elektrondan hangi saçılma açısında en büyük dalga boyu kaymasını ($\\Delta\\lambda_{\\max} = 2\\lambda_C$) yaşar ve elektrona en çok enerji aktarır?",
+              "answer": "$\\theta = 180^\\circ$ (tam geri saçılma)",
+              "distractors": [
+                "$\\theta = 0^\\circ$ (ileri saçılma)",
+                "$\\theta = 90^\\circ$ (dik saçılma)",
+                "$\\theta = 60^\\circ$"
+              ],
+              "explanation": "$1 - \\cos\\theta$ ifadesi $\\cos 180^\\circ = -1$ olduğunda maksimum $2$ değerini alır; böylece $\\Delta\\lambda = 2\\lambda_C$ ve elektronun geri tepme enerjisi en yüksek olur."
+            },
+            {
+              "type": "match",
+              "question": "Saçılma açısı $\\theta$ değerlerini Compton kayması $\\Delta\\lambda$ ile eşleştirin.",
+              "pairs": [
+                [
+                  "$\\theta = 0^\\circ$",
+                  "$\\Delta\\lambda = 0$"
+                ],
+                [
+                  "$\\theta = 60^\\circ$",
+                  "$\\Delta\\lambda = 0.5\\lambda_C$"
+                ],
+                [
+                  "$\\theta = 90^\\circ$",
+                  "$\\Delta\\lambda = \\lambda_C$"
+                ],
+                [
+                  "$\\theta = 180^\\circ$",
+                  "$\\Delta\\lambda = 2\\lambda_C$"
+                ]
+              ],
+              "explanation": "Sırasıyla $\\cos 0^\\circ = 1$, $\\cos 60^\\circ = 0.5$, $\\cos 90^\\circ = 0$ ve $\\cos 180^\\circ = -1$ değerleri $(1 - \\cos\\theta)$ içine konur."
+            },
+            {
+              "type": "info",
+              "title": "Fotoelektrik ile Compton Farkı ve Proton Saçılması",
+              "body": "Fotoelektrik etkide foton bağlı bir elektron tarafından tamamen soğurulup yok olur; Compton saçılmasında ise foton serbest (veya zayıf bağlı) elektrona yalnızca enerjisinin bir kısmını aktarıp daha düşük enerjili bir foton olarak yoluna devam eder. Hedef elektron yerine $1836$ kat ağır proton olsaydı $\\lambda_{C,p} = h/(m_p c)$ de $1836$ kat küçük olurdu.",
+              "example": "Görünür ışıkta ($\\lambda \\approx 500\\,000\\text{ pm}$) $2.43\\text{ pm}$'lik kayma fark edilmez; bu yüzden Compton etkisi X-ışınları ve gama ışınlarında belirgindir."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri fotoelektrik etki veya Compton saçılması kategorisine yerleştirin.",
+              "categories": [
+                {
+                  "name": "Fotoelektrik Etki",
+                  "items": [
+                    "Foton tamamen soğurulur",
+                    "Metal yüzeyinin iş fonksiyonu φ kritiktir",
+                    "Görünür ve morötesi ışıkta baskındır"
+                  ]
+                },
+                {
+                  "name": "Compton Saçılması",
+                  "items": [
+                    "Daha uzun dalga boylu saçılmış foton çıkar",
+                    "Fotonun p = h/λ momentumu doğrudan kanıtlanır",
+                    "X-ışını ve gama bölgesinde belirgindir"
+                  ]
+                }
+              ],
+              "explanation": "Her iki olay da ışığın foton doğasını kanıtlar; fotoelektrik tam soğurma, Compton ise foton-elektron esnek saçılmasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Compton saçılmasında gelen fotonun enerjisi $E = 50\\text{ keV}$, saçılan fotonun enerjisi $E' = 42\\text{ keV}$ ölçülüyor. Durgun halden geri tepen elektronun kazandığı kinetik enerji nedir?",
+              "answer": "$8\\text{ keV}$",
+              "distractors": [
+                "$42\\text{ keV}$",
+                "$92\\text{ keV}$",
+                "$0\\text{ keV}$ (foton enerji kaybetmez)"
+              ],
+              "explanation": "Enerji korunumu gereği $E = E' + K_e$ olduğundan geri tepen elektronun kinetik enerjisi $K_e = 50 - 42 = 8\\text{ keV}$ olur."
+            },
+            {
+              "type": "fill",
+              "text": "Compton saçılmasında hedef parçacığın kütlesi büyüdükçe Compton dalga boyu $\\lambda_C = h/(mc)$ {{küçülür}}; bu yüzden atomun tamamından saçılan fotonların dalga boyu neredeyse {{değişmez}}.",
+              "distractors": [
+                "büyür",
+                "iki katına çıkar",
+                "sıfırlanır"
+              ],
+              "explanation": "Atom kütlesi elektron kütlesinden on binlerce kat büyük olduğundan atomdan esnek saçılmada $\\Delta\\lambda \\approx 0$ (değişmeyen tepe) gözlenir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir X-ışını fotonunun serbest elektrondan $\\theta = 90^\\circ$ açıyla Compton saçılması için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Fotonun dalga boyu $\\lambda_C \\approx 2.43\\text{ pm}$ kadar artar.",
+                "Fotonun frekansı ve momentumu azalır.",
+                "Hem toplam enerji hem de iki boyutlu vektörel momentum korunur."
+              ],
+              "distractors": [
+                "Saçılan fotonun hızı $c$'nin altına düşer.",
+                "Elektron enerji kazanmadan yerinde durmaya devam eder."
+              ],
+              "explanation": "Saçılan foton yine $c$ hızıyla hareket eder, ancak daha uzun dalga boylu ve daha düşük enerjilidir; kaybedilen enerji ve momentum elektrona geçer."
+            },
+            {
+              "type": "flashcard",
+              "front": "Klasik elektromanyetik dalga kuramı Compton saçılmasını neden açıklayamadı?",
+              "back": "Klasik dalga elektrona kendi frekansında salınım yaptırır ve salınan elektron yine aynı frekansta (aynı dalga boyunda, $\\Delta\\lambda = 0$) ışınım yaymalıdır; oysa deneyde açıya bağlı $\\Delta\\lambda > 0$ kayması ölçülür."
+            },
+            {
+              "type": "number",
+              "question": "Bir X-ışını fotonu durgun serbest elektrondan $\\theta = 180^\\circ$ açıyla geriye saçılıyor ($\\cos 180^\\circ = -1$, $\\lambda_C = 2.43\\text{ pm}$). Fotonun dalga boyundaki artış $\\Delta\\lambda$ kaç $\\text{pm}$ olur?",
+              "answer": 4.86,
+              "tolerance": 0.02,
+              "unit": "pm",
+              "hint": "$\\Delta\\lambda = \\lambda_C (1 - \\cos 180^\\circ) = 2\\lambda_C$ işlemini yapın.",
+              "solution": "θ = 180° ⇒ cos(180°) = -1\nΔλ = λ_C · (1 - (-1)) = 2 · λ_C\nΔλ = 2 × 2.43 = 4.86 pm",
+              "explanation": "Tam geri saçılma ($180^\\circ$), tek bir Compton çarpışmasında ulaşılabilen en büyük dalga boyu kaymasını ($4.86\\text{ pm}$) verir."
+            },
+            {
+              "type": "number",
+              "question": "Başlangıç dalga boyu $\\lambda = 10.00\\text{ pm}$ olan bir foton serbest elektrondan $\\theta = 60^\\circ$ ($\\cos 60^\\circ = 0.5$) açıyla saçılıyor. $\\lambda_C = 2.43\\text{ pm}$ alarak saçılan fotonun dalga boyu $\\lambda'$ kaç $\\text{pm}$ olur?",
+              "answer": 11.22,
+              "tolerance": 0.05,
+              "unit": "pm",
+              "hint": "Önce $\\Delta\\lambda = 2.43 \\times (1 - 0.5)$ hesaplayın, sonra $\\lambda' = \\lambda + \\Delta\\lambda$ toplayın.",
+              "solution": "Δλ = λ_C · (1 - cos 60°) = 2.43 × (1 - 0.5) = 1.215 pm\nλ' = λ + Δλ = 10.00 + 1.215\nλ' ≈ 11.22 pm",
+              "explanation": "$60^\\circ$ saçılmada dalga boyu yaklaşık $1.22\\text{ pm}$ uzayarak $10.00\\text{ pm}$'den $11.22\\text{ pm}$'ye çıkar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "de Broglie Madde Dalgaları ve Elektron Kırınımı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Louis de Broglie Hipotezi: Madde Dalgaları",
+              "body": "Fotonların $p = h/\\lambda$ momentumu taşımasından esinlenen Louis de Broglie, kütleli her parçacığa da bir dalga boyu eşlik ettiğini öne sürdü: $\\lambda = \\frac{h}{p} = \\frac{h}{mv}$. Göreli olmayan hızlarda $p = \\sqrt{2mK}$ olduğundan $\\lambda = \\frac{h}{\\sqrt{2mK}}$ olur. $V$ potansiyel farkıyla hızlandırılan bir elektron için pratik formül $\\lambda \\approx \\frac{1.23}{\\sqrt{V}}\\text{ nm}$ değerini verir.",
+              "example": "$V = 54\\text{ V}$ ile hızlandırılan elektronun dalga boyu $\\lambda \\approx 0.167\\text{ nm}$ olup kristal atom aralığına yakındır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı kinetik enerjiye sahip bir elektron ve bir proton karşılaştırıldığında, kütlesi daha küçük olan elektronun de Broglie dalga boyu daha uzundur.",
+              "answer": true,
+              "explanation": "$\\lambda = h/\\sqrt{2mK}$ bağıntısında $K$ sabitken kütle $m$ paydada yer alır; elektronun kütlesi protondan $1836$ kat küçük olduğundan dalga boyu $\\sqrt{1836} \\approx 42.8$ kat daha uzundur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir tenis topu ($m = 0.06\\text{ kg}$, $v = 20\\text{ m/s}$) havada uçarken neden dalga kırınımı gözlemlenmez?",
+              "answer": "Momentumu çok büyük, $h$ çok küçük olduğundan de Broglie dalga boyu $\\sim 10^{-34}\\text{ m}$ ile hiçbir yarıktan kırınıma uğrayamayacak kadar küçüktür.",
+              "distractors": [
+                "de Broglie yasası yalnızca elektrik yüklü parçacıklar için geçerlidir.",
+                "Makroskopik cisimlerin hızı $c$'den küçük olduğu için dalga boyu sıfırdır.",
+                "Tenis topunun dalga boyu çok uzun olduğundan gözle seçilemez."
+              ],
+              "explanation": "Kırınımın gözlenmesi için dalga boyunun engel/yarık boyutuna yakın olması gerekir; $10^{-34}\\text{ m}$ bir atom çekirdeğinden bile $10^{19}$ kat küçüktür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Davisson-Germer deneyi elektronların dalga doğasını nasıl kanıtladı?",
+              "back": "Nikel kristal yüzeyine gönderilen düşük enerjili elektron demetinin tıpkı X-ışınları gibi belirli açılarda Bragg kırınımı ($2d\\sin\\theta = n\\lambda$) maksimumları oluşturduğunu ve ölçülen dalga boyunun $\\lambda = h/p$ ile uyuştuğunu gösterdi."
+            },
+            {
+              "type": "info",
+              "title": "Elektron Kırınımı ve Elektron Mikroskobu",
+              "body": "Kristaldeki düzenli atom düzlemleri elektron dalgaları için doğal bir kırınım ağı görevi görür ve yapıcı girişim Bragg koşuluyla belirlenir: $2d\\sin\\theta = n\\lambda$. Yüksek gerilimle ($V \\sim 10^4\\text{ V}$) hızlandırılan elektronların dalga boyu görünür ışıktan binlerce kat kısa olduğundan elektron mikroskopları atomik ölçekte çözünürlük sağlar.",
+              "example": "Çift yarık deneyine elektronlar teker teker gönderilse bile ekranda zamanla dalga girişim saçakları birikir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir elektron mikroskobunda hızlandırma gerilimi $V$, $4$ katına çıkarılırsa elektronların de Broglie dalga boyu (göreli olmayan limitte) nasıl değişir?",
+              "answer": "Yarıya iner ve mikroskobun ayırma gücü artar.",
+              "distractors": [
+                "$4$ katına çıkar ve ayırma gücü azalır.",
+                "$2$ katına çıkar.",
+                "$4$'te $1$'ine iner."
+              ],
+              "explanation": "$\\lambda \\propto 1/\\sqrt{V}$ olduğundan $V \\to 4V$ yapıldığında $\\lambda \\to \\lambda / \\sqrt{4} = \\lambda / 2$ olur; daha kısa dalga boyu daha ince ayrıntıları çözer."
+            },
+            {
+              "type": "multi",
+              "question": "Bu ünitenin tamamını gözden geçirelim: Dalga-parçacık ikiliğiyle ilgili hangi ifadeler doğrudur?",
+              "answers": [
+                "Fotoelektrik ve Compton olayları elektromanyetik dalgaların parçacık (foton) davranışını gösterir.",
+                "Davisson-Germer ve elektron çift yarık deneyleri kütleli parçacıkların dalga davranışını gösterir.",
+                "Hem fotonlar hem kütleli parçacıklar için $p = h/\\lambda$ bağıntısı ortak olarak geçerlidir."
+              ],
+              "distractors": [
+                "Yalnızca kütlesiz parçacıklar girişim ve kırınım yapabilir.",
+                "Bir elektronun momentumu artarsa de Broglie dalga boyu da uzar."
+              ],
+              "explanation": "$p = h/\\lambda$ tüm kuantum nesneleri için ortaktır: momentum arttıkça dalga boyu kısalır ve hem ışık hem madde uygun deneyde dalga veya parçacık özelliği sergiler."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki nesneleri de Broglie dalga boyu en kısadan en uzuna doğru sıralayın.",
+              "items": [
+                "10 m/s hızla koşan 70 kg'lık atlet",
+                "100 V ile hızlandırılmış proton",
+                "100 V ile hızlandırılmış elektron",
+                "1 V ile hızlandırılmış elektron"
+              ],
+              "explanation": "Atletin momentumu devasa olduğundan en kısa $\\lambda$; $100\\text{ V}$ proton elektronun $\\sim 43$ katı momentuma sahiptir; $1\\text{ V}$ elektron ise $100\\text{ V}$ elektrondan $10$ kat daha uzun dalga boyludur."
+            },
+            {
+              "type": "fill",
+              "text": "Kristal düzlemler arası mesafe $d$ olmak üzere elektron kırınımında yapıcı girişim {{Bragg}} koşulu $2d\\sin\\theta = n\\lambda$ ile belirlenir ve $V$ gerilimi arttıkça kırınım açısı $\\theta$ {{küçülür}}.",
+              "distractors": [
+                "Wien",
+                "büyür",
+                "Carnot"
+              ],
+              "explanation": "$V$ artınca $\\lambda \\propto 1/\\sqrt{V}$ küçülür; Bragg denkleminde $\\sin\\theta = n\\lambda/(2d)$ olduğundan kırınım halkaları merkeze doğru daralır."
+            },
+            {
+              "type": "type",
+              "question": "Elektronlar gibi kütleli parçacıklara da $\\lambda = h/p$ dalga boyu eşlik ettiğini öne süren Fransız fizikçinin soyadı nedir?",
+              "answer": "de Broglie",
+              "accept": [
+                "de Broglie",
+                "de broglie",
+                "Broglie",
+                "broglie"
+              ],
+              "explanation": "Louis de Broglie 1924 doktora tezinde madde dalgaları hipotezini öne sürmüş ve 1929 Nobel Fizik Ödülü'nü kazanmıştır."
+            },
+            {
+              "type": "number",
+              "question": "Durgun halden $V = 100\\text{ V}$ potansiyel farkıyla hızlandırılan bir elektronun de Broglie dalga boyu ($\\lambda \\approx 1.23 / \\sqrt{V}\\text{ nm}$) kaç $\\text{nm}$ olur?",
+              "answer": 0.123,
+              "tolerance": 0.003,
+              "unit": "nm",
+              "hint": "$\\sqrt{100} = 10$ değerini $\\lambda \\approx 1.23 / \\sqrt{V}$ formülüne yerleştirin.",
+              "solution": "V = 100 V ⇒ √V = 10\nλ ≈ 1.23 / √100\nλ ≈ 0.123 nm",
+              "explanation": "$0.123\\text{ nm}$ ($1.23\\text{ Å}$) tam olarak kristal katılardaki atomlar arası mesafe ölçeğindedir; bu nedenle $100\\text{ V}$ elektronlar belirgin kırınım verir."
+            },
+            {
+              "type": "number",
+              "question": "Göreli olmayan hızdaki bir elektronun de Broglie dalga boyu $\\lambda_1 = 0.60\\text{ nm}$'dir. Elektronun kinetik enerjisi $9$ katına çıkarılırsa ($K_2 = 9K_1$) yeni dalga boyu $\\lambda_2$ kaç $\\text{nm}$ olur?",
+              "answer": 0.2,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "$\\lambda = h/\\sqrt{2mK}$ gereği $\\lambda$ değeri $\\sqrt{K}$ ile ters orantılıdır.",
+              "solution": "λ ∝ 1 / √K\nK_2 = 9 · K_1 ⇒ √K_2 = 3 · √K_1\nλ_2 = λ_1 / 3 = 0.60 / 3 = 0.20 nm",
+              "explanation": "Kinetik enerji $9$ katına çıkınca momentum $3$ katına çıkar; buna bağlı olarak de Broglie dalga boyu üçte birine ($0.20\\text{ nm}$) iner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Atom Tayfları, Belirsizlik ve 1B Kuantum Kuyusu",
+      "description": "Bohr hidrojen enerji düzeyleri, Heisenberg belirsizlik sınırları, Born olasılık yoğunluğu, 1B sonsuz potansiyel kuyusu ve tünelleme.",
+      "emoji": "🌊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Bohr Hidrojen Modeli ve Atomik Geçiş Enerjileri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bohr Atom Modeli ve Enerji Düzeyleri",
+              "body": "Niels Bohr, hidrojen elektronunun yalnızca açısal momentumun $L = n\\hbar$ ($n = 1, 2, 3, \\dots$) olduğu kararlı yörüngelerde ışınım yapmadan döndüğünü öne sürdü. Bu koşul de Broglie duran dalgası $2\\pi r_n = n\\lambda$ ile özdeştir. Yörünge yarıçapı $r_n = n^2 a_0$ ($a_0 \\approx 0.0529\\text{ nm}$) ve enerji düzeyleri $E_n = -\\frac{13.6}{n^2}\\text{ eV}$ olur.",
+              "example": "Taban durum ($n=1$) enerjisi $-13.6\\text{ eV}$ olup iyonlaşma enerjisi $+13.6\\text{ eV}$'dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hidrojen atomunda baş kuantum sayısı $n$ büyüdükçe ardışık enerji düzeyleri arasındaki fark küçülür ve enerjiler $0\\text{ eV}$ sınırında sıklaşır.",
+              "answer": true,
+              "explanation": "$E_n = -13.6/n^2$ olduğundan $n=1$ ile $n=2$ arası $10.2\\text{ eV}$ iken $n=3$ ile $n=4$ arası yalnızca $0.66\\text{ eV}$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki hidrojen enerji düzeylerine göre $n=2$ düzeyinden $n=1$ taban düzeyine inen bir elektronun saldığı fotonun enerjisi kaç $\\text{eV}$ olur?",
+              "chart": {
+                "type": "bar",
+                "title": "Hidrojen Atomunun İlk Beş Enerji Düzeyi E_n (eV)",
+                "labels": [
+                  "n=1",
+                  "n=2",
+                  "n=3",
+                  "n=4",
+                  "n=5"
+                ],
+                "values": [
+                  -13.6,
+                  -3.4,
+                  -1.51,
+                  -0.85,
+                  -0.54
+                ],
+                "y": "Enerji (eV)"
+              },
+              "answer": "$10.2\\text{ eV}$",
+              "distractors": [
+                "$13.6\\text{ eV}$",
+                "$3.4\\text{ eV}$",
+                "$17.0\\text{ eV}$"
+              ],
+              "explanation": "Grafikten $E_2 = -3.4\\text{ eV}$ ve $E_1 = -13.6\\text{ eV}$ okunur; salınan foton enerjisi $\\Delta E = -3.4 - (-13.6) = 10.2\\text{ eV}$ olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Hidrojen tayfındaki Lyman, Balmer ve Paschen serileri hangi son enerji düzeylerine iner?",
+              "back": "Lyman serisi $n_f = 1$ (morötesi), Balmer serisi $n_f = 2$ (görünür ışık), Paschen serisi ise $n_f = 3$ (kızılötesi) düzeyine inen geçişlerden oluşur."
+            },
+            {
+              "type": "info",
+              "title": "Foton Salımı, Soğurma ve Tayf Serileri",
+              "body": "Elektron yüksek $E_i$ düzeyinden düşük $E_f$ düzeyine indiğinde tam $\\Delta E = E_i - E_f = hf = \\frac{hc}{\\lambda}$ enerjili bir foton salar. Tersine, bir atom yalnızca kendi düzey farklarına tam eşleşen fotonları soğurabilir. Bu nedenle gazların emisyon ve absorpsiyon tayfları elementlere özgü kesikli çizgilerden oluşur.",
+              "example": "Taban durumdaki hidrojene $11.0\\text{ eV}$'lik bir foton gönderilirse ($10.2$ ile $12.09\\text{ eV}$ arasında olduğundan) soğurulmaz."
+            },
+            {
+              "type": "match",
+              "question": "Hidrojen atomundaki geçişleri ait oldukları tayf serisi veya olayla eşleştirin.",
+              "pairs": [
+                [
+                  "$n = 2 \\to n = 1$ ($10.2\\text{ eV}$)",
+                  "Lyman serisi (morötesi)"
+                ],
+                [
+                  "$n = 3 \\to n = 2$ ($1.89\\text{ eV}$)",
+                  "Balmer serisi (görünür kırmızı)"
+                ],
+                [
+                  "$n = 4 \\to n = 3$ ($0.66\\text{ eV}$)",
+                  "Paschen serisi (kızılötesi)"
+                ],
+                [
+                  "$n = 1 \\to n = \\infty$ ($13.6\\text{ eV}$)",
+                  "Taban durumdan iyonlaşma"
+                ]
+              ],
+              "explanation": "Son düzey $n_f$ büyüdükçe geçiş enerjisi hızla küçülür ve salınan foton UV'den görünür ve kızılötesine kayar."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki ünitedeki de Broglie dalgalarını hatırlayın: Bohr'un $n = 3$ yörüngesinin çevresi $2\\pi r_3$, elektronun o yörüngedeki de Broglie dalga boyunun kaç katıdır?",
+              "answer": "Tam $3$ katı ($2\\pi r_3 = 3\\lambda$)",
+              "distractors": [
+                "$9$ katı ($2\\pi r_3 = 9\\lambda$)",
+                "$1$ katı ($2\\pi r_3 = \\lambda$)",
+                "$6$ katı ($2\\pi r_3 = 6\\lambda$)"
+              ],
+              "explanation": "Yörüngede yıkıcı girişim olmadan kararlı duran dalga oluşması için çevre tam $n$ dalga boyu içermelidir: $2\\pi r_n = n\\lambda$."
+            },
+            {
+              "type": "fill",
+              "text": "Bohr modelinde hidrojenin $n = 3$ yörünge yarıçapı $r_3 = $ {{9 a_0}} olurken elektronun enerjisi taban duruma göre büyüklükçe {{9}} kat küçülür.",
+              "distractors": [
+                "3 a_0",
+                "3",
+                "6 a_0"
+              ],
+              "explanation": "Yarıçap $r_n = n^2 a_0 = 9a_0$ şeklinde büyürken enerji $E_n = -13.6/n^2 = -13.6/9 \\approx -1.51\\text{ eV}$ olur."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki hidrojen geçişlerini salınan fotonun dalga boyu en kısadan (en yüksek enerji) en uzuna (en düşük enerji) doğru sıralayın.",
+              "items": [
+                "n = 3 → n = 1 (ΔE = 12.09 eV)",
+                "n = 2 → n = 1 (ΔE = 10.20 eV)",
+                "n = 3 → n = 2 (ΔE = 1.89 eV)",
+                "n = 4 → n = 3 (ΔE = 0.66 eV)"
+              ],
+              "explanation": "$\\lambda = hc/\\Delta E$ olduğundan enerji farkı büyüdükçe dalga boyu kısalır; en yüksek enerjili Lyman geçişleri en kısa dalga boyludur."
+            },
+            {
+              "type": "multi",
+              "question": "Taban durumdaki ($n=1$, $E_1 = -13.6\\text{ eV}$) bir hidrojen atomu aşağıdaki fotonlardan hangilerini soğurabilir?",
+              "answers": [
+                "$10.2\\text{ eV}$ enerjili foton ($n=1 \\to 2$ uyarımı)",
+                "$12.09\\text{ eV}$ enerjili foton ($n=1 \\to 3$ uyarımı)",
+                "$15.0\\text{ eV}$ enerjili foton (iyonlaşma + $1.4\\text{ eV}$ kinetik enerji)"
+              ],
+              "distractors": [
+                "$8.0\\text{ eV}$ enerjili foton",
+                "$11.5\\text{ eV}$ enerjili foton"
+              ],
+              "explanation": "Bağlı durumlar arasında yalnızca tam düzey farkları ($10.2$, $12.09\\text{ eV}$) soğurulur; iyonlaşma eşiği $13.6\\text{ eV}$ üzerindeki sürekli enerjiler ise elektronu serbest bırakarak soğurulabilir."
+            },
+            {
+              "type": "number",
+              "question": "Hidrojen atomunda elektron $n = 3$ düzeyinden ($E_3 = -1.51\\text{ eV}$) $n = 2$ düzeyine ($E_2 = -3.40\\text{ eV}$) iniyor. Salınan Balmer-alfa fotonunun enerjisi kaç $\\text{eV}$ olur?",
+              "answer": 1.89,
+              "tolerance": 0.02,
+              "unit": "eV",
+              "hint": "Foton enerjisi için $\\Delta E = E_3 - E_2$ farkını alın.",
+              "solution": "E_3 = -1.51 eV, E_2 = -3.40 eV\nΔE = E_3 - E_2 = -1.51 - (-3.40)\nΔE = 1.89 eV",
+              "explanation": "$1.89\\text{ eV}$ enerjili fotonun dalga boyu $1240/1.89 \\approx 656\\text{ nm}$ olup hidrojenin ünlü parlak kırmızı H-alfa çizgisidir."
+            },
+            {
+              "type": "number",
+              "question": "Hidrojen atomunun $n = 2$ uyarılmış düzeyindeki bir elektronu atomdan tamamen koparmak (iyonlaştırmak, $E_\\infty = 0$) için gereken en küçük enerji kaç $\\text{eV}$ olur?",
+              "answer": 3.4,
+              "tolerance": 0.05,
+              "unit": "eV",
+              "hint": "$E_2 = -13.6 / 2^2$ değerini hesaplayıp $E_\\infty - E_2$ farkını bulun.",
+              "solution": "E_2 = -13.6 / 2² = -13.6 / 4 = -3.4 eV\nE_iyon = 0 - (-3.4) = 3.4 eV",
+              "explanation": "$n=2$ düzeyindeki elektron çekirdeğe $3.4\\text{ eV}$ ile bağlıdır; bu kadar enerji verildiğinde serbest hale geçer."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Heisenberg Belirsizlik Bağıntısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Konum-Momentum Belirsizliği",
+              "body": "Werner Heisenberg, bir kuantum parçacığının konumunun ($\\Delta x$) ve aynı eksendeki momentumunun ($\\Delta p_x$) aynı anda sınırsız kesinlikle belirlenemeyeceğini gösterdi: $\\Delta x\\,\\Delta p_x \\ge \\frac{\\hbar}{2}$. Burada $\\hbar = \\frac{h}{2\\pi} \\approx 1.055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ ve pratik sabit $\\hbar c \\approx 197\\text{ eV}\\cdot\\text{nm}$ değerindedir.",
+              "example": "Bu sınır ölçüm aletinin kusurundan değil, parçacığın dalga paketinin matematiksel doğasından kaynaklanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Heisenberg belirsizlik ilkesi yalnızca mevcut laboratuvar cihazlarının yetersizliğinden kaynaklanır; gelecekte kusursuz detektörlerle aşılabilir.",
+              "answer": false,
+              "explanation": "Belirsizlik bağıntısı cihaz hatası değil, dalga fonksiyonu ile Fourier bileşenleri arasındaki temel kuantum sınırından doğan evrensel bir doğa yasasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir elektronun konum belirsizliği $\\Delta x$ üçte birine ($\\Delta x / 3$) sıkıştırılırsa, momentum belirsizliğinin alt sınırı $\\Delta p_{\\min}$ nasıl değişir?",
+              "answer": "$3$ katına çıkar.",
+              "distractors": [
+                "Üçte birine iner.",
+                "$9$ katına çıkar.",
+                "Değişmez; $\\Delta p$ yalnızca kütleye bağlıdır."
+              ],
+              "explanation": "$\\Delta x\\,\\Delta p \\ge \\hbar/2$ gereği konum daraltıldıkça momentum yayılımının alt sınırı ters orantılı olarak $3$ kat büyür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Belirsizlik ilkesi elektronun atom çekirdeğine neden düşmediğini nasıl açıklar?",
+              "back": "Elektron çekirdek kadar dar bir alana ($\\Delta x \\sim 10^{-15}\\text{ m}$) sıkışırsa $\\Delta p \\ge \\hbar/(2\\Delta x)$ nedeniyle çok büyük bir kinetik enerji kazanır ve Coulomb çekimini aşarak dışarı fırlar."
+            },
+            {
+              "type": "info",
+              "title": "Enerji-Zaman Belirsizliği ve Doğal Çizgi Genişliği",
+              "body": "İkinci temel belirsizlik bağıntısı enerji ile zaman arasındadır: $\\Delta E\\,\\Delta t \\ge \\frac{\\hbar}{2}$ (burada $\\frac{\\hbar}{2} \\approx 3.3 \\times 10^{-16}\\text{ eV}\\cdot\\text{s}$). Uyarılmış bir atom düzeyi yalnızca sonlu $\\Delta t$ ömrü boyunca yaşadığı için enerjisi tam keskin olamaz; $\\Delta E$ kadar bir doğal enerji (ve tayf çizgisi) genişliği oluşur.",
+              "example": "Kararlı taban durumda $\\Delta t \\to \\infty$ olduğundan enerji genişliği $\\Delta E \\to 0$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir atomun iki uyarılmış düzeyi karşılaştırılıyor: A düzeyinin ortalama yaşam süresi $10^{-8}\\text{ s}$, B düzeyininki $10^{-12}\\text{ s}$'dir. Hangisinin enerji belirsizliği (doğal tayf çizgi genişliği) daha büyüktür?",
+              "answer": "B düzeyi; çünkü yaşam süresi $10^4$ kat daha kısa olduğundan $\\Delta E_{\\min}$ $10^4$ kat daha geniştir.",
+              "distractors": [
+                "A düzeyi; çünkü daha uzun yaşadığı için daha çok enerji yayılır.",
+                "İkisinin de doğal çizgi genişliği tam sıfırdır.",
+                "Yalnızca atom kütlesi bilindiğinde kıyaslanabilir."
+              ],
+              "explanation": "$\\Delta E \\ge \\hbar/(2\\Delta t)$ olduğundan kısa ömürlü kuantum durumları daha geniş enerji belirsizliğine sahiptir."
+            },
+            {
+              "type": "fill",
+              "text": "Tek yarık deneyinde yarık genişliği $\\Delta y$ daraltıldıkça elektronun yarık doğrultusundaki momentum belirsizliği $\\Delta p_y$ {{büyür}} ve ekrandaki merkezi kırınım deseni {{genişler}}.",
+              "distractors": [
+                "küçülür",
+                "daralır",
+                "kaybolur"
+              ],
+              "explanation": "Konumu dar bir yarığa hapsetmek enine momentum yayılımını artırır; bu dalga optiğindeki kırınım genişlemesiyle birebir uyumludur."
+            },
+            {
+              "type": "multi",
+              "question": "Heisenberg belirsizlik bağıntılarıyla ilgili aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "$\\Delta x\\,\\Delta p_x \\ge \\hbar/2$ yalnızca aynı eksen ($x$ ile $p_x$) için geçerlidir.",
+                "Sınırlı bir bölgeye hapsedilen parçacığın kinetik enerjisi sıfır olamaz (sıfır noktası enerjisi).",
+                "Çok kısa ömürlü parçacık rezonanslarının kütle-enerji genişliği $\\Delta E \\approx \\hbar/(2\\Delta t)$ ile tahmin edilir."
+              ],
+              "distractors": [
+                "$\\Delta x$ ile dik doğrultudaki $\\Delta p_y$ de birbirini sınırlar.",
+                "Klasik Bohr yörüngelerinde hem $r$ hem $p_r$ aynı anda tam kesindir ve belirsizlik ilkesiyle çelişmez."
+              ],
+              "explanation": "Belirsizlik eşlenik çiftler ($x, p_x$) arasındadır; Bohr'un keskin yörüngeleri aslında belirsizlik ilkesiyle çeliştiği için yerini olasılık bulutlarına bırakmıştır."
+            },
+            {
+              "type": "build",
+              "question": "İndirgenmiş Planck sabiti $\\hbar$'ı kullanarak konum belirsizliği $\\Delta x$ verildiğinde minimum momentum belirsizliği $\\Delta p_{\\min}$ ifadesini kurun.",
+              "answer": [
+                "Δp_min",
+                "=",
+                "ħ",
+                "/ (2 · Δx)"
+              ],
+              "distractors": [
+                "· (2 · Δx)",
+                "/ c"
+              ],
+              "explanation": "$\\Delta x\\,\\Delta p \\ge \\hbar/2$ eşitsizliğinde her iki taraf $\\Delta x$'e bölündüğünde alt sınır $\\Delta p_{\\min} = \\hbar / (2\\Delta x)$ elde edilir."
+            },
+            {
+              "type": "type",
+              "question": "Planck sabitinin $2\\pi$'ye bölünmesiyle tanımlanan $\\hbar$ sembolünün Türkçe adı nedir?",
+              "answer": "indirgenmiş Planck sabiti",
+              "accept": [
+                "indirgenmiş Planck sabiti",
+                "indirgenmis planck sabiti",
+                "Dirac sabiti",
+                "dirac sabiti"
+              ],
+              "explanation": "$\\hbar = h/(2\\pi)$ ifadesine indirgenmiş Planck sabiti (veya Dirac sabiti) denir ve kuantum mekaniğinde sıkça kullanılır."
+            },
+            {
+              "type": "number",
+              "question": "Bir elektronun konum belirsizliği $\\Delta x = 0.50\\text{ nm}$ olarak ölçülüyor. $\\hbar c = 197\\text{ eV}\\cdot\\text{nm}$ alarak $\\Delta p_{\\min} \\cdot c$ değerini (enerji eşdeğeri olarak) $\\text{eV}$ cinsinden hesaplayın.",
+              "answer": 197,
+              "tolerance": 2,
+              "unit": "eV",
+              "hint": "$\\Delta x\\,\\Delta p \\ge \\hbar/2$ eşitsizliğinin iki yanını $c$ ile çarpıp $\\Delta p_{\\min}\\,c = \\hbar c / (2\\Delta x)$ yazın.",
+              "solution": "Δp_min · c = (ħc) / (2 · Δx)\n2 · Δx = 2 × 0.50 = 1.00 nm\nΔp_min · c = 197 / 1.00 = 197 eV",
+              "explanation": "$0.50\\text{ nm}$ ölçeğinde elektronun momentum belirsizliği $197\\text{ eV}/c$ mertebesindedir; bu da atom ölçeğinde eV düzeyinde kinetik enerjiye yol açar."
+            },
+            {
+              "type": "number",
+              "question": "Çok kısa ömürlü bir uyarılmış kuantum halinin yaşam süresi $\\Delta t = 1.1 \\times 10^{-16}\\text{ s}$'dir. $\\frac{\\hbar}{2} = 3.3 \\times 10^{-16}\\text{ eV}\\cdot\\text{s}$ alarak minimum enerji belirsizliği $\\Delta E_{\\min}$ kaç $\\text{eV}$ olur?",
+              "answer": 3,
+              "tolerance": 0.1,
+              "unit": "eV",
+              "hint": "$\\Delta E_{\\min} = (\\hbar / 2) / \\Delta t$ bölme işlemini yapın.",
+              "solution": "ħ/2 = 3.3 × 10⁻¹⁶ eV·s, Δt = 1.1 × 10⁻¹⁶ s\nΔE_min = (3.3 × 10⁻¹⁶) / (1.1 × 10⁻¹⁶)\nΔE_min = 3.0 eV",
+              "explanation": "$10^{-16}\\text{ s}$ ölçeğindeki çok kısa ömür, enerji düzeyinde $3\\text{ eV}$ gibi belirgin bir doğal genişlemeye yol açar."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Dalga Fonksiyonu, Born Kuralı ve Normalizasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Schrödinger Denklemi ve Born Olasılık Yorumu",
+              "body": "Kuantum mekaniğinde bir parçacığın durumunu dalga fonksiyonu $\\psi(x)$ tanımlar ve zamandan bağımsız 1B Schrödinger denklemini sağlar: $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V(x)\\psi = E\\psi$. Max Born'a göre $|\\psi(x)|^2$ olasılık yoğunluğudur; parçacığın $[a, b]$ aralığında bulunma olasılığı $P(a \\le x \\le b) = \\int_a^b |\\psi(x)|^2\\,dx$ ile hesaplanır.",
+              "example": "$\\psi(x)$ negatif veya karmaşık olabilir, fakat $|\\psi(x)|^2 = \\psi^*(x)\\psi(x) \\ge 0$ daima gerçel ve negatif olmayandır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir dalga fonksiyonunun kendisi $\\psi(x)$ doğrudan bulunma olasılığını verir ve bu nedenle hiçbir noktada negatif değer alamaz.",
+              "answer": false,
+              "explanation": "$\\psi(x)$ bir olasılık genliğidir; negatif ya da karmaşık olabilir. Olasılık yoğunluğu olan büyüklük modülünün karesi $|\\psi(x)|^2$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir boyutlu uzayda geçerli bir dalga fonksiyonunun tüm uzay üzerindeki normalizasyon koşulu $\\int_{-\\infty}^{\\infty} |\\psi(x)|^2\\,dx = 1$ fiziksel olarak ne anlama gelir?",
+              "answer": "Parçacığın uzayda herhangi bir yerde bulunma toplam olasılığı tam olarak $1$ ($\\%100$)'dir.",
+              "distractors": [
+                "Parçacığın toplam enerjisi daima $1\\text{ eV}$'ye eşittir.",
+                "Dalga fonksiyonunun maksimum genliği her zaman $1$'dir.",
+                "Parçacık mutlaka $x = 1$ noktasında bulunur."
+              ],
+              "explanation": "Olasılık yoğunluğunun tüm olası konumlar üzerinden integrali toplam olasılığı verir; tek bir parçacık uzayda kesinlikle bir yerde bulunduğundan integral $1$ olmalıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dalga fonksiyonunda düğüm noktası ne demektir?",
+              "back": "$\\psi(x) = 0$ ve dolayısıyla olasılık yoğunluğu $|\\psi(x)|^2 = 0$ olan, parçacığın o noktada bulunma olasılık yoğunluğunun sıfırlandığı konumdur."
+            },
+            {
+              "type": "info",
+              "title": "Fiziksel Dalga Fonksiyonunun Koşulları ve Boyutu",
+              "body": "Fiziksel olarak kabul edilebilir bir $\\psi(x)$ fonksiyonu tek değerli, sürekli ve sonlu olmalı; $x \\to \\pm\\infty$ iken sıfıra gitmelidir ki $\\int |\\psi|^2\\,dx$ integrali sonlu olup normalize edilebilsin. 1B uzayda $|\\psi(x)|^2\\,dx$ boyutsuz olasılık olduğundan $|\\psi(x)|^2$'nin birimi $\\text{m}^{-1}$ (veya $\\text{nm}^{-1}$), $\\psi(x)$'in birimi ise $\\text{m}^{-1/2}$ olur.",
+              "example": "$\\psi(x) = -2\\psi_0$ noktasındaki olasılık yoğunluğu, $\\psi(x) = +\\psi_0$ noktasındakinin $(-2)^2 = 4$ katıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir 1B sistemde A noktasında $\\psi(x_A) = +0.30\\text{ nm}^{-1/2}$, B noktasında $\\psi(x_B) = -0.60\\text{ nm}^{-1/2}$ ölçülüyor. Eşit çok dar $\\Delta x$ aralıklarında parçacığı B'de bulma olasılığı A'dakinin kaç katıdır?",
+              "answer": "$4$ katı",
+              "distractors": [
+                "$2$ katı",
+                "$-2$ katı",
+                "$0.25$ katı"
+              ],
+              "explanation": "Olasılık $|\\psi|^2$ ile orantılıdır: $|-0.60|^2 / |+0.30|^2 = 0.36 / 0.09 = 4$ katı çıkar; eksi işaret kare alınınca pozitif olur."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri 1B uzayda fiziksel olarak geçerli veya geçersiz dalga fonksiyonlarına göre ayırın.",
+              "categories": [
+                {
+                  "name": "Fiziksel Olarak Geçerli",
+                  "items": [
+                    "Sürekli ve tek değerli fonksiyon",
+                    "x → ±∞ giderken sıfıra sönümlenen fonksiyon",
+                    "∫|ψ(x)|² dx = 1 koşulunu sağlayan fonksiyon"
+                  ]
+                },
+                {
+                  "name": "Fiziksel Olarak Geçersiz",
+                  "items": [
+                    "Bir noktada sonsuza ıraksayan fonksiyon",
+                    "Aynı x noktasında iki farklı değer alan fonksiyon",
+                    "Tüm uzayda sıfırdan farklı sabit c kalan fonksiyon"
+                  ]
+                }
+              ],
+              "explanation": "Sonsuza ıraksayan, çok değerli veya sonsuz aralıkta sabit kalıp integrali sonsuz olan fonksiyonlar normalize edilemediği için fiziksel durum tanımlayamaz."
+            },
+            {
+              "type": "fill",
+              "text": "1B uzayda olasılık yoğunluğu $|\\psi(x)|^2$'nin birimi {{uzunluk^(-1)}} olduğundan dalga fonksiyonu $\\psi(x)$'in kendisi {{uzunluk^(-1/2)}} boyutuna sahiptir.",
+              "distractors": [
+                "boyutsuz",
+                "enerji",
+                "uzunluk"
+              ],
+              "explanation": "$|\\psi(x)|^2\\,dx$ çarpımı boyutsuz bir olasılık vermelidir; $dx$ uzunluk boyutunda olduğundan $|\\psi|^2$ birimi $1/\\text{uzunluk}$ ve $\\psi$ birimi $1/\\sqrt{\\text{uzunluk}}$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki belirsizlik ilkesiyle bağlayalım: Bir parçacığın dalga fonksiyonu $\\psi(x)$ çok dar bir bölgeye sıkıştırılırsa ($\\Delta x$ çok küçük) ne olur?",
+              "answer": "Dalga paketi çok geniş bir momentum (dalga boyu) aralığının üst üste binmesiyle oluşur; yani $\\Delta p$ büyür.",
+              "distractors": [
+                "Dalga fonksiyonu tek bir keskin sinüs dalgasına dönüşür ve $\\Delta p = 0$ olur.",
+                "Normalizasyon integrali $1$'den büyük çıkar.",
+                "Parçacığın kütlesi sıfıra düşer."
+              ],
+              "explanation": "Dar bir dalga paketi oluşturmak için çok sayıda farklı dalga boyunun ($\\lambda = h/p$) girişimi gerekir; bu da momentum belirsizliğini $\\Delta p \\ge \\hbar/(2\\Delta x)$ büyütür."
+            },
+            {
+              "type": "type",
+              "question": "$|\\psi(x)|^2$ büyüklüğünün parçacığı bulma olasılık yoğunluğunu verdiğini öne süren Nobel ödüllü fizikçinin soyadı nedir?",
+              "answer": "Born",
+              "accept": [
+                "Born",
+                "born",
+                "Max Born",
+                "max born"
+              ],
+              "explanation": "Max Born 1926'da dalga fonksiyonunun istatistiksel olasılık yorumunu (Born kuralı) geliştirmiştir."
+            },
+            {
+              "type": "number",
+              "question": "Bir parçacığın dalga fonksiyonu $0 \\le x \\le 4\\text{ nm}$ aralığında sabit $\\psi(x) = A$, bu aralık dışında $0$'dır. Normalizasyon koşuluna ($\\int_0^4 A^2\\,dx = 1$) göre pozitif $A$ sabiti kaç $\\text{nm}^{-1/2}$ olur?",
+              "answer": 0.5,
+              "tolerance": 0,
+              "unit": "nm⁻¹/²",
+              "hint": "$A^2 \\times (4 - 0) = 1$ denkleminden $A$'yı çözün.",
+              "solution": "∫₀⁴ A² dx = A² · 4 = 1\nA² = 1 / 4 = 0.25 nm⁻¹\nA = √0.25 = 0.5 nm⁻¹/²",
+              "explanation": "Sabit yoğunluk $4\\text{ nm}$ uzunluğa yayıldığında $|\\psi|^2 = 0.25\\text{ nm}^{-1}$ ve genlik $A = 0.5\\text{ nm}^{-1/2}$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki $0 \\le x \\le 4\\text{ nm}$ aralığında düzgün dağılmış ($|\\psi(x)|^2 = 0.25\\text{ nm}^{-1}$) parçacığın $1\\text{ nm} \\le x \\le 2\\text{ nm}$ aralığında bulunma olasılığı yüzde kaçtır?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "$P = \\int_1^2 |\\psi(x)|^2\\,dx = 0.25 \\times (2 - 1)$ değerini yüzdeye çevirin.",
+              "solution": "P(1 ≤ x ≤ 2) = ∫₁² 0.25 dx\nP = 0.25 × (2 - 1) = 0.25\nYüzde olarak: 0.25 × 100 = %25",
+              "explanation": "Toplam $4\\text{ nm}$'lik bölgenin $1\\text{ nm}$'lik dilimi tüm aralığın dörtte biri olduğundan bulunma olasılığı tam $\\%25$'tir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "1B Sonsuz Potansiyel Kuyusu ve Kuantum Tünelleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "1B Sonsuz Potansiyel Kuyusu (Kutudaki Parçacık)",
+              "body": "$0 < x < L$ içinde $V(x) = 0$, duvarlarda $V = \\infty$ olan 1B kuyuda sınır koşulları $\\psi(0) = \\psi(L) = 0$ duran dalgalara yol açar: $\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$ ($n = 1, 2, 3, \\dots$). İzinli enerjiler kesiklidir: $E_n = \\frac{n^2 h^2}{8mL^2} = n^2 E_1$. En düşük enerji sıfır değil $E_1 > 0$ olur (sıfır noktası enerjisi).",
+              "example": "$n$ kuantum sayısındaki durumun kuyu içinde (duvarlar hariç) $n - 1$ adet düğüm noktası vardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "1B sonsuz potansiyel kuyusunda enerji düzeyleri arasındaki aralık $n$ büyüdükçe hidrojen atomunun aksine giderek genişler.",
+              "answer": true,
+              "explanation": "Kuyuda $E_n = n^2 E_1$ olduğundan ardışık fark $E_{n+1} - E_n = (2n+1)E_1$ şeklinde $n$ arttıkça büyür ($3E_1, 5E_1, 7E_1, \\dots$)."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $L = 1$ birim genişlikli 1B sonsuz kuyunun $n=1$ (tek tepe) ve $n=2$ (çift tepe) olasılık yoğunlukları $|\\psi_n(x)|^2$ verilmiştir. Kuyunun tam ortasında ($x = 0.5$) parçacığı bulma olasılık yoğunluğu için ne söylenebilir?",
+              "chart": {
+                "type": "function",
+                "title": "1B Sonsuz Kuyuda (L = 1) Olasılık Yoğunluğu |ψ_1|² ve |ψ_2|²",
+                "fn": [
+                  "2*(sin(pi*x))^2",
+                  "2*(sin(2*pi*x))^2"
+                ],
+                "from": 0,
+                "to": 1,
+                "x": "Konum x/L",
+                "y": "|ψ(x)|²"
+              },
+              "answer": "$n = 1$ durumunda maksimum ($2$), $n = 2$ durumunda ise sıfırdır (düğüm noktası).",
+              "distractors": [
+                "Her iki durumda da $x = 0.5$ noktasında maksimumdur.",
+                "$n = 1$ durumunda sıfır, $n = 2$ durumunda maksimumdur.",
+                "Her iki durumda da kuyu boyunca sabit $1$ değerini alır."
+              ],
+              "explanation": "Grafikte $x = 0.5$ noktasında ilk eğri $2\\sin^2(\\pi/2) = 2$ tepesini yaparken ikinci eğri $2\\sin^2(\\pi) = 0$ düğüm noktasından geçer."
+            },
+            {
+              "type": "flashcard",
+              "front": "1B sonsuz kuyuda n = 0 durumu neden fiziksel olarak yasaktır?",
+              "back": "$n = 0$ yazılırsa $\\psi_0(x) = \\sqrt{2/L}\\sin(0) = 0$ her yerde sıfır olur; yani kuyuda hiç parçacık kalmaz ($\\int |\\psi|^2 dx = 0 \\ne 1$) ve belirsizlik ilkesi de $E_1 > 0$ gerektirir."
+            },
+            {
+              "type": "info",
+              "title": "Sonlu Potansiyel Engel ve Kuantum Tünelleme",
+              "body": "Gerçek fiziksel kuyuların duvarları sonsuz değil sonlu $V_0$ yüksekliğindedir. Enerjisi $E < V_0$ olan bir parçacığın dalga fonksiyonu engel sınırında sıfırlanmaz; klasik olarak yasak bölgenin içine üstel olarak sönümlenerek ($\\psi \\propto e^{-\\kappa x}$) sızar. Engel yeterince inceyse dalga karşı tarafa geçer: bu olaya kuantum tünelleme denir.",
+              "example": "Taramalı tünelleme mikroskobu (STM), çekirdeklerin alfa bozunması ve Güneş'teki proton füzyonu kuantum tünellemeyle gerçekleşir."
+            },
+            {
+              "type": "match",
+              "question": "1B sonsuz kuyunun temel özelliklerini doğru ifadelerle eşleştirin.",
+              "pairs": [
+                [
+                  "Enerji ölçeklenmesi ($E_n$)",
+                  "$n^2 E_1$"
+                ],
+                [
+                  "Kuyu genişliğine bağlılık ($E_1$)",
+                  "$1 / L^2$ ile ters orantılı"
+                ],
+                [
+                  "Kuyu içindeki düğüm sayısı",
+                  "$n - 1$"
+                ],
+                [
+                  "Sol yarıda ($0 \\le x \\le L/2$) bulunma olasılığı",
+                  "Simetri gereği tüm $n$'ler için $\\%50$"
+                ]
+              ],
+              "explanation": "Kuyudaki tüm $|\\psi_n(x)|^2$ fonksiyonları $x = L/2$'ye göre simetrik olduğundan her $n$ için sol ve sağ yarıların olasılıkları tam $\\%50$'dir."
+            },
+            {
+              "type": "multi",
+              "question": "Kuantum tünelleme olasılığı $T$ aşağıdaki değişikliklerden hangileri yapıldığında artar?",
+              "answers": [
+                "Potansiyel engelinin kalınlığı $a$ azaltıldığında",
+                "Engel yüksekliği ile parçacık enerjisi arasındaki fark ($V_0 - E$) küçültüldüğünde",
+                "Parçacığın kütlesi $m$ daha küçük olduğunda (ör. elektron, protondan çok daha kolay tüneller)"
+              ],
+              "distractors": [
+                "Potansiyel engelinin kalınlığı $a$ iki katına çıkarıldığında",
+                "Parçacığın kütlesi $100$ kat artırıldığında"
+              ],
+              "explanation": "Sönüm sabiti $\\kappa = \\sqrt{2m(V_0 - E)}/\\hbar$ ve $T \\approx e^{-2\\kappa a}$ olduğundan $a$, $m$ veya $(V_0 - E)$ küçüldükçe tünelleme olasılığı üstel olarak büyür."
+            },
+            {
+              "type": "fill",
+              "text": "Sonlu engelde tünelleme yapan parçacığın dalga fonksiyonu engel içinde {{üstel}} olarak sönümlenir ve engeli geçen parçacığın enerjisi $E$ başlangıçtakiyle {{aynı}} kalır.",
+              "distractors": [
+                "doğrusal",
+                "yarıya iner",
+                "sıfırlanır"
+              ],
+              "explanation": "Tünellemede enerji kaybolmaz; yalnızca dalganın genliği (geçme olasılığı) azalır, karşıya geçen parçacığın enerjisi yine $E$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bu ünitenin tamamını kıyaslayalım: Hidrojen atomunun enerji ölçeklenmesi ($E_n \\propto -1/n^2$) ile 1B sonsuz kuyunun enerji ölçeklenmesi ($E_n \\propto n^2$) arasındaki temel fark nedir?",
+              "answer": "Hidrojende $n$ arttıkça düzeyler sıklaşır ve $0$'da sonlanır; sonsuz kuyuda ise $n$ arttıkça düzey aralıkları açılır ve enerji sınırsız büyür.",
+              "distractors": [
+                "Her iki sistemde de enerji düzeyleri birbirine eşit aralıklıdır.",
+                "Sonsuz kuyuda düzeyler sıklaşır, hidrojende ise açılır.",
+                "Hidrojen atomunda $n=0$ izinli iken sonsuz kuyuda yasaktır."
+              ],
+              "explanation": "Coulomb potansiyeli $r \\to \\infty$'da $0$'a yaklaşırken sonsuz kuyuda parçacık sabit $L$'ye hapsolduğu için daha yüksek $n$ daha kısa dalga boyu ve $n^2$ büyümesi yaratır."
+            },
+            {
+              "type": "type",
+              "question": "Atomik ölçekte yüzey görüntülemek için elektronların vakum boşluğundan geçişini kullanan mikroskobun kısaltması nedir?",
+              "answer": "STM",
+              "accept": [
+                "STM",
+                "stm",
+                "taramalı tünelleme mikroskobu",
+                "taramali tunelleme mikroskobu"
+              ],
+              "explanation": "Taramalı Tünelleme Mikroskobu (STM), iğne ucu ile yüzey arasındaki nanometre boşluktan geçen tünelleme akımının üstel duyarlılığıyla tek tek atomları görüntüler."
+            },
+            {
+              "type": "number",
+              "question": "1B sonsuz potansiyel kuyusundaki bir elektronun taban durum enerjisi $E_1 = 2.0\\text{ eV}$'dir. Elektron $n = 3$ düzeyinden $n = 1$ taban düzeyine inerken salınan fotonun enerjisi $\\Delta E$ kaç $\\text{eV}$ olur?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "eV",
+              "hint": "Önce $E_3 = 3^2 E_1$ değerini bulun, sonra $\\Delta E = E_3 - E_1$ farkını alın.",
+              "solution": "E_1 = 2.0 eV\nE_3 = 3² × E_1 = 9 × 2.0 = 18.0 eV\nΔE = E_3 - E_1 = 18.0 - 2.0 = 16 eV",
+              "explanation": "$n=3$ düzeyi taban durumun $9$ katı ($18\\text{ eV}$) olduğundan $n=1$'e inişte $16\\text{ eV}$ enerjili bir foton salınır."
+            },
+            {
+              "type": "number",
+              "question": "Taban durum enerjisi $E_1 = 12\\text{ eV}$ olan 1B sonsuz potansiyel kuyusunun genişliği $L$ iki katına ($2L$) çıkarılırsa yeni taban durum enerjisi $E_1'$ kaç $\\text{eV}$ olur?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "eV",
+              "hint": "$E_1 = h^2 / (8 m L^2)$ olduğundan $E_1$, kuyu genişliğinin karesiyle ($L^2$) ters orantılıdır.",
+              "solution": "E_1 ∝ 1 / L²\nL' = 2L ⇒ (L')² = 4L²\nE_1' = E_1 / 4 = 12 / 4 = 3 eV",
+              "explanation": "Kuyu iki kat genişlediğinde duran dalganın dalga boyu iki kat uzar, momentum yarıya iner ve kinetik enerji ($p^2/2m$) dörtte birine ($3\\text{ eV}$) düşer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Kuantum Sayıları, Çekirdek Fiziği ve Genel Görelilik Uygulamaları",
+      "description": "Atomik kuantum sayıları ve Pauli dışarlama ilkesi, çekirdek bağlanma enerjisi, radyoaktif yarılanma ömrü, Schwarzschild yarıçapı ve kütleçekimsel kırmızıya kayma.",
+      "emoji": "🌌",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kuantum Sayıları, Spin ve Pauli Dışarlama İlkesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Atomdaki Dört Kuantum Sayısı",
+              "body": "Üç boyutlu Schrödinger denklemi bir atom elektronunu dört kuantum sayısıyla tanımlar: baş kuantum sayısı $n = 1, 2, 3, \\dots$; yörünge açısal momentumu $l = 0, 1, \\dots, n-1$ ($s, p, d, f$); manyetik kuantum sayısı $m_l = -l, \\dots, +l$ ($2l+1$ orbital) ve elektronun içkin spini $m_s = \\pm\\frac{1}{2}$ (Stern-Gerlach deneyiyle keşfedildi).",
+              "example": "$n = 2$ kabuğunda $l = 0$ ($2s$, $1$ orbital) ve $l = 1$ ($2p$, $3$ orbital) alt kabukları yer alır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Baş kuantum sayısı $n = 3$ iken $l = 3$ ve $m_l = -3$ değerleri fiziksel olarak izinli bir atom orbitalini tanımlar.",
+              "answer": false,
+              "explanation": "$l$ en fazla $n - 1$ değerini alabilir; $n = 3$ için izinli değerler yalnızca $l = 0, 1, 2$ ($3s, 3p, 3d$) olup $3f$ alt kabuğu yoktur."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki $(n, l, m_l, m_s)$ dörtlülerinden hangisi bir atom elektronu için fiziksel olarak GEÇERLİDİR?",
+              "answer": "$(3, 2, -2, +\\frac{1}{2})$",
+              "distractors": [
+                "$(2, 2, 0, -\\frac{1}{2})$",
+                "$(3, 1, +2, +\\frac{1}{2})$",
+                "$(2, 1, -1, 0)$"
+              ],
+              "explanation": "$n=3$ için $l=2 \\le n-1$, $|m_l| = 2 \\le l$ ve $m_s = +1/2$ tüm kurallara uyar; diğerlerinde sırasıyla $l=n$, $|m_l|>l$ ve $m_s=0$ kuralları ihlal edilmiştir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Stern-Gerlach deneyi elektronlar hakkında hangi beklenmedik kuantum özelliğini kanıtladı?",
+              "back": "Homojen olmayan manyetik alandan geçen gümüş atomu demetinin yalnızca iki ayrık lekeye bölünmesi, elektronun $s = 1/2$ içkin spin açısal momentumuna ($m_s = \\pm 1/2$) sahip olduğunu kanıtladı."
+            },
+            {
+              "type": "info",
+              "title": "Pauli Dışarlama İlkesi ve Kabuk Kapasiteleri",
+              "body": "Wolfgang Pauli'ye göre elektron gibi yarım tam spinli parçacıklardan (fermiyon) iki tanesi aynı kuantum sisteminde dört kuantum sayısı $(n, l, m_l, m_s)$ birden özdeş olacak biçimde bulunamaz. Her orbitalde ($n, l, m_l$) zıt spinli en fazla $2$ elektron yer alabilir; bu nedenle bir alt kabuk en fazla $2(2l+1)$, bir $n$ kabuğu ise en fazla $2n^2$ elektron alır.",
+              "example": "Periyodik tablonun kabuk yapısı ve maddenin kararlılığı doğrudan Pauli dışarlama ilkesinin sonucudur."
+            },
+            {
+              "type": "match",
+              "question": "Alt kabuk harflerini $l$ değerleri ve maksimum elektron kapasiteleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$s$ alt kabuğu ($l = 0$)",
+                  "1 orbital, en fazla 2 elektron"
+                ],
+                [
+                  "$p$ alt kabuğu ($l = 1$)",
+                  "3 orbital, en fazla 6 elektron"
+                ],
+                [
+                  "$d$ alt kabuğu ($l = 2$)",
+                  "5 orbital, en fazla 10 elektron"
+                ],
+                [
+                  "$f$ alt kabuğu ($l = 3$)",
+                  "7 orbital, en fazla 14 elektron"
+                ]
+              ],
+              "explanation": "Her $l$ değeri için $2l+1$ adet $m_l$ orbitali ve her orbitalde $2$ spin durumu olduğundan kapasite $2(2l+1)$ olur."
+            },
+            {
+              "type": "categorize",
+              "question": "Parçacıkları spin özelliklerine göre fermiyon (Pauli ilkesine uyar) veya bozon (aynı durumda birikebilir) olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Fermiyon (Yarım Tam Spin, Pauli Geçerli)",
+                  "items": [
+                    "Elektron (s = 1/2)",
+                    "Proton (s = 1/2)",
+                    "Nötron (s = 1/2)"
+                  ]
+                },
+                {
+                  "name": "Bozon (Tam Spin, Aynı Durumda Birikebilir)",
+                  "items": [
+                    "Foton (s = 1)",
+                    "Helyum-4 atomu (s = 0)"
+                  ]
+                }
+              ],
+              "explanation": "Elektron, proton ve nötron yarım tam spinli fermiyonlardır; foton ve çift sayıda fermiyondan oluşan $^4\\text{He}$ ise tam spinli bozonlardır."
+            },
+            {
+              "type": "fill",
+              "text": "Pauli dışarlama ilkesi nedeniyle bir atomda aynı $(n, l, m_l)$ orbitalini paylaşan iki elektronun {{m_s}} spin kuantum sayıları mutlaka {{zıt}} olmalıdır.",
+              "distractors": [
+                "n",
+                "aynı",
+                "sıfır"
+              ],
+              "explanation": "İlk üç kuantum sayısı aynı olan iki elektronu ayıran tek fark $m_s = +1/2$ ve $m_s = -1/2$ zıt spin yönelimleridir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki ünitedeki 1B sonsuz kuyuyu Pauli ilkesiyle birleştirelim: Aynı 1B kuyuya $3$ elektron yerleştirilirse (etkileşim ihmal) minimum toplam enerji kaç $E_1$ olur?",
+              "answer": "$6 E_1$ (iki elektron $n=1$'de, üçüncüsü $n=2$'de)",
+              "distractors": [
+                "$3 E_1$ (üç elektron da $n=1$'de)",
+                "$14 E_1$ (sırasıyla $n=1, 2, 3$ düzeylerinde)",
+                "$9 E_1$ (üç elektron da $n=2$'de)"
+              ],
+              "explanation": "Zıt spinli en fazla $2$ elektron $n=1$ ($E_1$) düzeyine girebilir; $3.$ elektron $n=2$ ($4E_1$) düzeyine çıkar: $E_{\\text{top}} = E_1 + E_1 + 4E_1 = 6E_1$."
+            },
+            {
+              "type": "type",
+              "question": "Aynı kuantum sisteminde iki özdeş elektronun dört kuantum sayısının birden aynı olamayacağını belirten ilkenin adı nedir?",
+              "answer": "Pauli dışarlama ilkesi",
+              "accept": [
+                "Pauli dışarlama ilkesi",
+                "pauli disarlama ilkesi",
+                "Pauli ilkesi",
+                "dışarlama ilkesi"
+              ],
+              "explanation": "Pauli dışarlama ilkesi atomların kabuk yapısını, kimyasal bağları ve beyaz cücelerdeki elektron yozlaşma basıncını belirler."
+            },
+            {
+              "type": "number",
+              "question": "Baş kuantum sayısı $n = 3$ olan bir atom kabuğu ($3s, 3p, 3d$) Pauli dışarlama ilkesine göre en fazla kaç elektron barındırabilir?",
+              "answer": 18,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Bir $n$ kabuğunun toplam elektron kapasitesi $2n^2$ formülüyle verilir.",
+              "solution": "n = 3\nKapasite = 2 · n² = 2 × 3²\n2 × 9 = 18 elektron (2 + 6 + 10)",
+              "explanation": "$3s$ ($2$), $3p$ ($6$) ve $3d$ ($10$) alt kabuklarının toplamı $2 + 6 + 10 = 18$ elektron eder."
+            },
+            {
+              "type": "number",
+              "question": "Yörünge açısal momentum kuantum sayısı $l = 3$ olan $f$ alt kabuğu en fazla kaç elektron alabilir?",
+              "answer": 14,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Bir alt kabukta $2l + 1$ orbital ve her orbitalde en fazla $2$ elektron bulunur.",
+              "solution": "l = 3 ⇒ orbital sayısı = 2l + 1 = 7\nHer orbital en fazla 2 elektron alır\nToplam = 2 × 7 = 14 elektron",
+              "explanation": "$m_l \\in \\{-3, -2, -1, 0, +1, +2, +3\\}$ olmak üzere $7$ orbitalin her biri zıt spinli $2$ elektron alarak toplam $14$ elektron taşır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Çekirdek Bağlanma Enerjisi ve Kütle Eksikliği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çekirdek Yapısı, Güçlü Kuvvet ve Kütle Eksikliği",
+              "body": "Bir $^A_Z X$ çekirdeği $Z$ proton ve $N = A - Z$ nötrondan (toplam $A$ nükleon) oluşur. Protonların elektriksel itmesini aşan güçlü çekirdek kuvveti çok kısa menzillidir ($\\sim 1$–$2\\text{ fm}$) ve elektrik yükünden bağımsızdır. Bağlı bir çekirdeğin kütlesi serbest nükleonlarının toplam kütlesinden daima küçüktür: $\\Delta m = [Z m_p + (A-Z)m_n] - M_{\\text{çekirdek}} > 0$.",
+              "example": "Bağlanma enerjisi $B = \\Delta m c^2$ olup atomik kütle birimi dönüşümü $1\\text{ u}\\cdot c^2 \\approx 931.5\\text{ MeV}$ değerindedir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kararlı bir atom çekirdeğinin kütlesi, kendisini oluşturan serbest proton ve nötronların tek tek kütleleri toplamından daha büyüktür.",
+              "answer": false,
+              "explanation": "Nükleonlar bağlanırken $B = \\Delta m c^2$ enerjisi dışarı verildiği için bağlı çekirdeğin kütlesi serbest bileşenlerin toplamından $\\Delta m$ kadar KÜÇÜKTÜR."
+            },
+            {
+              "type": "choice",
+              "question": "$^{235}_{92}\\text{U}$ izotop çekirdeğinde kaç proton ve kaç nötron bulunur?",
+              "answer": "$92$ proton ve $143$ nötron",
+              "distractors": [
+                "$92$ proton ve $235$ nötron",
+                "$143$ proton ve $92$ nötron",
+                "$235$ proton ve $92$ nötron"
+              ],
+              "explanation": "Atom numarası $Z = 92$ proton sayısını, kütle numarası $A = 235$ toplam nükleon sayısını verir; nötron sayısı $N = A - Z = 235 - 92 = 143$ olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çekirdek kararlılığını kıyaslamak için neden toplam bağlanma enerjisi B yerine nükleon başına bağlanma enerjisi B/A kullanılır?",
+              "back": "Ağır çekirdeklerde nükleon sayısı $A$ çok olduğu için $B$ zaten büyüktür; bir nükleonu koparmanın ortalama zorluğunu ve gerçek kararlılığı $B/A$ oranı gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Nükleon Başına Bağlanma Enerjisi, Füzyon ve Fisyon",
+              "body": "Nükleon başına bağlanma enerjisi $B/A$, hafif çekirdeklerden demir-56 ($^{56}\\text{Fe}$, $\\approx 8.8\\text{ MeV/nükleon}$) civarına kadar hızla yükselir, sonra ağır çekirdeklerde ($^{238}\\text{U}$, $\\approx 7.6\\text{ MeV/nükleon}$) yavaşça düşer. Bu nedenle hem hafif çekirdeklerin birleşmesi (füzyon) hem ağır çekirdeklerin bölünmesi (fisyon) $B/A$'yı artırır ve büyük enerji açığa çıkarır.",
+              "example": "Güneş çekirdeğindeki hidrojen-helyum füzyonu ve nükleer santrallerdeki uranyum fisyonu kütle eksikliği farkından enerji üretir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri nükleer füzyon veya nükleer fisyon kategorisine yerleştirin.",
+              "categories": [
+                {
+                  "name": "Nükleer Füzyon",
+                  "items": [
+                    "Hafif çekirdeklerin birleşerek ağırlaşması",
+                    "Yıldızların ve Güneş'in enerji kaynağı",
+                    "Başlamak için çok yüksek sıcaklık (Coulomb engelini aşma) gerekir"
+                  ]
+                },
+                {
+                  "name": "Nükleer Fisyon",
+                  "items": [
+                    "Ağır çekirdeğin (ör. U-235) iki orta kütleli çekirdeğe bölünmesi",
+                    "Yavaş nötron soğurmasıyla zincirleme tepkime oluşturabilir",
+                    "Nükleer güç santrallerinde elektrik üretiminde kullanılır"
+                  ]
+                }
+              ],
+              "explanation": "Her iki süreç de ürünleri daha yüksek $B/A$ değerine (demir tepesine doğru) taşıdığı için toplam kütle azalır ve $\\Delta m c^2$ enerjisi salınır."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki ünitelerle bağ kuralım: Bir nükleer tepkimede ürünlerin toplam durgun kütlesi girenlerin toplam durgun kütlesinden $\\Delta m$ kadar daha küçük çıkarsa bu kayıp kütle nereye gider?",
+              "answer": "Göreli kütle-enerji eşdeğerliği ($E_0 = mc^2$) gereği ürünlerin kinetik enerjisine ve salınan gama fotonlarının enerjisine dönüşür.",
+              "distractors": [
+                "Kütlenin korunumu bozulduğu için enerji olmadan yok olur.",
+                "Yalnızca elektronların spin sayısını artırır.",
+                "Tepkimeye giren proton sayısını kalıcı olarak azaltır."
+              ],
+              "explanation": "Toplam göreli enerji $E = \\sum(\\gamma mc^2 + E_{\\gamma})$ korunur; durgun kütledeki $\\Delta m c^2$ azalması doğrudan kinetik ve ışınım enerjisi olarak açığa çıkar."
+            },
+            {
+              "type": "multi",
+              "question": "Güçlü çekirdek kuvvetinin özellikleri arasında aşağıdakilerden hangileri yer alır?",
+              "answers": [
+                "Yaklaşık $1$–$2\\text{ fm}$ mesafede elektromanyetik itmeden çok daha şiddetlidir.",
+                "Proton-proton, nötron-nötron ve proton-nötron arasında neredeyse aynı şiddette etki eder.",
+                "Çok kısa menzilli olduğundan birkaç femtometreden ötede hızla sıfıra düşer."
+              ],
+              "distractors": [
+                "Kütleçekimi gibi $1/r^2$ yasasıyla sonsuz menzile sahiptir.",
+                "Yalnızca elektrik yüklü protonlar arasında etki eder."
+              ],
+              "explanation": "Güçlü kuvvet kısa menzilli ve yükten bağımsızdır; bu yüzden büyük çekirdeklerde uzak protonlar arasındaki uzun menzilli Coulomb itmesini dengelemek için daha fazla nötron ($N > Z$) gerekir."
+            },
+            {
+              "type": "fill",
+              "text": "Çekirdek bağlanma enerjisi eğrisinin zirvesi {{demir-56}} civarında yaklaşık $8.8\\text{ MeV/nükleon}$ olduğundan bu tepeye doğru yapılan hem {{füzyon}} hem de fisyon tepkimeleri ekzotermiktir.",
+              "distractors": [
+                "hidrojen-1",
+                "uranyum-238",
+                "iyonlaşma"
+              ],
+              "explanation": "$^{56}\\text{Fe}$ ve $^{62}\\text{Ni}$ civarı nükleon başına en sıkı bağlı bölgedir; bu bölgeden daha ağır çekirdeklerin füzyonu ise enerji üretmez, enerji tüketir."
+            },
+            {
+              "type": "build",
+              "question": "Kütle eksikliği $\\Delta m$'yi $Z$ proton kütlesi ($m_p$), $N$ nötron kütlesi ($m_n$) ve çekirdek kütlesi ($M_{\\text{çek}}$) cinsinden kurun.",
+              "answer": [
+                "Δm =",
+                "Z·m_p",
+                "+ N·m_n",
+                "- M_çek"
+              ],
+              "distractors": [
+                "+ M_çek",
+                "/ A"
+              ],
+              "explanation": "Serbest bileşenlerin toplam kütlesinden ($Z m_p + N m_n$) bağlı çekirdeğin kütlesi ($M_{\\text{çek}}$) çıkarılarak pozitif $\\Delta m$ bulunur."
+            },
+            {
+              "type": "number",
+              "question": "Bir atom çekirdeğinin oluşumunda ölçülen kütle eksikliği $\\Delta m = 0.020\\text{ u}$'dur. $1\\text{ u}\\cdot c^2 = 931.5\\text{ MeV}$ alarak bu çekirdeğin toplam bağlanma enerjisi $B$ kaç $\\text{MeV}$ olur?",
+              "answer": 18.63,
+              "tolerance": 0.05,
+              "unit": "MeV",
+              "hint": "$B = \\Delta m \\times 931.5\\text{ MeV/u}$ çarpımını yapın.",
+              "solution": "Δm = 0.020 u, 1 u·c² = 931.5 MeV\nB = 0.020 × 931.5\nB = 18.63 MeV",
+              "explanation": "Yalnızca $0.020\\text{ u}$ kütle eksikliği bile kimyasal bağ enerjilerinin (birkaç $\\text{eV}$) milyonlarca katı olan $18.63\\text{ MeV}$ enerjiye karşılık gelir."
+            },
+            {
+              "type": "number",
+              "question": "$^4_2\\text{He}$ (alfa parçacığı) çekirdeğinin toplam bağlanma enerjisi $B = 28.3\\text{ MeV}$'dir. Bu çekirdekte nükleon başına düşen bağlanma enerjisi $B/A$ kaç $\\text{MeV}$ olur?",
+              "answer": 7.08,
+              "tolerance": 0.05,
+              "unit": "MeV",
+              "hint": "$^4_2\\text{He}$ çekirdeğinde toplam $A = 4$ nükleon vardır; $B / A$ oranını hesaplayın.",
+              "solution": "B = 28.3 MeV, A = 4\nB / A = 28.3 / 4 = 7.075 MeV\nYuvarlanmış sonuç ≈ 7.08 MeV",
+              "explanation": "Helyum-4'ün $7.08\\text{ MeV/nükleon}$ değeri komşu hafif çekirdeklere kıyasla olağanüstü yüksektir; bu yüzden alfa parçacığı çok kararlı bir birimdir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Radyoaktif Bozunma ve Yarılanma Ömrü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Alfa, Beta ve Gama Bozunmaları",
+              "body": "Kararsız çekirdekler üç temel yolla bozunur: Alfa ($\\alpha$) bozunmasında bir $^4_2\\text{He}$ çekirdeği fırlatılır ($A \\to A-4$, $Z \\to Z-2$). Beta-eksi ($\\beta^-$) bozunmasında bir nötron protona dönüşür ($n \\to p + e^- + \\bar{\\nu}_e$; $A$ sabit, $Z \\to Z+1$). Gama ($\\gamma$) bozunmasında ise uyarılmış çekirdek yüksek enerjili foton salar ($A$ ve $Z$ değişmez).",
+              "example": "Her nükleer tepkimede toplam elektrik yükü ($\\sum Z$) ve toplam nükleon sayısı ($\\sum A$) mutlaka korunur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir çekirdek $\\beta^-$ bozunması geçirdiğinde kütle numarası $A$ değişmez, ancak atom numarası $Z$ bir artarak farklı bir elemente dönüşür.",
+              "answer": true,
+              "explanation": "$\\beta^-$ bozunmasında çekirdek içindeki bir nötron protona dönüşür; toplam nükleon sayısı $A$ sabit kalır, proton sayısı $Z$ ise $Z+1$ olur."
+            },
+            {
+              "type": "match",
+              "question": "Radyoaktif bozunma türlerini ana çekirdekteki $(A, Z)$ değişimiyle eşleştirin.",
+              "pairs": [
+                [
+                  "Alfa ($\\alpha$) bozunması",
+                  "$A - 4$ ve $Z - 2$"
+                ],
+                [
+                  "Beta-eksi ($\\beta^-$) bozunması",
+                  "$A$ sabit ve $Z + 1$"
+                ],
+                [
+                  "Beta-artı ($\\beta^+$) bozunması",
+                  "$A$ sabit ve $Z - 1$"
+                ],
+                [
+                  "Gama ($\\gamma$) bozunması",
+                  "$A$ sabit ve $Z$ sabit"
+                ]
+              ],
+              "explanation": "$\\alpha$ çekirdekten $2$ proton ve $2$ nötron götürür; $\\beta^\\mp$ nötron-proton dönüşümü yapar; $\\gamma$ ise yalnızca fazla enerjiyi foton olarak atar."
+            },
+            {
+              "type": "choice",
+              "question": "$^{238}_{92}\\text{U}$ çekirdeği bir alfa ($\\alpha$) bozunması geçirdiğinde oluşan yeni çekirdek hangisidir?",
+              "answer": "$^{234}_{90}\\text{Th}$",
+              "distractors": [
+                "$^{234}_{92}\\text{U}$",
+                "$^{238}_{90}\\text{Th}$",
+                "$^{236}_{90}\\text{Th}$"
+              ],
+              "explanation": "Bir $^4_2\\text{He}$ salındığında $A = 238 - 4 = 234$ ve $Z = 92 - 2 = 90$ (Toryum) elde edilir."
+            },
+            {
+              "type": "info",
+              "title": "Üstel Bozunma Yasası ve Yarılanma Ömrü",
+              "body": "Radyoaktif bozunma olasılıksal bir kuantum sürecidir ve bozunmamış çekirdek sayısı $N(t)$ üstel azalır: $N(t) = N_0 e^{-\\lambda t} = N_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$. Yarılanma ömrü $T_{1/2}$, örnekteki çekirdeklerin yarısının bozunması için gereken sabit süredir ve bozunma sabitiyle $T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}$ bağıntısına uyar. Aktivite $A(t) = \\lambda N(t)$ ($\\text{Bq}$) şeklinde azalır.",
+              "example": "Karbon-14 ($T_{1/2} = 5730\\text{ yıl}$) organik arkeolojik kalıntıların yaşını belirlemede kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre başlangıçta $\\%100$ olan bir radyoaktif izotopun kütlesinin $\\%12.5$'i bozunmadan kaldığında kaç yarılanma ömrü ($T_{1/2}$) geçmiştir?",
+              "chart": {
+                "type": "line",
+                "title": "Yarılanma Ömrü Sayısına Göre Kalan Radyoaktif Çekirdek Oranı (%)",
+                "labels": [
+                  "0",
+                  "1 T½",
+                  "2 T½",
+                  "3 T½",
+                  "4 T½",
+                  "5 T½"
+                ],
+                "values": [
+                  100,
+                  50,
+                  25,
+                  12.5,
+                  6.25,
+                  3.125
+                ],
+                "y": "Kalan Çekirdek (%)"
+              },
+              "answer": "$3\\,T_{1/2}$",
+              "distractors": [
+                "$2\\,T_{1/2}$",
+                "$4\\,T_{1/2}$",
+                "$8\\,T_{1/2}$"
+              ],
+              "explanation": "Grafikte $\\%12.5$ değeri doğrudan $3\\,T_{1/2}$ noktasında okunur: $100\\% \\to 50\\% \\to 25\\% \\to 12.5\\%$ tam $3$ yarılanmadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bozunma sabiti λ ile yarılanma ömrü T_1/2 arasındaki ilişki nedir?",
+              "back": "$N(T_{1/2}) = N_0 e^{-\\lambda T_{1/2}} = N_0/2$ denkleminden $T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}$ bulunur; $\\lambda$ büyüdükçe izotop daha hızlı bozunur."
+            },
+            {
+              "type": "fill",
+              "text": "Radyoaktif bozunmada bir çekirdeğin bozunma olasılığı sıcaklığa, basınca veya kimyasal bağlara {{bağlı değildir}}; $2\\,T_{1/2}$ sonunda başlangıçtaki çekirdeklerin {{%75}}'i bozunmuş, $\\%25$'i kalmış olur.",
+              "distractors": [
+                "doğrudan bağlıdır",
+                "%50",
+                "%25"
+              ],
+              "explanation": "Bozunma çekirdek içi bir süreç olduğundan dış ortamdan etkilenmez; $2$ yarılanma ömründe kalan $1/4 = \\%25$, bozunan ise $3/4 = \\%75$ olur."
+            },
+            {
+              "type": "order",
+              "question": "Kalan radyoaktif çekirdek yüzdelerini geçen süre en kısadan en uzuna doğru sıralayın.",
+              "items": [
+                "%50 kalmış (1 T½)",
+                "%25 kalmış (2 T½)",
+                "%12.5 kalmış (3 T½)",
+                "%6.25 kalmış (4 T½)"
+              ],
+              "explanation": "Her ek $T_{1/2}$ süresinde kalan miktar yarıya iner: $1/2 > 1/4 > 1/8 > 1/16$."
+            },
+            {
+              "type": "type",
+              "question": "Önceki üniteyle bağ kuralım: Ağır çekirdeklerdeki $\\alpha$ parçacığının Coulomb engelini aşacak klasik enerjisi olmadan engelden geçmesini sağlayan kuantum olgusunun adı nedir?",
+              "answer": "kuantum tünelleme",
+              "accept": [
+                "kuantum tünelleme",
+                "kuantum tunelleme",
+                "tünelleme",
+                "tunelleme"
+              ],
+              "explanation": "George Gamow'un gösterdiği gibi alfa bozunması, Coulomb potansiyel engelinden kuantum tünellemenin doğadaki en çarpıcı kanıtıdır."
+            },
+            {
+              "type": "number",
+              "question": "Tıbbi görüntülemede kullanılan teknesyum izotopunun yarılanma ömrü $T_{1/2} = 6\\text{ saat}$'tir. Başlangıçta $800\\text{ mg}$ olan örnekten $18\\text{ saat}$ sonra kaç $\\text{mg}$ bozunmadan kalır?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Önce geçen yarılanma ömrü sayısını ($18 / 6$) bulun, ardından $800 \\times (1/2)^n$ hesaplayın.",
+              "solution": "Geçen yarılanma sayısı: n = 18 / 6 = 3\nN(18) = 800 × (1/2)³ = 800 / 8\nN(18) = 100 mg",
+              "explanation": "$18\\text{ saat}$ tam $3$ yarılanma ömrü olduğundan kütle $8$'de $1$'ine düşerek $100\\text{ mg}$ kalır."
+            },
+            {
+              "type": "number",
+              "question": "Arkeolojik bir ahşap örnekte $^{14}\\text{C}$ ($T_{1/2} = 5730\\text{ yıl}$) aktivitesi canlı ağaçlardaki değerin $\\%25$'ine düşmüş ölçülüyor. Bu ahşabın tahmini yaşı kaç yıldır?",
+              "answer": 11460,
+              "tolerance": 0,
+              "unit": "yıl",
+              "hint": "$\\%25 = 1/4 = (1/2)^2$ olduğundan tam $2$ yarılanma ömrü geçmiştir.",
+              "solution": "A(t) / A_0 = 0.25 = (1/2)² ⇒ n = 2 yarılanma ömrü\nt = 2 × T_(1/2) = 2 × 5730\nt = 11460 yıl",
+              "explanation": "Aktivite dörtte birine düştüğünde tam $2$ karbon-14 yarılanma ömrü ($11460\\text{ yıl}$) geçmiştir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Schwarzschild Yarıçapı, Kütleçekimsel Kırmızıya Kayma ve Sentez Vakası",
+          "context": "Astreus-7 Derin Uzay Vakası: Bir araştırma sondası, kütlesi $M = 10\\,M_\\odot$ olan bir kara deliği ($r_{s,\\odot} = 3.0\\text{ km}$) gözlemliyor. Kara deliğin yığılma diski $T = 2.9 \\times 10^6\\text{ K}$ sıcaklıkta ışınım yayıyor. Sonda, $r = 4\\,r_s$ uzaklığından gönderilen bir işaretin kütleçekimsel kırmızıya kaymasını ölçüyor, $v = 0.6c$ ile geçen bir modülle haberleşiyor ve gücünü $T_H = 800\\text{ K}$ sıcak kaynak ile $T_C = 400\\text{ K}$ uzay radyatörü arasında çalışan $^{238}\\text{Pu}$ ($T_{1/2} = 88\\text{ yıl}$) jeneratöründen sağlıyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Eşdeğerlik İlkesi ve Schwarzschild Yarıçapı",
+              "body": "Genel görelilikte Einstein, düzgün bir kütleçekim alanının yerel olarak ivmelenen bir çerçeveden ayırt edilemeyeceğini (eşdeğerlik ilkesi) ve kütle-enerjinin uzay-zamanı büktüğünü gösterdi. Dönen olmayan $M$ kütleli bir cismin kaçış hızının $c$'ye ulaştığı olay ufku Schwarzschild yarıçapıdır: $r_s = \\frac{2GM}{c^2}$. Güneş için $r_{s,\\odot} \\approx 3.0\\text{ km}$, Dünya için $\\approx 9\\text{ mm}$'dir.",
+              "example": "$r_s$ kütle $M$ ile doğrusal orantılıdır: $M$ on katına çıkarsa olay ufku yarıçapı da on katına çıkar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Güneş aniden aynı $M_\\odot$ kütlesiyle $3\\text{ km}$ yarıçaplı bir kara deliğe sıkışsaydı, Dünya'nın yörüngesi kara delik tarafından içine çekilmeden aynı kalırdı.",
+              "answer": true,
+              "explanation": "Küresel bir kütlenin dışındaki kütleçekim alanı (Birkhoff teoremi) yalnızca toplam $M$ kütlesine ve uzaklığa bağlıdır; Dünya yörüngesinde $r \\gg r_s$ olduğundan yörünge değişmez."
+            },
+            {
+              "type": "flashcard",
+              "front": "Einstein'ın eşdeğerlik ilkesi serbest düşme ile yerçekimsiz uzayı nasıl bağlar?",
+              "back": "Küçük bir bölgede serbest düşen kapalı bir asansördeki gözlemci, hiçbir yerel deneyle yerçekimsiz derin uzayda süzülmekten farkını ayırt edemez; bu da kütleçekiminin bir kuvvet değil uzay-zaman geometrisi olduğunu gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Kütleçekimsel Zaman Genişlemesi ve Kırmızıya Kayma",
+              "body": "Güçlü kütleçekim kuyusunun derininde saatler uzaktaki gözlemciye göre daha yavaş işler: $\\Delta t_\\infty = \\frac{\\Delta t_0}{\\sqrt{1 - r_s/r}}$. Bu nedenle $r$ konumundan $f_0$ frekansıyla gönderilen ışık, kütleçekim kuyusundan tırmanırken enerji kaybedip sonsuzda daha düşük frekansta ölçülür (kütleçekimsel kırmızıya kayma): $f_\\infty = f_0\\sqrt{1 - \\frac{r_s}{r}}$. Zayıf alanlarda $\\frac{\\Delta f}{f} \\approx -\\frac{gh}{c^2}$ olur.",
+              "example": "GPS uydularında zayıf kütleçekim saatleri hızlandırır ($+45\\text{ }\\mu\\text{s/gün}$), yörünge hızı yavaşlatır ($-7\\text{ }\\mu\\text{s/gün}$); net $+38\\text{ }\\mu\\text{s/gün}$ düzeltilmezse konum günde $\\sim 11\\text{ km}$ sapar."
+            },
+            {
+              "type": "choice",
+              "question": "Astreus-7 vakasında kara deliğin $r = 4\\,r_s$ uzaklığından $f_0$ frekansıyla yayınlanan bir sinyal, çok uzaktaki ($r \\to \\infty$) ana gemide hangi $f_\\infty$ frekansıyla alınır?",
+              "answer": "$f_\\infty = f_0\\sqrt{1 - \\frac{1}{4}} = \\frac{\\sqrt{3}}{2}f_0 \\approx 0.866\\,f_0$",
+              "distractors": [
+                "$f_\\infty = \\frac{1}{4}f_0 = 0.25\\,f_0$",
+                "$f_\\infty = \\frac{2}{\\sqrt{3}}f_0 \\approx 1.155\\,f_0$",
+                "$f_\\infty = f_0$ (kütleçekimi foton frekansını değiştirmez)"
+              ],
+              "explanation": "$f_\\infty = f_0\\sqrt{1 - r_s/r}$ formülünde $r = 4r_s$ yazılınca $r_s/r = 1/4$ ve $\\sqrt{3/4} = \\sqrt{3}/2 \\approx 0.866$ kırmızıya kayması elde edilir."
+            },
+            {
+              "type": "multi",
+              "question": "Genel görelilik ve GPS uydu sistemleriyle ilgili aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Olay ufkuna ($r \\to r_s$) yaklaşan bir saat uzaktaki gözlemciye göre neredeyse durma noktasına kadar yavaşlar.",
+                "GPS uyduları hem özel görelilik (hız) hem genel görelilik (kütleçekim potansiyeli) düzeltmesi gerektirir.",
+                "Kütleçekimi ışığın hızını yerel olarak değiştirmez, fakat yolunu büker ve frekansını kaydırır."
+              ],
+              "distractors": [
+                "Kütleçekimsel kırmızıya kayma yalnızca Dünya atmosferi içindeki gazlardan kaynaklanır.",
+                "Bir kara deliğin Schwarzschild yarıçapı kütlesinin karesiyle ($M^2$) orantılıdır."
+              ],
+              "explanation": "$r_s = 2GM/c^2$ kütleyle doğrusal orantılıdır; kütleçekimsel kırmızıya kayma boş uzayda bile uzay-zaman eğriliğinden doğrudan doğar."
+            },
+            {
+              "type": "choice",
+              "question": "Astreus-7 sondasının $^{238}\\text{Pu}$ termoelektrik jeneratörü $T_H = 800\\text{ K}$ ile $T_C = 400\\text{ K}$ arasında çalışıyor (Ünite 1 sentezi). Kuramsal en yüksek Carnot verimi nedir?",
+              "answer": "$\\%50$",
+              "distractors": [
+                "$\\%25$",
+                "$\\%75$",
+                "$\\%100$"
+              ],
+              "explanation": "$\\eta_C = 1 - T_C/T_H = 1 - 400/800 = 0.50 = \\%50$; gerçek termoelektrik jeneratörler bunun da altında çalışır."
+            },
+            {
+              "type": "match",
+              "question": "Kursun beş ünitesinin temel denklemlerini temsil ettikleri fizik alanıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$\\eta_C = 1 - T_C/T_H$ ve $S = k_B\\ln\\Omega$",
+                  "Termodinamik ve İstatistiksel Fizik"
+                ],
+                [
+                  "$E^2 = (pc)^2 + (mc^2)^2$",
+                  "Özel Görelilik Dinamiği"
+                ],
+                [
+                  "$K_{\\max} = hf - \\phi$ ve $\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta)$",
+                  "Kuantum Işınım ve Foton Fiziği"
+                ],
+                [
+                  "$E_n = n^2 E_1$ ve $\\Delta x\\,\\Delta p \\ge \\hbar/2$",
+                  "Dalga Mekaniği ve Belirsizlik"
+                ],
+                [
+                  "$r_s = 2GM/c^2$ ve $N(t) = N_0(1/2)^{t/T_{1/2}}$",
+                  "Genel Görelilik ve Çekirdek Fiziği"
+                ]
+              ],
+              "explanation": "Modern fizik; istatistiksel termodinamik, özel-genel görelilik, kuantum mekaniği ve çekirdek fiziğinin birbirini tamamlayan yasalarından oluşur."
+            },
+            {
+              "type": "choice",
+              "question": "Astreus-7 yakınından $v = 0.6c$ hızla geçen yörünge modülünün durgun enerjisi $mc^2$ iken göreli toplam enerjisi nedir (Ünite 2 sentezi)?",
+              "answer": "$1.25\\,mc^2$ ($\\gamma = 1.25$)",
+              "distractors": [
+                "$0.60\\,mc^2$",
+                "$1.67\\,mc^2$",
+                "$2.00\\,mc^2$"
+              ],
+              "explanation": "$v = 0.6c$ hızında $\\gamma = 1/\\sqrt{1 - 0.36} = 1.25$ olduğundan toplam göreli enerji $E = \\gamma mc^2 = 1.25\\,mc^2$ olur."
+            },
+            {
+              "type": "fill",
+              "text": "Astreus-7'nin $^{238}\\text{Pu}$ ($T_{1/2} = 88\\text{ yıl}$) yakıtı $176\\text{ yıl}$ görev sonunda başlangıç aktivitesinin {{%25}}'ine iner; kara deliğin $r_s = 2GM/c^2$ ufkundan içeri geçen ışık ise dışarı {{çıkamaz}}.",
+              "distractors": [
+                "%50",
+                "%12.5",
+                "maviye kayarak çıkar"
+              ],
+              "explanation": "$176 / 88 = 2$ yarılanma ömründe aktivite $(1/2)^2 = \\%25$'e düşer; $r < r_s$ içinde kaçış hızı $c$'yi aştığından ışık bile dışarı çıkamaz."
+            },
+            {
+              "type": "number",
+              "question": "Astreus-7 vakasında Güneş'in Schwarzschild yarıçapı $r_{s,\\odot} = 3.0\\text{ km}$ alındığına göre, kütlesi $M = 10\\,M_\\odot$ olan kara deliğin Schwarzschild yarıçapı $r_s$ kaç $\\text{km}$ olur?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "km",
+              "hint": "$r_s = 2GM/c^2$ formülünde $r_s$ doğrudan kütle $M$ ile orantılıdır.",
+              "solution": "r_s = 2GM / c² ⇒ r_s ∝ M\nM = 10 · M_☉\nr_s = 10 × 3.0 = 30 km",
+              "explanation": "On Güneş kütlesindeki bir kara deliğin tüm kütlesi yalnızca $30\\text{ km}$ yarıçaplı (küçük bir şehir boyutunda) bir olay ufkunun içinde gizlidir."
+            },
+            {
+              "type": "number",
+              "question": "Astreus-7 vakasındaki $T = 2.9 \\times 10^6\\text{ K}$ sıcaklıktaki yığılma diskinin Wien yasasına ($\\lambda_{\\max} T = 2.90 \\times 10^6\\text{ nm}\\cdot\\text{K}$) göre tepe ışınım dalga boyu $\\lambda_{\\max}$ kaç $\\text{nm}$ olur? (Ünite 3 sentezi)",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "$\\lambda_{\\max} = (2.90 \\times 10^6) / (2.9 \\times 10^6)$ oranını hesaplayın.",
+              "solution": "b = 2.90 × 10⁶ nm·K, T = 2.9 × 10⁶ K\nλ_max = (2.90 × 10⁶) / (2.9 × 10⁶)\nλ_max = 1 nm (X-ışını bölgesi)",
+              "explanation": "Milyonlarca Kelvin sıcaklıktaki kara delik yığılma diskleri $1\\text{ nm}$ ($E \\approx 1.24\\text{ keV}$) mertebesinde yoğun X-ışını yayar; astrofizikçiler kara delikleri bu yolla gözlemler."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

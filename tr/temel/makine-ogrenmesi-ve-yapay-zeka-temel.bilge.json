@@ -1,0 +1,3009 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "makine-ogrenmesi-ve-yapay-zeka-temel",
+  "title": "Makine Öğrenmesi ve Yapay Zekâ: Temel Seviye",
+  "description": "Kural tabanlı programlamadan veriden öğrenmeye, sınıflandırma ve karar ağaçlarından ezberleme tuzağına, sinir ağlarına ve sorumlu yapay zekâya sıfırdan giriş.",
+  "emoji": "💡",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Yapay Zekâ ve Makine Öğrenmesine İlk Adım",
+    "Öğrenme Türleri: Denetimli, Denetimsiz, Pekiştirmeli",
+    "İlk Modellerin Mantığı: Doğrular, Komşular ve Ağaçlar",
+    "Eğitim, Test ve Ezberleme (Overfitting) Tuzağı",
+    "Sinir Ağları Sezgisi ve Sorumlu Yapay Zekâ"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Yapay Zekâ ve Makine Öğrenmesine İlk Adım",
+      "description": "Kural tabanlı programlamadan veriden öğrenmeye geçişi, veri kümesi yapısını, günlük yaşam örneklerini ve veri kalitesinin önemini kavra.",
+      "emoji": "🤖",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kural Yazmak mı, Örneklerden Öğrenmek mi?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yapay zekâ ve makine öğrenmesi nedir?",
+              "body": "**Yapay zekâ**, bilgisayarların akıllı davranışlar sergilemesini hedefleyen geniş alandır. **Makine öğrenmesi** ise bunun en önemli dalıdır: bilgisayara tek tek kural yazmak yerine, çok sayıda **örnek** göstererek kendi örüntülerini keşfetmesini sağlarız.",
+              "example": "Bir çocuğa kediyi santim santim tarif etmek yerine onlarca kedi fotoğrafı gösterdiğinde çocuk kediyi tanımayı kendiliğinden öğrenir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Makine öğrenmesinde programcı her olası durum için kuralları tek tek elle yazmak zorundadır.",
+              "answer": false,
+              "explanation": "Tam tersine: makine öğrenmesinde kuralları elle yazmak yerine sisteme çok sayıda örnek veri verilir ve örüntüyü bilgisayarın kendisi çıkarır."
+            },
+            {
+              "type": "choice",
+              "question": "Yapay zekâ ile makine öğrenmesi arasındaki ilişkiyi en doğru hangisi anlatır?",
+              "answer": "Makine öğrenmesi, yapay zekânın veriden öğrenmeye odaklanan bir alt dalıdır",
+              "distractors": [
+                "Yapay zekâ, yalnızca makine öğrenmesi modellerini temizleyen bir araçtır",
+                "Makine öğrenmesi ile yapay zekâ birbiriyle ilgisiz iki farklı bilim dalıdır",
+                "Yapay zekâ sadece robot donanımı, makine öğrenmesi ise sadece internet hızıdır"
+              ],
+              "explanation": "Yapay zekâ genel şemsiye kavramdır; makine öğrenmesi bu şemsiye altında verilerden örüntü çıkaran temel yaklaşımdır."
+            },
+            {
+              "type": "info",
+              "title": "Kural tabanlı yazılım vs makine öğrenmesi",
+              "body": "**Kural tabanlı programlamada** bilgisayara veriyi ve insanın yazdığı kuralları veririz; o da sonucu hesaplar. **Makine öğrenmesinde** ise veriyi ve beklenen sonuçları veririz; bilgisayar bu örneklerden kendi kurallarını (yani bir **modeli**) öğrenir.",
+              "example": "KDV hesaplamak için sabit kural yeterlidir. Ama el yazısını tanımak veya spam e-postayı ayırmak için milyonlarca varyasyonu elle yazamayız; makine öğrenmesi gerekir."
+            },
+            {
+              "type": "match",
+              "question": "Yaklaşımları uygun günlük görevlerle eşleştir.",
+              "pairs": [
+                [
+                  "Kural tabanlı programlama",
+                  "Sepet tutarına sabit yüzde 20 vergi eklemek"
+                ],
+                [
+                  "Makine öğrenmesi",
+                  "Fotoğraftaki hayvanın kedi mi köpek mi olduğunu tanımak"
+                ],
+                [
+                  "Model",
+                  "Örneklerden öğrenilen örüntüleri saklayan tahmin aracı"
+                ],
+                [
+                  "Örüntü",
+                  "Çok sayıda örnekte tekrar eden ayırt edici ipucu"
+                ]
+              ],
+              "explanation": "Sabit formüllü işler kural tabanlı yazılımla çözülür; belirsiz ve değişken görsel ya da metin görevlerinde makine öğrenmesi modelleri kullanılır."
+            },
+            {
+              "type": "categorize",
+              "question": "Görevleri hangi yaklaşımın daha uygun olduğuna göre grupla.",
+              "categories": [
+                {
+                  "name": "Kural tabanlı programlama",
+                  "items": [
+                    "Sınav notu 50 ve üzeriyse geçti yazdırmak",
+                    "Saat 18.00 olunca bahçe ışıklarını yakmak",
+                    "İki sayıyı toplayıp ortalamasını almak"
+                  ]
+                },
+                {
+                  "name": "Makine öğrenmesi",
+                  "items": [
+                    "Sürekli değişen spam e-postaları yakalamak",
+                    "Farklı açılardan çekilmiş meyveleri tanımak",
+                    "Kullanıcının seveceği yeni filmleri tahmin etmek"
+                  ]
+                }
+              ],
+              "explanation": "Net ve değişmeyen eşik değerleri olan işler sabit kuralla çözülür; çok çeşitli ve sürekli değişen örüntü içeren işler makine öğrenmesi ister."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kural tabanlı programlama ile makine öğrenmesi arasındaki temel fark nedir?",
+              "back": "Kural tabanlı sistemde **kuralları insan yazar**; makine öğrenmesinde ise **örnek veriler ve sonuçlar** verilir, kuralları (modeli) bilgisayar kendisi çıkarır."
+            },
+            {
+              "type": "fill",
+              "question": "Cümleyi doğru kavramlarla tamamla.",
+              "text": "Geleneksel yazılımda bilgisayara veri ve {{kurallar}} verilir; makine öğrenmesinde ise veri ve örnek {{sonuçlar}} verilerek bir {{model}} elde edilir.",
+              "distractors": [
+                "donanımlar",
+                "şifreler",
+                "ekranlar"
+              ],
+              "explanation": "Makine öğrenmesi, geçmiş örnekler ile doğru sonuçlar arasındaki ilişkiyi yakalayıp yeni durumlarda kullanılacak bir model oluşturur."
+            },
+            {
+              "type": "order",
+              "question": "Basit bir spam filtresini makine öğrenmesiyle geliştirme adımlarını sıraya koy.",
+              "items": [
+                "Binlerce spam ve normal e-posta örneği topla",
+                "Örnekleri modele vererek spam ipuçlarını öğrenmesini sağla",
+                "Öğrenilen modeli yeni gelen bir e-postada dene",
+                "E-postayı spam veya gelen kutusuna yönlendir"
+              ],
+              "explanation": "Önce örnekler toplanır, sonra model bu örneklerden öğrenir, ardından hiç görmediği yeni e-postalarda karar verir."
+            },
+            {
+              "type": "build",
+              "question": "Makine öğrenmesinin temel çalışma akışını kur.",
+              "answer": [
+                "Örnek veriler",
+                "ile",
+                "örüntü öğrenilir",
+                "ve",
+                "yeni tahmin yapılır"
+              ],
+              "distractors": [
+                "sabit kural",
+                "elle kodlanır"
+              ],
+              "accept": [],
+              "explanation": "Makine öğrenmesi elle kural yazmak yerine örnek verilerden örüntü çıkarır ve bunu yeni tahminlerde kullanır."
+            },
+            {
+              "type": "type",
+              "question": "Makine öğrenmesinde bilgisayarın örnek verilerden örüntüleri öğrenerek oluşturduğu tahmin aracına ne ad verilir?",
+              "answer": "model",
+              "accept": [
+                "bir model",
+                "yapay zeka modeli",
+                "ml modeli"
+              ],
+              "explanation": "Eğitim süreci sonunda elde edilen ve yeni girdiler için tahmin üreten yapıya model denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Veri Kümesi: Özellikler ve Etiketler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bilgisayarın ders kitabı: Veri kümesi",
+              "body": "Bir makine öğrenmesi modelinin öğrendiği düzenli tabloya **veri kümesi** denir. Tablodaki her satır tek bir **örnektir** (örneğin tek bir ev veya tek bir e-posta). Sütunlar ise o örneği tanımlayan bilgileri tutar.",
+              "example": "Bir emlak veri kümesinde 500 satır varsa, model 500 farklı evin bilgisini inceleyerek öğrenir."
+            },
+            {
+              "type": "choice",
+              "question": "Kural tabanlı yazılımla makine öğrenmesini ayırt ederken, aşağıdaki ifadelerden hangisi ilk dersten öğrendiğimiz temel ilkeyi doğru özetler?",
+              "answer": "Makine öğrenmesi, eldeki örneklerden kuralları kendi kendine keşfeder",
+              "distractors": [
+                "Makine öğrenmesi hiçbir veriye ihtiyaç duymadan çalışır",
+                "Kural tabanlı yazılım her zaman örneklerden otomatik öğrenir",
+                "Makine öğrenmesi yalnızca toplama ve çıkarma işlemlerinde kullanılır"
+              ],
+              "explanation": "İlk derste gördüğümüz gibi makine öğrenmesinin gücü, sabit kuralları elle yazmak yerine örneklerden örüntü öğrenmesidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir veri kümesi tablosunda her satır genellikle tek bir örneği (gözlemi) temsil eder.",
+              "answer": true,
+              "explanation": "Standart bir veri kümesinde satırlar tek tek örnekleri (örneğin her bir müşteriyi ya da evi), sütunlar ise o örneğe ait bilgileri gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Özellik (girdi) ve etiket (çıktı)",
+              "body": "Tahmin yapmak için modele verdiğimiz ipucu sütunlarına **özellik** (girdi) denir. Modelin tahmin etmeye çalıştığı hedef sütuna ise **etiket** (çıktı) adı verilir.",
+              "example": "Ev fiyatı tahmininde metrekare, oda sayısı ve bina yaşı **özellik**; satış fiyatı ise **etiket**tir. Spam filtresinde şüpheli kelime sayısı özellik, spam/normal bilgisi etikettir."
+            },
+            {
+              "type": "categorize",
+              "question": "Ev fiyatı tahmin eden bir sistemde sütunları özellik ve etiket olarak ayır.",
+              "categories": [
+                {
+                  "name": "Özellik (Girdi)",
+                  "items": [
+                    "Evin metrekaresi",
+                    "Oda sayısı",
+                    "Toplu taşımaya uzaklık",
+                    "Bina yaşı"
+                  ]
+                },
+                {
+                  "name": "Etiket (Tahmin Edilecek Çıktı)",
+                  "items": [
+                    "Evin satış fiyatı",
+                    "Aylık kira bedeli"
+                  ]
+                }
+              ],
+              "explanation": "Tahmine yardımcı olan ev nitelikleri özellik; tahmin edilmek istenen parasal hedef değerler ise etikettir."
+            },
+            {
+              "type": "match",
+              "question": "Veri kümesi terimlerini e-posta spam tablosundaki karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Veri kümesi",
+                  "10.000 e-postadan oluşan tüm tablo"
+                ],
+                [
+                  "Örnek (Satır)",
+                  "Sabah gelen tek bir reklam e-postası"
+                ],
+                [
+                  "Özellik (Girdi)",
+                  "E-postadaki şüpheli bağlantı sayısı"
+                ],
+                [
+                  "Etiket (Çıktı)",
+                  "E-postanın spam veya normal olması"
+                ]
+              ],
+              "explanation": "Tablonun bütünü veri kümesi, her e-posta bir örnek, ipucu bilgileri özellik ve hedef sınıf etikettir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir bankanın kredi başvurusu onay modelinde hangileri faydalı birer **özellik (girdi)** olabilir?",
+              "answers": [
+                "Başvuru sahibinin aylık düzenli geliri",
+                "Mevcut borç tutarı",
+                "Geçmiş kredi ödeme düzeni"
+              ],
+              "distractors": [
+                "Kredinin onaylanıp onaylanmadığı (hedef karar)",
+                "Başvuru formunun yazdırıldığı kâğıdın rengi"
+              ],
+              "explanation": "Gelir, borç ve ödeme geçmişi tahmine yarayan girdilerdir. Kredi kararı ise etikettir; kâğıt rengi ise tahminle ilgisizdir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları uygun terimlerle doldur.",
+              "text": "Hava durumu tahmininde nem ve rüzgâr hızı birer {{özellik}}, yarın yağmur yağıp yağmayacağı ise {{etiket}} olarak adlandırılır.",
+              "distractors": [
+                "algoritma",
+                "ekran",
+                "donanım"
+              ],
+              "explanation": "Model, özellik (girdi) sütunlarına bakarak etiket (çıktı) sütununu tahmin etmeyi öğrenir."
+            },
+            {
+              "type": "number",
+              "question": "Bir ev fiyatı veri kümesinde her ev için 5 özellik sütunu ve 1 etiket sütunu bulunuyor. Tabloda toplam 100 ev (satır) kayıtlıysa, bu tabloda toplam kaç hücre (veri noktası) vardır?",
+              "answer": 600,
+              "tolerance": 0,
+              "unit": "hücre",
+              "hint": "Önce bir satırdaki toplam sütun sayısını bul, sonra satır sayısıyla çarp.",
+              "solution": "1 satırdaki sütun sayısı = 5 özellik + 1 etiket = 6 sütun.\nToplam satır sayısı = 100 ev.\nToplam hücre = $100 \\times 6 = 600$.",
+              "explanation": "Her satırda 5 özellik ve 1 etiket olmak üzere 6 sütun vardır; 100 satır için $100 \\times 6 = 600$ hücre bulunur."
+            },
+            {
+              "type": "build",
+              "question": "Modelin tahmin yaparken izlediği girdi-çıktı ilişkisini kur.",
+              "answer": [
+                "Özellikler",
+                "modele girer",
+                "ve",
+                "etiket",
+                "tahmin edilir"
+              ],
+              "distractors": [
+                "rastgele",
+                "silinir"
+              ],
+              "accept": [],
+              "explanation": "Eğitilmiş bir model yeni bir örneğin özelliklerini alır ve onun bilinmeyen etiketini tahmin eder."
+            },
+            {
+              "type": "type",
+              "question": "Veri kümesinde modelin tahmin etmeye çalıştığı hedef sütuna ne ad verilir?",
+              "answer": "etiket",
+              "accept": [
+                "çıktı",
+                "hedef",
+                "hedef sütun"
+              ],
+              "explanation": "Tahmin edilmek istenen sonuç sütunu etiket (çıktı) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Günlük Hayatta Makine Öğrenmesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Fark etmeden her gün kullanıyoruz",
+              "body": "Makine öğrenmesi sadece laboratuvarlarda değildir. E-posta kutundaki **spam filtresi**, izlediğin içeriklere göre yeni yapımlar sunan **öneri sistemleri**, trafik yoğunluğunu öngören **rota uygulamaları** ve telefon kilidini açan **yüz tanıma** sistemleri veriden öğrenen modellerle çalışır.",
+              "example": "Sabah e-posta kutundaki spam filtresi, yolda rota uygulaması, akşam film önerisi: fark etmeden haftada onlarca kez makine öğrenmesi modelleriyle karşılaşırsın."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre bir kullanıcının haftada en çok etkileşime girdiği yapay zekâ özelliği hangisidir?",
+              "answer": "Öneri Sistemi (42 kez)",
+              "distractors": [
+                "Otomatik Yazım (35 kez)",
+                "Spam Filtresi (28 kez)",
+                "Rota Tahmini (14 kez)"
+              ],
+              "explanation": "Çubuk grafikte en yüksek sütun 42 haftalık etkileşimle Öneri Sistemi'ne aittir.",
+              "chart": {
+                "type": "bar",
+                "title": "Bir Kullanıcının Haftalık Yapay Zekâ Destekli Etkileşim Sayısı",
+                "labels": [
+                  "Öneri Sistemi",
+                  "Spam Filtresi",
+                  "Rota Tahmini",
+                  "Otomatik Yazım",
+                  "Fotoğraf Etiketi"
+                ],
+                "values": [
+                  42,
+                  28,
+                  14,
+                  35,
+                  11
+                ],
+                "y": "Haftalık Kullanım"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Film ve müzik öneri sistemleri, yalnızca herkesin aynı listeyi görmesi için rastgele seçim yapar.",
+              "answer": false,
+              "explanation": "Öneri sistemleri senin izleme geçmişin, beğendiklerin ve benzer zevklere sahip kullanıcıların örüntülerinden öğrenerek kişiye özel öneri üretir."
+            },
+            {
+              "type": "info",
+              "title": "Her uygulamanın ardında girdi ve çıktı var",
+              "body": "Günlük bir uygulamada makine öğrenmesi gördüğünde iki soru sor: **Model hangi özellikleri okuyor?** ve **Hangi etiketi tahmin ediyor?** Bu iki soru, en karmaşık görünen yapay zekâ uygulamasını bile sadeleştirir.",
+              "example": "Rota uygulamasında saat, hava durumu ve anlık araç hızları **girdi**; hedefe tahmini varış süresi ise **çıktı**dır."
+            },
+            {
+              "type": "match",
+              "question": "Günlük makine öğrenmesi uygulamalarını tahmin ettikleri çıktı (etiket) ile eşleştir.",
+              "pairs": [
+                [
+                  "Spam filtresi",
+                  "E-postanın istenmeyen olup olmadığı"
+                ],
+                [
+                  "Film öneri sistemi",
+                  "Kullanıcının filme vereceği tahmini beğeni"
+                ],
+                [
+                  "Trafik rota uygulaması",
+                  "Hedefe kaç dakikada varılacağı"
+                ],
+                [
+                  "Kredi skorlama",
+                  "Kredinin zamanında ödenme olasılığı"
+                ]
+              ],
+              "explanation": "Her uygulama kendi problemine özgü bir çıktı tahmin eder: kategori, puan, süre veya olasılık."
+            },
+            {
+              "type": "multi",
+              "question": "Bir çevrimiçi film platformunun öneri modeli için hangileri anlamlı **özellik (girdi)** sayılır? (Önceki dersteki özellik bilgisini hatırla.)",
+              "answers": [
+                "Kullanıcının daha önce sonuna kadar izlediği türler",
+                "Filmi yarıda bırakıp kapattığı dakika",
+                "Kullanıcının benzer filmlere verdiği yıldız puanları"
+              ],
+              "distractors": [
+                "Kullanıcının oturduğu koltuğun kumaş rengi",
+                "Televizyon kumandasının pil markası"
+              ],
+              "explanation": "İzleme geçmişi, izleme süresi ve puanlamalar zevkleri yansıtan değerli özelliklerdir; koltuk rengi ve pil markası modelin görebileceği ya da anlamlı girdiler değildir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Günlük bir uygulamada makine öğrenmesi olup olmadığını anlamak için hangi iki soruyu sormalıyız?",
+              "back": "1) Sistem **hangi verilerden (özelliklerden)** öğreniyor? 2) Bu verilere bakarak **neyi (etiketi)** tahmin ediyor?"
+            },
+            {
+              "type": "fill",
+              "question": "Günlük uygulama örneklerindeki boşlukları doldur.",
+              "text": "Fotoğraf galerisinin kedileri otomatik gruplaması {{görüntü}} verisinden, klavyenin sıradaki kelimeyi önermesi ise {{metin}} verisinden öğrenmeye örnektir.",
+              "distractors": [
+                "sıcaklık",
+                "basınç",
+                "ağırlık"
+              ],
+              "explanation": "Makine öğrenmesi yalnızca sayılarla değil; görüntü, metin ve ses gibi farklı veri türleriyle de çalışabilir."
+            },
+            {
+              "type": "order",
+              "question": "Bir navigasyon uygulamasının trafik tahmini yapma akışını sıraya koy.",
+              "items": [
+                "Yoldaki araçlardan anlık hız ve konum verilerini topla",
+                "Bu verileri gün, saat ve geçmiş trafik örüntüleriyle birleştir",
+                "Eğitilmiş modelle her rota için varış süresini tahmin et",
+                "En hızlı rotayı sürücüye öner"
+              ],
+              "explanation": "Önce güncel ve geçmiş veriler birleştirilir, model süreyi tahmin eder ve kullanıcıya en uygun rota sunulur."
+            },
+            {
+              "type": "number",
+              "question": "Bir kullanıcının haftalık yapay zekâ etkileşimleri kayıt altına alınmış: Öneri Sistemi 42 kez, Otomatik Yazım ise 35 kez kullanılmış. Bu iki özelliğin toplam haftalık etkileşim sayısı kaçtır?",
+              "answer": 77,
+              "tolerance": 0,
+              "unit": "etkileşim",
+              "hint": "İki haftalık kullanım değerini topla.",
+              "solution": "Öneri Sistemi = 42\nOtomatik Yazım = 35\nToplam = $42 + 35 = 77$.",
+              "explanation": "İki günlük yapay zekâ özelliğinin toplam haftalık etkileşim sayısı $42 + 35 = 77$'dir."
+            },
+            {
+              "type": "build",
+              "question": "Sesli asistanın bir komutu anlama sürecini anlamlı bir cümleyle kur.",
+              "answer": [
+                "Ses kaydı",
+                "özelliklere dönüştürülür",
+                "ve",
+                "uygun komut",
+                "tahmin edilir"
+              ],
+              "distractors": [
+                "kâğıda basılır",
+                "rastgele seçilir"
+              ],
+              "accept": [],
+              "explanation": "Ses dalgaları sayısal özelliklere çevrilir ve model bu özelliklerden kullanıcının ne istediğini tahmin eder."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Çöp Girerse Çöp Çıkar: Veri Kalitesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "En iyi aşçı bile bayat malzemeyle güzel yemek yapamaz",
+              "body": "Makine öğrenmesinin altın kuralı **“çöp girerse çöp çıkar”** ilkesidir. Dünyanın en gelişmiş modeli bile hatalı, eksik veya yanlış etiketlenmiş verilerle eğitilirse yanlış tahminler üretir. Bu yüzden veri kalitesi, model seçiminden bile önce gelir.",
+              "example": "Ev fiyatı tablosunda 100 metrekarelik bir daire yanlışlıkla 10.000 metrekare yazılmışsa model ev fiyatlarını yanlış tahmin etmeye başlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çok gelişmiş bir yapay zekâ modeli kullanıyorsak verideki hataları ve yanlış etiketleri temizlemeye gerek kalmaz.",
+              "answer": false,
+              "explanation": "Model ne kadar güçlü olursa olsun yalnızca ona verdiğimiz veriden öğrenir; bozuk veri bozuk tahmin üretir (çöp girerse çöp çıkar)."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kedi-köpek tanıma veri kümesinde fotoğrafların yarısı yanlışlıkla ters etiketlenmiş (kedilere köpek, köpeklere kedi yazılmış). Bu veriyle eğitilen modelde ne beklenir?",
+              "answer": "Model kedi ve köpekleri sürekli karıştırarak başarısız tahminler yapar",
+              "distractors": [
+                "Model yanlış etiketleri otomatik fark edip yüzde 100 doğru öğrenir",
+                "Model yalnızca daha hızlı çalışmaya başlar",
+                "Etiketler önemli olmadığı için sonuç hiç etkilenmez"
+              ],
+              "explanation": "Model doğru cevabı etiketlerden öğrenir; etiketler yanlışsa model de yanlış ilişkiyi öğrenir."
+            },
+            {
+              "type": "info",
+              "title": "Veri kalitesini bozan dört yaygın sorun",
+              "body": "Gerçek dünya verileri nadiren tertemizdir. En sık görülen dört sorun: **eksik değerler** (boş bırakılmış alanlar), **yanlış etiketler**, **aykırı değerler** (ör. yaş = 250 gibi imkânsız kayıtlar) ve **güncelliğini yitirmiş veriler**dir. Eğitime başlamadan önce **veri temizleme** yapılır.",
+              "example": "2010 yılındaki ev fiyatlarıyla eğitilen bir model, bugünün piyasa fiyatlarını çok düşük tahmin eder çünkü veri güncel değildir."
+            },
+            {
+              "type": "categorize",
+              "question": "Örnek veri sorunlarını doğru problem türüne yerleştir.",
+              "categories": [
+                {
+                  "name": "Eksik veya Hatalı Kayıt",
+                  "items": [
+                    "Müşterinin yaş sütununun boş kalması",
+                    "Bir dairenin oda sayısının 950 yazılması",
+                    "Aynı satırın tabloya iki kez kopyalanması"
+                  ]
+                },
+                {
+                  "name": "Yanlış Etiket veya Eski Veri",
+                  "items": [
+                    "Spam bir e-postanın normal diye işaretlenmesi",
+                    "On yıl öncesinin kiralarıyla bugünü tahmin etmek",
+                    "Köpek fotoğrafına kedi etiketi koymak"
+                  ]
+                }
+              ],
+              "explanation": "Boş hücreler, imkânsız sayılar ve kopya kayıtlar veri hatasıdır; yanlış cevap anahtarı ve eski dönem verileri ise etiket/güncellik sorunudur."
+            },
+            {
+              "type": "multi",
+              "question": "Bir okulun öğrenci başarısını tahmin etmek için topladığı veri kümesinde hangileri **veri temizleme** aşamasında düzeltilmesi gereken sorunlardır?",
+              "answers": [
+                "Bazı öğrencilerin devamsızlık sütununun boş bırakılması",
+                "100 üzerinden verilen sınav notunun 1050 olarak girilmesi",
+                "Aynı öğrencinin tabloda üç farklı satırda tekrar etmesi"
+              ],
+              "distractors": [
+                "Öğrencilerin farklı notlar almış olması",
+                "Tabloda hem özellik hem etiket sütunu bulunması"
+              ],
+              "explanation": "Boş değerler, imkânsız uç değerler ve tekrar eden kayıtlar veri kalitesini bozar. Notların farklı olması ve özellik-etiket yapısı ise tamamen normaldir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Makine öğrenmesinde çöp girerse çöp çıkar ilkesi ne anlama gelir?",
+              "back": "Bir modelin tahmin kalitesi, eğitildiği **verinin kalitesiyle sınırlıdır**. Hatalı, eksik veya güncel olmayan veriyle eğitilen model güvenilmez sonuçlar üretir."
+            },
+            {
+              "type": "fill",
+              "question": "Veri kalitesi ilkelerini tamamla.",
+              "text": "Eğitime başlamadan önce boş hücreleri ve yazım hatalarını düzeltme sürecine {{veri temizleme}} denir; çünkü {{hatalı}} verilerle eğitilen model {{güvenilmez}} tahminler üretir.",
+              "distractors": [
+                "kural yazımı",
+                "kusursuz",
+                "hızlı"
+              ],
+              "explanation": "Veri temizleme, çöp girerse çöp çıkar tuzağına düşmeden önce atılan en kritik adımdır."
+            },
+            {
+              "type": "order",
+              "question": "Güvenilir bir makine öğrenmesi projesi için ilk aşamaları doğru sıraya koy. (Tüm ünitedeki adımları birleştir!)",
+              "items": [
+                "Tahmin edilecek problemi, özellikleri ve etiketi tanımla",
+                "Güncel ve çeşitli örneklerden oluşan veri kümesini topla",
+                "Eksik, aykırı ve yanlış etiketli kayıtları temizle",
+                "Temiz veriyle modeli eğit ve tahmin üret"
+              ],
+              "explanation": "Önce hedef belirlenir, sonra veri toplanır ve temizlenir; model eğitimi ancak temiz veri hazır olduktan sonra başlar."
+            },
+            {
+              "type": "build",
+              "question": "Veri kalitesinin model başarısına etkisini özetleyen cümleyi kur.",
+              "answer": [
+                "Temiz ve güncel",
+                "veri kümesi",
+                "doğru öğrenen",
+                "bir modelin",
+                "temelidir"
+              ],
+              "distractors": [
+                "karmaşık kodlar",
+                "gereksizdir"
+              ],
+              "accept": [],
+              "explanation": "Modelin doğru örüntüleri yakalayabilmesi için öncelikle temiz, doğru etiketlenmiş ve güncel bir veri kümesi gerekir."
+            },
+            {
+              "type": "type",
+              "question": "Bir evin metrekaresinin yanlışlıkla 50.000 yazılması gibi normal aralığın çok dışındaki hatalı veya sıra dışı kayıtlara ne tür değer denir? (İki kelime)",
+              "answer": "aykırı değer",
+              "accept": [
+                "aykırı kayıt",
+                "aykırı",
+                "uç değer"
+              ],
+              "explanation": "Diğer gözlemlerden aşırı derecede sapan ve çoğu zaman yazım hatasından kaynaklanan kayıtlara aykırı değer denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Öğrenme Türleri: Denetimli, Denetimsiz, Pekiştirmeli",
+      "description": "Denetimli öğrenmede regresyon ile sınıflandırma ayrımını, etiketsiz kümelemeyi, ödül temelli pekiştirmeli öğrenmeyi ve doğru yöntem seçimini kavra.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Denetimli Öğrenme: Regresyon ve Sınıflandırma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Cevap anahtarıyla öğrenmek: Denetimli öğrenme",
+              "body": "Elimizde hem **özellikler** hem de doğru **etiketler** varsa buna **denetimli öğrenme** denir. Tıpkı cevap anahtarlı bir soru bankasından çalışan öğrenci gibi, model kendi tahminini doğru etiketle karşılaştırarak hatalarını düzeltir.",
+              "example": "10.000 e-postanın yanında “spam” veya “normal” etiketi varsa, model bu cevap anahtarına bakarak spam filtresi olmayı öğrenir."
+            },
+            {
+              "type": "choice",
+              "question": "Birinci üniteden hatırlayalım: Denetimli öğrenme için veri kümesinde özelliklerin yanında mutlaka hangi sütunun bulunması gerekir?",
+              "answer": "Doğru sonuçları gösteren etiket sütunu",
+              "distractors": [
+                "Yalnızca boş bırakılmış eksik hücreler",
+                "Her satıra rastgele eklenmiş süsleme kodları",
+                "Bilgisayarın işlemci hızı bilgisi"
+              ],
+              "explanation": "Denetimli öğrenme, doğru cevabı gösteren etiket sütunu sayesinde modelin kendi tahminlerini düzeltmesine dayanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Denetimli öğrenmede modelin eğitim sırasında doğru cevapları (etiketleri) görmesine gerek yoktur.",
+              "answer": false,
+              "explanation": "Denetimli öğrenmeyi tanımlayan temel unsur, eğitim örneklerinin doğru etiketlerle (cevap anahtarıyla) birlikte verilmesidir."
+            },
+            {
+              "type": "info",
+              "title": "İki ana görev: Regresyon ve sınıflandırma",
+              "body": "Denetimli öğrenme, tahmin edilen etiketin türüne göre ikiye ayrılır. **Regresyon** bir **sayı** tahmin eder (ev fiyatı, sıcaklık, teslimat süresi). **Sınıflandırma** ise bir **kategori** seçer (spam/normal, kedi/köpek, kredi onay/ret).",
+              "example": "“Bu ev kaç TL eder?” sorusu **regresyon**; “Bu e-posta spam mı, normal mi?” sorusu **sınıflandırma**dır."
+            },
+            {
+              "type": "categorize",
+              "question": "Denetimli öğrenme görevlerini regresyon ve sınıflandırma olarak ayır.",
+              "categories": [
+                {
+                  "name": "Regresyon (Sayı Tahmini)",
+                  "items": [
+                    "Bir dairenin satış fiyatını TL cinsinden tahmin etmek",
+                    "Yarın öğlen hava sıcaklığını derece cinsinden öngörmek",
+                    "Yemek siparişinin kaç dakikada geleceğini hesaplamak"
+                  ]
+                },
+                {
+                  "name": "Sınıflandırma (Kategori Tahmini)",
+                  "items": [
+                    "Gelen e-postayı spam veya normal diye ayırmak",
+                    "Fotoğraftaki hayvanın kedi, köpek veya kuş olduğunu bulmak",
+                    "Kredi başvurusunu onay veya ret sınıfına koymak"
+                  ]
+                }
+              ],
+              "explanation": "Fiyat, sıcaklık ve dakika gibi sayısal büyüklükler regresyon; spam/normal, hayvan türü veya onay/ret gibi kategoriler sınıflandırmadır."
+            },
+            {
+              "type": "match",
+              "question": "Kavramları günlük örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Denetimli öğrenme",
+                  "Cevap anahtarlı test kitabıyla sınava çalışmak"
+                ],
+                [
+                  "Regresyon",
+                  "İkinci el otomobilin piyasa fiyatını tahmin etmek"
+                ],
+                [
+                  "İkili sınıflandırma",
+                  "İşlemin dolandırıcılık mı normal mi olduğunu seçmek"
+                ],
+                [
+                  "Çok sınıflı sınıflandırma",
+                  "Haberi spor, ekonomi, kültür veya bilim diye etiketlemek"
+                ]
+              ],
+              "explanation": "İki kategori varsa ikili sınıflandırma, üç veya daha fazla kategori varsa çok sınıflı sınıflandırma; sürekli sayı tahmini ise regresyondur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Regresyon ile sınıflandırma arasındaki en pratik fark nedir?",
+              "back": "**Regresyon** “kaç?” veya “ne kadar?” sorularına **sayı** üretir (ör. 3.200.000 TL). **Sınıflandırma** “hangisi?” sorusuna **kategori** seçer (ör. kedi/köpek)."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri **sınıflandırma** problemine örnektir?",
+              "answers": [
+                "Bir yorumun olumlu, olumsuz veya nötr olduğunu belirlemek",
+                "Röntgen görüntüsünde kırık var mı yok mu karar vermek",
+                "Müşterinin aboneliği yenileyip yenilemeyeceğini (evet/hayır) öngörmek"
+              ],
+              "distractors": [
+                "Bir mağazanın gelecek ayki toplam cirosunu TL olarak tahmin etmek",
+                "Bir öğrencinin koşuyu kaç saniyede bitireceğini tahmin etmek"
+              ],
+              "explanation": "Duygu türü, kırık varlığı ve yenileme kararı kategoridir (sınıflandırma). Ciro ve saniye ise sayısal değerdir (regresyon)."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları uygun terimlerle doldur.",
+              "text": "Etiketli örneklerle yapılan eğitime {{denetimli öğrenme}} denir. Çıktı bir sayıysa {{regresyon}}, belirli bir kategoriyse {{sınıflandırma}} kullanılır.",
+              "distractors": [
+                "veri temizleme",
+                "kümeleme",
+                "kural yazımı"
+              ],
+              "explanation": "Denetimli öğrenme, etiketli veriyle çalışır ve çıktının sayı veya kategori olmasına göre regresyon ya da sınıflandırma olarak adlandırılır."
+            },
+            {
+              "type": "build",
+              "question": "Regresyon ve sınıflandırma farkını özetleyen cümleyi kur.",
+              "answer": [
+                "Regresyon",
+                "sayısal değer,",
+                "sınıflandırma ise",
+                "kategori",
+                "tahmin eder"
+              ],
+              "distractors": [
+                "rastgele etiket",
+                "hiç veri kullanmadan"
+              ],
+              "accept": [],
+              "explanation": "Regresyon sayısal büyüklükleri, sınıflandırma ise belirli sınıf/kategorileri tahmin eder."
+            },
+            {
+              "type": "type",
+              "question": "Denetimli öğrenmede ev fiyatı veya yarınki sıcaklık gibi sayısal bir değeri tahmin etme görevine ne ad verilir?",
+              "answer": "regresyon",
+              "accept": [
+                "regresyon modeli",
+                "doğrusal regresyon"
+              ],
+              "explanation": "Sürekli sayısal değerleri tahmin eden denetimli öğrenme türüne regresyon denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Denetimsiz Öğrenme: Etiketsiz Örüntüler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Cevap anahtarı olmadan keşfetmek",
+              "body": "Bazen elimizde bolca veri vardır ama hiç **etiket** yoktur. **Denetimsiz öğrenmede** model, önceden tanımlanmış cevaplar olmadan verideki benzerlikleri ve gizli grupları kendi başına keşfeder. En yaygın örneği **kümeleme**dir.",
+              "example": "Bir çevrimiçi mağaza müşterilerini önceden etiketlemeden alışveriş sıklığı ve sepet tutarına göre doğal gruplara ayırabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Müşteri segmentasyonu grafiğine göre, ayda 13 kez alışveriş yapan ve sepet ortalaması 1.500 TL olan müşteri hangi kümede yer alır?",
+              "answer": "VIP Müşteriler",
+              "distractors": [
+                "Fırsat Avcıları",
+                "Düzenli Alıcılar",
+                "Hiçbir kümeye benzemeyen boş kayıt"
+              ],
+              "explanation": "Grafikte (13, 1500) noktası yüksek alışveriş sıklığı ve yüksek sepet tutarına sahip VIP Müşteriler kümesinin tam ortasındadır.",
+              "chart": {
+                "type": "scatter",
+                "title": "Müşteri Segmentasyonu: Alışveriş Sıklığı ve Ortalama Sepet",
+                "x": "Aylık Alışveriş Sayısı",
+                "y": "Ortalama Sepet Tutarı (TL)",
+                "series": [
+                  {
+                    "name": "Fırsat Avcıları",
+                    "points": [
+                      [
+                        1,
+                        200
+                      ],
+                      [
+                        2,
+                        250
+                      ],
+                      [
+                        2,
+                        300
+                      ],
+                      [
+                        3,
+                        220
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "Düzenli Alıcılar",
+                    "points": [
+                      [
+                        6,
+                        500
+                      ],
+                      [
+                        7,
+                        550
+                      ],
+                      [
+                        8,
+                        600
+                      ],
+                      [
+                        7,
+                        480
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "VIP Müşteriler",
+                    "points": [
+                      [
+                        12,
+                        1400
+                      ],
+                      [
+                        14,
+                        1600
+                      ],
+                      [
+                        13,
+                        1500
+                      ],
+                      [
+                        15,
+                        1700
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Denetimsiz öğrenmede her verinin yanında doğru grubu gösteren önceden hazırlanmış etiketler bulunmalıdır.",
+              "answer": false,
+              "explanation": "Denetimsiz öğrenmenin ayırt edici özelliği tam olarak etiketlerin olmamasıdır; model grupları verilerin birbirine benzerliğine göre kendisi oluşturur."
+            },
+            {
+              "type": "info",
+              "title": "Kümeleme ve sıra dışı kayıtları (anomali) yakalama",
+              "body": "**Kümeleme**, birbirine benzeyen örnekleri aynı grupta toplar (müşteri segmentleri, benzer haber konuları, müzik tarzı grupları). Denetimsiz öğrenme ayrıca normal davranış kümelerinin çok dışında kalan **olağandışı (anomali)** işlemleri fark etmede de kullanılır.",
+              "example": "Her gün aynı şehirde küçük harcamalar yapan bir kartta gece yarısı başka bir kıtadan yüksek harcama görünmesi bir anomalidir."
+            },
+            {
+              "type": "match",
+              "question": "Kavramları uygun senaryolarla eşleştir. (Önceki dersi de hatırla!)",
+              "pairs": [
+                [
+                  "Kümeleme",
+                  "Etiketsiz müşterileri harcama alışkanlığına göre 3 gruba ayırmak"
+                ],
+                [
+                  "Anomali tespiti",
+                  "Normal ağ trafiğinin çok dışındaki şüpheli hareketi yakalamak"
+                ],
+                [
+                  "Sınıflandırma",
+                  "Önceden etiketlenmiş e-postalarla spam filtresi eğitmek"
+                ],
+                [
+                  "Regresyon",
+                  "Geçmiş satış fiyatlarıyla yeni evin değerini tahmin etmek"
+                ]
+              ],
+              "explanation": "Kümeleme ve anomali tespiti etiketsiz veriyle çalışır; sınıflandırma ve regresyon ise etiketli denetimli öğrenme görevleridir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri **denetimsiz öğrenme** (kümeleme veya anomali tespiti) kullanımına örnektir?",
+              "answers": [
+                "Binlerce etiketsiz haber metnini benzer konularına göre otomatik gruplamak",
+                "Bir kütüphanedeki okuyucuları okuma alışkanlıklarına göre segmentlere ayırmak",
+                "Fabrikadaki sensör verilerinde normal düzenin dışına çıkan beklenmedik titreşimi yakalamak"
+              ],
+              "distractors": [
+                "Geçmiş sınav sonuçlarına bakarak öğrencinin puanını sayısal olarak tahmin etmek",
+                "Kedi ve köpek etiketli fotoğraflarla hayvan tanıma modeli eğitmek"
+              ],
+              "explanation": "Etiketsiz haber gruplama, okuyucu segmentasyonu ve beklenmedik titreşim tespiti denetimsiz öğrenmedir; puan tahmini ve etiketli hayvan tanıma ise denetimlidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri denetimli ve denetimsiz öğrenmeye göre ayır.",
+              "categories": [
+                {
+                  "name": "Denetimli Öğrenme",
+                  "items": [
+                    "Eğitim verisinde doğru etiketler (cevap anahtarı) vardır",
+                    "Ev fiyatı tahmini veya spam ayırma için kullanılır",
+                    "Model tahminini gerçek etiketle kıyaslayarak öğrenir"
+                  ]
+                },
+                {
+                  "name": "Denetimsiz Öğrenme",
+                  "items": [
+                    "Eğitim verisinde önceden verilmiş etiket yoktur",
+                    "Müşterileri benzerliklerine göre kendiliğinden kümelere ayırır",
+                    "Verideki gizli grupları ve sıra dışı kayıtları keşfeder"
+                  ]
+                }
+              ],
+              "explanation": "En temel ayrım etiket varlığıdır: denetimli öğrenme etiketle tahmin öğrenir, denetimsiz öğrenme etiketsiz veride gizli yapı keşfeder."
+            },
+            {
+              "type": "fill",
+              "question": "Denetimsiz öğrenme cümlesini tamamla.",
+              "text": "Önceden hazırlanmış {{etiket}} bulunmayan verilerde birbirine benzeyen örnekleri aynı grupta toplama işlemine {{kümeleme}} denir.",
+              "distractors": [
+                "regresyon",
+                "donanım",
+                "ödül"
+              ],
+              "explanation": "Etiketsiz veride benzer kayıtları doğal gruplara ayırma yöntemi kümelemedir."
+            },
+            {
+              "type": "order",
+              "question": "Bir mağazanın denetimsiz öğrenmeyle müşteri segmentasyonu yapma adımlarını sıraya koy.",
+              "items": [
+                "Müşterilerin alışveriş sıklığı ve sepet tutarı verilerini topla",
+                "Hatalı ve eksik kayıtları temizle",
+                "Kümeleme algoritmasıyla benzer müşterileri gruplara ayır",
+                "Oluşan her kümeyi inceleyip uygun kampanya tasarla"
+              ],
+              "explanation": "Önce veri toplanır ve temizlenir, sonra algoritma kümeleri oluşturur; en sonunda insan uzmanlar her kümeye anlamlı bir isim ve kampanya belirler."
+            },
+            {
+              "type": "number",
+              "question": "VIP Müşteriler kümesindeki 4 müşterinin sepet tutarları 1400, 1500, 1600 ve 1700 TL'dir. Bu kümenin ortalama sepet tutarı kaç TL'dir?",
+              "answer": 1550,
+              "tolerance": 0,
+              "unit": "TL",
+              "hint": "Dört tutarı toplayıp 4'e böl.",
+              "solution": "Toplam = $1400 + 1500 + 1600 + 1700 = 6200$ TL.\nOrtalama = $6200 / 4 = 1550$ TL.",
+              "explanation": "Dört VIP müşterinin sepet ortalaması $(1400 + 1500 + 1600 + 1700) / 4 = 1550$ TL'dir."
+            },
+            {
+              "type": "build",
+              "question": "Kümelemenin temel mantığını anlatan cümleyi kur.",
+              "answer": [
+                "Benzer",
+                "özelliklere sahip",
+                "etiketsiz örnekler",
+                "aynı kümede",
+                "toplanır"
+              ],
+              "distractors": [
+                "cevap anahtarıyla",
+                "rastgele dağıtılır"
+              ],
+              "accept": [],
+              "explanation": "Kümeleme, etiket olmadan yalnızca özellik benzerliğine bakarak örnekleri doğal gruplara ayırır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Pekiştirmeli Öğrenme: Deneme, Yanılma ve Ödül",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ödül mamasıyla öğrenen köpek benzetmesi",
+              "body": "Bir yavru köpeğe “otur” demeyi nasıl öğretirsin? Doğru hareketi yaptığında ödül maması verirsin! **Pekiştirmeli öğrenmede** de bir **ajan** (karar veren program), içinde bulunduğu **çevrede** eylemler dener; doğru adımlarda **ödül**, hatalarda **ceza** alarak en iyi stratejiyi öğrenir.",
+              "example": "Bir labirent oyunundaki karakter duvarlara çarptıkça eksi puan alır, çıkışa yaklaştıkça artı puan toplar ve sonunda en kısa yolu keşfeder."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Pekiştirmeli öğrenmede sisteme her hamle için önceden hazırlanmış sabit bir cevap anahtarı verilir.",
+              "answer": false,
+              "explanation": "Pekiştirmeli öğrenmede sabit bir etiket tablosu yerine, ajanın yaptığı eylemlerin ardından çevreden gelen ödül ve ceza geri bildirimleri vardır."
+            },
+            {
+              "type": "choice",
+              "question": "Pekiştirmeli öğrenmede kararları alan ve çevrede eylem gerçekleştiren akıllı birime ne ad verilir?",
+              "answer": "Ajan",
+              "distractors": [
+                "Etiket",
+                "Küme",
+                "Sütun"
+              ],
+              "explanation": "Çevreyi gözlemleyen, eylem seçen ve ödül/ceza geri bildirimiyle stratejisini geliştiren birime ajan denir."
+            },
+            {
+              "type": "info",
+              "title": "Anlık ödül değil, toplam başarı ve keşif dengesi",
+              "body": "Pekiştirmeli öğrenmede amaç yalnızca ilk adımda küçük bir puan kapmak değil, oyun boyunca **toplam ödülü** en yükseğe çıkarmaktır. Ajan ayrıca iki şey arasında denge kurar: bildiği iyi yolu kullanmak (**sömürü**) ve daha iyi bir yol var mı diye yeni seçenekler denemek (**keşif**).",
+              "example": "Sevdiğin restorana her gün gitmek sömürü, daha güzel bir yer bulma umuduyla yeni bir lokanta denemek keşiftir."
+            },
+            {
+              "type": "match",
+              "question": "Pekiştirmeli öğrenme bileşenlerini bir robot süpürge örneğiyle eşleştir.",
+              "pairs": [
+                [
+                  "Ajan",
+                  "Evin içinde yön kararı veren robot süpürge"
+                ],
+                [
+                  "Çevre",
+                  "Mobilyalar, halılar ve odalardan oluşan ev"
+                ],
+                [
+                  "Eylem",
+                  "İleri gitmek, sola dönmek veya şarj istasyonuna yönelmek"
+                ],
+                [
+                  "Ödül / Ceza",
+                  "Temizlenen her alan için artı, sandalyeye çarpınca eksi puan"
+                ]
+              ],
+              "explanation": "Ajan çevrede eylemler yapar; aldığı ödül ve cezalarla zaman içinde evi en verimli temizleme stratejisini öğrenir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Pekiştirmeli öğrenmede keşif ve sömürü dengesi ne demektir?",
+              "back": "**Sömürü**, şu ana kadar en çok ödül getiren bilinen eylemi seçmektir. **Keşif** ise daha yüksek ödüllü yeni bir strateji bulmak için bilinmeyen eylemleri denemektir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri **pekiştirmeli öğrenme** için doğal birer uygulama alanıdır?",
+              "answers": [
+                "Satranç veya masa oyunlarında hamle stratejisi öğrenen sistem",
+                "Engellere çarpmadan yürümeyi deneme-yanılmayla öğrenen robot",
+                "Enerji tüketimini azaltırken oda konforunu koruyan akıllı klima kontrolü"
+              ],
+              "distractors": [
+                "Geçmiş fatura tablosuna bakarak evin metrekaresini ölçmek",
+                "Etiketsiz kütüphane kitaplarını konularına göre 4 rafta kümelemek"
+              ],
+              "explanation": "Oyun stratejisi, robot kontrolü ve akıllı iklimlendirme ardışık kararlar ve ödül geri bildirimi içerir; dolayısıyla pekiştirmeli öğrenmeye uygundur."
+            },
+            {
+              "type": "order",
+              "question": "Pekiştirmeli öğrenme döngüsünün tek bir adımını doğru sıraya koy.",
+              "items": [
+                "Ajan çevrenin mevcut durumunu gözlemler",
+                "Ajan bir eylem seçip uygular",
+                "Çevre yeni duruma geçer ve ödül veya ceza puanı verir",
+                "Ajan bu geri bildirimle gelecekteki karar stratejisini günceller"
+              ],
+              "explanation": "Gözlem -> Eylem -> Ödül/Ceza -> Strateji güncelleme döngüsü binlerce kez tekrarlanarak öğrenme gerçekleşir."
+            },
+            {
+              "type": "fill",
+              "question": "Pekiştirmeli öğrenme kavramlarını yerleştir.",
+              "text": "Pekiştirmeli öğrenmede {{ajan}}, içinde bulunduğu {{çevre}} ile etkileşime girer ve aldığı {{ödül}} puanlarını uzun vadede en yükseğe çıkarmayı hedefler.",
+              "distractors": [
+                "etiket",
+                "küme",
+                "sütun"
+              ],
+              "explanation": "Ajan, çevre ve ödül sinyali pekiştirmeli öğrenmenin üç temel yapı taşıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir labirent oyunundaki ajan şu puan kuralıyla çalışıyor: doğru yönde her adım $+10$ puan, duvara çarpma $-5$ puan, çıkışa ulaşma $+50$ puan. Ajan bir turda 4 doğru adım atıp 2 kez duvara çarparak çıkışa ulaşırsa toplam kaç puan alır?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Doğru adımlar, duvar cezaları ve çıkış ödülünü ayrı ayrı hesaplayıp topla.",
+              "solution": "Doğru adımlar: $4 \\times 10 = 40$ puan.\nDuvara çarpma cezası: $2 \\times (-5) = -10$ puan.\nÇıkış ödülü: $+50$ puan.\nToplam ödül = $40 - 10 + 50 = 80$ puan.",
+              "explanation": "Toplam ödül $40 - 10 + 50 = 80$ puandır. Ajan gelecek denemelerde duvara çarpmadan 90 puana ulaşmayı öğrenecektir."
+            },
+            {
+              "type": "build",
+              "question": "Pekiştirmeli öğrenmenin çalışma prensibini özetleyen cümleyi kur.",
+              "answer": [
+                "Ajan",
+                "deneme-yanılma yoluyla",
+                "ödül ve ceza",
+                "alarak",
+                "en iyi stratejiyi öğrenir"
+              ],
+              "distractors": [
+                "hazır cevap anahtarını",
+                "ezberleyerek"
+              ],
+              "accept": [],
+              "explanation": "Pekiştirmeli öğrenmede ajan hazır cevap anahtarı değil, deneme-yanılma ve ödül-ceza geri bildirimiyle strateji geliştirir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Probleme Doğru Öğrenme Türünü Seçme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Üç soruda doğru öğrenme türünü seç",
+              "body": "Gerçek bir problemle karşılaştığında kendine üç basit soru sor: 1) **Etiketli geçmiş örnekler var mı?** Varsa denetimli öğrenmedir. 2) **Çıktı sayı mı, kategori mi?** Sayıysa regresyon, kategoriyse sınıflandırma. 3) **Etiket yoksa:** gruplama için denetimsiz, ardışık eylem ve ödül için pekiştirmeli öğrenme seçilir.",
+              "example": "Aynı işletmede bile farklı problemler farklı yöntemler ister: satış tahmini regresyon, müşteri segmentasyonu kümeleme, depo robotu yönetimi pekiştirmeli öğrenmedir."
+            },
+            {
+              "type": "categorize",
+              "question": "Gerçek hayat senaryolarını en uygun öğrenme türüne yerleştir.",
+              "categories": [
+                {
+                  "name": "Denetimli Öğrenme",
+                  "items": [
+                    "Geçmiş kayıtlarla yarınki elektrik tüketimini tahmin etmek",
+                    "Etiketli fotoğraflarla meyvenin taze mi çürük mü olduğunu bulmak"
+                  ]
+                },
+                {
+                  "name": "Denetimsiz Öğrenme",
+                  "items": [
+                    "Etiketsiz müşterileri benzer alışveriş alışkanlıklarına göre gruplamak",
+                    "Binlerce makaleyi kendi içinde konu kümelerine ayırmak"
+                  ]
+                },
+                {
+                  "name": "Pekiştirmeli Öğrenme",
+                  "items": [
+                    "Trafik ışıklarının bekleme süresini ödül puanıyla optimize etmek",
+                    "Bir video oyununda bölümü en yüksek puanla bitirmeyi öğrenmek"
+                  ]
+                }
+              ],
+              "explanation": "Etiketli tahminler denetimli, etiketsiz gruplamalar denetimsiz, ortamla etkileşip ödül biriktiren kontrol problemleri ise pekiştirmeli öğrenmedir."
+            },
+            {
+              "type": "choice",
+              "context": "Bir e-ticaret şirketi iki yeni proje başlatıyor. Birinci projede geçmiş kargo verilerine (mesafe, paket ağırlığı, hava durumu) bakarak yeni siparişin müşteriye kaç saatte ulaşacağını tahmin etmek istiyor. İkinci projede ise müşterileri herhangi bir ön etiket olmadan harcama davranışlarına göre 4 gruba ayırmak istiyor.",
+              "question": "Yukarıdaki iki proje için sırasıyla hangi makine öğrenmesi yaklaşımları seçilmelidir?",
+              "answer": "1. proje: Denetimli (Regresyon), 2. proje: Denetimsiz (Kümeleme)",
+              "distractors": [
+                "1. proje: Denetimsiz (Kümeleme), 2. proje: Pekiştirmeli öğrenme",
+                "1. proje: Denetimli (Sınıflandırma), 2. proje: Denetimli (Regresyon)",
+                "1. proje: Pekiştirmeli öğrenme, 2. proje: Kural tabanlı programlama"
+              ],
+              "explanation": "Teslimat süresi geçmiş etiketli verilerle sayısal bir tahmin olduğundan regresyon; etiketsiz müşteri gruplama ise denetimsiz kümelemedir."
+            },
+            {
+              "type": "info",
+              "title": "Her problem makine öğrenmesi gerektirmez",
+              "body": "Doğru yöntemi seçerken ilk ünitedeki kuralı unutma: eğer problem net, değişmeyen bir formülle çözülebiliyorsa **kural tabanlı yazılım** daha basit, hızlı ve hatasızdır. Makine öğrenmesini yalnızca kuralların elle yazılamadığı karmaşık örüntülerde kullanırız.",
+              "example": "Bir çalışanın mesai ücretini saat × ücret formülüyle hesaplamak için makine öğrenmesine gerek yoktur; ama hangi çalışanların işten ayrılma riski taşıdığını öngörmek için denetimli öğrenme kullanılır."
+            },
+            {
+              "type": "match",
+              "question": "Aynı hastanedeki 4 farklı görevi doğru yaklaşımla eşleştir.",
+              "pairs": [
+                [
+                  "Kural tabanlı yazılım",
+                  "Hasta 65 yaş üzerindeyse öncelik sırasına eklemek"
+                ],
+                [
+                  "Denetimli — Sınıflandırma",
+                  "Göz taramasından hastalık var/yok tespiti yapmak"
+                ],
+                [
+                  "Denetimli — Regresyon",
+                  "Hastanın yoğun bakımda kalacağı gün sayısını tahmin etmek"
+                ],
+                [
+                  "Denetimsiz — Kümeleme",
+                  "Benzer belirtilere sahip hasta profillerini gruplamak"
+                ]
+              ],
+              "explanation": "Sabit yaş eşiği kural tabanlıdır; var/yok kararı sınıflandırma, gün sayısı tahmini regresyon, etiketsiz profil gruplama ise kümelemedir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir bankanın elinde geçmiş kredilerin “zamanında ödendi / ödenmedi” bilgisi varsa, yeni başvuruları değerlendirmek için denetimsiz öğrenme yerine denetimli sınıflandırma kullanmak daha doğrudur.",
+              "answer": true,
+              "explanation": "Elimizde açık ve güvenilir etiketler (“ödendi / ödenmedi”) olduğu için bu problem doğrudan denetimli ikili sınıflandırma problemidir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir problem için **denetimli öğrenme** seçmeden önce hangi kontrolleri yapmak gerekir? (Birinci üniteyi de hatırla!)",
+              "answers": [
+                "Geçmiş verilerde doğru ve güvenilir etiketlerin bulunup bulunmadığını kontrol etmek",
+                "Verideki eksik, aykırı veya güncel olmayan kayıtları temizlemek",
+                "Tahmin edilecek hedefin sayı (regresyon) mı kategori (sınıflandırma) mı olduğunu netleştirmek"
+              ],
+              "distractors": [
+                "Modelin hiçbir özelliğe bakmadan rastgele ödül toplamasını beklemek",
+                "Tüm etiket sütununu silip veriyi tamamen karıştırmak"
+              ],
+              "explanation": "Denetimli öğrenmede temiz veri, güvenilir etiketler ve doğru hedef türü (regresyon vs sınıflandırma) başarının temelidir."
+            },
+            {
+              "type": "fill",
+              "question": "Karar rehberindeki boşlukları doldur.",
+              "text": "Geçmiş etiketli verilerle ev fiyatı tahmini {{regresyon}}, etiket olmadan benzer müşterileri ayırmak {{kümeleme}}, ödül ve cezayla oyun stratejisi geliştirmek ise {{pekiştirmeli}} öğrenmedir.",
+              "distractors": [
+                "sınıflandırma",
+                "temizleme",
+                "etiketleme"
+              ],
+              "explanation": "Her öğrenme türü problemin veri yapısına ve hedef çıktısına göre seçilir."
+            },
+            {
+              "type": "order",
+              "question": "Yeni bir iş problemine doğru yaklaşımı seçerken izlenecek karar sırasını düzenle.",
+              "items": [
+                "Problem basit ve sabit bir kuralla çözülebiliyor mu kontrol et",
+                "Makine öğrenmesi gerekiyorsa elinde etiketli veri var mı bak",
+                "Etiket varsa hedefin sayı mı kategori mi olduğuna göre yöntem seç",
+                "Etiket yoksa gruplama (denetimsiz) veya ödüllü kontrol (pekiştirmeli) arasında karar ver"
+              ],
+              "explanation": "Önce makine öğrenmesine gerçekten ihtiyaç olup olmadığına bakılır, sonra veri ve hedef yapısına göre öğrenme türü belirlenir."
+            },
+            {
+              "type": "build",
+              "question": "Öğrenme türü seçiminin temel ölçütünü özetleyen cümleyi kur.",
+              "answer": [
+                "Doğru yöntem",
+                "elimizdeki veriye",
+                "ve",
+                "çözmek istediğimiz",
+                "hedefe göre seçilir"
+              ],
+              "distractors": [
+                "en karmaşık adına",
+                "rastgele kurayla"
+              ],
+              "accept": [],
+              "explanation": "En iyi yöntem en karmaşık olan değil, verinin yapısına (etiketli, etiketsiz veya etkileşimli) ve hedefe en uygun olandır."
+            },
+            {
+              "type": "type",
+              "question": "Ajanın çevreyle etkileşime girerek ödül ve ceza geri bildirimleriyle en iyi davranış stratejisini öğrendiği makine öğrenmesi türüne ne ad verilir? (İki kelime)",
+              "answer": "pekiştirmeli öğrenme",
+              "accept": [
+                "pekiştirmeli",
+                "ödül temelli öğrenme"
+              ],
+              "explanation": "Deneme-yanılma ve ödül-ceza mekanizmasıyla öğrenen yaklaşıma pekiştirmeli öğrenme denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "İlk Modellerin Mantığı: Doğrular, Komşular ve Ağaçlar",
+      "description": "Doğrusal tahmin çizgisi ve tahmin hatasını, en yakın komşularla oy vermeyi, evet-hayır sorulu karar ağaçlarını ve basit-karmaşık model dengesini kavra.",
+      "emoji": "🌳",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Doğrusal Tahmin Sezgisi ve Hata Kavramı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Noktaların ortasından geçen en iyi çizgi",
+              "body": "Ev büyüdükçe fiyatının da düzenli arttığını düşün. **Doğrusal regresyon** modeli, verideki noktaların mümkün olduğunca ortasından geçen düz bir çizgi bulur. Bu çizgi basit bir kurala dönüşür: **Başlangıç değeri + (Birim artış × Özellik)**.",
+              "example": "Örneğin $500 + 20 \\times \\text{metrekare}$ kuralını kullanan doğrusal bir model, 100 metrekarelik bir ev için 2.500 bin TL tahmin üretir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre 100 metrekarelik ev için gerçek satış fiyatı (2.550 bin TL) ile doğrusal model tahmini (2.500 bin TL) arasındaki ilişki nasıldır?",
+              "answer": "Model gerçek fiyattan 50 bin TL daha düşük tahmin yapmıştır",
+              "distractors": [
+                "Model gerçek fiyattan 50 bin TL daha yüksek tahmin yapmıştır",
+                "Model gerçek fiyatı kuruşu kuruşuna tam bilmiştir",
+                "Doğrusal model metrekare arttıkça fiyatı düşürmüştür"
+              ],
+              "explanation": "100 metrekarede gerçek satış 2.550 bin TL iken model 2.500 bin TL tahmin etmiştir; yani tahmin 50 bin TL daha düşüktür.",
+              "chart": {
+                "type": "scatter",
+                "title": "Ev Büyüklüğü ve Fiyatı: Gerçek Satışlar vs Doğrusal Tahmin",
+                "x": "Büyüklük (Metrekare)",
+                "y": "Fiyat (Bin TL)",
+                "series": [
+                  {
+                    "name": "Gerçek Ev Satışları",
+                    "points": [
+                      [
+                        60,
+                        1750
+                      ],
+                      [
+                        80,
+                        2050
+                      ],
+                      [
+                        100,
+                        2550
+                      ],
+                      [
+                        120,
+                        2850
+                      ],
+                      [
+                        140,
+                        3300
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "Doğrusal Model Tahmini",
+                    "points": [
+                      [
+                        60,
+                        1700
+                      ],
+                      [
+                        80,
+                        2100
+                      ],
+                      [
+                        100,
+                        2500
+                      ],
+                      [
+                        120,
+                        2900
+                      ],
+                      [
+                        140,
+                        3300
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "İkinci ünitede öğrendiğimiz sınıflandırmaya göre, evin metrekaresinden satış fiyatını (bin TL) tahmin eden doğrusal model bir regresyon modelidir.",
+              "answer": true,
+              "explanation": "Tahmin edilen hedef değer (bin TL cinsinden fiyat) sayısal bir büyüklük olduğu için doğrusal tahmin bir regresyon görevidir."
+            },
+            {
+              "type": "info",
+              "title": "Tahmin hatası ve mutlak hata",
+              "body": "**Tahmin hatası**, gerçek değer ile modelin tahmini arasındaki farktır. Bir tahminde $+50$, diğerinde $-50$ hata yaparsak doğrudan topladığımızda toplam $0$ görünür ve bizi yanıltır! Bu yüzden hataların büyüklüğünü ölçerken eksi işaretini kaldırır (**mutlak hata**) veya karelerini alırız.",
+              "example": "Gerçek fiyat 2.050 bin TL, tahmin 2.100 bin TL ise fark $-50$, ama **mutlak hata** $50$ bin TL'dir. En iyi çizgi toplam hatayı en küçük yapan çizgidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir doğrusal model kuralı şöyle olsun: $\\text{Tahmini Fiyat (bin TL)} = 500 + 20 \\times \\text{metrekare}$. Bu kurala göre 90 metrekarelik bir evin tahmini fiyatı kaç bin TL'dir?",
+              "answer": 2300,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Önce 20 ile 90'ı çarp, sonra 500 ekle.",
+              "solution": "Metrekare katkısı = $20 \\times 90 = 1800$ bin TL.\nBaşlangıç değeri = $500$ bin TL.\nTahmini fiyat = $500 + 1800 = 2300$ bin TL.",
+              "explanation": "Doğrusal kuralda metrekare yerine 90 konduğunda $500 + 20 \\times 90 = 2300$ bin TL bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Hataları toplarken neden doğrudan artı ve eksi farkları toplamak yerine mutlak hata kullanırız?",
+              "back": "Artı (fazla tahmin) ve eksi (eksik tahmin) hatalar birbirini sıfırlayarak kötü bir modeli **hatasızmış gibi** gösterebilir. Mutlak hata tüm sapmaları pozitif olarak toplar."
+            },
+            {
+              "type": "match",
+              "question": "Doğrusal model kavramlarını ev fiyatı örneğindeki karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Başlangıç değeri",
+                  "Metrekare sıfır kabul edildiğinde çizginin başladığı sabit taban"
+                ],
+                [
+                  "Eğim (birim artış)",
+                  "Her ek 1 metrekarenin fiyata eklediği 20 bin TL"
+                ],
+                [
+                  "Tahmin hatası",
+                  "Gerçek satış fiyatı ile çizginin tahmini arasındaki fark"
+                ],
+                [
+                  "En iyi uyan doğru",
+                  "Tüm evlerdeki toplam tahmin hatasını en aza indiren çizgi"
+                ]
+              ],
+              "explanation": "Doğrusal model, sabit bir taban ve her birim özellik artışı için bir eğim kullanarak toplam hatayı en küçükleyen düz çizgiyi bulur."
+            },
+            {
+              "type": "number",
+              "question": "120 metrekarelik bir evin gerçek satış fiyatı 2.850 bin TL, doğrusal modelin tahmini ise 2.900 bin TL'dir. Bu ev için mutlak tahmin hatası kaç bin TL'dir?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Gerçek değer ile tahmin arasındaki pozitif farkı hesapla.",
+              "solution": "Fark = $2850 - 2900 = -50$ bin TL.\nMutlak hata = $|-50| = 50$ bin TL.",
+              "explanation": "Mutlak hata, tahminin gerçek değerden ne kadar saptığını işaretsiz olarak gösterir: $|2850 - 2900| = 50$ bin TL."
+            },
+            {
+              "type": "fill",
+              "question": "Doğrusal tahmin cümlesini tamamla.",
+              "text": "Doğrusal regresyon, veri noktalarına en yakın geçen düz {{çizgi}} ile tahmin yapar ve toplam {{hatayı}} en küçük hâle getirmeye çalışır.",
+              "distractors": [
+                "etiketi",
+                "kümeyi",
+                "ödülü"
+              ],
+              "explanation": "Modelin eğitim amacı, gerçek değerler ile doğru üzerindeki tahminler arasındaki toplam hatayı en aza indirmektir."
+            },
+            {
+              "type": "order",
+              "question": "Doğrusal bir tahmin modelinin en iyi çizgiyi bulma mantığını sıraya koy.",
+              "items": [
+                "Geçmiş verilerdeki özellik ve fiyat noktalarını grafiğe yerleştir",
+                "Noktaların arasından geçen bir deneme çizgisi çiz",
+                "Her nokta için gerçek değer ile çizgi arasındaki hataları hesapla",
+                "Toplam hatayı en küçük yapan çizgiyi seç ve yeni evleri tahmin et"
+              ],
+              "explanation": "Model, toplam hatayı küçültecek şekilde çizginin konumunu ve eğimini ayarlayarak en iyi uyan doğruyu öğrenir."
+            },
+            {
+              "type": "build",
+              "question": "Doğrusal modelin hata mantığını özetleyen cümleyi kur.",
+              "answer": [
+                "Gerçek değer ile",
+                "tahmin arasındaki",
+                "fark küçüldükçe",
+                "modelin başarısı",
+                "artar"
+              ],
+              "distractors": [
+                "veri silinir",
+                "azalır"
+              ],
+              "accept": [],
+              "explanation": "Tahminler gerçek değerlere yaklaştıkça hata küçülür ve modelin tahmin başarısı yükselir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "En Yakın Komşular (k-NN): Komşularına Bak!",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bana komşularını söyle, sınıfını söyleyeyim",
+              "body": "**En Yakın $k$ Komşu ($k$-NN)** modeli çok sezgisel bir fikre dayanır: yeni bir örnek geldiğinde, geçmiş veride ona **en çok benzeyen $k$ komşuyu** bulur. Sınıflandırmada komşuların **çoğunluk oyunu**, regresyonda ise komşuların **ortalamasını** alır.",
+              "example": "Bir filmin aksiyon ve mizah puanlarına bakıp daha önce izlediğin en benzer 3 filmin beğenilip beğenilmediğini kontrol etmek tam bir $k$-NN tahminidir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikteki film haritasına yeni bir film (Aksiyon = 7, Mizah = 6) geliyor. Ona en yakın 3 komşu (7, 7), (8, 6) [Beğenilen] ve (6, 5) [Beğenilmeyen] olduğuna göre $k=3$ için $k$-NN tahmini nedir?",
+              "answer": "Beğenilen (3 komşudan 2'si beğenilen)",
+              "distractors": [
+                "Beğenilmeyen (3 komşudan 2'si beğenilmeyen)",
+                "Kararsız (beğenilen ve beğenilmeyen eşit)",
+                "Tahmin yapılamaz çünkü yeni nokta grafikte önceden yok"
+              ],
+              "explanation": "En yakın 3 komşunun 2'si Beğenilen, 1'i Beğenilmeyen olduğu için çoğunluk oyuyla tahmin Beğenilen olur.",
+              "chart": {
+                "type": "scatter",
+                "title": "Film Öneri Haritası: Aksiyon ve Mizah Puanları (k-NN)",
+                "x": "Aksiyon Puanı (1-10)",
+                "y": "Mizah Puanı (1-10)",
+                "series": [
+                  {
+                    "name": "Beğenilen Filmler",
+                    "points": [
+                      [
+                        7,
+                        7
+                      ],
+                      [
+                        8,
+                        6
+                      ],
+                      [
+                        8,
+                        8
+                      ],
+                      [
+                        9,
+                        8
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "Beğenilmeyen Filmler",
+                    "points": [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        2
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        6,
+                        5
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki sınıflı bir $k$-NN probleminde oylamada eşitlik (beraberlik) çıkmasını önlemek için $k$ değeri genellikle 3 veya 5 gibi tek sayılar seçilir.",
+              "answer": true,
+              "explanation": "Örneğin $k=4$ seçilirse 2'ye 2 beraberlik çıkabilir; tek sayı seçmek iki sınıflı oylamada net bir çoğunluk sağlar."
+            },
+            {
+              "type": "info",
+              "title": "$k$ sayısı ve özellik ölçekleri neden önemlidir?",
+              "body": "$k$ çok küçükse (ör. $k=1$) tek bir hatalı komşu kararı bozabilir. $k$ çok büyükse model yerel ayrıntıları kaybeder ve hep en kalabalık sınıfı seçer. Ayrıca özellikler farklı ölçeklerdeyse (ör. yaş 30 iken maaş 50.000 TL) mesafe hesabında büyük sayılar baskın çıkar; bu yüzden özellikler **benzer ölçeğe** getirilir.",
+              "example": "Bir apartmanda tek bir gürültülü komşuya ($k=1$) bakıp tüm mahalleyi yargılamak yanıltıcıdır; 5 komşuya bakmak daha dengeli fikir verir."
+            },
+            {
+              "type": "number",
+              "question": "$k$-NN regresyonla bir evin fiyatı tahmin ediliyor. Yeni eve en yakın $k=3$ komşu evin satış fiyatları 2100, 2400 ve 2700 bin TL olduğuna göre, modelin fiyat tahmini kaç bin TL olur?",
+              "answer": 2400,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Regresyonda $k$-NN, en yakın $k$ komşunun ortalamasını alır.",
+              "solution": "3 komşunun toplamı = $2100 + 2400 + 2700 = 7200$ bin TL.\nOrtalama = $7200 / 3 = 2400$ bin TL.",
+              "explanation": "$k$-NN regresyon, en yakın komşuların sayısal değerlerinin ortalamasını tahmin olarak verir: $7200 / 3 = 2400$ bin TL."
+            },
+            {
+              "type": "multi",
+              "question": "$k$-NN modeli hakkında aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Sınıflandırmada en yakın $k$ komşunun çoğunluk oyuyla karar verir",
+                "Regresyonda en yakın $k$ komşunun ortalamasını hesaplar",
+                "Özellikler çok farklı sayı aralıklarındaysa ölçekleme yapmak önemlidir"
+              ],
+              "distractors": [
+                "Yalnızca tek bir düz çizgi çizerek tahmin yapar",
+                "Etiketli veriye hiçbir zaman ihtiyaç duymaz"
+              ],
+              "explanation": "Düz çizgi doğrusal regresyona aittir ve $k$-NN denetimli bir model olduğu için komşuların etiketlerini kullanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Durumları $k$ seçiminin etkisine göre grupla.",
+              "categories": [
+                {
+                  "name": "Çok küçük k (ör. k=1)",
+                  "items": [
+                    "Tek bir yanlış etiketli komşu tahmini bozabilir",
+                    "Verideki gürültüye aşırı duyarlı davranır"
+                  ]
+                },
+                {
+                  "name": "Çok büyük k (ör. neredeyse tüm veri)",
+                  "items": [
+                    "Yerel benzerlikler gözden kaçar",
+                    "Hep veri kümesindeki en kalabalık sınıfı seçme eğilimi oluşur"
+                  ]
+                }
+              ],
+              "explanation": "Çok küçük $k$ gürültüye yenilir, çok büyük $k$ ise yerel örüntüyü kaybeder; ideal $k$ dengeli bir orta değerdir."
+            },
+            {
+              "type": "fill",
+              "question": "$k$-NN çalışma mantığını tamamla.",
+              "text": "$k$-NN modeli yeni bir örneği tahmin ederken geçmiş verideki en yakın $k$ komşuya bakar; sınıflandırmada {{çoğunluk oyu}}, regresyonda ise {{ortalama}} alır.",
+              "distractors": [
+                "rastgele seçim",
+                "sabit kural",
+                "ödül puanı"
+              ],
+              "explanation": "Aynı komşuluk fikri hem sınıf tahmininde (oy birliği/çoğunluğu) hem sayı tahmininde (ortalama) kullanılır."
+            },
+            {
+              "type": "order",
+              "question": "$k$-NN modelinin yeni bir örneği sınıflandırma adımlarını sıraya koy.",
+              "items": [
+                "Yeni örneğin tüm geçmiş örneklere olan uzaklığını hesapla",
+                "En küçük uzaklığa sahip $k$ adet komşuyu seç",
+                "Bu $k$ komşunun etiketlerini say",
+                "En çok oyu alan sınıfı tahmin olarak döndür"
+              ],
+              "explanation": "Önce mesafeler hesaplanır, en yakın $k$ komşu seçilir, etiketleri sayılır ve çoğunluk sınıfı tahmin edilir."
+            },
+            {
+              "type": "build",
+              "question": "Özellik ölçeklemenin $k$-NN için neden gerekli olduğunu anlatan cümleyi kur.",
+              "answer": [
+                "Farklı ölçekteki",
+                "özellikler",
+                "mesafe hesabını",
+                "bozmasın diye",
+                "ölçeklenir"
+              ],
+              "distractors": [
+                "tamamen silinir",
+                "rastgele çarpılır"
+              ],
+              "accept": [],
+              "explanation": "Gelir (on binler) ile yaş (onlar) aynı mesafe hesabına girerse gelir yaşın etkisini ezer; ölçekleme tüm özellikleri adil kılar."
+            },
+            {
+              "type": "type",
+              "question": "Yeni bir örneğin sınıfını belirlemek için ona en çok benzeyen $k$ geçmiş örneğin oyuna bakan algoritmanın kısa adı nedir? (İngilizce kısaltmasıyla veya Türkçe yazabilirsin)",
+              "answer": "k-NN",
+              "accept": [
+                "knn",
+                "en yakın komşular",
+                "en yakın k komşu",
+                "k en yakın komşu"
+              ],
+              "explanation": "En Yakın $k$ Komşu algoritması kısaca k-NN (k-Nearest Neighbors) olarak bilinir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Karar Ağaçları: Evet/Hayır Sorularıyla Tahmin",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "20 Soru oyunu gibi çalışan model: Karar ağacı",
+              "body": "Aklından bir hayvan tuttuğunda arkadaşın “Uçar mı?”, “Dört bacaklı mı?” gibi sorularla cevabı daraltır. **Karar ağacı** da tıpkı bu oyun gibi çalışır: veriyi en iyi ayıran **evet/hayır sorularını** art arda sorarak tahmin yapar.",
+              "example": "Piknik karar ağacı: **Yağmur yağıyor mu?** -> Evet ise “Evde kal”. Hayır ise **Sıcaklık 18 dereceden yüksek mi?** -> Evet ise “Pikniğe git”, Hayır ise “Kafeye git”."
+            },
+            {
+              "type": "choice",
+              "question": "Şu kredi ön onay ağacını takip et: 1. Soru: “Düzenli gelir var mı?” (Hayır -> Ret). Evet ise 2. Soru: “Geçmiş gecikme var mı?” (Evet -> İncelemeye al, Hayır -> Onay). Düzenli geliri olan ama geçmişte gecikmesi bulunan bir başvuru hangi sonuca ulaşır?",
+              "answer": "İncelemeye al",
+              "distractors": [
+                "Onay",
+                "Ret",
+                "Ağaç bu başvuru için karar üretemez"
+              ],
+              "explanation": "1. soruda “Evet” dalına geçilir; 2. soruda gecikme bulunduğu için “Evet” dalı izlenerek “İncelemeye al” yaprağına ulaşılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Karar ağaçlarının en büyük avantajlarından biri, verdikleri kararın nedenini insanların kolayca okuyup anlayabilmesidir.",
+              "answer": true,
+              "explanation": "Her adım açık bir evet/hayır sorusundan oluştuğu için karar ağaçları son derece şeffaf ve açıklanabilir modellerdir."
+            },
+            {
+              "type": "info",
+              "title": "Kök, dal, yaprak ve aşırı derinlik riski",
+              "body": "Karar ağacı tepeden aşağı büyür: en üstteki ilk soruya **kök düğüm**, cevap yollarına **dal**, nihai kararın verildiği uçlara **yaprak** denir. Model ilk soruda veriyi en temiz ayıran özelliği seçer. Ancak ağaç **çok derinleşirse** genel kural yerine tek tek örnekleri ezberlemeye başlar.",
+              "example": "“Bina 1997 yapımlı, 3. katta ve balkon kapısı yeşilse fiyatı 2.412.000 TL” gibi aşırı özel dallar yeni evlerde işe yaramaz."
+            },
+            {
+              "type": "match",
+              "question": "Karar ağacı parçalarını görevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Kök düğüm",
+                  "Veriyi en güçlü ayıran en üstteki ilk soru"
+                ],
+                [
+                  "Dal",
+                  "Sorunun evet veya hayır cevabına göre ilerlenen yol"
+                ],
+                [
+                  "Yaprak",
+                  "Artık soru sorulmadan son tahminin verildiği uç nokta"
+                ],
+                [
+                  "Ağaç derinliği",
+                  "Kökten en uzak yaprağa kadar sorulan maksimum soru sayısı"
+                ]
+              ],
+              "explanation": "Karar ağacı kökten başlar, dallar boyunca sorularla ilerler ve yapraklarda nihai karara ulaşır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Karar ağacı hangi soruyu en tepeye (kök düğüme) koyar?",
+              "back": "Veriyi sınıflarına göre **en temiz ve en belirgin biçimde ayıran** (en çok bilgi kazandıran) soruyu kök düğüme yerleştirir."
+            },
+            {
+              "type": "multi",
+              "question": "Karar ağaçları hakkında hangileri doğrudur? (Önceki iki dersi de hatırla!)",
+              "answers": [
+                "İnsanların karar gerekçesini takip etmesi kolaydır",
+                "Çok fazla derinleşirse eğitim verisindeki tekil örnekleri ezberleme riski doğar",
+                "Doğrusal modelden farklı olarak doğrusal olmayan kuralları da yakalayabilir"
+              ],
+              "distractors": [
+                "Yalnızca etiket bulunmayan denetimsiz verilerle çalışır",
+                "Özellikleri birbirinden ayırmak için mutlaka düz bir çizgi kullanır"
+              ],
+              "explanation": "Karar ağaçları denetimli öğrenme modelidir; açıklanabilir ve esnektir ancak aşırı derinleştiğinde ezberleme riski taşır."
+            },
+            {
+              "type": "order",
+              "question": "Bir karar ağacının yeni bir kredi başvurusunu değerlendirme sırasını düzenle.",
+              "items": [
+                "Kök düğümdeki ilk soruyu başvuru bilgilerine sor",
+                "Cevaba göre ilgili evet veya hayır dalına ilerle",
+                "Alt düğümlerdeki soruları yanıtlayarak aşağı in",
+                "Ulaştığın yapraktaki nihai sınıfı (onay/ret) tahmin olarak ver"
+              ],
+              "explanation": "Karar ağacında tahmin her zaman kökten başlar, dallar takip edilerek bir yaprakta sonlanır."
+            },
+            {
+              "type": "fill",
+              "question": "Karar ağacı terimlerini yerleştir.",
+              "text": "Karar ağacında ilk sorunun sorulduğu başlangıç noktasına {{kök düğüm}}, son tahminin yazıldığı uç kutulara ise {{yaprak}} denir.",
+              "distractors": [
+                "komşu",
+                "eğim",
+                "küme"
+              ],
+              "explanation": "Kök düğüm başlangıç sorusunu, yaprak ise nihai kararı temsil eder."
+            },
+            {
+              "type": "build",
+              "question": "Aşırı derin bir karar ağacının riskini anlatan cümleyi kur.",
+              "answer": [
+                "Çok derin",
+                "bir karar ağacı",
+                "genel kural yerine",
+                "tekil örnekleri",
+                "ezberleyebilir"
+              ],
+              "distractors": [
+                "hiç hata yapmaz",
+                "veriyi temizler"
+              ],
+              "accept": [],
+              "explanation": "Ağaç derinliğini sınırlamak, modelin gereksiz detayları ezberlemesini önlemenin en pratik yollarından biridir."
+            },
+            {
+              "type": "type",
+              "question": "Karar ağacında artık yeni soru sorulmadan son tahminin (örneğin Onay veya Ret) verildiği en uç düğümlere ne ad verilir?",
+              "answer": "yaprak",
+              "accept": [
+                "yaprak düğüm",
+                "yapraklar",
+                "uç düğüm"
+              ],
+              "explanation": "Karar ağacının uçlarında yer alan ve nihai tahmini taşıyan düğümlere yaprak (yaprak düğüm) denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Basit Model mi, Karmaşık Model mi?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Her kapıyı açan tek bir anahtar yoktur",
+              "body": "Üç temel model tanıdık: **doğrusal model**, **$k$-NN** ve **karar ağacı**. Hiçbiri her problemde tek başına “en iyi” değildir! Basit modeller hızlı ve anlaşılırdır ama çok kıvrımlı ilişkileri kaçırabilir. Karmaşık modeller ince örüntüleri yakalar ama yavaşlaşabilir ve ezberleme riski taşır.",
+              "example": "Ev büyüklüğü ile fiyat düz bir çizgi gibi artıyorsa doğrusal model yeterlidir; ama karmaşık kurallar içeren bir kredi probleminde karar ağacı daha başarılı olabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Özellikleri en çok temsil ettiği temel modelle grupla.",
+              "categories": [
+                {
+                  "name": "Doğrusal Model",
+                  "items": [
+                    "Noktaların ortasından tek bir düz çizgi geçirir",
+                    "Eğim sayesinde her birim artışın etkisini doğrudan gösterir"
+                  ]
+                },
+                {
+                  "name": "En Yakın Komşular (k-NN)",
+                  "items": [
+                    "Yeni örneği geçmişteki en benzer kayıtlara bakarak tahmin eder",
+                    "Veri çok büyüdüğünde her tahmin için mesafe hesaplamak yavaşlayabilir"
+                  ]
+                },
+                {
+                  "name": "Karar Ağacı",
+                  "items": [
+                    "Ardışık evet/hayır sorularıyla dallara ayrılır",
+                    "Çok derinleşirse tekil örnekleri ezberleme eğilimi gösterir"
+                  ]
+                }
+              ],
+              "explanation": "Her modelin veriye bakış açısı farklıdır: doğrusal model düz çizgi, $k$-NN mesafe/komşuluk, karar ağacı ise soru-cevap dalları kullanır."
+            },
+            {
+              "type": "choice",
+              "context": "Bir banka, müşterilerin kredi başvurularını değerlendiren yeni bir model seçiyor. Yasal düzenlemeler gereği, kredisi reddedilen her müşteriye “Başvurunuz şu iki nedenden ötürü reddedildi” şeklinde açık ve anlaşılır bir gerekçe sunulması zorunlu.",
+              "question": "Bu bankanın önceliği kararın gerekçesini net biçimde açıklayabilmek (yorumlanabilirlik) olduğuna göre, aşağıdaki yaklaşımlardan hangisi bu gereksinime en uygun olur?",
+              "answer": "Sığ ve anlaşılır bir karar ağacı veya sade bir doğrusal puanlama modeli",
+              "distractors": [
+                "Neden karar verdiğini kimsenin açıklayamadığı çok karmaşık bir kara kutu model",
+                "Etiketleri tamamen silip rastgele kümeleme yapan bir sistem",
+                "Her başvuru için rastgele yazı-tura atan bir program"
+              ],
+              "explanation": "Bankacılık ve sağlık gibi kritik alanlarda kararın gerekçesini açıklayabilmek (yorumlanabilirlik) hayati önem taşır; sığ karar ağaçları ve doğrusal modeller bu konuda çok güçlüdür."
+            },
+            {
+              "type": "info",
+              "title": "Yorumlanabilirlik ve tahmin gücü dengesi",
+              "body": "Model seçerken yalnızca tahmin doğruluğuna bakmayız. **Yorumlanabilirlik** (modelin bu kararı *neden* verdiğini anlayabilmek), hız ve bakım kolaylığı da kritiktir. Bu yüzden uzmanlar işe her zaman **basit bir modelle** başlar; ancak gerçekten gerekliyse daha karmaşık modellere geçer.",
+              "example": "Bir doktor, “Model %92 risk dedi ama nedenini bilmiyorum” yerine “Yüksek ateş ve kan değeri bu eşiği aştığı için risk yüksek” açıklamasını tercih eder."
+            },
+            {
+              "type": "match",
+              "question": "Model seçiminde dikkate alınan ölçütleri anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Yorumlanabilirlik",
+                  "Modelin verdiği kararın insanlarca nedenini anlayabilme derecesi"
+                ],
+                [
+                  "Basit model",
+                  "Az kuralı olan, hızlı çalışan ama karmaşık eğrileri kaçırabilen model"
+                ],
+                [
+                  "Karmaşık model",
+                  "İnce örüntüleri yakalayabilen ama ezberleme riski yüksek olan model"
+                ],
+                [
+                  "Başlangıç modeli",
+                  "Karşılaştırma ölçütü oluşturmak için ilk kurulan sade model"
+                ]
+              ],
+              "explanation": "İyi bir makine öğrenmesi pratiği önce sade bir başlangıç modeli kurar, sonra hız, yorumlanabilirlik ve doğruluk dengesini değerlendirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Makine öğrenmesinde en karmaşık ve en ağır modeli seçmek her zaman en iyi sonucu garanti eder.",
+              "answer": false,
+              "explanation": "Karmaşık modeller her zaman daha iyi değildir; az veya gürültülü veride kolayca ezberlemeye düşebilir, yavaş çalışabilir ve açıklanması zor olabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir projede ilk denemeyi **basit bir modelle** (örneğin doğrusal model veya sığ bir karar ağacıyla) yapmanın faydaları nelerdir?",
+              "answers": [
+                "Hızlı kurulur ve veri kalitesindeki sorunları erken fark etmeyi sağlar",
+                "Daha karmaşık modellerin gerçekten işe yarayıp yaramadığını ölçmek için kıyas noktası olur",
+                "Kararların nasıl üretildiğini ekipçe kolayca yorumlamaya imkân verir"
+              ],
+              "distractors": [
+                "Veri temizleme ihtiyacını tamamen ortadan kaldırır",
+                "Hiç etiket olmadan her zaman yüzde 100 doğruluk verir"
+              ],
+              "explanation": "Basit bir başlangıç modeli hız, net bir kıyas ölçütü ve şeffaflık sağlar; ancak veri temizleme ihtiyacını asla ortadan kaldırmaz."
+            },
+            {
+              "type": "fill",
+              "question": "Model seçimi ilkelerini tamamla.",
+              "text": "Sağlık ve bankacılık gibi kritik alanlarda modelin kararını neden verdiğini açıklayabilmesine {{yorumlanabilirlik}} denir; bu yüzden işe çoğu zaman {{basit}} bir modelle başlanır.",
+              "distractors": [
+                "kümeleme",
+                "ödüllendirme",
+                "rastgelelik"
+              ],
+              "explanation": "Önce basit ve yorumlanabilir bir modelle temel başarı ölçülür; karmaşıklık yalnızca gerçek fayda sağlıyorsa artırılır."
+            },
+            {
+              "type": "build",
+              "question": "Doğru model seçme yaklaşımını özetleyen cümleyi kur.",
+              "answer": [
+                "Önce basit",
+                "bir modelle başla,",
+                "yalnızca gerektiğinde",
+                "karmaşıklığı",
+                "artır"
+              ],
+              "distractors": [
+                "en zor modeli",
+                "gözü kapalı seç"
+              ],
+              "accept": [],
+              "explanation": "Basit modelle başlamak hem hata ayıklamayı kolaylaştırır hem gereksiz karmaşıklıktan korur."
+            },
+            {
+              "type": "order",
+              "question": "Bir ev fiyatı tahmin projesinde mantıklı model geliştirme sürecini sıraya koy. (Önceki üniteleri de birleştir!)",
+              "items": [
+                "Emlak veri kümesini topla ve hatalı kayıtları temizle",
+                "Önce basit bir doğrusal modelle ilk tahminleri al",
+                "Daha esnek olması için $k$-NN veya karar ağacıyla sonuçları kıyasla",
+                "Hız, açıklanabilirlik ve hata dengesine göre en uygun modeli seç"
+              ],
+              "explanation": "Veri temizliğinden sonra basit modelle başlangıç ölçütü kurulur, diğer modellerle karşılaştırılır ve en dengeli seçenek belirlenir."
+            },
+            {
+              "type": "type",
+              "question": "Bir modelin ürettiği kararın gerekçesini insanların kolayca anlayabilme ve açıklayabilme özelliğine ne ad verilir?",
+              "answer": "yorumlanabilirlik",
+              "accept": [
+                "açıklanabilirlik",
+                "şeffaflık"
+              ],
+              "explanation": "Model kararlarının arkasındaki mantığın insan tarafından anlaşılabilmesine yorumlanabilirlik (veya açıklanabilirlik) denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Eğitim, Test ve Ezberleme (Overfitting) Tuzağı",
+      "description": "Veriyi eğitim ve test olarak ayırma mantığını, ezberleme ile eksik öğrenme farkını, dengesiz veride doğruluk yanılgısını ve hata matrisini okumayı öğren.",
+      "emoji": "🎯",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Neden Eğitim ve Test Verisini Ayırırız?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sınavda aynı soruları sormak neden yanıltır?",
+              "body": "Bir öğrenciye derste çözdüğü 50 sorunun birebir aynısını sınavda sorarsan konuyu gerçekten anlayıp anlamadığını ölçemezsin. Makine öğrenmesinde de eldeki veriyi ikiye böleriz: **eğitim verisi** (modelin çalıştığı kısım, ör. %80) ve **test verisi** (modelin hiç görmediği final sınavı, ör. %20).",
+              "example": "1.000 evlik veri kümesinde 800 evle modeli eğitir, sakladığımız 200 yeni evle gerçek performansını ölçeriz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir modelin gerçek başarısını ölçmek için onu eğitim sırasında hiç görmediği ayrı bir test verisiyle sınamak gerekir.",
+              "answer": true,
+              "explanation": "Modelin daha önce görmediği örneklerde nasıl davrandığını ölçmek için test verisi eğitim sürecinden tamamen ayrı tutulur."
+            },
+            {
+              "type": "choice",
+              "question": "Modeli eğittiğimiz verinin aynısıyla test edersek en büyük tehlike nedir?",
+              "answer": "Model soruları ezberlemiş olsa bile gerçekte olduğundan çok daha başarılı görünür",
+              "distractors": [
+                "Bilgisayar programı hata verip hiç çalışmaz",
+                "Modelin eğitilmesi imkânsız hâle gelir",
+                "Verideki etiket sütunu otomatik olarak silinir"
+              ],
+              "explanation": "Çalıştığı sorularla sınanan bir model konuyu kavrayıp kavramadığını değil, yalnızca eski örnekleri hatırlayıp hatırlamadığını gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Genelleme ve veri sızıntısı",
+              "body": "Makine öğrenmesinde asıl hedef **genelleme** yapmaktır: yani modelin hiç görmediği yeni örneklerde de isabetli tahmin üretmesi. Eğer test verisine ait bilgiler yanlışlıkla eğitim aşamasına karışırsa buna **veri sızıntısı** denir; bu, öğrencinin sınav sorularını önceden görmesi gibi sonucu yapay biçimde şişirir.",
+              "example": "Bir spam filtresinin gerçek değeri, eğitimdeki eski e-postalarda değil, yarın sabah kutuna düşecek yepyeni e-postalardaki başarısıdır."
+            },
+            {
+              "type": "number",
+              "question": "Toplam 1.000 kayıt içeren bir veri kümesi %80 eğitim ve %20 test olarak ayrılıyor. Modelin hiç görmeden sınanacağı test verisinde kaç kayıt bulunur?",
+              "answer": 200,
+              "tolerance": 0,
+              "unit": "kayıt",
+              "hint": "1.000'in yüzde 20'sini hesapla.",
+              "solution": "Test oranı = %20 = $20 / 100 = 0.20$.\nTest kayıt sayısı = $1000 \\times 0.20 = 200$ kayıt.",
+              "explanation": "1.000 kaydın %80'i (800 kayıt) eğitimde kullanılır, kalan %20'si (200 kayıt) test için ayrılır."
+            },
+            {
+              "type": "match",
+              "question": "Değerlendirme kavramlarını okul sınavı benzetmesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Eğitim verisi",
+                  "Öğrencinin sınava hazırlanırken çözdüğü çalışma soruları"
+                ],
+                [
+                  "Test verisi",
+                  "Öğrencinin sınav gününe kadar hiç görmediği final soruları"
+                ],
+                [
+                  "Genelleme",
+                  "Öğrencinin yeni karşılaştığı soruları da doğru çözebilmesi"
+                ],
+                [
+                  "Veri sızıntısı",
+                  "Final sınavı sorularının önceden çalışma föyüne karışması"
+                ]
+              ],
+              "explanation": "Eğitim/test ayrımı, modelin ezber yerine gerçek genelleme yapıp yapmadığını adil biçimde sınamamızı sağlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Makine öğrenmesinde genelleme ne demektir?",
+              "back": "Bir modelin yalnızca eğitim verisinde değil, **daha önce hiç görmediği yeni örneklerde de** doğru tahminler yapabilme becerisidir."
+            },
+            {
+              "type": "order",
+              "question": "Güvenilir bir model değerlendirme sürecini doğru sıraya koy. (Birinci ve üçüncü üniteleri de hatırla!)",
+              "items": [
+                "Veri kümesini temizle ve hatalı kayıtları düzelt",
+                "Veriyi eğitim (%80) ve test (%20) olarak iki ayrı parçaya böl",
+                "Modeli yalnızca eğitim verisiyle eğit",
+                "Saklanan test verisiyle modelin genelleme başarısını ölç"
+              ],
+              "explanation": "Test verisi baştan ayrılıp kilitli tutulur; model yalnızca eğitim verisiyle eğitilir ve en sonda test verisiyle sınanır."
+            },
+            {
+              "type": "fill",
+              "question": "Eğitim ve test ayrımı cümlesini tamamla.",
+              "text": "Modelin hiç görmediği yeni verilerde başarılı olmasına {{genelleme}}, test verisinin yanlışlıkla eğitime karışmasına ise {{veri sızıntısı}} denir.",
+              "distractors": [
+                "kümeleme",
+                "regresyon",
+                "ödüllendirme"
+              ],
+              "explanation": "Gerçek başarı genellemedir; veri sızıntısı ise test skorunu yapay olarak yüksek göstererek bizi aldatır."
+            },
+            {
+              "type": "build",
+              "question": "Test verisinin neden ayrı tutulduğunu özetleyen cümleyi kur.",
+              "answer": [
+                "Test verisi",
+                "eğitimden ayrı",
+                "tutulur ki",
+                "modelin genelleme gücü",
+                "dürüstçe ölçülsün"
+              ],
+              "distractors": [
+                "eğitime eklenir ki",
+                "sorular ezberlensin"
+              ],
+              "accept": [],
+              "explanation": "Test verisini ayrı tutmak, modelin yeni verilerdeki gerçek başarısını dürüstçe görmemizi sağlar."
+            },
+            {
+              "type": "type",
+              "question": "Bir modelin yalnızca eğitim örneklerinde değil, hiç görmediği yeni örneklerde de doğru tahmin yapabilme yeteneğine ne ad verilir?",
+              "answer": "genelleme",
+              "accept": [
+                "genelleme yeteneği",
+                "genelleme gücü",
+                "genelleştirme"
+              ],
+              "explanation": "Yeni ve görülmemiş verilere uyum sağlama becerisine genelleme denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Ezberleme (Overfitting) ve Eksik Öğrenme (Underfitting)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki uç tuzak: Eksik öğrenme ve ezberleme",
+              "body": "Model çok basit kalırsa verideki temel örüntüyü bile yakalayamaz; hem eğitimde hem testte yüksek hata yapar (**eksik öğrenme / underfitting**). Model aşırı karmaşık olursa eğitimdeki gürültüyü bile ezberler; eğitimde çok başarılı görünür ama testte çuvallar (**ezberleme / overfitting**).",
+              "example": "Derinliği 1 olan bir karar ağacı fazla basit kalır (eksik öğrenme), derinliği 15 olan ağaç ise eğitim verisini ezberleyip yeni test verisinde yüksek hata yapar (ezberleme)."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre, test hatasının en düşük olduğu ve en iyi genelleme dengesinin kurulduğu karar ağacı derinliği hangisidir?",
+              "answer": "Derinlik 4 (Test hatası %11)",
+              "distractors": [
+                "Derinlik 1 (Test hatası %30)",
+                "Derinlik 15 (Eğitim hatası %0,5)",
+                "Derinlik 10 (Test hatası %24)"
+              ],
+              "explanation": "Derinlik 4'te test hatası en alt nokta olan %11'e iner. Derinlik 15'te eğitim hatası %0,5 olsa da test hatası %34'e fırladığı için ağır ezberleme vardır.",
+              "chart": {
+                "type": "line",
+                "title": "Karar Ağacı Derinliğine Göre Eğitim ve Test Hata Oranı",
+                "labels": [
+                  "Derinlik 1",
+                  "Derinlik 2",
+                  "Derinlik 4",
+                  "Derinlik 6",
+                  "Derinlik 10",
+                  "Derinlik 15"
+                ],
+                "series": [
+                  {
+                    "name": "Eğitim Hatası (%)",
+                    "values": [
+                      28,
+                      18,
+                      9,
+                      6,
+                      2,
+                      0.5
+                    ]
+                  },
+                  {
+                    "name": "Test Hatası (%)",
+                    "values": [
+                      30,
+                      20,
+                      11,
+                      14,
+                      24,
+                      34
+                    ]
+                  }
+                ],
+                "y": "Hata Oranı (%)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir karar ağacında derinlik 15'e çıktığında eğitim hatasının %0,5'e kadar düşmesi, test hatası %34'e fırlamış olsa bile bu modelin gerçek hayatta en iyi model olduğunu kanıtlar.",
+              "answer": false,
+              "explanation": "Derinlik 15'te eğitim hatası çok düşük olsa bile test hatası %34'e yükselmiştir; bu klasik bir ezberleme (overfitting) işaretidir."
+            },
+            {
+              "type": "info",
+              "title": "Ezberleme tuzağından nasıl korunuruz?",
+              "body": "Üçüncü ünitede gördüğümüz gibi model karmaşıklığını kontrol etmek şarttır. Ezberlemeyi azaltmanın en etkili yolları: **daha fazla ve çeşitli eğitim verisi** toplamak, modeli gereksiz yere karmaşıklaştırmamak (örneğin **karar ağacı derinliğini sınırlamak**) ve verideki hatalı/gürültülü kayıtları temizlemektir.",
+              "example": "Bir sınavda yalnızca 10 sorunun şıkkını ezberleyen öğrenci yeni soruda zorlanır; farklı kaynaklardan 500 soru çözüp mantığı kavrayan öğrenci iyi genelleme yapar."
+            },
+            {
+              "type": "categorize",
+              "question": "Belirtileri eksik öğrenme (underfitting) ve ezberleme (overfitting) olarak ayır.",
+              "categories": [
+                {
+                  "name": "Eksik Öğrenme (Underfitting)",
+                  "items": [
+                    "Hem eğitim hatası (%28) hem test hatası (%30) yüksektir",
+                    "Model verideki temel ilişkiyi yakalayamayacak kadar basittir",
+                    "Sınava hiç çalışmamış öğrenci gibi tüm sorularda zorlanır"
+                  ]
+                },
+                {
+                  "name": "Ezberleme (Overfitting)",
+                  "items": [
+                    "Eğitim hatası çok düşüktür (%1) ama test hatası yüksektir (%34)",
+                    "Model genel örüntü yerine eğitimdeki gürültüyü ve istisnaları ezberler",
+                    "Sadece alıştırma sorularının cevaplarını ezberleyen öğrenciye benzer"
+                  ]
+                }
+              ],
+              "explanation": "Eksik öğrenmede her iki hata da yüksektir; ezberlemede ise eğitim ve test başarısı arasında büyük bir uçurum açılır."
+            },
+            {
+              "type": "match",
+              "question": "Model performans sonuçlarını uygun öğrenme durumlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Derinlik 1 (Eğitim %28, Test %30)",
+                  "Eksik öğrenme: model fazla basit"
+                ],
+                [
+                  "Derinlik 4 (Eğitim %9, Test %11)",
+                  "İdeal denge: en iyi genelleme"
+                ],
+                [
+                  "Derinlik 15 (Eğitim %0,5, Test %34)",
+                  "Ezberleme: model gürültüyü ezberlemiş"
+                ],
+                [
+                  "Ağaç derinliğini sınırlamak",
+                  "Ezberlemeyi önlemeye yardımcı bir yöntem"
+                ]
+              ],
+              "explanation": "Amaç eğitim hatasını sıfırlamak değil, test hatasını en düşük seviyede tutan dengeli karmaşıklığı bulmaktır."
+            },
+            {
+              "type": "multi",
+              "question": "Bir karar ağacı modeli eğitim verisinde %99, test verisinde %62 başarı gösteriyorsa (ezberleme varsa) hangi adımlar sorunu azaltmaya yardımcı olur?",
+              "answers": [
+                "Karar ağacının maksimum derinliğini sınırlandırmak",
+                "Daha fazla ve çeşitli eğitim örneği toplamak",
+                "Eğitim verisindeki yanlış etiketli ve gürültülü kayıtları temizlemek"
+              ],
+              "distractors": [
+                "Ağacı daha da derinleştirip her satır için ayrı yaprak açmak",
+                "Test verisini de eğitim verisinin içine katıp modeli yeniden eğitmek"
+              ],
+              "explanation": "Derinliği sınırlamak, veriyi artırmak ve temizlemek ezberlemeyi azaltır. Test verisini eğitime katmak ise veri sızıntısı yaratır ve sorunu gizler."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları uygun terimlerle doldur.",
+              "text": "Model eğitim verisinde neredeyse sıfır hata yaparken yeni test verisinde yüksek hata yapıyorsa {{ezberleme}} (overfitting), hem eğitimde hem testte kötü sonuç alıyorsa {{eksik öğrenme}} (underfitting) vardır.",
+              "distractors": [
+                "kümeleme",
+                "veri temizleme",
+                "regresyon"
+              ],
+              "explanation": "Eğitim ve test arasındaki büyük performans düşüşü ezberlemenin, her ikisinde de düşük başarı ise eksik öğrenmenin işaretidir."
+            },
+            {
+              "type": "build",
+              "question": "Model karmaşıklığı ile genelleme arasındaki dengeyi anlatan cümleyi kur.",
+              "answer": [
+                "En iyi model",
+                "eğitim verisini",
+                "ezberleyen değil,",
+                "test verisinde",
+                "en az hata yapandır"
+              ],
+              "distractors": [
+                "en derin olan",
+                "en çok kural yazandır"
+              ],
+              "accept": [],
+              "explanation": "Başarı ölçütümüz eğitim verisinde sıfır hata yapmak değil, görülmemiş test verisinde en iyi genellemeyi sağlamaktır."
+            },
+            {
+              "type": "order",
+              "question": "Bir modelde ezberleme şüphesini tespit edip çözme adımlarını sıraya koy.",
+              "items": [
+                "Modelin eğitim hatası ile test hatasını karşılaştır",
+                "Eğitim hatası çok düşükken test hatası yüksekse ezberleme tanısı koy",
+                "Model karmaşıklığını azalt veya daha fazla kaliteli veri ekle",
+                "Güncellenen modeli test verisiyle yeniden değerlendir"
+              ],
+              "explanation": "Önce eğitim-test farkıyla sorun teşhis edilir, ardından karmaşıklık azaltılıp veya veri artırılarak yeni test sonucu kontrol edilir."
+            },
+            {
+              "type": "type",
+              "question": "Bir modelin eğitim verisindeki gürültüyü ve tekil ayrıntıları ezberleyip yeni test verisinde başarısız olması durumuna İngilizce veya Türkçe ne ad verilir?",
+              "answer": "ezberleme",
+              "accept": [
+                "overfitting",
+                "aşırı öğrenme",
+                "aşırı uyum"
+              ],
+              "explanation": "Modelin eğitim verisine aşırı uyum sağlayıp genelleme gücünü kaybetmesine ezberleme (overfitting / aşırı öğrenme) denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Doğruluk Oranı Neden Tek Başına Yetmez?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "%99 doğruluk bazen hiçbir işe yaramaz!",
+              "body": "1.000 kişilik bir sağlık taramasında yalnızca **10 kişi (%1)** nadir bir hastalığa sahip, **990 kişi (%99)** sağlıklı olsun. Böyle bir sınıfta biri çok az, diğeri çok fazlaysa buna **dengesiz veri** denir. Herkese gözü kapalı “sağlıklı” diyen tembel bir model **%99 doğruluk** alır ama **tek bir hastayı bile yakalayamaz!**",
+              "example": "Doğruluk oranı yalnızca tüm tahminlerin yüzde kaçının doğru olduğunu söyler; nadir ama hayati sınıfı kaçırıp kaçırmadığını tek başına göstermez."
+            },
+            {
+              "type": "choice",
+              "question": "1.000 kişiden 10'unun hasta, 990'ının sağlıklı olduğu bir taramada herkese “sağlıklı” diyen modelin %99 doğruluk almasına rağmen işe yaramamasının temel nedeni nedir?",
+              "answer": "Asıl yakalamak istediğimiz 10 hastanın hiçbirini tespit edememiştir",
+              "distractors": [
+                "Doğruluk oranının %99 olması matematiksel olarak yanlıştır",
+                "Veri kümesinde yalnızca 1.000 kişi olması her zaman yetersizdir",
+                "Model sağlıklı kişilerin yarısına yanlışlıkla hasta demiştir"
+              ],
+              "explanation": "Model 990 sağlıklı kişiyi tutturduğu için %99 doğruluk alır; ancak kritik hedef olan nadir hastalık vakalarında başarısı %0'dır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sınıflardan birinin çok nadir görüldüğü dengesiz veri kümelerinde doğruluk (accuracy) tek başına güvenilir bir başarı ölçütü değildir.",
+              "answer": true,
+              "explanation": "Dengesiz verilerde hep çoğunluk sınıfını tahmin eden bir model bile yüksek doğruluk alabilir; bu yüzden ek ölçütlere bakmak gerekir."
+            },
+            {
+              "type": "info",
+              "title": "Gerçek hayatta dengesiz veri her yerdedir",
+              "body": "Nadir hastalık taramaları tek örnek değildir. **Kredi kartı dolandırıcılığı** (10.000 işlemde birkaç sahte işlem), **fabrika arıza tespiti** (binlerce sağlam üründe birkaç hatalı parça) ve **uçak motoru uyarı sistemleri** hep dengesiz verilerle çalışır. Bu alanlarda “kaç doğru bildik?” kadar **“hangi hatayı yaptık?”** sorusu önemlidir.",
+              "example": "10.000 kart işleminde 15 sahte işlem varsa, hepsine “normal” demek %99,85 doğruluk verir ama tüm dolandırıcılıkları kaçırır!"
+            },
+            {
+              "type": "number",
+              "question": "Bir bankanın test verisinde 1.000 kredi kartı işlemi var: bunların 980'i normal, 20'si dolandırıcılık. Her işleme hiç incelemeden “normal” diyen tembel bir modelin doğruluk oranı yüzde kaç olur?",
+              "answer": 98,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Doğru tahmin sayısını (980) toplam işlem sayısına (1000) bölüp 100 ile çarp.",
+              "solution": "Doğru tahmin edilen normal işlem = 980.\nToplam işlem = 1000.\nDoğruluk = $(980 / 1000) \\times 100 = 98$.",
+              "explanation": "Tembel model 980 normal işlemi bildiği için %98 doğruluk alır ama 20 dolandırıcılık işleminin tek birini bile yakalayamaz."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki gerçek hayat senaryolarından hangilerinde **dengesiz veri** nedeniyle tek başına doğruluk oranına güvenmek tehlikelidir?",
+              "answers": [
+                "On binlerce normal banka işlemi içinde nadir dolandırıcılıkları yakalamak",
+                "Binde bir görülen nadir bir hastalığın erken taramasını yapmak",
+                "Üretim bandından çıkan binlerce sağlam parça içindeki birkaç çatlak parçayı bulmak"
+              ],
+              "distractors": [
+                "Yüzde 50 kedi ve yüzde 50 köpek içeren tamamen dengeli fotoğraf galerisini ayırmak",
+                "Eşit sayıda yazı ve tura örneği içeren bir oyunu incelemek"
+              ],
+              "explanation": "Dolandırıcılık, nadir hastalık ve nadir üretim hatası aşırı dengesiz sınıflar içerir; bu yüzden yalnızca doğruluk oranına bakmak yanıltıcıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dengesiz veri kümesi nedir ve doğruluk oranını neden yanıltıcı kılar?",
+              "back": "Bir sınıfın diğerinden çok daha fazla örneğe sahip olduğu veri kümesidir (ör. %99 normal, %1 dolandırıcılık). Her şeye çoğunluk sınıfı diyen işe yaramaz bir model bile çok yüksek doğruluk oranı alır."
+            },
+            {
+              "type": "categorize",
+              "question": "Veri kümelerini dengeli ve dengesiz olarak grupla.",
+              "categories": [
+                {
+                  "name": "Dengeli Veri Kümesi",
+                  "items": [
+                    "500 kedi ve 500 köpek fotoğrafı",
+                    "480 olumlu ve 520 olumsuz film yorumu"
+                  ]
+                },
+                {
+                  "name": "Dengesiz Veri Kümesi",
+                  "items": [
+                    "9.950 normal işlem ve 50 kredi kartı dolandırıcılığı",
+                    "1.980 sağlıklı kişi ve 20 nadir hastalık vakası"
+                  ]
+                }
+              ],
+              "explanation": "Sınıfların oranları birbirine yakınsa veri dengelidir; bir sınıf çok küçük bir azınlıktaysa veri dengesizdir."
+            },
+            {
+              "type": "fill",
+              "question": "Dengesiz veri kavramını tamamla.",
+              "text": "Bir sınıfın diğerinden çok daha nadir olduğu {{dengesiz}} veri kümelerinde, tek başına {{doğruluk}} oranına bakmak nadir ama kritik vakaların kaçırılmasını gizleyebilir.",
+              "distractors": [
+                "temiz",
+                "eğim",
+                "komşu"
+              ],
+              "explanation": "Dengesiz veride yüksek doğruluk oranı, nadir sınıfın tamamen gözden kaçırıldığı gerçeğini saklayabilir."
+            },
+            {
+              "type": "build",
+              "question": "Dengesiz veride başarıyı değerlendirme ilkesini özetleyen cümleyi kur.",
+              "answer": [
+                "Nadir vakaları",
+                "yakalamak için",
+                "doğruluk oranı",
+                "tek başına",
+                "yeterli değildir"
+              ],
+              "distractors": [
+                "her zaman",
+                "en kesin ölçüdür"
+              ],
+              "accept": [],
+              "explanation": "Özellikle nadir ve kritik olaylarda, toplam doğruluk yerine modelin hangi hataları yaptığına ayrıntılı bakmak gerekir."
+            },
+            {
+              "type": "type",
+              "question": "Sınıflandırmada toplam doğru tahminlerin tüm test örneklerine bölünmesiyle bulunan ve dengesiz veride tek başına yanıltıcı olabilen temel ölçüte ne ad verilir? (Tek kelime)",
+              "answer": "doğruluk",
+              "accept": [
+                "doğruluk oranı",
+                "accuracy",
+                "isabet oranı"
+              ],
+              "explanation": "Doğru tahmin sayısının toplam örnek sayısına oranı doğruluk (accuracy) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Hata Matrisi Okuma: Doğru Alarm ve Yanlış Alarm",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hangi hatayı yaptık? Hata matrisinin dört kutusu",
+              "body": "**Hata matrisi**, bir sınıflandırma modelinin tahminlerini dört net kutuya ayırır: **Doğru Pozitif (DP)** doğru alarmdır (gerçek spam'ı yakalamak). **Doğru Negatif (DN)** normali normal bilmektir. **Yanlış Pozitif (YP)** yanlış alarmdır (normal e-postayı spam'a atmak). **Yanlış Negatif (YN)** ise kaçırılan vakadır (gerçek spam'ı veya hastalığı gözden kaçırmak).",
+              "example": "Örneğin 100 test e-postasının 36'sı doğru yakalanan spam (DP), 54'ü normal kalan e-posta (DN), 6'sı yanlış alarm (YP) ve 4'ü kaçırılan spam (YN) olabilir."
+            },
+            {
+              "type": "match",
+              "question": "Hata matrisinin dört terimini spam filtresi örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Doğru Pozitif (DP)",
+                  "Gerçek spam e-postayı başarıyla spam kutusuna atmak"
+                ],
+                [
+                  "Doğru Negatif (DN)",
+                  "Normal arkadaş e-postasını gelen kutusunda bırakmak"
+                ],
+                [
+                  "Yanlış Pozitif (YP)",
+                  "Önemli iş teklifi e-postasını yanlışlıkla spam'a atmak"
+                ],
+                [
+                  "Yanlış Negatif (YN)",
+                  "Dolandırıcılık e-postasını kaçırıp gelen kutusuna sokmak"
+                ]
+              ],
+              "explanation": "Doğru Pozitif ve Doğru Negatif isabetli kararları; Yanlış Pozitif yanlış alarmı, Yanlış Negatif ise kaçırılan vakayı gösterir."
+            },
+            {
+              "type": "choice",
+              "question": "Spam filtresinin 100 test e-postasını gösteren grafiğe göre, aslında **normal** olduğu hâlde yanlışlıkla spam kutusuna atılan (yanlış alarm) e-posta sayısı kaçtır?",
+              "answer": "6 (Yanlış Pozitif)",
+              "distractors": [
+                "4 (Yanlış Negatif)",
+                "36 (Doğru Pozitif)",
+                "54 (Doğru Negatif)"
+              ],
+              "explanation": "Normal e-postaya yanlışlıkla spam demek Yanlış Pozitif (yanlış alarm) hatasıdır; grafikte YP sütunu 6'dır.",
+              "chart": {
+                "type": "bar",
+                "title": "Spam Filtresi 100 Test E-postası: Hata Matrisi Sonuçları",
+                "labels": [
+                  "Doğru Pozitif (DP)",
+                  "Doğru Negatif (DN)",
+                  "Yanlış Pozitif (YP)",
+                  "Yanlış Negatif (YN)"
+                ],
+                "values": [
+                  36,
+                  54,
+                  6,
+                  4
+                ],
+                "y": "E-posta Sayısı"
+              }
+            },
+            {
+              "type": "info",
+              "title": "Her hatanın bedeli aynı değildir!",
+              "body": "Gerçek hayatta **yanlış alarm (YP)** ile **kaçırılan vaka (YN)** aynı ağırlıkta değildir. Bir hastalık taramasında hasta birini “sağlıklı” diye eve göndermek (**Yanlış Negatif**) hayati risk taşır. Öte yandan spam filtresinde önemli bir faturayı spam'a gömmek (**Yanlış Pozitif**) bazen gelen kutusuna bir reklam sızmasından daha can sıkıcıdır.",
+              "example": "Yangın alarmı tasarlarken birkaç kez yanlış çalmasına (YP) katlanabilirsin ama gerçek yangında çalmamasını (YN) asla göze alamazsın!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir kanser ön tarama testinde gerçekten hasta olan bir kişiye “sağlıklı” demek (Yanlış Negatif), sağlıklı bir kişiyi ek tetkike çağırmaktan (Yanlış Pozitif) çok daha tehlikelidir.",
+              "answer": true,
+              "explanation": "Yanlış Pozitif ek kontrolle kolayca düzeltilebilir; ancak Yanlış Negatif tedavinin gecikmesine ve hayati riske yol açabilir."
+            },
+            {
+              "type": "number",
+              "question": "Bir spam filtresinin 100 test e-postasındaki sonuçları şöyle: Doğru Pozitif 36, Doğru Negatif 54, Yanlış Pozitif 6 ve Yanlış Negatif 4. Model toplam kaç e-postayı **doğru** sınıflandırmıştır?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "e-posta",
+              "hint": "Doğru tahminler Doğru Pozitif (DP) ile Doğru Negatif (DN) toplamıdır.",
+              "solution": "Doğru Pozitif (DP) = 36.\nDoğru Negatif (DN) = 54.\nToplam doğru tahmin = $36 + 54 = 90$ e-posta.",
+              "explanation": "Model 36 spam'ı ve 54 normal e-postayı doğru bilerek toplam $36 + 54 = 90$ doğru tahmin (yani %90 doğruluk) yapmıştır."
+            },
+            {
+              "type": "categorize",
+              "question": "Gerçek hayat hatalarını Yanlış Pozitif (yanlış alarm) ve Yanlış Negatif (kaçırılan vaka) olarak ayır.",
+              "categories": [
+                {
+                  "name": "Yanlış Pozitif (Yanlış Alarm)",
+                  "items": [
+                    "Evde yangın yokken duman dedektörünün çalması",
+                    "Müşterinin normal alışverişinde kredi kartının yanlışlıkla bloke edilmesi",
+                    "Bankadan gelen gerçek faturanın spam klasörüne düşmesi"
+                  ]
+                },
+                {
+                  "name": "Yanlış Negatif (Kaçırılan Vaka)",
+                  "items": [
+                    "Gerçek yangın çıktığı hâlde alarmın hiç ötmemesi",
+                    "Dolandırıcının yaptığı harcamanın normal sanılıp onaylanması",
+                    "Hasta bir kişinin tarama testinde sağlıklı görünmesi"
+                  ]
+                }
+              ],
+              "explanation": "Olmayan bir sorunu varmış gibi bildirmek Yanlış Pozitif; var olan gerçek bir sorunu gözden kaçırmak ise Yanlış Negatif hatasıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Hata matrisi neden önceki derste gördüğümüz tek bir **doğruluk oranından** daha fazla bilgi verir?",
+              "answers": [
+                "Yanlış alarm (YP) ile kaçırılan vaka (YN) sayılarını ayrı ayrı gösterir",
+                "Dengesiz veride modelin nadir sınıfı gerçekten yakalayıp yakalayamadığını ortaya koyar",
+                "Problemin riskine göre hangi hata türünü azaltmamız gerektiğini görmemizi sağlar"
+              ],
+              "distractors": [
+                "Eğitim ve test verisini ayırma ihtiyacını tamamen ortadan kaldırır",
+                "Yalnızca sayısal fiyat tahmini yapan regresyon modellerinde kullanılır"
+              ],
+              "explanation": "Hata matrisi sınıflandırma modellerinde hata türlerini şeffafça ayırır; bu sayede hem dengesiz veriyi hem farklı hata maliyetlerini doğru yönetebiliriz."
+            },
+            {
+              "type": "fill",
+              "question": "Hata matrisi özetini tamamla.",
+              "text": "Havaalanı güvenlik taramasında çantada yasaklı eşya olmadığı hâlde uyarı çalması {{yanlış pozitif}}, yasaklı eşya olduğu hâlde cihazın bunu fark etmemesi ise {{yanlış negatif}} hatasıdır.",
+              "distractors": [
+                "doğru pozitif",
+                "doğru negatif",
+                "eksik öğrenme"
+              ],
+              "explanation": "Güvenlik ve sağlıkta kaçırılan vakayı (yanlış negatif) en aza indirmek genellikle en yüksek önceliktir."
+            },
+            {
+              "type": "build",
+              "question": "Hata maliyetlerinin önemini anlatan cümleyi kur.",
+              "answer": [
+                "Hata matrisi",
+                "yanlış alarm ile",
+                "kaçırılan vakayı",
+                "ayırarak",
+                "doğru karar vermemizi sağlar"
+              ],
+              "distractors": [
+                "tüm hataları",
+                "eşit kabul eder"
+              ],
+              "accept": [],
+              "explanation": "Her iki hata türü eşit maliyetli değildir; hata matrisi bu farkı görünür kılar."
+            },
+            {
+              "type": "order",
+              "question": "Bir sağlık tarama modelini test verisinde değerlendirme adımlarını sıraya koy.",
+              "items": [
+                "Eğitilmiş modeli hiç görmediği test hastaları üzerinde çalıştır",
+                "Tahminleri gerçek tanılarla karşılaştırarak hata matrisini oluştur",
+                "Özellikle kaçırılan hasta sayısına (Yanlış Negatif) dikkatle bak",
+                "Kabul edilemeyecek kadar yüksek risk varsa modeli iyileştir"
+              ],
+              "explanation": "Test sonuçları hata matrisine dökülür, kritik hata türü (sağlıkta YN) incelenir ve gerekirse model yeniden ayarlanır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Sinir Ağları Sezgisi ve Sorumlu Yapay Zekâ",
+      "description": "Yapay nöron, ağırlık ve katmanlı derin öğrenme mantığını, üretken modellerin olasılıksal doğasını ve uydurma riskini, veri yanlılığını ve sorumlu yapay zekâ tasarımını kavra.",
+      "emoji": "🧠",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Yapay Nöron, Ağırlık ve Katmanlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karar veren küçük birim: Yapay nöron",
+              "body": "**Yapay sinir ağları**, beynimizdeki sinir hücrelerinden esinlenen küçük hesaplama birimlerinden (**yapay nöronlar**) oluşur. Bir yapay nöron birden çok girdi alır, her girdiyi önemini gösteren bir **ağırlık** ile çarpar, sonuçları toplar ve belirli bir eşiği geçerse bir sonraki aşamaya sinyal gönderir.",
+              "example": "Bir restorana gitmeye karar verirken lezzete 3, uygun fiyata 2, dekora 1 ağırlık verip toplam puanı hesaplaman tam bir yapay nöron benzetmesidir!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir yapay nöronda **ağırlık** sayısı neyi temsil eder?",
+              "answer": "İlgili girdinin karar üzerindeki önem derecesini",
+              "distractors": [
+                "Bilgisayar kasasının kilogram cinsinden kütlesini",
+                "Veri kümesindeki boş bırakılmış satır sayısını",
+                "Modelin kaç dakikada eğitildiğini"
+              ],
+              "explanation": "Ağırlığı büyük olan girdi sonucu daha güçlü etkiler; eğitim sırasında model, hataları azaltacak en iyi ağırlıkları kendi kendine ayarlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yapay sinir ağı eğitilirken programcı milyonlarca ağırlık değerini tek tek elle hesaplayıp yazar.",
+              "answer": false,
+              "explanation": "Ağırlıklar elle yazılmaz; model örnek verilerdeki tahmin hatalarına bakarak ağırlıkları eğitim boyunca otomatik olarak günceller."
+            },
+            {
+              "type": "info",
+              "title": "Katmanlar ve derin öğrenme: Kenardan kediye",
+              "body": "Tek bir nöron basit kararlar verir; ama binlerce nöronu art arda **katmanlar** hâlinde dizdiğimizde **derin öğrenme** ağı oluşur. Bir fotoğrafı tanırken ilk katmanlar yalnızca basit **kenar ve çizgileri** fark eder; orta katmanlar **kulak ve göz gibi şekilleri** birleştirir; son katman ise bütün nesneyi (**kedi**) tanır.",
+              "example": "Üçüncü ünitedeki doğrusal model tek bir düz çizgiye benzerken, çok katmanlı sinir ağı karmaşık görüntü, ses ve metin örüntülerini yakalayabilir."
+            },
+            {
+              "type": "number",
+              "question": "Bir restoran seçme nöronu lezzet puanına $3$, fiyat uygunluğuna $2$ ağırlık veriyor. Bir lokanta lezzetten $4$, fiyat uygunluğundan $3$ puan alırsa nöronun hesapladığı toplam ağırlıklı puan kaç olur?",
+              "answer": 18,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Her puanı kendi ağırlığıyla çarp ve sonuçları topla.",
+              "solution": "Lezzet katkısı = $4 \\times 3 = 12$.\nFiyat katkısı = $3 \\times 2 = 6$.\nToplam puan = $12 + 6 = 18$.",
+              "explanation": "Ağırlıklı toplam $4 \\times 3 + 3 \\times 2 = 12 + 6 = 18$ puandır. Eğer eşik 15 ise nöron “git” sinyali üretir."
+            },
+            {
+              "type": "order",
+              "question": "Çok katmanlı bir sinir ağının bir kedi fotoğrafını tanıma aşamalarını ilk katmandan son katmana doğru sıraya koy.",
+              "items": [
+                "Ham piksel renk değerlerini girdi olarak al",
+                "İlk katmanlarda basit kenarları, çizgileri ve gölgeleri yakala",
+                "Orta katmanlarda kulak, bıyık ve göz gibi şekilleri birleştir",
+                "Son katmanda tüm parçaları birleştirip görüntüyü kedi olarak sınıflandır"
+              ],
+              "explanation": "Derin öğrenmenin gücü, ham piksellerden adım adım daha anlamlı özellikler (kenar -> şekil -> nesne) inşa etmesidir."
+            },
+            {
+              "type": "match",
+              "question": "Yapay sinir ağı terimlerini günlük benzetmeleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Girdi",
+                  "Karar verirken dikkate aldığın ham bilgiler (ör. pikseller)"
+                ],
+                [
+                  "Ağırlık",
+                  "Her bilginin kararda ne kadar söz sahibi olduğu"
+                ],
+                [
+                  "Katman",
+                  "Bilgiyi bir aşamadan daha anlamlı bir aşamaya taşıyan nöron dizisi"
+                ],
+                [
+                  "Derin öğrenme",
+                  "Çok sayıda katmana sahip yapay sinir ağlarıyla öğrenme"
+                ]
+              ],
+              "explanation": "Çok katmanlı yapay sinir ağlarına derin öğrenme denir; “derin” sözcüğü katman sayısının fazlalığını ifade eder."
+            },
+            {
+              "type": "flashcard",
+              "front": "Derin öğrenmedeki derin kelimesi neyi ifade eder?",
+              "back": "Yapay sinir ağının yalnızca tek bir katmandan değil, art arda dizilmiş **çok sayıda gizli katmandan** oluşmasını ifade eder."
+            },
+            {
+              "type": "fill",
+              "question": "Yapay sinir ağı özetini tamamla.",
+              "text": "Bir yapay nöron girdileri {{ağırlık}} değerleriyle çarpıp toplar; çok sayıda nöronun art arda {{katmanlar}} hâlinde birleşmesiyle {{derin öğrenme}} modelleri oluşur.",
+              "distractors": [
+                "kümeler",
+                "etiketler",
+                "ödüller"
+              ],
+              "explanation": "Ağırlıklar öğrenilen önem dereceleridir; çoklu katmanlar ise karmaşık görüntü ve dil örüntülerini çözmeyi sağlar."
+            },
+            {
+              "type": "build",
+              "question": "Görüntü tanıyan sinir ağının hiyerarşik öğrenmesini özetleyen cümleyi kur.",
+              "answer": [
+                "Alt katmanlar",
+                "basit kenarları,",
+                "üst katmanlar ise",
+                "bütün nesneleri",
+                "tanır"
+              ],
+              "distractors": [
+                "sabit formülleri",
+                "rastgele siler"
+              ],
+              "accept": [],
+              "explanation": "Katmanlar ilerledikçe ağ basit kenarlardan karmaşık parçalara ve sonunda bütün nesnelere ulaşır."
+            },
+            {
+              "type": "type",
+              "question": "Çok sayıda katmandan oluşan yapay sinir ağlarıyla yapılan makine öğrenmesi yaklaşımına ne ad verilir? (İki kelime)",
+              "answer": "derin öğrenme",
+              "accept": [
+                "derin ogrenme",
+                "deep learning",
+                "yapay sinir ağı"
+              ],
+              "explanation": "Çok katmanlı yapay sinir ağlarıyla görüntü, ses ve dil gibi karmaşık verilerden öğrenme alanına derin öğrenme denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Dil ve Görüntü Modelleri: Olasılık ve Uydurma Riski",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sonraki kelimeyi tahmin eden olasılık motoru",
+              "body": "Metin üreten **dil modelleri**, bir ansiklopediyi açıp gerçekleri kontrol etmez. Milyarlarca cümledeki örüntüleri derin sinir ağlarıyla öğrenerek **“Bu sözlerden sonra en olası hangi kelime gelir?”** sorusunu yanıtlar. Görüntü üreten modeller de metin tarifine en olası piksel düzenini adım adım oluşturur.",
+              "example": "“Gökyüzü bugün masmavi ve...” cümlesini gören bir dil modeli, eğitim verisindeki olasılıklara göre “güneşli” veya “berrak” kelimesine yüksek ihtimal verir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Büyük dil modelleri her yanıtı vermeden önce kesin bir doğruluk ansiklopedisini kontrol ettiği için asla yanlış bilgi üretmez.",
+              "answer": false,
+              "explanation": "Dil modelleri gerçekleri tek tek doğrulayan bir veri tabanı değil, metin örüntülerine dayalı olasılıksal tahmin sistemleridir; bu yüzden hata yapabilirler."
+            },
+            {
+              "type": "choice",
+              "question": "Metin üreten bir dil modelinin temel çalışma mantığını en doğru hangisi özetler?",
+              "answer": "Önceki bağlama bakarak sıradaki en olası kelimeyi (veya kelime parçasını) adım adım tahmin eder",
+              "distractors": [
+                "İnternetteki tüm kitapları kopyalayıp olduğu gibi yapıştırır",
+                "Yalnızca önceden elle yazılmış on sabit kalıp cümleyi döndürür",
+                "İnsan gibi bilinçli düşünüp her bilgiyi laboratuvarda deneyle kanıtlar"
+              ],
+              "explanation": "Dil modelleri bağlamdaki kelimelere göre bir sonraki en olası parçayı tahmin ederek akıcı metinler üretir."
+            },
+            {
+              "type": "info",
+              "title": "Akıcı ama yanlış: Halüsinasyon (uydurma) riski",
+              "body": "Dil modelleri kulağa çok mantıklı gelen ama gerçekte var olmayan bilgiler üretebilir; buna **halüsinasyon (uydurma)** denir. Bir model hiç yazılmamış bir kitap adı, yanlış bir tarih veya sahte bir mahkeme kararı uydurabilir — üstelik son derece **kendinden emin** bir üslupla! Kritik bilgiler mutlaka güvenilir kaynaklardan doğrulanmalıdır.",
+              "example": "Bir öğrencinin ödev için istediği bilimsel makale listesinde dil modeli gerçek yazar adlarıyla hiç var olmayan makale başlıklarını birleştirebilir."
+            },
+            {
+              "type": "multi",
+              "question": "Metin ve görüntü üreten yapay zekâ modellerini **sorumlu ve bilinçli** kullanmak için hangileri doğru alışkanlıklardır?",
+              "answers": [
+                "Tarih, yasa, sağlık ve akademik kaynak gibi kritik bilgileri güvenilir kaynaklardan doğrulamak",
+                "Modelin akıcı ve özgüvenli üslubunun bilginin kesin doğru olduğu anlamına gelmediğini bilmek",
+                "Üretilen metni son hâl yerine bir ilk taslak olarak görüp insan gözüyle gözden geçirmek"
+              ],
+              "distractors": [
+                "Modelin verdiği her ilaç dozunu veya hukuki bilgiyi hiç kontrol etmeden uygulamak",
+                "Modelin uydurduğu kaynakları gerçek kabul edip rapora doğrudan eklemek"
+              ],
+              "explanation": "Üretken modeller beyin fırtınası ve taslak için çok yararlıdır; ancak doğrulama ve son sorumluluk her zaman insandadır."
+            },
+            {
+              "type": "categorize",
+              "question": "Görevleri üretken dil modellerinde düşük riskli ve yüksek doğrulama gerektiren olarak ayır.",
+              "categories": [
+                {
+                  "name": "Düşük Riskli (Taslak / Yaratıcılık)",
+                  "items": [
+                    "Doğum günü kartı için birkaç yaratıcı mesaj fikri üretmek",
+                    "Uzun bir toplantı notunun ilk özet taslağını çıkarmak",
+                    "Bir masal için hayali karakter isimleri önermek"
+                  ]
+                },
+                {
+                  "name": "Yüksek Doğrulama Gerektiren (Kritik Bilgi)",
+                  "items": [
+                    "Bir hastalığın ilaç tedavisini ve dozunu belirlemek",
+                    "Resmî bir sözleşmedeki güncel yasa maddelerini kontrol etmek",
+                    "Bilimsel bir rapora gerçek kaynak ve istatistik eklemek"
+                  ]
+                }
+              ],
+              "explanation": "Yaratıcı taslak ve özetlemede ufak sapmalar zararsızdır; ancak sağlık, hukuk ve kesin istatistiklerde mutlaka uzman ve birincil kaynak doğrulaması gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yapay zekâda halüsinasyon (uydurma) ne anlama gelir?",
+              "back": "Bir modelin gerçekte var olmayan bir olayı, kaynağı veya sayıyı **son derece akıcı ve kendinden emin bir dille** doğruymuş gibi üretmesidir."
+            },
+            {
+              "type": "fill",
+              "question": "Üretken modellerin çalışma ve risk ilkelerini tamamla.",
+              "text": "Dil modelleri metinleri {{olasılık}} temelli olarak sıradaki kelimeyi tahmin ederek üretir; bu nedenle gerçekte olmayan bilgileri doğruymuş gibi sunma riskine {{halüsinasyon}} denir.",
+              "distractors": [
+                "kümeleme",
+                "regresyon",
+                "temizleme"
+              ],
+              "explanation": "Olasılıksal tahmin akıcılık kazandırır ama kesin gerçeklik garantisi vermez; bu yüzden uydurma riski daima akılda tutulmalıdır."
+            },
+            {
+              "type": "order",
+              "question": "Bir dil modelinden araştırma taslağı alırken güvenli çalışma adımlarını sıraya koy.",
+              "items": [
+                "İhtiyacını ve bağlamı açıkça belirterek ilk taslağı oluştur",
+                "Metindeki tüm tarih, sayı ve kaynak iddialarını işaretle",
+                "İşaretlenen kritik bilgileri güvenilir ve bağımsız kaynaklardan doğrula",
+                "Hatalı veya uydurma kısımları düzeltip metne son hâlini ver"
+              ],
+              "explanation": "Taslak alma -> iddiaları ayıklama -> bağımsız doğrulama -> insan düzenlemesi akışı uydurma riskini en aza indirir."
+            },
+            {
+              "type": "build",
+              "question": "Dil modellerinde doğrulama gereğini anlatan cümleyi kur.",
+              "answer": [
+                "Akıcı bir yanıt",
+                "her zaman",
+                "doğru değildir,",
+                "kritik bilgiler",
+                "mutlaka doğrulanmalıdır"
+              ],
+              "distractors": [
+                "kesin kanıttır,",
+                "kontrol gerektirmez"
+              ],
+              "accept": [],
+              "explanation": "Dil kalitesi ile bilgi doğruluğu aynı şey değildir; kritik konularda doğrulama vazgeçilmezdir."
+            },
+            {
+              "type": "type",
+              "question": "Üretken bir yapay zekâ modelinin gerçekte olmayan bir bilgiyi, tarihi veya kaynağı doğruymuş gibi kendinden emin biçimde uydurmasına ne ad verilir?",
+              "answer": "halüsinasyon",
+              "accept": [
+                "uydurma",
+                "halusinasyon",
+                "yapay zeka halüsinasyonu"
+              ],
+              "explanation": "Üretken modellerin gerçek dışı ama inandırıcı görünen çıktılar üretmesine halüsinasyon (uydurma) denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Veri Yanlılığı (Bias) ve Adalet",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "“Makine tarafsızdır” miti neden yanlıştır?",
+              "body": "Çoğu kişi bilgisayarın duygusu olmadığı için her zaman adil karar vereceğini sanır. Oysa modeller **insanların oluşturduğu geçmiş verilerden** öğrenir. Eğitim verisinde tarihsel önyargılar veya bazı grupların eksik temsili varsa, model bu eşitsizliği kopyalar ve büyütür. Buna **veri yanlılığı (bias)** denir.",
+              "example": "Birinci ünitedeki “çöp girerse çöp çıkar” ilkesini hatırla: **önyargılı veri girerse önyargılı karar çıkar!**"
+            },
+            {
+              "type": "choice",
+              "question": "Bir şirket, son 10 yılda neredeyse yalnızca belirli bir üniversitenin mezunlarını işe aldığı geçmiş kayıtlarla otomatik bir özgeçmiş eleme modeli eğitiyor. Bu modelde en olası sorun nedir?",
+              "answer": "Diğer üniversitelerden gelen çok nitelikli adayları geçmiş önyargıyı kopyalayarak haksızca eleyebilir",
+              "distractors": [
+                "Model geçmişteki önyargıyı kendiliğinden silip herkesi tamamen eşit değerlendirir",
+                "Model artık hiç kimseyi işe almayacak şekilde kilitlenir",
+                "Sadece özgeçmişin sayfa sayısına bakarak kusursuz karar verir"
+              ],
+              "explanation": "Model, geçmişte neye “başarılı” etiketi verildiyse onu öğrenir; bu yüzden geçmiş verideki dar tercihleri ve önyargıları yeni adaylara da uygular."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yüz tanıma veri kümesinde belirli yaş grupları veya ten renkleri çok az yer alıyorsa, model bu az temsil edilen gruplarda çok daha fazla hata yapar.",
+              "answer": true,
+              "explanation": "Eksik temsil nedeniyle model o grupların örüntülerini yeterince öğrenemez ve testte adaletsiz biçimde yüksek hata oranı üretir."
+            },
+            {
+              "type": "info",
+              "title": "Veri yanlılığını nasıl fark eder ve azaltırız?",
+              "body": "Adil bir yapay zekâ için üç temel adım şarttır: 1) Tüm grupları dengeli biçimde kapsayan **çeşitli veri** toplamak. 2) Modeli yalnızca genel ortalama başarıyla değil, **farklı alt gruplardaki hata oranlarıyla** ayrı ayrı test etmek. 3) Kritik kararlarda mutlaka **insan denetimi** ve itiraz hakkı sunmak.",
+              "example": "Dördüncü ünitede gördüğümüz gibi genel doğruluk %95 olabilir; ama bir alt grupta doğruluk %70'e düşüyorsa ortada ciddi bir adalet sorunu vardır."
+            },
+            {
+              "type": "match",
+              "question": "Yanlılık kaynaklarını somut örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Eksik temsil yanlılığı",
+                  "Sesli asistanın yalnızca tek bir ağızla eğitilip yöresel şiveleri anlamaması"
+                ],
+                [
+                  "Tarihsel önyargı",
+                  "Geçmişte adaletsiz reddedilmiş başvurularla yeni kredi modeli eğitmek"
+                ],
+                [
+                  "Alt grup testi",
+                  "Modelin kadın/erkek veya genç/yaşlı gruplarda hata oranını ayrı ölçmek"
+                ],
+                [
+                  "İnsan denetimi",
+                  "Otomatik sistemin reddettiği başvuruyu uzmanın yeniden incelemesi"
+                ]
+              ],
+              "explanation": "Yanlılık hem eksik temsilden hem tarihsel eşitsizliklerden doğabilir; alt grup testleri ve insan denetimi bunu yakalamanın ana yollarıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Bir yapay zekâ sisteminde **veri yanlılığını azaltmak ve adaleti güçlendirmek** için hangileri yapılmalıdır?",
+              "answers": [
+                "Eğitim verisinin farklı yaş, bölge ve kullanıcı gruplarını dengeli temsil etmesini sağlamak",
+                "Test aşamasında hata matrisini ve başarı oranını her alt grup için ayrı ayrı kontrol etmek",
+                "Otomatik kararların etkilediği kişilere şeffaf açıklama ve insan incelemesi hakkı tanımak"
+              ],
+              "distractors": [
+                "“Bilgisayar tarafsızdır” diyerek veriyi hiç incelemeden doğrudan yayına almak",
+                "Yalnızca en kolay ulaşılan tek bir kullanıcı grubunun verisiyle yetinmek"
+              ],
+              "explanation": "Adalet kendiliğinden oluşmaz; dengeli veri, alt grup değerlendirmesi ve insan denetimiyle bilinçli olarak tasarlanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Uygulamaları yanlılık riski doğuran ve adaleti destekleyen olarak ayır.",
+              "categories": [
+                {
+                  "name": "Yanlılık Riski Doğuran",
+                  "items": [
+                    "Tüm ülke için modeli yalnızca tek bir ilçenin verisiyle eğitmek",
+                    "Geçmişteki taraflı kararları hiç sorgulamadan etiket olarak kullanmak",
+                    "Alt gruplardaki hata farklarını gizleyip yalnızca genel ortalamaya bakmak"
+                  ]
+                },
+                {
+                  "name": "Adaleti Destekleyen",
+                  "items": [
+                    "Farklı bölgelerden ve profillerden çeşitli veri toplamak",
+                    "Her kullanıcı grubu için yanlış alarm ve kaçırılan vaka oranlarını ayrı ölçmek",
+                    "Kritik kararlarda insan uzman onayını zorunlu tutmak"
+                  ]
+                }
+              ],
+              "explanation": "Tek yönlü veri ve yüzeysel ölçüm yanlılığı büyütür; çeşitlilik, alt grup analizi ve insan denetimi adaleti korur."
+            },
+            {
+              "type": "fill",
+              "question": "Veri yanlılığı ilkesini tamamla.",
+              "text": "Eğitim verisindeki tarihsel önyargıların veya eksik temsilin model kararlarına yansımasına {{veri yanlılığı}} denir; bunu yakalamak için modeli farklı {{alt gruplar}} üzerinde ayrı ayrı test etmeliyiz.",
+              "distractors": [
+                "eksik öğrenme",
+                "veri sızıntısı",
+                "komşular"
+              ],
+              "explanation": "Genel ortalama skoru yüksek olan bir model bile belirli bir alt grupta ciddi adaletsizlik üretiyor olabilir."
+            },
+            {
+              "type": "order",
+              "question": "Bir kredi değerlendirme modelini adalet açısından denetleme adımlarını sıraya koy.",
+              "items": [
+                "Eğitim verisinde hangi grupların eksik veya taraflı temsil edildiğini incele",
+                "Verideki temsil boşluklarını ve hatalı geçmiş etiketleri düzelt",
+                "Eğitilen modelin test başarısını farklı alt gruplar için ayrı ayrı ölç",
+                "Eşitsiz hata oranları varsa modeli düzeltip insan denetimiyle yayına al"
+              ],
+              "explanation": "Adalet denetimi veri incelemesiyle başlar, alt grup testleriyle doğrulanır ve insan gözetimiyle sürdürülür."
+            },
+            {
+              "type": "build",
+              "question": "Veri yanlılığının temel nedenini özetleyen cümleyi kur.",
+              "answer": [
+                "Geçmiş verideki",
+                "önyargılar",
+                "temizlenmezse",
+                "yapay zekâ modeli",
+                "bunları kopyalar"
+              ],
+              "distractors": [
+                "kendiliğinden yok olur",
+                "her zaman adil olur"
+              ],
+              "accept": [],
+              "explanation": "Modeller tarafsız bir boşluktan değil geçmiş veriden öğrenir; önyargılı veri önyargılı tahmin üretir."
+            },
+            {
+              "type": "type",
+              "question": "Eğitim verisindeki tarihsel önyargıların veya eksik temsilin modelin adaletsiz kararlar vermesine yol açmasına ne ad verilir? (İki kelime veya İngilizce tek kelime)",
+              "answer": "veri yanlılığı",
+              "accept": [
+                "yanlılık",
+                "bias",
+                "algoritmik yanlılık",
+                "önyargı"
+              ],
+              "explanation": "Verideki dengesizlik ve önyargıların model kararlarına yansımasına veri yanlılığı (bias) denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Sorumlu Yapay Zekâ Tasarım Vakası",
+          "context": "Anadolu Sağlık Vakfı, küçük ilçelerdeki aile hekimlerine yardımcı olacak bir yapay zekâ ön tarama aracı geliştiriyor. Sistem; hastanın yaşı, belirtileri ve temel kan değerlerine bakarak yüksek riskli vakaları doktora öncelikli uyarı olarak bildirecek. Proje ekibi ilk aşamada yalnızca tek bir büyük şehirdeki özel hastanenin son 1 yıllık kayıtlarını toplamış, ilk testte %96 doğruluk görmüş ve aracı doktor onayı olmadan doğrudan hastalara sonuç gönderecek şekilde açmayı tartışıyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sorumlu yapay zekânın beş temel direği",
+              "body": "Gerçek dünyada insan hayatını etkileyen bir sistem tasarlarken beş ilke yol gösterir: **1) Adalet ve temsil**, **2) Şeffaflık ve açıklanabilirlik**, **3) Gizlilik** (kişisel verilerin korunması), **4) İnsan denetimi** (kritik kararda son söz uzmandadır) ve **5) Sürekli izleme** (yayına alındıktan sonra da hataları takip etme).",
+              "example": "Yukarıdaki Anadolu Sağlık Vakfı vakasını tüm kurs boyunca öğrendiğin bilgilerle birlikte adım adım değerlendirelim!"
+            },
+            {
+              "type": "choice",
+              "question": "Vaka metnine göre, sistemin hastanın yaşı, belirtileri ve kan değerlerine bakıp “Yüksek Risk / Düşük Risk” uyarısı üretmesi hangi öğrenme türüdür? (2. Ünite tekrarı!)",
+              "answer": "Denetimli öğrenme — İkili sınıflandırma",
+              "distractors": [
+                "Denetimsiz öğrenme — Kümeleme",
+                "Denetimli öğrenme — Regresyon",
+                "Pekiştirmeli öğrenme — Oyun stratejisi"
+              ],
+              "explanation": "Geçmiş etiketli hasta kayıtlarından iki kategoriden birini (Yüksek Risk / Düşük Risk) seçmek denetimli ikili sınıflandırmadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ekibin yalnızca tek bir büyük şehirdeki özel hastanenin kayıtlarıyla eğittiği modeli küçük ilçelerdeki tüm hastalara doğrudan uygulaması, eksik temsil ve veri yanlılığı riski doğurur.",
+              "answer": true,
+              "explanation": "Tek bir özel hastanenin hasta profili küçük ilçelerdeki yaş, yaşam tarzı ve sağlık profilini temsil etmeyebilir; bu da yeni bölgede yüksek hata ve adaletsizliğe yol açar."
+            },
+            {
+              "type": "info",
+              "title": "İnsan denetimi ve gizlilik neden vazgeçilmezdir?",
+              "body": "Sağlık, hukuk ve finans gibi yüksek riskli alanlarda yapay zekâ **karar verici değil, karar destek aracı** olmalıdır (**insan denetimi**). Ayrıca hasta kayıtları son derece hassas kişisel verilerdir; isim ve kimlik bilgileri gizlenmeli (**gizlilik**), veriler yalnızca açık izin ve güvenlik önlemleriyle işlenmelidir.",
+              "example": "Ön tarama sistemi doktora “Şu üç kan değeri nedeniyle yüksek risk uyarısı” der; kesin değerlendirme ve hastaya bildirim mutlaka hekim tarafından yapılır."
+            },
+            {
+              "type": "multi",
+              "question": "Anadolu Sağlık Vakfı ekibinin mevcut planında düzeltilmesi gereken **kritik tasarım hataları** hangileridir? (Tüm kursu birleştir!)",
+              "answers": [
+                "Yalnızca tek bir özel hastanenin verisini kullanarak küçük ilçeleri temsil etmemesi",
+                "Dengesiz sağlık verisinde yalnızca %96 genel doğruluk oranına güvenmesi",
+                "Doktor onayı (insan denetimi) olmadan sonuçları doğrudan hastalara göndermeyi düşünmesi"
+              ],
+              "distractors": [
+                "Hastanın yaşı, belirtileri ve kan değerlerini özellik (girdi) olarak kullanması",
+                "Aile hekimlerine öncelik sıralamasında yardımcı olmayı hedeflemesi"
+              ],
+              "explanation": "Temsil eksikliği, dengesiz veride tek başına doğruluk yanılgısı ve insan denetiminin atlanması üç büyük sorundur."
+            },
+            {
+              "type": "categorize",
+              "question": "Vaka ekibinin alabileceği kararları sorumlu tasarım ve riskli uygulama olarak ayır.",
+              "categories": [
+                {
+                  "name": "Sorumlu Yapay Zekâ Tasarımı",
+                  "items": [
+                    "Farklı ilçelerden ve kamu hastanelerinden dengeli veri toplamak",
+                    "Uyarıyı önce hekime gösterip nedenini açıklanabilir biçimde sunmak",
+                    "Hasta kimlik bilgilerini gizleyip veri güvenliğini sağlamak"
+                  ]
+                },
+                {
+                  "name": "Riskli Uygulama",
+                  "items": [
+                    "Hiç doktor kontrolü olmadan hastaya doğrudan risk mesajı atmak",
+                    "Kaçırılan yüksek riskli hasta sayısına (Yanlış Negatif) hiç bakmamak",
+                    "Modeli yayına aldıktan sonra performansını bir daha izlememek"
+                  ]
+                }
+              ],
+              "explanation": "Sorumlu tasarım; çeşitli veri, açıklanabilirlik, gizlilik, insan denetimi ve hata matrisi takibini bir arada uygular."
+            },
+            {
+              "type": "match",
+              "question": "Sorumlu yapay zekâ ilkelerini vakadaki somut önlemlerle eşleştir.",
+              "pairs": [
+                [
+                  "Adalet ve temsil",
+                  "Farklı ilçe ve yaş gruplarında hata oranlarını ayrı ayrı test etmek"
+                ],
+                [
+                  "Açıklanabilirlik",
+                  "Hekime uyarının hangi belirti ve kan değerinden kaynaklandığını göstermek"
+                ],
+                [
+                  "Gizlilik",
+                  "Eğitim verisinden hastaların ad, soyad ve kimlik numaralarını çıkarmak"
+                ],
+                [
+                  "İnsan denetimi",
+                  "Son klinik kararı ve hastayla iletişimi aile hekimine bırakmak"
+                ]
+              ],
+              "explanation": "Her ilke kâğıt üzerinde kalmamalı, sistem tasarımında somut bir güvenlik önlemine dönüşmelidir."
+            },
+            {
+              "type": "number",
+              "question": "Ekip yeni bir testte 500 hastayı inceliyor: gerçekten yüksek riskli olan 20 hastadan 16'sı model tarafından doğru yakalanıyor, 4'ü ise kaçırılıyor (Yanlış Negatif). Modelin gerçek yüksek riskli hastaları yakalama oranı yüzde kaçtır?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Doğru yakalanan hasta sayısını (16) toplam gerçek yüksek riskli hasta sayısına (20) bölüp 100 ile çarp.",
+              "solution": "Doğru yakalanan yüksek riskli hasta = 16.\nToplam gerçek yüksek riskli hasta = 20.\nYakalama oranı = $(16 / 20) \\times 100 = 80$.",
+              "explanation": "Model 20 yüksek riskli hastanın 16'sını (%80) yakalamış ama 4'ünü (%20) kaçırmıştır; sağlıkta bu 4 kaçırılan vakayı azaltmak en öncelikli hedeftir."
+            },
+            {
+              "type": "order",
+              "question": "Anadolu Sağlık Vakfı'nın bu ön tarama aracını sorumlu biçimde hayata geçirme sırasını düzenle.",
+              "items": [
+                "Farklı ilçe ve hastanelerden gizliliği korunmuş, çeşitli ve temiz veri topla",
+                "Veriyi eğitim ve test olarak ayır; yorumlanabilir bir model eğit",
+                "Testte hata matrisine (özellikle Yanlış Negatif) ve alt grup adaletine bak",
+                "Sistemi hekim denetiminde karar destek aracı olarak aç ve düzenli izle"
+              ],
+              "explanation": "Temiz ve temsili veri -> eğitim/test ve yorumlanabilir model -> hata matrisi ve adalet testi -> insan denetimli yayın ve izleme tam bir sorumlu yapay zekâ yaşam döngüsüdür."
+            },
+            {
+              "type": "fill",
+              "question": "Sorumlu yapay zekâ ilkelerini özetleyen cümleyi tamamla.",
+              "text": "Kritik sağlık uygulamalarında yapay zekâ tek başına nihai karar verici değil, {{insan denetimi}} altında çalışan bir karar destek aracı olmalı; hasta kayıtlarında {{gizlilik}} ve kararlarda {{açıklanabilirlik}} gözetilmelidir.",
+              "distractors": [
+                "ezberleme",
+                "halüsinasyon",
+                "veri sızıntısı"
+              ],
+              "explanation": "İnsan denetimi, gizlilik ve açıklanabilirlik; yapay zekâyı güvenli ve topluma yararlı kılan temel güvencelerdir."
+            },
+            {
+              "type": "build",
+              "question": "Tüm kursu özetleyen sorumlu yapay zekâ ilkesini kur.",
+              "answer": [
+                "Kaliteli veri,",
+                "dürüst test",
+                "ve",
+                "insan denetimi",
+                "güvenilir yapay zekânın temelidir"
+              ],
+              "distractors": [
+                "karmaşık kod",
+                "tek başına yeterlidir"
+              ],
+              "accept": [],
+              "explanation": "Tebrikler! Temiz veriden doğru modele, ezberlemeyi önleyen testten sorumlu tasarıma kadar makine öğrenmesinin tüm temel taşlarını tamamladın."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

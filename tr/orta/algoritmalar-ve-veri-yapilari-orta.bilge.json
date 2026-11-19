@@ -1,0 +1,2963 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "algoritmalar-ve-veri-yapilari-orta",
+  "title": "Algoritmalar ve Veri Yapıları: Orta Seviye",
+  "description": "Böl-ve-yönet sıralamalarından iki işaretçi ve kayan pencereye, BST ve öncelik kuyruğundan Dijkstra graf aramasına ve temel dinamik programlamaya orta seviye algoritma kursu.",
+  "emoji": "⚙️",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Zaman-Bellek Karmaşıklığı ve Böl-ve-Yönet",
+    "İki İşaretçi, Kayan Pencere ve Karma Tabloları",
+    "İkili Ağaçlar, BST ve Öncelik Kuyruğu (Heap)",
+    "Graf Gezinmesi, Topolojik Sıralama ve En Kısa Yollar",
+    "Dinamik Programlama ve Açgözlü Stratejilere Giriş"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Zaman-Bellek Karmaşıklığı ve Böl-ve-Yönet",
+      "description": "Big-O üst sınırları, zaman-bellek ödünleşimi, Merge Sort ve Quick Sort karşılaştırması ile çözüm uzayında ikili arama.",
+      "emoji": "⏱️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Zaman-Bellek Ödünleşimi ve Durum Analizi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Asimptotik Analiz ve Üç Durum",
+              "body": "Big-O notasyonu, girdi boyutu $n$ büyüdükçe işlem sayısının üst sınırını gösterir; sabit katsayılar ve küçük dereceli terimler atılır. Aynı algoritmanın performansı girdiye göre değişir: örneğin Insertion Sort zaten sıralı dizide $O(n)$ en iyi, rastgele dizide $O(n^2)$ ortalama ve ters sıralı dizide $O(n^2)$ en kötü performansı sergiler.",
+              "example": "T(n) = 3n^2 + 12n + 50 -> baskın terim n^2 olduğundan O(n^2)."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $A(n) = 4n$ doğrusal algoritması ile $B(n) = n^2 / 2$ karesel algoritması karşılaştırılıyor. Hangi $n$ değerinden sonra $B(n)$ kesin olarak daha fazla işlem yapmaya başlar?",
+              "chart": {
+                "type": "function",
+                "title": "Doğrusal (4n) ve Karesel (n²/2) İşlem Sayısı Kesişimi",
+                "fn": [
+                  "4*x",
+                  "x^2/2"
+                ],
+                "from": 1,
+                "to": 12,
+                "x": "Girdi boyutu (n)",
+                "y": "İşlem sayısı"
+              },
+              "answer": "$n = 8$",
+              "distractors": [
+                "$n = 4$",
+                "$n = 2$",
+                "$n = 12$"
+              ],
+              "explanation": "$4n = n^2 / 2$ eşitliği çözüldüğünde $n^2 = 8n$ ve pozitif kök $n = 8$ bulunur ($32$ işlem). $n > 8$ için karesel eğri doğrusal eğrinin üzerine çıkar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$T(n) = 7n^2 + 40n \\log n + 900$ çalışma süresine sahip bir algoritmanın Big-O karmaşıklığı $O(n^2)$'dir.",
+              "answer": true,
+              "explanation": "Büyük $n$ değerlerinde $n^2$ terimi hem $n \\log n$ hem de sabit terimi bastırır; baş katsayı $7$ atılarak $O(n^2)$ yazılır."
+            },
+            {
+              "type": "match",
+              "question": "Karmaşıklık sınıflarını uygun senaryolarla eşleştirin.",
+              "pairs": [
+                [
+                  "$O(1)$",
+                  "Dizide indekse doğrudan erişim"
+                ],
+                [
+                  "$O(\\log n)$",
+                  "Sıralı dizide ikili arama"
+                ],
+                [
+                  "$O(n)$",
+                  "Zaten sıralı dizide Insertion Sort"
+                ],
+                [
+                  "$O(n^2)$",
+                  "Ters sıralı dizide Insertion Sort"
+                ]
+              ],
+              "explanation": "Doğrudan indeks erişimi sabit, ikili arama her adımda yarıya indiğinden logaritmik, sıralı dizide Insertion Sort tek geçişle doğrusal, ters sıralıda ise kareseldir."
+            },
+            {
+              "type": "info",
+              "title": "Yardımcı Bellek ve Çağrı Yığını",
+              "body": "Bellek karmaşıklığında genellikle girdi dışındaki **yardımcı bellek (auxiliary space)** ölçülür. Ek dizi açmadan yalnızca sabit sayıda değişken kullanan algoritmalar **yerinde (in-place)** olup $O(1)$ bellek harcar. Özyinelemeli (recursive) fonksiyonlarda ise her aktif çağrı **çağrı yığınında (call stack)** yer tutar; derinlik $d$ ise ek bellek $O(d)$ olur.",
+              "example": "Döngülü toplam: O(1) bellek | n derinlikli özyineleme: O(n) yığın belleği."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki yaklaşımlardan hangileri $O(n)$ yardımcı bellek tüketir?",
+              "answers": [
+                "$n$ elemanlı dizinin kopyasını oluşturarak pozitif sayıları filtrelemek",
+                "Her çağrıda $n$'i 1 azaltan $n$ derinlikli özyinelemeli faktöriyel hesabı"
+              ],
+              "distractors": [
+                "Tek bir `for` döngüsü ve `toplam` değişkeni ile dizi toplamı bulmak",
+                "İki indeksteki elemanı geçici bir `tmp` değişkeniyle yerinde takas etmek"
+              ],
+              "explanation": "Kopya dizi $O(n)$ alan ayırır; $n$ derinlikli özyineleme de çağrı yığınında $n$ çerçeve biriktirdiği için $O(n)$ yardımcı bellek kullanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki işlemleri yardımcı bellek tüketimine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "O(1) Yerinde Bellek",
+                  "items": [
+                    "Döngü ile dizinin en büyüğünü bulmak",
+                    "Tek `tmp` değişkeniyle diziyi ters çevirmek",
+                    "Döngülü ikili arama yapmak"
+                  ]
+                },
+                {
+                  "name": "O(n) Yardımcı Bellek",
+                  "items": [
+                    "Dizinin tersini yeni bir listeye yazmak",
+                    "Özyineleme ile n elemanlı bağlı listeyi gezmek",
+                    "Tüm elemanları yeni bir frekans sözlüğüne aktarmak"
+                  ]
+                }
+              ],
+              "explanation": "Sabit sayıda indeks veya sayaç tutan döngüler $O(1)$ iken, girdi boyutunda yeni yapı kuran ya da $n$ derinlikli çağrı yığını açan işlemler $O(n)$ bellek ister."
+            },
+            {
+              "type": "fill",
+              "text": "Mühendislikte performans garantisi için çoğunlukla {{en kötü}} durum analiz edilir; girdi dışında yalnızca sabit bellek kullanan algoritmalara {{yerinde}} algoritma denir.",
+              "distractors": [
+                "en iyi",
+                "rastgele",
+                "dağıtık"
+              ],
+              "explanation": "En kötü durum analizi her girdi için üst sınır garantisi verir; $O(1)$ yardımcı bellekli algoritmalar yerinde (in-place) olarak adlandırılır."
+            },
+            {
+              "type": "order",
+              "question": "Karmaşıklık sınıflarını $n$ büyüdükçe en verimliden (en yavaş büyüyen) en maliyetliye doğru sıralayın.",
+              "items": [
+                "$O(1)$",
+                "$O(\\log n)$",
+                "$O(n)$",
+                "$O(n \\log n)$",
+                "$O(n^2)$"
+              ],
+              "explanation": "Sabit < logaritmik < doğrusal < doğrusal-logaritmik < karesel sırası, büyük girdilerde çalışma süresinin artış hızını belirler."
+            },
+            {
+              "type": "number",
+              "question": "Ters sıralı $n = 10$ elemanlı bir dizide Insertion Sort algoritması toplam $\\frac{n(n-1)}{2}$ karşılaştırma yapar. Bu dizide kaç karşılaştırma gerçekleşir?",
+              "answer": 45,
+              "tolerance": 0,
+              "unit": "karşılaştırma",
+              "hint": "Formülde $n = 10$ değerini yerine koyun.",
+              "solution": "Verilen formül: K = n(n - 1) / 2\nn = 10 için: K = 10 * 9 / 2\nK = 90 / 2 = 45 karşılaştırma.",
+              "explanation": "Her yeni eleman kendinden önceki tüm elemanlarla karşılaştırılır: $1 + 2 + \\dots + 9 = 45$."
+            },
+            {
+              "type": "type",
+              "question": "Özyinelemeli fonksiyon çağrılarının dönüş adreslerini ve yerel değişkenlerini bellekte saklayan yapının Türkçe adı nedir?",
+              "answer": "çağrı yığını",
+              "accept": [
+                "cagri yigini",
+                "call stack",
+                "yığın",
+                "yigin"
+              ],
+              "explanation": "Aktif özyineleme çağrıları çağrı yığınında (call stack) üst üste birikir ve bellek karmaşıklığına derinlik oranında katkı yapar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Zaman-Bellek Ödünleşimi",
+              "back": "Ek yardımcı bellek (örneğin önbellek veya yeni dizi) kullanarak çalışma süresini düşürme ya da daha az bellek uğruna daha fazla işlem yapmayı tercih etme dengesidir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Merge Sort: Böl-ve-Yönet ve Kararlılık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Böl, Yönet ve Birleştir",
+              "body": "Merge Sort, **Böl-ve-Yönet (Divide and Conquer)** paradigmasının klasik örneğidir. Diziyi ortadan ikiye böler, iki yarıyı özyinelemeli sıralar ve iki sıralı yarıyı tek geçişte $O(n)$ sürede birleştirir (`merge`). Bölme derinliği $\\log_2 n$ olduğundan, girdi nasıl olursa olsun zaman karmaşıklığı her zaman $O(n \\log n)$ olarak garanti edilir.",
+              "example": "[8, 3, 5, 2] -> [8, 3] ve [5, 2] -> [3, 8] ve [2, 5] -> [2, 3, 5, 8]"
+            },
+            {
+              "type": "choice",
+              "question": "Merge Sort algoritmasının en iyi, ortalama ve en kötü durum zaman karmaşıklıkları nasıldır?",
+              "answer": "Üç durumda da $O(n \\log n)$",
+              "distractors": [
+                "En iyi $O(n)$, en kötü $O(n^2)$",
+                "Ortalama $O(n \\log n)$, en kötü $O(n^2)$",
+                "Üç durumda da $O(n^2)$"
+              ],
+              "explanation": "Merge Sort girdi sıralı ya da ters sıralı olsa da diziyi daima tam ortadan ikiye böler ve her seviyede $O(n)$ birleştirme yapar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki dersteki yardımcı bellek tanımına göre, standart dizi tabanlı Merge Sort $O(1)$ yerinde (in-place) çalışan bir sıralama algoritmasıdır.",
+              "answer": false,
+              "explanation": "İki sıralı alt diziyi birleştirmek için $O(n)$ boyutunda geçici bir yardımcı dizi gerekir; dolayısıyla standart dizi Merge Sort yerinde değildir."
+            },
+            {
+              "type": "order",
+              "question": "Merge Sort'un `[8, 3, 5, 2]` dizisini sıralarken izlediği aşamaları baştan sona sıralayın.",
+              "items": [
+                "Diziyi `[8, 3]` ve `[5, 2]` olarak iki yarıya böl",
+                "Tek elemanlı `[8]`, `[3]`, `[5]`, `[2]` parçalarına in",
+                "Alt yarıları birleştirip `[3, 8]` ve `[2, 5]` elde et",
+                "İki sıralı yarıyı birleştirip `[2, 3, 5, 8]` oluştur"
+              ],
+              "explanation": "Böl-ve-yönet önce taban durum olan tek elemanlı dizilere kadar böler, ardından yukarı çıkarken sıralı parçaları birleştirir."
+            },
+            {
+              "type": "info",
+              "title": "Sıralama Kararlılığı (Stability)",
+              "body": "**Kararlı (stable)** bir sıralama, anahtar değeri eşit olan elemanların başlangıçtaki göreli sırasını korur. Merge Sort'ta `merge` adımı `sol[i] <= sag[j]` koşulunu kullandığında, eşitlik durumunda önce sol yarıdaki eleman alınır ve kararlılık sağlanır. Çok sütunlu tablo sıralamalarında (örneğin önce isme, sonra bölüme göre) kararlılık zorunludur.",
+              "example": "(Ali, 90) ve (Ece, 90) puana göre kararlı sıralanırsa Ali yine Ece'den önce kalır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir e-ticaret listesi önce fiyata göre artan sıralanmış, ardından kategori adına göre **kararlı** sıralanmıştır. Aynı kategorideki ürünler nasıl dizilir?",
+              "answer": "Fiyata göre artan sıralarını korurlar",
+              "distractors": [
+                "Fiyata göre azalan sıraya dönerler",
+                "Rastgele bir sıraya karışırlar",
+                "Yalnızca en ucuz ürün listede kalır"
+              ],
+              "explanation": "Kararlı sıralama, eşit anahtarlı (aynı kategorideki) kayıtların önceki sıralamasını bozmaz; böylece ikincil anahtar olan fiyat sırası korunur."
+            },
+            {
+              "type": "build",
+              "question": "Merge Sort'un `merge` adımında kararlılığı koruyan karşılaştırma satırını doğru parçalarla oluşturun.",
+              "answer": [
+                "if",
+                "sol[i]",
+                "<=",
+                "sag[j]:",
+                "sonuc.ekle(sol[i])"
+              ],
+              "distractors": [
+                "<",
+                "sonuc.ekle(sag[j])"
+              ],
+              "explanation": "Eşitlik durumunda sol yarıdaki elemanı seçmek için `<` yerine `<=` kullanılması Merge Sort'un kararlılığını garanti eder."
+            },
+            {
+              "type": "fill",
+              "text": "Merge Sort {{böl-ve-yönet}} yaklaşımını kullanır, birleştirme tamponu için {{O(n)}} yardımcı bellek gerektirir ve eşit elemanların sırasını koruduğu için {{kararlı}} bir algoritmadır.",
+              "distractors": [
+                "açgözlü",
+                "O(1)",
+                "kararsız"
+              ],
+              "explanation": "Merge Sort böl-ve-yönet mantığıyla $O(n \\log n)$ zaman ve $O(n)$ yardımcı bellek kullanır; `<=` karşılaştırmasıyla kararlıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Merge Sort hakkında doğru olan ifadeleri seçin.",
+              "answers": [
+                "Bağlı listelerde (linked list) işaretçi değiştirerek $O(1)$ ek veri belleğiyle birleştirme yapılabilir",
+                "En kötü durumda bile $O(n^2)$ performansına düşmez"
+              ],
+              "distractors": [
+                "Dizi zaten sıralıysa $O(n)$ sürede anında biter",
+                "İki sıralı yarıyı birleştirmek $O(n^2)$ zaman alır"
+              ],
+              "explanation": "Standart Merge Sort her girdide $O(n \\log n)$ çalışır, birleştirme adımı $O(n)$'dir ve bağlı listelerde yeni dizi kopyalamaya gerek kalmadan düğüm bağlanabilir."
+            },
+            {
+              "type": "number",
+              "question": "$n = 16$ elemanlı bir dizide Merge Sort $\\log_2 n$ birleştirme seviyesi oluşturur ve her seviyede $n$ eleman işlenir. Toplam $n \\cdot \\log_2 n$ iş birimi kaçtır?",
+              "answer": 64,
+              "tolerance": 0,
+              "unit": "iş birimi",
+              "hint": "Önce $\\log_2 16$ değerini bulun, sonra $16$ ile çarpın.",
+              "solution": "Seviye sayısı: log2(16) = 4\nHer seviyede işlenen eleman: n = 16\nToplam iş: 16 * 4 = 64 iş birimi.",
+              "explanation": "16 eleman 4 kez yarıya bölünerek tek elemanlı parçalara iner; 4 birleştirme seviyesinin her birinde 16 eleman işlenir ($4 \\times 16 = 64$)."
+            },
+            {
+              "type": "type",
+              "question": "Eşit anahtarlı elemanların sıralama sonrasında ilk göreli sırasını koruması özelliğine ne ad verilir?",
+              "answer": "kararlılık",
+              "accept": [
+                "kararlilik",
+                "stability",
+                "kararlı",
+                "kararli"
+              ],
+              "explanation": "Bu özellik kararlılık (stability) olarak adlandırılır ve çok kriterli sıralamalarda belirleyicidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Merge Sort Toplam Yardımcı Belleği",
+              "back": "Dizi tabanlı Merge Sort birleştirme tamponu için O(n), özyineleme çağrı yığını için O(log n) bellek kullanır; baskın terim O(n) yardımcı bellektir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Quick Sort: Pivot Seçimi ve Bölümleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Pivot ve Bölümleme (Partition)",
+              "body": "Quick Sort diziden bir **pivot** seçer ve `partition` (bölümleme) işlemiyle pivottan küçükleri sola, büyükleri sağa alarak pivotu nihai yerine oturtur ($O(n)$). Ardından sol ve sağ parçalar özyinelemeli sıralanır. Ortalama durumda $O(n \\log n)$ zaman ve $O(\\log n)$ çağrı yığını belleğiyle yardımcı dizi açmadan çalışır; ancak dengesiz bölünmelerde $O(n^2)$'ye düşebilir.",
+              "example": "[6, 2, 8, 4, 5] (pivot=5) -> [2, 4] + [5] + [8, 6]"
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $n = 64$ elemanlı dizide Quick Sort'un en kötü durum karşılaştırma sayısı, Merge Sort'un ($n \\log_2 n$) yaklaşık kaç katıdır?",
+              "chart": {
+                "type": "line",
+                "title": "Merge Sort ve Quick Sort En Kötü Durum Karşılaştırma Sayıları",
+                "labels": [
+                  "8",
+                  "16",
+                  "32",
+                  "64"
+                ],
+                "series": [
+                  {
+                    "name": "Merge Sort (n log₂ n)",
+                    "values": [
+                      24,
+                      64,
+                      160,
+                      384
+                    ]
+                  },
+                  {
+                    "name": "Quick Sort En Kötü (n(n-1)/2)",
+                    "values": [
+                      28,
+                      120,
+                      496,
+                      2016
+                    ]
+                  }
+                ],
+                "y": "Karşılaştırma sayısı"
+              },
+              "answer": "Yaklaşık 5 katı",
+              "distractors": [
+                "Yaklaşık 2 katı",
+                "Yaklaşık 15 katı",
+                "Eşit sayıda"
+              ],
+              "explanation": "Grafikten $n = 64$ için Quick Sort en kötü durumu $2016$, Merge Sort ise $384$ okunur; $2016 / 384 = 5{,}25$, yani yaklaşık 5 katıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Zaten sıralı bir dizide her zaman son eleman pivot seçilirse Quick Sort $O(n \\log n)$ hızında çalışır.",
+              "answer": false,
+              "explanation": "Sıralı dizide son eleman en büyük olduğundan her bölümleme $n-1$ ve $0$ boyutlu alt diziler üretir; bu da $O(n^2)$ zamana yol açar."
+            },
+            {
+              "type": "match",
+              "question": "Quick Sort pivot ve bölümleme kavramlarını sonuçlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Sıralı dizide ilk/son pivot",
+                  "$O(n^2)$ en kötü durum tuzağı"
+                ],
+                [
+                  "Rastgele pivot seçimi",
+                  "Beklenen $O(n \\log n)$ çalışma süresi"
+                ],
+                [
+                  "Üçlü medyan (ilk, orta, son)",
+                  "Sıralı girdide dengeli bölünme"
+                ],
+                [
+                  "Yerinde bölümleme (partition)",
+                  "Yardımcı dizi açmadan ayırma"
+                ]
+              ],
+              "explanation": "Rastgele pivot veya üçlü medyan seçimi, sıralı/ters sıralı girdilerin oluşturduğu $O(n^2)$ riskini pratikte ortadan kaldırır."
+            },
+            {
+              "type": "info",
+              "title": "Quick Sort Pratikte Neden Çok Hızlıdır?",
+              "body": "Standart Quick Sort uzak elemanları takas ettiği için **kararsızdır (unstable)**. Buna karşın Merge Sort gibi $O(n)$ yardımcı dizi ayırıp kopyalamaz; diziyi ardışık bellek adreslerinde taradığı için işlemci **önbellek yerelliği (cache locality)** çok yüksektir. Bu yüzden rastgele veya üçlü medyan pivotla çoğu gerçek veri kümesinde Merge Sort'tan hızlıdır.",
+              "example": "Birçok sistem kütüphanesi Quick Sort tabanlı melez (Introsort) sıralama kullanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri Merge Sort ve Quick Sort arasında sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Merge Sort",
+                  "items": [
+                    "En kötü durumda bile O(n log n) garanti",
+                    "Dizi üzerinde O(n) yardımcı bellek gerekir",
+                    "Doğal olarak kararlı (stable) sıralama"
+                  ]
+                },
+                {
+                  "name": "Quick Sort",
+                  "items": [
+                    "Kötü pivot seçiminde O(n²) riski taşır",
+                    "Ortalama O(log n) yığın belleğiyle yerinde",
+                    "Yüksek önbellek yerelliği, kararsız yapı"
+                  ]
+                }
+              ],
+              "explanation": "Merge Sort kararlılık ve kesin $O(n \\log n)$ garantisi sunarken, Quick Sort düşük bellek tüketimi ve önbellek dostu hızıyla öne çıkar."
+            },
+            {
+              "type": "fill",
+              "text": "Quick Sort'un sıralı dizilerde {{O(n²)}} süresine düşmesini önlemek için {{rastgele}} pivot veya ilk-orta-son elemanlardan oluşan {{üçlü medyan}} stratejisi kullanılır.",
+              "distractors": [
+                "O(n)",
+                "sabit ilk eleman",
+                "kararlı birleştirme"
+              ],
+              "explanation": "Sabit uç pivotlar sıralı girdide hep uç değer seçerken, rastgele veya üçlü medyan pivotlar diziyi dengeli böler."
+            },
+            {
+              "type": "order",
+              "question": "Lomuto bölümleme (son eleman pivot) algoritmasının çalışma adımlarını sıraya dizin.",
+              "items": [
+                "Dizinin son elemanını pivot olarak belirle ve sınır indeksi `i = lo - 1` yap",
+                "Tara işaretçisi `j` ile `lo`'dan `hi - 1`'e kadar elemanları gez",
+                "`A[j] <= pivot` ise `i`'yi artır ve `A[i]` ile `A[j]`'yi takas et",
+                "Döngü bitince pivotu `A[i + 1]` ile takas ederek nihai konumuna koy"
+              ],
+              "explanation": "Lomuto bölümleme, `i`'nin solunda pivottan küçük-eşit elemanları toplar ve sonunda pivotu tam sınır olan `i + 1` konumuna yerleştirir."
+            },
+            {
+              "type": "build",
+              "question": "Pivot konumu `p` bulunduktan sonra Quick Sort'un iki alt parçayı çağıran özyineleme gövdesini oluşturun.",
+              "answer": [
+                "p = partition(A, lo, hi)",
+                "quicksort(A, lo, p - 1)",
+                "quicksort(A, p + 1, hi)"
+              ],
+              "distractors": [
+                "merge(A, lo, p, hi)",
+                "quicksort(A, lo, p)"
+              ],
+              "explanation": "Pivot `p` indeksi kesin konumuna yerleştiği için artık tekrar sıralanmaz; sol parça `lo..p-1` ve sağ parça `p+1..hi` çağrılır."
+            },
+            {
+              "type": "number",
+              "question": "`A = [9, 4, 7, 2, 5]` dizisinde pivot `5` seçilip pivottan küçükler sola, büyükler sağa ayrıldığında `5` elemanı 0-tabanlı kaçıncı indekse yerleşir?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "indeks",
+              "hint": "Dizide 5'ten küçük kaç eleman olduğunu sayın.",
+              "solution": "Dizideki 5'ten küçük elemanlar: 4 ve 2 (toplam 2 eleman).\nBu 2 eleman 0 ve 1 indekslerine yerleşir.\nDolayısıyla pivot 5, 0-tabanlı 2. indekse oturur.",
+              "explanation": "Bölümleme sonunda pivottan küçük $k$ eleman varsa pivot tam olarak 0-tabanlı $k$ indeksine yerleşir ($k = 2$)."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki derslerle birlikte düşünüldüğünde, hangileri Quick Sort için doğrudur?",
+              "answers": [
+                "En kötü durumda özyineleme çağrı yığını $O(n)$ bellek tüketebilir",
+                "Bölümleme adımı bittiğinde pivot eleman nihai sıralı yerindedir"
+              ],
+              "distractors": [
+                "Eşit anahtarlı elemanların sırasını her zaman korur",
+                "Her bölmede $O(n)$ boyutunda yeni geçici dizi kopyası açar"
+              ],
+              "explanation": "Quick Sort kararsızdır ve yardımcı dizi açmaz; ancak dengesiz bölünmelerde çağrı yığını $O(n)$ derinliğe ulaşabilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Quick Sort En Kötü Durum Çağrı Yığını",
+              "back": "Her adımda 0 ve n-1 boyutlu dengesiz bölünme olursa özyineleme derinliği n'ye çıkar ve çağrı yığını O(n) yardımcı bellek tüketir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "İkili Aramada Sınırlar ve Çözüm Uzayında Arama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Alt Sınır (Lower Bound) ve Üst Sınır (Upper Bound)",
+              "body": "Tekrarlı elemanlar içeren sıralı bir dizide iki standart sınır kullanılır: `lower_bound(x)`, $A[i] \\ge x$ koşulunu sağlayan **ilk** indeksi; `upper_bound(x)` ise $A[i] > x$ koşulunu sağlayan **ilk** indeksi verir. Her ikisi de $O(\\log n)$ sürede bulunur ve $x$ değerinin dizideki tekrar sayısı `upper_bound(x) - lower_bound(x)` olur.",
+              "example": "A = [2, 4, 4, 4, 7] -> lower_bound(4) = 1, upper_bound(4) = 4, adet = 3."
+            },
+            {
+              "type": "choice",
+              "question": "`A = [2, 4, 4, 4, 7, 9]` dizisinde `lower_bound(4)` ve `upper_bound(4)` sırasıyla hangi 0-tabanlı indeksleri döndürür?",
+              "answer": "`1` ve `4`",
+              "distractors": [
+                "`1` ve `3`",
+                "`0` ve `4`",
+                "`2` ve `5`"
+              ],
+              "explanation": "4'ten büyük veya eşit ilk eleman indeks `1`'dedir (`A[1] = 4`). 4'ten kesin büyük ilk eleman ise indeks `4`'teki `7` değeridir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıralı bir dizide aranan $x$ değeri hiç bulunmuyorsa `lower_bound(x)` ve `upper_bound(x)` aynı indeksi döndürür.",
+              "answer": true,
+              "explanation": "$x$ dizide yoksa $A[i] \\ge x$ ve $A[i] > x$ koşulları aynı ilk indekste sağlanır; farkları `0` olur ve bu indeks $x$'in sıralı ekleneceği yeri gösterir."
+            },
+            {
+              "type": "number",
+              "question": "`A = [1, 3, 5, 5, 5, 5, 8, 10]` dizisinde `lower_bound(5) = 2` ve `upper_bound(5) = 6` bulunmuştur. `5` değeri dizide kaç kez geçmektedir?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "kez",
+              "hint": "Üst sınırdan alt sınırı çıkarın.",
+              "solution": "Tekrar sayısı = upper_bound(5) - lower_bound(5)\nTekrar sayısı = 6 - 2 = 4 kez.",
+              "explanation": "`lower_bound` ilk 5'i (indeks 2), `upper_bound` son 5'ten bir sonraki konumu (indeks 6) verdiği için aradaki fark tam olarak tekrar sayısını verir."
+            },
+            {
+              "type": "info",
+              "title": "Çözüm Uzayında İkili Arama",
+              "body": "İkili arama yalnızca dizilerde değil, olası cevap aralığı `[lo, hi]` üzerinde de uygulanabilir. Bir `uygun_mu(mid)` kontrolü monoton davranıyorsa (örneğin `Y, Y, ..., Y, D, D, ..., D`), en küçük geçerli cevap aralık yarılanarak bulunur. Kontrol $O(n)$ sürüyorsa toplam süre $O(n \\log R)$ olur ($R = \\text{hi} - \\text{lo}$).",
+              "example": "Paketleri D günde taşıyacak en küçük gemi kapasitesini [max(paket), sum(paket)] aralığında aramak."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kargo firması paketleri $D$ günde taşımak için gereken en küçük kamyon kapasitesini arıyor. Kapasite $C$ yetiyorsa $C + 1$ de mutlaka yeter. Çözüm uzayında ikili aramayı mümkün kılan bu özellik nedir?",
+              "answer": "Kontrol fonksiyonunun monotonluğu",
+              "distractors": [
+                "Paket ağırlıklarının eşit olması",
+                "Verilerin karma tablosunda tutulması",
+                "Algoritmanın kararlı (stable) olması"
+              ],
+              "explanation": "Bir noktadan sonra tüm büyük adayların geçerli kalması (monotonluk), yarılama yaparken geçersiz yarıyı güvenle elemeyi sağlar."
+            },
+            {
+              "type": "build",
+              "question": "`lower_bound` döngüsünde `A[mid] >= hedef` olduğunda aralığı doğru daraltan koşullu yapıyı oluşturun.",
+              "answer": [
+                "if",
+                "A[mid] >= hedef:",
+                "hi = mid",
+                "else:",
+                "lo = mid + 1"
+              ],
+              "distractors": [
+                "hi = mid - 1",
+                "lo = mid"
+              ],
+              "explanation": "`A[mid] >= hedef` iken `mid` ilk geçerli indeks olabilir; bu yüzden `mid` aralıkta tutulup `hi = mid` yapılır. Aksi halde `mid` kesin küçük olduğundan `lo = mid + 1` olur."
+            },
+            {
+              "type": "fill",
+              "text": "Orta noktayı `lo + (hi - lo) // 2` biçiminde hesaplamak sabit bitli dillerde tam sayı {{taşma}} hatasını önler; çözüm uzayında her test $O(n)$ sürüyorsa toplam karmaşıklık {{O(n log R)}} olur.",
+              "distractors": [
+                "sıfırlama",
+                "O(R log n)",
+                "O(n²)"
+              ],
+              "explanation": "`lo + hi` toplamı 32-bit tam sayı sınırını aşabilir. Aralık genişliği $R$ iken $\\log R$ kez $O(n)$ kontrol yapmak toplam $O(n \\log R)$ zaman alır."
+            },
+            {
+              "type": "match",
+              "question": "1. ünitedeki tüm teknikleri en uygun mühendislik problemiyle eşleştirin.",
+              "pairs": [
+                [
+                  "Merge Sort",
+                  "Çok sütunlu tabloyu kararlı biçimde $O(n \\log n)$ sıralamak"
+                ],
+                [
+                  "Quick Sort",
+                  "Kısıtlı bellekte yüksek önbellek hızıyla yerinde sıralamak"
+                ],
+                [
+                  "`lower_bound` / `upper_bound`",
+                  "Sıralı kayıt listesinde bir değerin kaç kez geçtiğini $O(\\log n)$'de bulmak"
+                ],
+                [
+                  "Çözüm uzayında ikili arama",
+                  "Monoton koşulu sağlayan en küçük üretim kapasitesini bulmak"
+                ]
+              ],
+              "explanation": "Kararlılık için Merge Sort, yerinde hız için Quick Sort, sıralı sayım için sınır araması ve monoton optimizasyon için çözüm uzayında ikili arama seçilir."
+            },
+            {
+              "type": "number",
+              "question": "$[1, 1024]$ tam sayı aralığında monoton bir koşulu sağlayan en küçük değeri çözüm uzayında ikili arama (`lo < hi`) ile bulmak en fazla kaç `uygun_mu(mid)` testi gerektirir?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "test",
+              "hint": "1024 sayısı 2'nin kaçıncı kuvvetidir?",
+              "solution": "Aday sayısı: R = 1024 = 2^10\nHer testte aday aralığı yarıya iner.\nTest sayısı = log2(1024) = 10 test.",
+              "explanation": "$2^{10} = 1024$ olduğundan 10 yarılama sonunda `lo == hi` olur ve tek bir en küçük geçerli değer kalır."
+            },
+            {
+              "type": "multi",
+              "question": "Çözüm uzayında ikili arama uygulayabilmek için aşağıdakilerden hangileri gereklidir?",
+              "answers": [
+                "Olası cevapların sonlu bir `[lo, hi]` alt ve üst sınır aralığına hapsedilebilmesi",
+                "`uygun_mu(x)` testinin belirli bir eşikten sonra hep doğru (veya hep yanlış) kalan monoton yapıya sahip olması"
+              ],
+              "distractors": [
+                "Girdi dizisinin başlangıçta mutlaka küçükten büyüğe sıralı olması",
+                "Algoritmanın $O(n)$ boyutunda yardımcı sıralama dizisi açması"
+              ],
+              "explanation": "Girdi dizisi sıralı olmasa bile, aday cevap uzayı ve `uygun_mu(x)` fonksiyonu monoton olduğu sürece çözüm uzayında ikili arama çalışır."
+            },
+            {
+              "type": "type",
+              "question": "Sıralı dizide hedef $x$ değerinden kesin büyük ilk elemanın indeksini bulan standart ikili arama sınırının adı nedir?",
+              "answer": "upper_bound",
+              "accept": [
+                "upper bound",
+                "upperbound",
+                "üst sınır",
+                "ust sinir"
+              ],
+              "explanation": "`upper_bound(x)`, $A[i] > x$ şartını sağlayan en küçük indeksi $O(\\log n)$ sürede verir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "İki İşaretçi, Kayan Pencere ve Karma Tabloları",
+      "description": "Sıralı dizilerde iki işaretçi, sabit ve değişken kayan pencere, ön-ek toplamı ve karma tablolarında çakışma yönetimi.",
+      "emoji": "🪟",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İki İşaretçi (Two Pointers): Karşılıklı ve Aynı Yönlü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karşılıklı İki İşaretçi (Sıralı Çift Toplamı)",
+              "body": "Sıralı bir dizide toplamı hedefe eşit bir çifti aramak için iç içe döngü $O(n^2)$ sürer. **Karşılıklı iki işaretçi** tekniğinde `sol = 0` ve `sag = n - 1` başlar: toplam hedeften küçükse `sol += 1`, büyükse `sag -= 1` yapılır. Her adımda en az bir işaretçi ortaya yaklaştığı için işlem $O(n)$ zaman ve $O(1)$ ek bellekte biter.",
+              "example": "A = [2, 5, 7, 11], hedef = 12 -> 2+11=13 (sag--), 2+7=9 (sol++), 5+7=12 (bulundu)."
+            },
+            {
+              "type": "choice",
+              "question": "Sıralı `A = [2, 5, 7, 11, 15]` dizisinde `hedef = 16` aranırken `sol = 0` (`2`) ve `sag = 4` (`15`) ile başlanmıştır. Toplam `17` çıktığına göre bir sonraki adım ne olmalıdır?",
+              "answer": "`sag` işaretçisi 1 azaltılarak `3` yapılır",
+              "distractors": [
+                "`sol` işaretçisi 1 artırılarak `1` yapılır",
+                "Her iki işaretçi de aynı anda ortaya kaydırılır",
+                "Hedef bulunamadığı için döngü sonlandırılır"
+              ],
+              "explanation": "Toplam `17`, hedef `16`'dan büyük olduğundan toplamı küçültmek için en büyük elemanı gösteren `sag` işaretçisi sola kaydırılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki ünitedeki sıralama maliyetini düşündüğümüzde, başlangıçta sırasız bir diziyi önce Merge Sort ile sıralayıp sonra iki işaretçiyle çift aramak toplamda $O(n \\log n)$ sürer.",
+              "answer": true,
+              "explanation": "Sıralama $O(n \\log n)$, ardından iki işaretçi geçişi $O(n)$ sürer; baskın terim $O(n \\log n)$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Sıralı `A = [1, 3, 6, 8, 12, 19]` dizisinde `hedef = 14` karşılıklı iki işaretçiyle (`sol = 0`, `sag = 5`) aranıyor. Toplam `14` bulunduğunda işaretçiler toplamda kaç kez hareket etmiş olur?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "hareket",
+              "hint": "Her adımda `A[sol] + A[sag]` değerini 14 ile kıyaslayıp `sol` veya `sag` hareketini sayın.",
+              "solution": "1) sol=0, sag=5 -> 1+19=20 > 14 -> sag=4\n2) sol=0, sag=4 -> 1+12=13 < 14 -> sol=1\n3) sol=1, sag=4 -> 3+12=15 > 14 -> sag=3\n4) sol=1, sag=3 -> 3+8=11 < 14 -> sol=2\n5) sol=2, sag=3 -> 6+8=14 (bulundu). Toplam 4 hareket.",
+              "explanation": "İşaretçiler sırasıyla `sag--`, `sol++`, `sag--`, `sol++` yaparak 4 adımda `[6, 8]` çiftine ulaşır."
+            },
+            {
+              "type": "info",
+              "title": "Aynı Yönlü Hızlı-Yavaş İşaretçiler",
+              "body": "İki işaretçi aynı yönde de yürüyebilir: `oku` (hızlı) dizideki her elemanı inceler, `yaz` (yavaş) yalnızca koşulu sağlayan benzersiz veya geçerli elemanları dizinin başına yazar. Bu desenle sıralı dizideki yinelenenleri temizleme veya sıfırları sona taşıma işlemleri $O(n)$ zaman ve **$O(1)$ yerinde bellek** ile tamamlanır.",
+              "example": "[1, 1, 2, 2, 3] -> oku yeni değer gördükçe yaz'a kopyalar -> [1, 2, 3, ...]."
+            },
+            {
+              "type": "build",
+              "question": "Sıralı bir dizide yinelenenleri yerinde temizleyen hızlı-yavaş döngüsünün yeni benzersiz eleman yazma bloğunu oluşturun.",
+              "answer": [
+                "if",
+                "A[oku] != A[yaz]:",
+                "yaz += 1",
+                "A[yaz] = A[oku]"
+              ],
+              "distractors": [
+                "A[oku] == A[yaz]:",
+                "yaz -= 1"
+              ],
+              "explanation": "`oku` son yazılan değerden farklı yeni bir değer bulduğunda `yaz` bir ilerletilir ve yeni değer oraya kopyalanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki problemleri en uygun iki işaretçi desenine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Karşılıklı İki İşaretçi",
+                  "items": [
+                    "Sıralı dizide hedef çift toplamı bulmak",
+                    "Bir metnin palindrom olup olmadığını kontrol etmek",
+                    "İki dikey duvar arasında en çok su tutan kabı bulmak"
+                  ]
+                },
+                {
+                  "name": "Aynı Yönlü Hızlı-Yavaş",
+                  "items": [
+                    "Sıralı dizide yinelenenleri yerinde kaldırmak",
+                    "Sıfırları sırayı bozmadan dizinin sonuna taşımak",
+                    "Belirli bir değeri diziden yerinde silmek"
+                  ]
+                }
+              ],
+              "explanation": "Uçlardan daralma gerektiren simetrik veya sıralı çift problemleri karşılıklı işaretçiyle; yerinde filtreleme/sıkıştırma işleri ise aynı yönlü `oku`/`yaz` ile çözülür."
+            },
+            {
+              "type": "fill",
+              "text": "Karşılıklı iki işaretçi, sıralı dizide çift toplamını {{O(n)}} zamanda ve {{O(1)}} yardımcı bellekle bularak {{O(n²)}} iç içe döngü maliyetinden kurtulur.",
+              "distractors": [
+                "O(log n)",
+                "O(n log n)"
+              ],
+              "explanation": "İşaretçiler yalnızca birbirine doğru ilerler, her eleman en fazla bir kez ziyaret edilir ve ek dizi açılmaz."
+            },
+            {
+              "type": "order",
+              "question": "`[0, 4, 0, 7]` dizisinde sıfır olmayanları başa toplamak için `yaz = 0` ile başlayan hızlı-yavaş (`oku = 0..3`) izini doğru sıraya dizin.",
+              "items": [
+                "`oku = 0`: `0` görülür, `yaz = 0` değişmez",
+                "`oku = 1`: `4` görülür, `A[0]` ile takas edilir, `yaz = 1` olur",
+                "`oku = 2`: `0` görülür, `yaz = 1` değişmez",
+                "`oku = 3`: `7` görülür, `A[1]` ile takas edilir, sonuç `[4, 7, 0, 0]` olur"
+              ],
+              "explanation": "Sıfır olmayan her eleman `yaz` konumuna taşınıp `yaz` artırıldıkça tüm sıfırlar doğal olarak sağda toplanır."
+            },
+            {
+              "type": "multi",
+              "question": "İki işaretçi tekniği hakkında hangileri doğrudur?",
+              "answers": [
+                "Ek kopya dizi açmadan yerinde ($O(1)$ bellek) dizi sıkıştırması yapabilir",
+                "Sıralı dizide her adımda arama alanından bir satır veya sütunu eleyerek $O(n)$'de biter"
+              ],
+              "distractors": [
+                "Sırasız herhangi bir dizide doğrudan karşılıklı çift toplamı garantiler",
+                "Çalışmak için daima $O(n)$ boyutunda bir karma tablosu gerektirir"
+              ],
+              "explanation": "Karşılıklı çift toplamı için dizi sıralı olmalıdır; ancak sıralıysa veya yerinde sıkıştırma yapılıyorsa ek bellek olmadan $O(n)$ sürede çalışır."
+            },
+            {
+              "type": "type",
+              "question": "Karşılıklı iki işaretçiyle baştan ve sondan tek geçişte kontrol edilebilen, tersten okunuşu kendisine eşit olan metinlere ne ad verilir?",
+              "answer": "palindrom",
+              "accept": [
+                "palindrome"
+              ],
+              "explanation": "Palindrom kontrolünde `sol = 0` ve `sag = n - 1` karakterleri eşit oldukça ortaya yaklaşılır; $O(n)$ zaman ve $O(1)$ bellek gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Karşılıklı İki İşaretçi Önkoşulu",
+              "back": "Toplamı büyütmek için sol++, küçültmek için sag-- kararının geçerli olabilmesi için dizinin sıralı olması gerekir; aksi halde sıralama (O(n log n)) ya da Karma Tablosu (O(n) bellek) kullanılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sabit ve Değişken Uzunluklu Kayan Pencere",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sabit Uzunluklu Kayan Pencere",
+              "body": "Bir dizide uzunluğu sabit $k$ olan tüm ardışık alt dizilerin toplamını her seferinde sıfırdan toplamak $O(n \\cdot k)$ sürer. **Kayan pencere (Sliding Window)** tekniğinde ilk $k$ eleman toplanır; pencere bir sağa kayarken yalnızca sağdan giren yeni eleman eklenir ve soldan çıkan eleman düşülür. Böylece her kaydırma $O(1)$, toplam işlem **$O(n)$** olur.",
+              "example": "pencere_toplam += A[i] - A[i - k]  (i = k .. n-1)"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sabit $k$ uzunluklu kayan pencerede pencereyi bir birim sağa ilerletmek $O(k)$ toplama işlemi gerektirir.",
+              "answer": false,
+              "explanation": "Önceki pencere toplamı korunduğu için yalnızca 1 ekleme ve 1 çıkarma yapılır; yani adım başına maliyet $O(1)$'dir."
+            },
+            {
+              "type": "number",
+              "question": "`A = [3, 8, 2, 5, 7, 6]` dizisinde $k = 3$ uzunluklu ardışık alt dizilerin **en büyük** toplamı kaçtır?",
+              "answer": 18,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İlk 3 elemanın toplamıyla başlayıp her kaydırmada yeni elemanı ekleyin, çıkanı düşün.",
+              "solution": "[3, 8, 2] -> 13\n[8, 2, 5] -> 13 + 5 - 3 = 15\n[2, 5, 7] -> 15 + 7 - 8 = 14\n[5, 7, 6] -> 14 + 6 - 2 = 18\nEn büyük toplam = 18.",
+              "explanation": "Dört olası pencere toplamı `13, 15, 14, 18` olur; en büyüğü `[5, 7, 6]` alt dizisinin toplamı olan `18`'dir."
+            },
+            {
+              "type": "build",
+              "question": "Sabit $k$ uzunluklu kayan pencerede $i \\ge k$ iken `pencere` toplamını $O(1)$'de güncelleyen ifadeyi kurun.",
+              "answer": [
+                "pencere",
+                "+=",
+                "A[i]",
+                "-",
+                "A[i - k]"
+              ],
+              "distractors": [
+                "A[i + k]",
+                "*="
+              ],
+              "explanation": "`A[i]` pencereye sağdan yeni giren elemandır; `A[i - k]` ise pencerenin sol ucundan az önce çıkan elemandır."
+            },
+            {
+              "type": "info",
+              "title": "Değişken Uzunluklu Kayan Pencere",
+              "body": "Pencere boyutu sabit değilse (örneğin toplamı $\\ge S$ olan en kısa pozitif alt dizi veya tekrarsız en uzun alt metin), `sag` işaretçisi pencereyi genişletir, koşul sağlanınca veya bozulunca `sol` işaretçisi pencereyi daraltır. İçeride bir `while` döngüsü bulunsa da `sol` ve `sag` asla geri gitmediği için toplam adım en fazla $2n$, yani **$O(n)$** kalır.",
+              "example": "Toplam >= S oldukça en kısa uzunluğu güncelle, pencereden A[sol]'u çıkar ve sol += 1 yap."
+            },
+            {
+              "type": "choice",
+              "question": "Değişken uzunluklu kayan pencerede dışta `for sag` ve içte `while` (`sol += 1`) döngüsü bulunmasına rağmen zaman karmaşıklığı neden $O(n^2)$ değil de $O(n)$ olur?",
+              "answer": "`sol` ve `sag` işaretçileri yalnızca ileri hareket edip toplamda en fazla $2n$ adım attığı için",
+              "distractors": [
+                "İçteki `while` döngüsü her `sag` adımında en fazla 1 kez çalıştığı için",
+                "Dizi önce sıralandığı için",
+                "Her adımda pencere uzunluğu yarıya bölündüğü için"
+              ],
+              "explanation": "`while` döngüsü tek bir `sag` adımında birden çok kez dönebilse de, tüm algoritma boyunca `sol` toplamda en fazla $n$ kez artabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Pozitif sayılar için toplamı $\\ge S$ olan en kısa alt dizi değişken kayan pencereyle çözülür. Dizide **negatif sayılar** bulunursa standart değişken kayan pencere neden hatalı çalışabilir?",
+              "answer": "Pencereyi soldan daraltmak veya sağdan genişletmek toplamı monoton değiştirmediği için",
+              "distractors": [
+                "Negatif sayılar dizide indekslenemeyeceği için",
+                "İki işaretçi yalnızca çift uzunluklu dizilerde çalıştığı için",
+                "Toplama işlemi negatif sayılarda $O(n)$ sürdüğü için"
+              ],
+              "explanation": "Soldan negatif bir eleman çıkarılırsa toplam artar; bu yüzden daraltma/genişletme kararı tutarlılığını (monotonluğunu) yitirir."
+            },
+            {
+              "type": "number",
+              "question": "Pozitif `A = [2, 3, 1, 2, 4, 3]` dizisinde toplamı en az `7` ($\\ge 7$) olan **en kısa** ardışık alt dizinin uzunluğu kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "eleman",
+              "hint": "Pencere toplamı 7 veya üstüne çıktıkça soldan daraltarak en küçük uzunluğu kaydedin.",
+              "solution": "[2, 3, 1, 2] -> toplam 8 (uzunluk 4), soldan daralt: [3, 1, 2] (6)\n[3, 1, 2, 4] -> toplam 10, daralt: [1, 2, 4] (7, uzunluk 3) -> [2, 4] (6)\n[2, 4, 3] -> toplam 9, daralt: [4, 3] (7, uzunluk 2) -> [3] (3)\nEn kısa geçerli alt dizi [4, 3], uzunluğu 2 elemandır.",
+              "explanation": "Tek elemanlı hiçbir alt dizi 7'ye ulaşamaz; `[4, 3]` alt dizisinin toplamı tam `7` ve uzunluğu `2`'dir."
+            },
+            {
+              "type": "match",
+              "question": "Problem tiplerini en uygun dizi tekniğiyle (önceki ders tekrarı dahil) eşleştirin.",
+              "pairs": [
+                [
+                  "Sabit $k$ günlük hareketli ortalama",
+                  "Sabit uzunluklu kayan pencere"
+                ],
+                [
+                  "Tekrarlayan karakter içermeyen en uzun alt metin",
+                  "Değişken uzunluklu kayan pencere"
+                ],
+                [
+                  "Sıralı dizide hedef çift toplamı",
+                  "Karşılıklı iki işaretçi"
+                ],
+                [
+                  "Sıralı diziden yinelenenleri yerinde silme",
+                  "Aynı yönlü hızlı-yavaş işaretçi"
+                ]
+              ],
+              "explanation": "Ardışık alt dizi/alt metin problemleri kayan pencere, çift veya yerinde sıkıştırma problemleri iki işaretçi ailesine girer."
+            },
+            {
+              "type": "fill",
+              "text": "Değişken kayan pencerede `sag` işaretçisi aralığı {{genişletir}}, koşul gereği sol uç ilerletilirken `sol` işaretçisi aralığı {{daraltır}}; işaretçiler geri dönmediğinden toplam süre {{O(n)}} olur.",
+              "distractors": [
+                "sıralar",
+                "O(n²)",
+                "O(n log n)"
+              ],
+              "explanation": "Amortize analizde her eleman pencereye en fazla bir kez girer ve bir kez çıkar; bu da doğrusal zamanı garantiler."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki senaryolardan hangileri kayan pencere tekniğiyle $O(n)$ sürede çözülebilir?",
+              "answers": [
+                "Son $k$ saniyedeki ağ paket sayısının maksimumunu bulmak",
+                "En fazla 2 farklı harf içeren en uzun ardışık alt metni bulmak"
+              ],
+              "distractors": [
+                "Sırasız bir diziyi küçükten büyüğe sıralamak",
+                "Negatif ve pozitif sayılardan oluşan dizide ardışık olmayan elemanlarla maksimum toplam bulmak"
+              ],
+              "explanation": "Kayan pencere ardışık alt diziler/alt metinler üzerinde sabit veya monoton daraltılabilir pencere koşullarında etkilidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kayan Pencere ve Negatif Sayılar",
+              "back": "Değişken kayan pencere, pencere büyüdükçe ölçütün monoton artmasına dayanır. Negatif sayılar toplamın monotonluğunu bozduğundan toplam hedefli problemlerde Ön-ek Toplamı ve Karma Tablosu tercih edilir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Ön-ek Toplamı (Prefix Sum) ve Aralık Sorguları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ön-ek Toplamı ile O(1) Aralık Sorgusu",
+              "body": "Statik bir $A$ dizisinde çok sayıda $[L, R]$ aralık toplamı soruluyorsa, $P[0] = 0$ ve $P[i + 1] = P[i] + A[i]$ şeklinde $n + 1$ uzunluklu **ön-ek toplamı (Prefix Sum)** dizisi $O(n)$ zamanda kurulur. Ardından herhangi bir $[L, R]$ kapalı aralığının toplamı tek çıkarmayla bulunur: $P[R + 1] - P[L]$, yani sorgu başına **$O(1)$**!",
+              "example": "A = [4, 2, 7] -> P = [0, 4, 6, 13]; toplam(1, 2) = P[3] - P[1] = 13 - 4 = 9."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $n = 100$ elemanlı bir dizide ortalama uzunluğu $50$ olan $Q$ aralık sorgusunun toplam işlem sayıları görülüyor. $Q = 50$ sorgu yapıldığında kaba kuvvet, ön-ek toplamının yaklaşık kaç katı işlem yapmaktadır?",
+              "chart": {
+                "type": "line",
+                "title": "Aralık Toplamı Sorgularında Kaba Kuvvet ve Ön-ek Toplamı Maliyeti (n = 100)",
+                "labels": [
+                  "Q=1",
+                  "Q=5",
+                  "Q=10",
+                  "Q=20",
+                  "Q=50"
+                ],
+                "series": [
+                  {
+                    "name": "Kaba Kuvvet (50·Q)",
+                    "values": [
+                      50,
+                      250,
+                      500,
+                      1000,
+                      2500
+                    ]
+                  },
+                  {
+                    "name": "Ön-ek Toplamı (100 + Q)",
+                    "values": [
+                      101,
+                      105,
+                      110,
+                      120,
+                      150
+                    ]
+                  }
+                ],
+                "y": "Toplam işlem sayısı"
+              },
+              "answer": "Yaklaşık 17 katı",
+              "distractors": [
+                "Yaklaşık 2 katı",
+                "Yaklaşık 5 katı",
+                "Yaklaşık 50 katı"
+              ],
+              "explanation": "Grafikte $Q = 50$ için kaba kuvvet `2500`, ön-ek toplamı `150` işlem yapar; $2500 / 150 \\approx 16{,}7 \\approx 17$ katıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ön-ek dizisini `P[0] = 0` olacak biçimde $n + 1$ uzunluğunda kurmak, $L = 0$ sorguları için ayrı bir `if` koşulu yazma ihtiyacını ortadan kaldırır.",
+              "answer": true,
+              "explanation": "`P[0] = 0` sayesinde `L = 0` iken `P[R + 1] - P[0]` doğrudan `P[R + 1]` değerini verir ve indeks taşması yaşanmaz."
+            },
+            {
+              "type": "number",
+              "question": "`A = [4, 2, 7, 1, 5]` dizisinin ön-ek toplam dizisi `P = [0, 4, 6, 13, 14, 19]` olarak hesaplanmıştır. $[1, 3]$ kapalı aralığının toplamı ($P[4] - P[1]$) kaçtır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Formül: toplam(L, R) = P[R + 1] - P[L].",
+              "solution": "L = 1, R = 3 -> P[R + 1] - P[L] = P[4] - P[1]\nP[4] = 14, P[1] = 4\nToplam = 14 - 4 = 10 (kontrol: 2 + 7 + 1 = 10).",
+              "explanation": "Ön-ek dizisi kurulduktan sonra üç elemanı tek tek toplamak yerine yalnızca `14 - 4 = 10` çıkarması yapılır."
+            },
+            {
+              "type": "info",
+              "title": "Statik Kısıt ve Negatif Sayılı Alt Diziler",
+              "body": "Ön-ek toplamı dizide $Q$ sorguyu $O(n + Q)$ sürede çözer; ancak dizi elemanları sık değişiyorsa her güncellemede $P$'yi yeniden hesaplamak $O(n)$ sürer. Öte yandan bir $[L, R]$ alt dizisinin toplamının $K$ olması $P[R + 1] - P[L] = K$ demektir; negatif sayılar olsa bile bu eşitlik karma tablosuyla $O(n)$'de sayılır.",
+              "example": "P[j] - K değerinin daha önce kaç kez görüldüğünü sözlükte tutmak."
+            },
+            {
+              "type": "choice",
+              "question": "Elemanları hiç değişmeyen $n$ uzunluklu bir dizide $Q$ adet aralık toplamı sorgusu yapılacaksa, ön-ek toplamı yönteminin toplam zaman ve yardımcı bellek karmaşıklığı nedir?",
+              "answer": "$O(n + Q)$ zaman, $O(n)$ bellek",
+              "distractors": [
+                "$O(n \\cdot Q)$ zaman, $O(1)$ bellek",
+                "$O(Q \\log n)$ zaman, $O(1)$ bellek",
+                "$O(n^2)$ zaman, $O(Q)$ bellek"
+              ],
+              "explanation": "Ön-ek dizisi $O(n)$ zamanda ve $O(n)$ bellekte bir kez kurulur; sonraki $Q$ sorgunun her biri $O(1)$ sürdüğünden toplam zaman $O(n + Q)$ olur."
+            },
+            {
+              "type": "build",
+              "question": "$n$ elemanlı `A` dizisinden `P` ön-ek toplam dizisini oluşturan kod parçalarını doğru sırayla birleştirin.",
+              "answer": [
+                "P = [0] * (n + 1)",
+                "for i in range(n):",
+                "P[i + 1] = P[i] + A[i]"
+              ],
+              "distractors": [
+                "P = [0] * n",
+                "P[i] = P[i + 1] + A[i]"
+              ],
+              "explanation": "`P` boyutu `n + 1` olarak sıfırla başlatılır ve her adımda bir önceki ön-ek toplamına `A[i]` eklenerek `P[i + 1]` doldurulur."
+            },
+            {
+              "type": "fill",
+              "text": "Ön-ek dizisi kurulduktan sonra $[L, R]$ toplamı {{P[R + 1] - P[L]}} formülüyle {{O(1)}} zamanda bulunur; ancak tek bir dizi elemanı güncellenirse $P$ dizisini yenilemek en kötü durumda {{O(n)}} sürer.",
+              "distractors": [
+                "P[R] - P[L]",
+                "O(log n)",
+                "O(Q)"
+              ],
+              "explanation": "`A[0]` değiştiğinde `P[1]`'den `P[n]`'e tüm değerler etkilendiği için basit ön-ek dizisinde nokta güncellemesi $O(n)$ maliyetlidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki senaryoları basit Ön-ek Toplamının uygun olup olmamasına göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Ön-ek Toplamı İdeal",
+                  "items": [
+                    "Sabit günlük satış tablosunda 100.000 tarih aralığı toplamı sormak",
+                    "Negatif ve pozitif sayılı dizide toplamı K olan alt dizileri saymak",
+                    "Sabit bir görüntü matrisinde dikdörtgen bölge toplamları almak"
+                  ]
+                },
+                {
+                  "name": "Farklı Yapı Gerekir",
+                  "items": [
+                    "Her saniye eleman güncelleyip aralık toplamı sormak",
+                    "Sadece tek bir kez dizinin toplamını bulmak",
+                    "Sırasız bir diziyi alfabetik sıralamak"
+                  ]
+                }
+              ],
+              "explanation": "Tek sorguda kurulum maliyeti gereksizdir; sık güncelleme varsa ön-ek dizisi her güncellemede $O(n)$ maliyete yol açar. Çoklu statik sorgularda ise en hızlı çözümdür."
+            },
+            {
+              "type": "number",
+              "question": "`A = [3, -2, 5, -1, 4]` dizisi için `P[0] = 0` tanımıyla `P[5]` değeri kaç olur?",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "`P[5]` dizideki ilk 5 elemanın toplamına eşittir.",
+              "solution": "P[0] = 0\nP[1] = 3, P[2] = 1, P[3] = 6\nP[4] = 5, P[5] = 5 + 4 = 9.",
+              "explanation": "Ön-ek toplamı negatif sayılarla da sorunsuz çalışır: $3 - 2 + 5 - 1 + 4 = 9$."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki dersle karşılaştırıldığında, negatif sayılar içeren dizide toplamı $K$ olan ardışık alt dizileri bulma hakkında hangileri doğrudur?",
+              "answers": [
+                "$P[j] - P[i] = K$ eşitliği sayesinde önceki $P[j] - K$ değerleri sayılarak $O(n)$ çözüm elde edilir",
+                "Standart değişken kayan pencere negatif sayılar yüzünden doğru daraltma kararı veremez"
+              ],
+              "distractors": [
+                "Ön-ek toplamı yalnızca tüm elemanlar pozitif olduğunda hesaplanabilir",
+                "Ön-ek dizisi $O(1)$ yardımcı bellekle oluşturulur"
+              ],
+              "explanation": "Ön-ek toplamı $O(n)$ bellek gerektirir ama negatif sayılarda da geçerlidir ve karma tablosuyla birleşince hedef alt dizi toplamlarını $O(n)$'de çözer."
+            },
+            {
+              "type": "type",
+              "question": "Her $[L, R]$ aralık toplamını $O(n)$ ön-hazırlık sonrasında $O(1)$ sürede hesaplamayı sağlayan yardımcı dizi tekniğinin adı nedir?",
+              "answer": "ön-ek toplamı",
+              "accept": [
+                "on-ek toplami",
+                "onek toplami",
+                "önek toplamı",
+                "prefix sum",
+                "prefixsum"
+              ],
+              "explanation": "Ön-ek toplamı (Prefix Sum), kümülatif toplamları saklayarak aralık sorgularını tek çıkarmaya indirger."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Karma Tabloları (Hash Map/Set), Yük Faktörü ve Çakışmalar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karma Fonksiyonu ve Ortalama O(1) Erişim",
+              "body": "**Karma tablosu (Hash Table)**, bir karma fonksiyonu yardımıyla `h(anahtar) % m` indeksini hesaplayarak anahtarı $m$ kovalı bir diziye yerleştirir. Anahtarlar dengeli dağıldığında ekleme, arama ve silme ortalama **$O(1)$** sürer. İki farklı anahtarın aynı kovaya düşmesine **çakışma (collision)** denir; tüm anahtarlar aynı kovada birikirse en kötü durum **$O(n)$** olur.",
+              "example": "Two Sum: her x için 'hedef - x' tabloda varsa çözüm bulundu; yoksa x'i tabloya ekle."
+            },
+            {
+              "type": "choice",
+              "question": "Sırasız bir dizide toplamı `hedef` olan iki sayıyı tek geçişte Karma Tablosu (Hash Map) kullanarak bulmanın ortalama zaman ve yardımcı bellek karmaşıklığı nedir?",
+              "answer": "Ortalama $O(n)$ zaman, $O(n)$ bellek",
+              "distractors": [
+                "Ortalama $O(n \\log n)$ zaman, $O(1)$ bellek",
+                "Ortalama $O(1)$ zaman, $O(1)$ bellek",
+                "Ortalama $O(n^2)$ zaman, $O(n)$ bellek"
+              ],
+              "explanation": "Her eleman için tamamlayıcısı (`hedef - x`) ortalama $O(1)$ sürede aranır ve eleman tabloya kaydedilir; $n$ eleman boyunca toplam $O(n)$ zaman ve $O(n)$ bellek gerekir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Karma tabloları (Hash Map ve Hash Set) içlerindeki anahtarları otomatik olarak küçükten büyüğe sıralı biçimde saklar.",
+              "answer": false,
+              "explanation": "Karma fonksiyonu anahtarları kovalara sözde-rastgele dağıtır; anahtar sırası korunmaz (sıralı gezinme için sıralama veya BST gerekir)."
+            },
+            {
+              "type": "info",
+              "title": "Yük Faktörü (α) ve Çakışma Çözüm Yöntemleri",
+              "body": "Yük faktörü $\\alpha = n / m$ (eleman sayısı / kova sayısı) tablonun doluluğunu gösterir. Çakışmalar iki temel yöntemle çözülür: **Ayrık Zincirleme (Separate Chaining)** her kovada bir liste tutar; **Açık Adresleme (Open Addressing)** ise boş kova bulana dek tabloda ileri yoklar. $\\alpha$ eşiği (genelde $0{,}7 - 0{,}75$) aşınca tablo büyütülüp **yeniden karma (rehashing)** yapılır.",
+              "example": "Doğrusal tarama: h(k) doluysa (h(k)+1)%m, (h(k)+2)%m kovalarına bak."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte doğrusal taramalı açık adreslemede yük faktörüne bağlı ortalama yoklama sayısı gösteriliyor. $\\alpha$ değeri $0{,}75$'ten $0{,}90$'a çıktığında ortalama yoklama sayısı nasıl değişir?",
+              "chart": {
+                "type": "bar",
+                "title": "Doğrusal Taramada Yük Faktörüne (α) Göre Başarısız Aramada Ortalama Yoklama",
+                "labels": [
+                  "α = 0.25",
+                  "α = 0.50",
+                  "α = 0.75",
+                  "α = 0.90"
+                ],
+                "values": [
+                  1.4,
+                  2.5,
+                  8.5,
+                  50.5
+                ],
+                "y": "Ortalama yoklama sayısı"
+              },
+              "answer": "`8,5`'ten `50,5`'e çıkarak yaklaşık 6 kat sıçrar",
+              "distractors": [
+                "`1,4`'ten `2,5`'e çıkarak hafifçe artar",
+                "Yalnızca 1,2 kat artarak doğrusal kalır",
+                "Tablo doldukça yoklama sayısı azalır"
+              ],
+              "explanation": "Tablo %90 dolduğunda boş kova bulmak çok zorlaşır; yoklama sayısı `8,5`'ten `50,5`'e fırlar. Gerçek kütüphaneler bu yüzden $\\alpha \\approx 0{,}7$ civarında tabloyu büyütür."
+            },
+            {
+              "type": "match",
+              "question": "Karma tablosu kavramlarını doğru açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Çakışma (Collision)",
+                  "İki farklı anahtarın aynı kova indeksine düşmesi"
+                ],
+                [
+                  "Yük Faktörü ($\\alpha = n/m$)",
+                  "Eleman sayısının toplam kova sayısına oranı"
+                ],
+                [
+                  "Ayrık Zincirleme",
+                  "Aynı kovaya düşen anahtarları o kovadaki listede tutma"
+                ],
+                [
+                  "Yeniden Karma (Rehashing)",
+                  "Tabloyu büyütüp tüm anahtarları yeni boyutla yeniden yerleştirme"
+                ]
+              ],
+              "explanation": "Bu dört kavram karma tablolarının ortalama $O(1)$ performansını nasıl koruduğunu açıklar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri Ayrık Zincirleme ve Açık Adresleme (Doğrusal Tarama) arasında sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Ayrık Zincirleme",
+                  "items": [
+                    "Her kova bir bağlı liste veya dinamik dizi barındırır",
+                    "Yük faktörü α değeri 1'in üzerine çıkabilir",
+                    "Silme işlemi listeden düğüm çıkararak doğrudan yapılır"
+                  ]
+                },
+                {
+                  "name": "Açık Adresleme (Doğrusal Tarama)",
+                  "items": [
+                    "Tüm anahtarlar doğrudan ana dizinin boş kovalarına yerleşir",
+                    "Kümelenme (clustering) yüzünden α büyüdükçe yoklama hızla artar",
+                    "Yük faktörü α her zaman 1'den küçük kalmak zorundadır"
+                  ]
+                }
+              ],
+              "explanation": "Açık adresleme tüm veriyi ana dizide tuttuğu için $\\alpha < 1$ zorunludur ve kümelenmeye duyarlıdır; ayrık zincirleme ise kova dışına taşabilir."
+            },
+            {
+              "type": "number",
+              "question": "$m = 16$ kovalı bir karma tablosunda $n = 12$ anahtar depolandığında yük faktörü $\\alpha = n / m$ kaç olur?",
+              "answer": 0.75,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "Eleman sayısını kova sayısına bölün.",
+              "solution": "α = n / m\nα = 12 / 16 = 3 / 4\nα = 0.75.",
+              "explanation": "$12 / 16 = 0{,}75$; bu değer birçok karma tablosu uygulamasında yeniden boyutlandırma (rehashing) eşiğidir."
+            },
+            {
+              "type": "order",
+              "question": "Yük faktörü eşiği aşıldığında yapılan yeniden karma (rehashing) adımlarını doğru sıraya dizin.",
+              "items": [
+                "Mevcut boyutun genellikle 2 katı ($2m$) yeni boş bir kova dizisi ayır",
+                "Eski tablodaki her dolu kovayı ve anahtar-değer çiftini dolaş",
+                "Her anahtarın yeni kova indeksini `h(anahtar) % (2m)` ile yeniden hesapla",
+                "Çiftleri yeni tabloya yerleştir ve eski kova dizisini bellekten bırak"
+              ],
+              "explanation": "Tablo boyutu değiştiğinde modüler indeksler değişir; bu yüzden anahtarlar doğrudan aynı indekse kopyalanamaz, yeniden hesaplanır."
+            },
+            {
+              "type": "fill",
+              "text": "Doğrusal taramada dolu kovaların yan yana bloklar oluşturup aramayı yavaşlatmasına {{kümelenme}} denir; tablo büyütülüp anahtarların yeniden dağıtılmasına {{yeniden karma}} denir.",
+              "distractors": [
+                "kararlılık",
+                "bölümleme",
+                "sıralama"
+              ],
+              "explanation": "Kümelenme (clustering) doğrusal taramanın başlıca zayıflığıdır; zamanında yeniden karma (rehashing) ile yük faktörü düşük tutulur."
+            },
+            {
+              "type": "multi",
+              "question": "Bu ünitenin tümünü özetlersek, sırasız dizide Karma Tablosu ile sıralı dizide İki İşaretçi kıyasında hangileri doğrudur?",
+              "answers": [
+                "Karma Tablosu zaman-bellek ödünleşimiyle $O(n)$ bellek harcayarak sırasız dizide $O(n)$ ortalama hız sağlar",
+                "Dizi zaten sıralıysa İki İşaretçi $O(n)$ zamanı yalnızca $O(1)$ yardımcı bellekle yakalar"
+              ],
+              "distractors": [
+                "Karma Tablosu her durumda $O(1)$ bellek kullanır",
+                "İki İşaretçi sırasız dizide sıralama yapmadan kesin çözüm verir"
+              ],
+              "explanation": "Bellek kısıtlı ve dizi sıralıysa İki İşaretçi; dizi sırasız ve $O(n)$ bellek kabul edilebilirse Karma Tablosu en uygun seçimdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Amortize O(1) Ekleme Maliyeti",
+              "back": "Yeniden karma tek seferde O(n) sürse de tablo her büyüdüğünde kapasite 2 katına çıkarılır; böylece n eklemede toplam kopyalama O(n) kalır ve ekleme başına ortalama (amortize) maliyet O(1) olur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "İkili Ağaçlar, BST ve Öncelik Kuyruğu (Heap)",
+      "description": "Ağaç yüksekliği, DFS/BFS dolaşımları, BST işlemleri ve dengesizlik sorunu, Min/Max-Heap, Top-K problemleri ve Heap Sort.",
+      "emoji": "🌳",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İkili Ağaç Yüksekliği ve Dolaşımlar (DFS & BFS)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yükseklik ve Üç DFS Dolaşımı",
+              "body": "İkili ağaçta her düğümün en fazla sol ve sağ olmak üzere iki çocuğu vardır. Kenar sayısı tanımında tek köklü ağacın yüksekliği $h = 0$ (boş ağaç $-1$) olup $h$ yüksekliğinde dolu bir ikili ağaçta $2^{h+1} - 1$ düğüm bulunur. DFS üç sırada yapılır: **Preorder** (Kök-Sol-Sağ), **Inorder** (Sol-Kök-Sağ) ve **Postorder** (Sol-Sağ-Kök).",
+              "example": "Kök A, sol B, sağ C -> Pre: A-B-C | In: B-A-C | Post: B-C-A."
+            },
+            {
+              "type": "choice",
+              "question": "Kökü `10`, sol çocuğu `4` ve sağ çocuğu `18` olan 3 düğümlü ikili ağacın Preorder, Inorder ve Postorder çıktıları sırasıyla nedir?",
+              "answer": "Preorder: `10-4-18`, Inorder: `4-10-18`, Postorder: `4-18-10`",
+              "distractors": [
+                "Preorder: `4-10-18`, Inorder: `10-4-18`, Postorder: `18-4-10`",
+                "Preorder: `10-18-4`, Inorder: `4-10-18`, Postorder: `4-18-10`",
+                "Preorder: `10-4-18`, Inorder: `4-18-10`, Postorder: `18-10-4`"
+              ],
+              "explanation": "Kökün ziyaret zamanı adı belirler: Preorder'da başta (`10-4-18`), Inorder'da ortada (`4-10-18`), Postorder'da sonda (`4-18-10`) işlenir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ikili ağacın yüksekliğini veya alt ağaç toplamını hesaplarken önce çocukların sonucunu alıp sonra kökü değerlendiren **Postorder** dolaşımı kullanılır.",
+              "answer": true,
+              "explanation": "Kökün yüksekliği sol ve sağ alt ağaçların yüksekliğine bağlıdır; önce çocukları, en son kökü işleyen dolaşım Postorder'dır."
+            },
+            {
+              "type": "number",
+              "question": "Kenar sayısı tanımına göre yüksekliği $h = 3$ olan tamamen dolu bir ikili ağaçta toplam kaç düğüm ($2^{h+1} - 1$) vardır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "düğüm",
+              "hint": "Her seviyedeki düğüm sayıları $1, 2, 4, 8$ şeklinde iki katına çıkar.",
+              "solution": "Formül: N = 2^(h + 1) - 1\nh = 3 için: N = 2^4 - 1 = 16 - 1\nN = 15 düğüm (1 + 2 + 4 + 8 = 15).",
+              "explanation": "Seviye 0'da 1, seviye 1'de 2, seviye 2'de 4, seviye 3'te 8 düğüm bulunur; toplam 15 düğümdür."
+            },
+            {
+              "type": "info",
+              "title": "Seviye Sırası (BFS) ve Bellek Kıyası",
+              "body": "**Seviye sırası (BFS / Level-Order)** dolaşımı bir **kuyruk (FIFO Queue)** kullanarak ağacı kökten aşağıya katman katman gezer. Hem DFS hem BFS her düğüme bir kez uğradığı için **$O(n)$** zaman harcar. Bellek açısından DFS çağrı yığınında ağaç yüksekliği kadar **$O(h)$**, BFS ise kuyrukta en geniş seviye genişliği kadar **$O(w)$** yer tutar.",
+              "example": "Dengeli ağaçta: DFS belleği O(log n), BFS belleği son katmandan dolayı O(n/2) = O(n)."
+            },
+            {
+              "type": "match",
+              "question": "Ağaç dolaşım türlerini başlıca kullanım alanlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Preorder (Kök-Sol-Sağ)",
+                  "Ağaç yapısını kopyalama ve serileştirme"
+                ],
+                [
+                  "Inorder (Sol-Kök-Sağ)",
+                  "Sol alt ağaç, kök, sağ alt ağaç sırasında okuma"
+                ],
+                [
+                  "Postorder (Sol-Sağ-Kök)",
+                  "Alt ağaç silme ve yükseklik hesaplama"
+                ],
+                [
+                  "BFS (Seviye Sırası)",
+                  "Kuyrukla katman katman tarama ve en sığ yaprağı bulma"
+                ]
+              ],
+              "explanation": "Kopyalamada kök önce kurulur (Preorder), silme/yükseklikte çocuklar önce işlenir (Postorder), katmanlı aramada kuyrukla BFS kullanılır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri DFS ve BFS ağaç dolaşımlarına göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "DFS (Özyineleme / Yığın)",
+                  "items": [
+                    "Bellek tüketimi ağaç yüksekliği O(h) ile orantılıdır",
+                    "Preorder, Inorder ve Postorder çeşitleri vardır",
+                    "Dengeli bir ağaçta yalnızca O(log n) bellek kullanır"
+                  ]
+                },
+                {
+                  "name": "BFS (Kuyruk / Seviye Sırası)",
+                  "items": [
+                    "FIFO kuyruk (Queue) veri yapısını kullanır",
+                    "Bellek tüketimi en geniş katman O(w) ile orantılıdır",
+                    "Kökten en yakın yaprağa katman katman ulaşır"
+                  ]
+                }
+              ],
+              "explanation": "DFS derinliğe indiğinden yüksekliğe $O(h)$, BFS ise katmanları biriktirdiğinden genişliğe $O(w)$ bağlı bellek tüketir."
+            },
+            {
+              "type": "build",
+              "question": "Boş düğümün yüksekliğini `-1` kabul ederek bir ikili ağacın kenar tabanlı yüksekliğini hesaplayan özyinelemeli fonksiyon gövdesini oluşturun.",
+              "answer": [
+                "if kok is None:",
+                "return -1",
+                "return 1 + max(h(kok.sol), h(kok.sag))"
+              ],
+              "distractors": [
+                "return 0",
+                "return 1 + min(h(kok.sol), h(kok.sag))"
+              ],
+              "explanation": "Boş ağaç `-1` döndürdüğünde yaprak düğüm `1 + max(-1, -1) = 0` olur; bu da kenar sayısı tanımıyla tam uyumludur."
+            },
+            {
+              "type": "fill",
+              "text": "Tüm DFS ve BFS dolaşımları her düğümü tam bir kez ziyaret ettiği için zaman karmaşıklığı {{O(n)}} olur; bellek karmaşıklığı DFS için {{O(h)}}, BFS için en geniş seviye olan {{O(w)}} kadardır.",
+              "distractors": [
+                "O(log n)",
+                "O(n²)",
+                "O(1)"
+              ],
+              "explanation": "Zaman her ikisinde de $O(n)$'dir; ancak ince-uzun ağaçta BFS $O(1)$ bellek kullanırken, geniş-dengeli ağaçta DFS $O(\\log n)$ ile daha az bellek harcar."
+            },
+            {
+              "type": "order",
+              "question": "Kökü `10`, sol çocuğu `5` (`5`'in çocukları `2` ve `7`), sağ çocuğu `15` olan ağaçta **BFS (Seviye Sırası)** ziyaret sırasını dizin.",
+              "items": [
+                "Seviye 0: `10` (kök) kuyruktan çıkarılır, `5` ve `15` eklenir",
+                "Seviye 1 (sol): `5` çıkarılır, çocukları `2` ve `7` kuyruğa eklenir",
+                "Seviye 1 (sağ): `15` çıkarılır, çocuğu olmadığı için ekleme yapılmaz",
+                "Seviye 2: Kuyrukta bekleyen `2` ve ardından `7` çıkarılır"
+              ],
+              "explanation": "FIFO kuyruk sayesinde `15` düğümü, `5`'in çocukları olan `2` ve `7`'den önce işlenir: çıktı `10, 5, 15, 2, 7` olur."
+            },
+            {
+              "type": "multi",
+              "question": "1. ünitedeki çağrı yığını bilgisiyle birlikte düşünüldüğünde, ikili ağaç dolaşımları hakkında hangileri doğrudur?",
+              "answers": [
+                "Tek bir çizgi haline gelmiş $n$ düğümlü çarpık ağaçta özyinelemeli DFS çağrı yığını $O(n)$ bellek tüketir",
+                "Aynı tek çizgi şeklindeki çarpık ağaçta BFS kuyruğu her anda en fazla 1 düğüm tuttuğundan $O(1)$ bellek harcar"
+              ],
+              "distractors": [
+                "Dengeli bir ağaçta BFS her zaman $O(\\log n)$ bellek tüketir",
+                "Inorder dolaşımı $O(n \\log n)$ zaman alır"
+              ],
+              "explanation": "Çarpık ağaçta yükseklik $h = n - 1$ ve genişlik $w = 1$ olduğundan DFS $O(n)$, BFS $O(1)$ bellek harcar; dengeli ağaçta ise durum tam tersidir."
+            },
+            {
+              "type": "type",
+              "question": "İkili ağacı bir kuyruk (Queue) kullanarak katman katman gezen seviye sırası aramasının 3 harfli kısaltması nedir?",
+              "answer": "BFS",
+              "accept": [
+                "bfs",
+                "genişlik öncelikli arama",
+                "genislik oncelikli arama",
+                "level-order"
+              ],
+              "explanation": "BFS (Breadth-First Search / Genişlik Öncelikli Arama), ağaçlarda seviye sırası dolaşımı gerçekleştirir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "İkili Arama Ağacı (BST): İşlemler ve Dengesizlik",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "BST Değişmezi ve Sıralı Inorder",
+              "body": "**İkili Arama Ağacı (BST)** kuralına göre bir düğümün **sol alt ağacındaki tüm değerler** kendisinden küçük, **sağ alt ağacındaki tüm değerler** kendisinden büyüktür; yalnızca doğrudan çocuklara bakmak yetmez. Bu değişmez sayesinde bir BST'de **Inorder** (Sol-Kök-Sağ) dolaşımı elemanları küçükten büyüğe sıralı verir. Arama ve ekleme her adımda bir dal seçerek $O(h)$ sürer.",
+              "example": "BST'de aranan < düğüm ise sola, aranan > düğüm ise sağa inilir."
+            },
+            {
+              "type": "choice",
+              "question": "Kökü `10`, sol çocuğu `5`, sağ çocuğu `15` ve `5`'in sağ çocuğu `12` olan ikili ağaç geçerli bir BST midir?",
+              "answer": "Hayır; `12`, kök `10`'un sol alt ağacında yer almasına rağmen `10`'dan büyüktür",
+              "distractors": [
+                "Evet; çünkü `12`, ebeveyni `5`'in sağında ve `5`'ten büyüktür",
+                "Evet; çünkü her düğümün en fazla iki çocuğu vardır",
+                "Hayır; çünkü `15` tek sayı olduğu için sağa konulamaz"
+              ],
+              "explanation": "BST kuralı yalnızca doğrudan ebeveyn-çocuk ilişkisi değildir; kök `10`'un tüm sol alt ağacı `10`'dan küçük olmalıdır (`12 < 10` ihlal edilir)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki dersteki Inorder (Sol-Kök-Sağ) dolaşımı geçerli bir BST üzerinde çalıştırıldığında düğüm değerlerini her zaman artan sırada üretir.",
+              "answer": true,
+              "explanation": "Her düğüm için önce kendinden küçük tüm sol alt ağaç, sonra kendisi, en son kendinden büyük tüm sağ alt ağaç yazdırıldığı için çıktı kesin sıralıdır."
+            },
+            {
+              "type": "number",
+              "question": "Boş bir BST'ye sırasıyla `20, 10, 30, 5, 15, 25, 40` değerleri eklendiğinde oluşan ağacın kenar sayısı cinsinden yüksekliği $h$ kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Kök `20` seviye 0'dadır; en derin yaprakların köke kaç kenar uzaklıkta olduğunu sayın.",
+              "solution": "Seviye 0 (kök): 20\nSeviye 1: 10 (sol), 30 (sağ)\nSeviye 2: 5, 15 (10'un çocukları) ve 25, 40 (30'un çocukları)\nEn uzun kök-yaprak yolu 2 kenardır -> h = 2.",
+              "explanation": "Yedi eleman tam dengeli bir 3 katmanlı ağaç oluşturur; kenar sayısı cinsinden yükseklik $h = 2$'dir."
+            },
+            {
+              "type": "info",
+              "title": "BST Silme Durumları ve Dengesizlik",
+              "body": "BST'den düğüm silerken 3 durum vardır: yapraksa doğrudan kaldır; tek çocukluysa çocuğu ebeveyne bağla; **iki çocukluysa** düğümü **inorder ardılı** (sağ alt ağacın en küçüğü) ile değiştirip ardılı sil. Öte yandan BST'ye elemanlar zaten sıralı (`1, 2, 3, ..., n`) eklenirse ağaç tek yana çarpık bir zincire döner: $h = n - 1$ olur ve işlemler $O(n)$'e düşer.",
+              "example": "Sıralı 10->20->30->40 eklemesi: tüm düğümler sağa dizilir, arama O(n) olur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir BST'de hem sol hem sağ çocuğu bulunan bir düğüm silinirken BST kuralını bozmadan yerine hangi düğüm getirilebilir?",
+              "answer": "Sağ alt ağacın en küçük düğümü (inorder ardıl) veya sol alt ağacın en büyük düğümü",
+              "distractors": [
+                "Ağacın en üstündeki kök düğüm",
+                "Sağ alt ağacın en büyük düğümü",
+                "Ağaçtaki herhangi bir yaprak düğüm"
+              ],
+              "explanation": "Sağ alt ağacın en küçüğü (inorder ardıl), sol alt ağaçtaki tüm değerlerden büyük ve kalan sağ alt ağaçtaki tüm değerlerden küçük olduğu için BST kuralını tam korur."
+            },
+            {
+              "type": "order",
+              "question": "Boş bir BST'ye sıralı `10, 20, 30, 40` değerleri eklendiğinde dengesizliğin oluşum sırasını dizin.",
+              "items": [
+                "`10` kök olarak yerleşir (yükseklik 0)",
+                "`20 > 10` olduğu için `10`'un sağ çocuğu olur",
+                "`30` ve `40` her seferinde sağa eklenerek tek zincir oluşturur",
+                "Yükseklik $h = n - 1 = 3$ olur ve arama $O(\\log n)$ yerine $O(n)$'e geriler"
+              ],
+              "explanation": "Dengeleme mekanizması olmayan standart BST, sıralı eklemede bağlı listeye dejenere olur."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri Dengeli BST ve Çarpık (Dengesiz) BST arasında sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Dengeli BST",
+                  "items": [
+                    "Yükseklik h ≈ O(log n) düzeyinde kalır",
+                    "Arama, ekleme ve silme O(log n) sürer",
+                    "Her adımda arama alanı yaklaşık yarıya iner"
+                  ]
+                },
+                {
+                  "name": "Çarpık (Dengesiz) BST",
+                  "items": [
+                    "Sıralı girdi eklenince oluşur ve h = n - 1 olur",
+                    "Arama ve ekleme O(n) doğrusal zamana düşer",
+                    "Yapısal olarak tek yönlü bağlı listeye benzer"
+                  ]
+                }
+              ],
+              "explanation": "BST'nin tüm hızı ağacın yüksekliğini küçük tutabilmesine bağlıdır; dengesizleştiğinde ikili arama avantajını kaybeder."
+            },
+            {
+              "type": "fill",
+              "text": "Standart bir BST'de arama, ekleme ve silme genel olarak {{O(h)}} sürer; dengeli ağaçta bu süre {{O(log n)}}, sıralı eklemeyle çarpıklaşmış en kötü durumda ise {{O(n)}} olur.",
+              "distractors": [
+                "O(1)",
+                "O(n²)",
+                "O(n log n)"
+              ],
+              "explanation": "Her adımda bir seviye aşağı inildiğinden maliyet doğrudan ağaç yüksekliği $h$ ile belirlenir."
+            },
+            {
+              "type": "build",
+              "question": "Bir BST içinde `hedef` değerini döngüyle ($O(1)$ ek bellek) arayan temel adımları doğru sırada birleştirin.",
+              "answer": [
+                "while dugum is not None:",
+                "if hedef < dugum.val: dugum = dugum.sol",
+                "elif hedef > dugum.val: dugum = dugum.sag",
+                "else: return True"
+              ],
+              "distractors": [
+                "if hedef < dugum.val: dugum = dugum.sag",
+                "return dugum.sol"
+              ],
+              "explanation": "Hedef küçükse sol alt ağaca, büyükse sağ alt ağaca inilir; eşitse değer bulunmuş olur."
+            },
+            {
+              "type": "multi",
+              "question": "2. ünitedeki Karma Tablosu ile dengeli bir BST karşılaştırıldığında hangileri doğrudur?",
+              "answers": [
+                "Dengeli BST aralık sorgularını ve sıralı gezinmeyi doğal olarak destekler",
+                "Karma tablosu ortalama $O(1)$ arama sunar ama anahtarları sıralı saklamaz"
+              ],
+              "distractors": [
+                "BST her zaman $O(1)$ sürede arama yapar",
+                "Karma tablosu Inorder dolaşımıyla sıralı çıktı üretir"
+              ],
+              "explanation": "Sadece tam eşleşme gerekiyorsa Karma Tablosu ($O(1)$), sıralı erişim veya en yakın komşu/aralık sorgusu gerekiyorsa dengeli BST ($O(\\log n)$) seçilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "BST İnorder Ardıl (Inorder Successor)",
+              "back": "Bir düğümden sonra gelen en küçük değerdir; iki çocuklu düğümü silerken sağ çocuğa bir adım atıp mümkün olduğunca sola giderek bulunur ve silinen düğümün yerine konur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Öncelik Kuyruğu ve İkili Yığın (Min/Max-Heap)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İkili Yığın (Binary Heap) ve Dizi İndeksleri",
+              "body": "**Öncelik Kuyruğu (Priority Queue)** en öncelikli öğeye hızlı erişim sağlar ve genellikle **İkili Yığın (Binary Heap)** ile kurulur. Heap bir **tam ikili ağaç** olduğundan işaretçisiz tek bir dizide saklanır: 0-tabanlı `i` indeksinin sol çocuğu `2i + 1`, sağ çocuğu `2i + 2`, ebeveyni `(i - 1) // 2` olur. Min-Heap'te her ebeveyn çocuklarından küçük-eşittir.",
+              "example": "Min-Heap dizi: [2, 6, 4, 9, 8, 5] -> kök 2, çocukları 6 (i=1) ve 4 (i=2)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Geçerli bir Min-Heap dizisinde kök `H[0]` en küçük eleman olduğundan, dizinin tamamı da mutlaka küçükten büyüğe tam sıralıdır.",
+              "answer": false,
+              "explanation": "Min-Heap yalnızca ebeveyn-çocuk ilişkisi (`H[ebeveyn] <= H[cocuk]`) garanti eder; örneğin `[1, 5, 2]` geçerli bir Min-Heap'tir ama sıralı değildir."
+            },
+            {
+              "type": "choice",
+              "question": "0-tabanlı `H = [2, 6, 4, 9, 8, 5]` Min-Heap dizisinde `i = 5` indeksindeki `5` elemanının ebeveyni hangi indekste ve hangi değerdedir?",
+              "answer": "İndeks `2` (değer `4`)",
+              "distractors": [
+                "İndeks `1` (değer `6`)",
+                "İndeks `3` (değer `9`)",
+                "İndeks `0` (değer `2`)"
+              ],
+              "explanation": "Ebeveyn indeksi `(5 - 1) // 2 = 2` olur; `H[2] = 4` ve `4 <= 5` olduğundan Min-Heap kuralı sağlanır."
+            },
+            {
+              "type": "number",
+              "question": "0-tabanlı bir Binary Heap dizisinde `i = 3` indeksindeki düğümün **sağ çocuğunun** (`2i + 2`) indeksi kaçtır?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "indeks",
+              "hint": "0-tabanlı dizide sağ çocuk formülü `2 * i + 2`'dir.",
+              "solution": "Sağ çocuk indeksi = 2 * i + 2\ni = 3 için: 2 * 3 + 2 = 6 + 2\nSonuç = 8.",
+              "explanation": "Tam ikili ağaç özelliği sayesinde sol/sağ işaretçi tutmadan `2i + 1` ve `2i + 2` aritmetiğiyle çocuklara $O(1)$'de gidilir."
+            },
+            {
+              "type": "info",
+              "title": "Heap İşlemleri ve O(n) Heapify",
+              "body": "Min-Heap'te en küçük elemanı okumak (`peek`) **$O(1)$**'dir. `push` (ekleme), elemanı sona koyup ebeveyniyle takas ederek yukarı süzer (`sift-up`) ve **$O(\\log n)$** sürer. `pop` (çıkarma), kökü son elemanla değiştirip küçük çocukla takas ederek aşağı süzer (`sift-down`) ve **$O(\\log n)$** sürer. Mevcut bir diziyi aşağıdan yukarıya `heapify` ile yığına çevirmek ise yalnızca **$O(n)$** zaman alır!",
+              "example": "Tek tek n eleman eklemek O(n log n), toplu Floyd heapify O(n) sürer."
+            },
+            {
+              "type": "match",
+              "question": "İkili Yığın (Binary Heap) işlemlerini zaman karmaşıklıkları ve yönleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "`peek` (kökü okuma)",
+                  "$O(1)$ — doğrudan kök erişimi"
+                ],
+                [
+                  "`push` (ekle + yukarı süz)",
+                  "$O(\\log n)$ — yapraktan köke `sift-up`"
+                ],
+                [
+                  "`pop` (kökü çıkar + aşağı süz)",
+                  "$O(\\log n)$ — kökten yaprağa `sift-down`"
+                ],
+                [
+                  "`heapify` (diziyi toplu yığına çevirme)",
+                  "$O(n)$ — aşağıdan yukarıya toplu kurulum"
+                ]
+              ],
+              "explanation": "Düğümlerin çoğu ağacın alt seviyelerinde (yapraklara yakın) yer aldığından aşağıdan yukarıya `sift-down` yapan `heapify` toplamda $O(n)$ sürer."
+            },
+            {
+              "type": "order",
+              "question": "Bir Min-Heap'ten en küçük elemanı çıkaran `pop` işleminin adımlarını doğru sıraya dizin.",
+              "items": [
+                "Kök olan `H[0]` değerini döndürmek üzere sakla",
+                "Dizinin son elemanını kök konumuna (`H[0]`) taşı ve boyutu 1 azalt",
+                "Yeni kökü iki çocuğundan daha küçük olanıyla kıyasla; büyükse takas et (`sift-down`)",
+                "Heap kuralı sağlanana veya yaprağa inilene kadar aşağı süzmeyi sürdür"
+              ],
+              "explanation": "Son elemanı köke almak tam ikili ağaç şeklini korur; ardından `sift-down` en fazla yükseklik ($\\log_2 n$) kadar takasla düzeni onarır."
+            },
+            {
+              "type": "number",
+              "question": "`H = [3, 7, 5, 10, 9]` Min-Heap dizisine `2` değeri `push` edildiğinde, `2` önce indeks `5`'e eklenir ve yukarı süzülür (`sift-up`). `2` köke yerleşene kadar toplam kaç takas yapılır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "takas",
+              "hint": "İndeks 5'in ebeveynini, sonra o indeksin ebeveynini kontrol edin.",
+              "solution": "Başlangıç: [3, 7, 5, 10, 9, 2] (i = 5)\n1. takas: ebeveyn (5-1)//2 = 2 (değer 5) -> 2 < 5, takas -> i = 2\n2. takas: ebeveyn (2-1)//2 = 0 (değer 3) -> 2 < 3, takas -> i = 0 (kök)\nToplam 2 takas yapılır.",
+              "explanation": "`2` sırasıyla `5` ve `3` ile yer değiştirerek yalnızca 2 takasta kök konumuna çıkar."
+            },
+            {
+              "type": "fill",
+              "text": "Binary Heap bir {{tam ikili ağaç}} olduğundan dizide boşluk bırakmadan tutulur; eklemede {{sift-up}}, kök çıkarmada ise {{sift-down}} adımı uygulanır.",
+              "distractors": [
+                "çarpık ağaç",
+                "bölümleme",
+                "yeniden karma"
+              ],
+              "explanation": "Tam ikili ağaç biçimi sayesinde dizi tabanlı gösterim hem işaretçi belleğinden tasarruf eder hem de önbellek performansını artırır."
+            },
+            {
+              "type": "build",
+              "question": "Min-Heap `sift-up` döngüsünde `i` indeksindeki elemanı ebeveyniyle takas etmeye devam etme koşulunu kurun.",
+              "answer": [
+                "while",
+                "i > 0",
+                "and",
+                "H[i] < H[(i - 1) // 2]:",
+                "takas(i, (i - 1) // 2)"
+              ],
+              "distractors": [
+                "H[i] > H[(i - 1) // 2]:",
+                "i >= 0"
+              ],
+              "explanation": "Kök olmayan (`i > 0`) düğüm ebeveyninden küçük olduğu sürece (`H[i] < H[(i-1)//2]`) yukarı doğru takas edilir."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki dersteki BST ile Min-Heap karşılaştırıldığında hangileri doğrudur?",
+              "answers": [
+                "Min-Heap en küçük elemana $O(1)$ sürede erişirken standart BST en sola inerek $O(h)$ sürede ulaşır",
+                "Min-Heap keyfi bir değerin arama (search) işlemi için $O(n)$ gerektirirken dengeli BST $O(\\log n)$ sürer"
+              ],
+              "distractors": [
+                "Min-Heap'te Inorder dolaşımı diziyi her zaman sıralı verir",
+                "Min-Heap sıralı eklemeyle $O(n)$ yüksekliğine bozulur"
+              ],
+              "explanation": "Heap daima tam ikili ağaç olduğu için dengesizleşmez ve uç değeri $O(1)$'de verir; ancak rastgele arama için BST gibi dal eleyemez."
+            },
+            {
+              "type": "type",
+              "question": "Verilen $n$ elemanlı sırasız bir diziyi aşağıdan yukarıya $O(n)$ sürede geçerli bir Binary Heap'e dönüştüren işlemin yaygın teknik adı nedir?",
+              "answer": "heapify",
+              "accept": [
+                "build-heap",
+                "build heap",
+                "yığınlaştırma",
+                "yiginlastirma"
+              ],
+              "explanation": "`heapify` (Floyd algoritması), yaprak olmayan son düğümden köke doğru `sift-down` uygulayarak diziyi $O(n)$'de yığına çevirir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Top-K Problemleri ve Heap Sort",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Boyut-K Min-Heap ile Top-K Problemleri",
+              "body": "Büyük bir dizide veya canlı veri akışında **en büyük $K$ elemanı** bulmak için tüm veriyi sıralamak $O(n \\log n)$ zaman ve $O(n)$ bellek gerektirir. Bunun yerine boyutu $K$ ile sınırlı bir **Min-Heap** tutulur: yeni gelen eleman kökten (ilk $K$'nın en küçüğünden) büyükse kök çıkarılıp yeni eleman eklenir. Böylece toplam süre **$O(n \\log K)$**, bellek yalnızca **$O(K)$** olur!",
+              "example": "10 milyon siparişten en pahalı 10'unu bulmak: sadece 10 elemanlık Min-Heap yeterlidir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir veri akışındaki **en büyük $K$** elemanı bulmak için neden Max-Heap yerine boyutu $K$ olan bir **Min-Heap** kullanılır?",
+              "answer": "Tutulan $K$ adayın en küçüğüne $O(1)$'de bakıp ondan büyük yeni eleman geldiğinde onu $O(\\log K)$'da eleyebilmek için",
+              "distractors": [
+                "Max-Heap yalnızca negatif sayılarda çalıştığı için",
+                "Min-Heap tüm elemanları artan sırada sakladığı için",
+                "Max-Heap'te `push` işlemi $O(n)$ sürdüğü için"
+              ],
+              "explanation": "En büyük $K$ eleman arasında kalabilmek için aşılması gereken eşik, o $K$ elemanın en küçüğüdür; Min-Heap bu eşiği kökte $O(1)$'de sunar."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $n = 1024$ elemandan en büyük $K = 16$ elemanı bulmanın üç yöntemi karşılaştırılıyor. Boyut-$K$ Min-Heap yaklaşımı, $K$ kez doğrusal taramaya göre kaç kat daha az işlem yapmaktadır?",
+              "chart": {
+                "type": "bar",
+                "title": "n = 1024 Elemandan En Büyük K = 16 Elemanı Bulma İşlem Sayısı",
+                "labels": [
+                  "Boyut-K Min-Heap (n log₂ K)",
+                  "Tam Sıralama (n log₂ n)",
+                  "K Kez Tarama (n · K)"
+                ],
+                "values": [
+                  4096,
+                  10240,
+                  16384
+                ],
+                "y": "Yaklaşık işlem sayısı"
+              },
+              "answer": "4 kat daha az",
+              "distractors": [
+                "2 kat daha az",
+                "8 kat daha az",
+                "16 kat daha az"
+              ],
+              "explanation": "Grafikten $K$ kez tarama `16384`, boyut-$K$ Min-Heap ise `4096` işlem yapar; $16384 / 4096 = 4$ kattır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "En büyük $K$ elemanı bulurken $K \\ll n$ ise boyut-$K$ Min-Heap yaklaşımı, verinin tamamını RAM'de tutmaya gerek kalmadan akan veride (streaming) $O(K)$ bellekle çalışabilir.",
+              "answer": true,
+              "explanation": "Her eleman tek geçişte değerlendirilir ve bellekte yalnızca en büyük $K$ aday saklanır; bu büyük veri akışlarında devasa bellek tasarrufu sağlar."
+            },
+            {
+              "type": "info",
+              "title": "Heap Sort: Yerinde ve Garantili O(n log n)",
+              "body": "**Heap Sort**, diziyi önce yerinde **Max-Heap** yapar (`heapify`, $O(n)$). Ardından $n - 1$ adımda kökteki en büyük elemanı aktif bölümün sonuyla takas eder, yığın boyutunu 1 küçültür ve köke `sift-down` ($O(\\log n)$) uygular. **En kötü durumda bile $O(n \\log n)$** zaman ve **$O(1)$ yerinde bellek** sunar; fakat **kararsızdır** ve önbellek yerelliği Quick Sort'tan zayıftır.",
+              "example": "Max-Heap kökü sona taşındıkça dizinin sağ ucu büyükten küçüğe kesinleşir."
+            },
+            {
+              "type": "order",
+              "question": "Artan (küçükten büyüğe) sıralama yapan Max-Heap tabanlı Heap Sort'un adımlarını sıraya dizin.",
+              "items": [
+                "Diziyi yerinde `heapify` ile $O(n)$ sürede Max-Heap'e dönüştür",
+                "Kökteki en büyük elemanı (`A[0]`) aktif aralığın son elemanıyla takas et",
+                "Aktif yığın boyutunu 1 azaltarak son elemanı kesinleşmiş sıralı bölgeye al",
+                "Yeni köke `sift-down` uygula ve yığın boyutu 1 kalana dek tekrarla"
+              ],
+              "explanation": "Her adımda kalanların en büyüğü dizinin aktif sonuna konur; böylece dizi ek bellek açmadan artan sıraya yerleşir."
+            },
+            {
+              "type": "categorize",
+              "question": "1. ve 3. ünitedeki üç temel $O(n \\log n)$ sıralama algoritmasını belirgin özelliklerine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Merge Sort",
+                  "items": [
+                    "Doğal olarak kararlıdır (stable)",
+                    "Dizi üzerinde O(n) yardımcı bellek ister"
+                  ]
+                },
+                {
+                  "name": "Quick Sort",
+                  "items": [
+                    "Yüksek önbellek yerelliğiyle pratikte çok hızlıdır",
+                    "Kötü pivotla O(n²) en kötü durum riski vardır"
+                  ]
+                },
+                {
+                  "name": "Heap Sort",
+                  "items": [
+                    "Hem O(1) yerinde bellek hem en kötü durum O(n log n) garantisi",
+                    "Önce O(n) heapify sonra n-1 kez sift-down uygular"
+                  ]
+                }
+              ],
+              "explanation": "Kararlılık için Merge Sort, pratik hız için Quick Sort, bellek ve kesin en kötü durum garantisi için Heap Sort öne çıkar."
+            },
+            {
+              "type": "number",
+              "question": "$n = 1024$ elemanlı bir veri kümesinde en büyük $K = 8$ elemanı boyut-$K$ Min-Heap ile bulmak yaklaşık $n \\cdot \\log_2 K$ işlem gerektirir. Bu çarpım kaçtır?",
+              "answer": 3072,
+              "tolerance": 0,
+              "unit": "işlem",
+              "hint": "$\\log_2 8 = 3$ değerini $1024$ ile çarpın.",
+              "solution": "log2(K) = log2(8) = 3\nİşlem sayısı = n * log2(K) = 1024 * 3\nSonuç = 3072 işlem.",
+              "explanation": "Tam sıralama $1024 \\times 10 = 10240$ işlem yaparken, boyut-8 Min-Heap bunu $3072$ işleme indirir."
+            },
+            {
+              "type": "fill",
+              "text": "En büyük $K$ elemanı bulmak için boyutu $K$ olan bir {{Min-Heap}} tutulduğunda zaman karmaşıklığı {{O(n log K)}} ve ek bellek {{O(K)}} olur.",
+              "distractors": [
+                "Max-Heap",
+                "O(n²)",
+                "O(n)"
+              ],
+              "explanation": "En küçük $K$ eleman sorulsaydı bu kez boyutu $K$ olan bir Max-Heap kullanılıp aynı $O(n \\log K)$ zaman elde edilirdi."
+            },
+            {
+              "type": "build",
+              "question": "Veri akışındaki her `x` değeriyle en büyük `K` elemanı tutan Min-Heap `h`'yi güncelleyen bloğu oluşturun.",
+              "answer": [
+                "if len(h) < K: heappush(h, x)",
+                "elif x > h[0]:",
+                "heapreplace(h, x)"
+              ],
+              "distractors": [
+                "elif x < h[0]:",
+                "heappop(h)"
+              ],
+              "explanation": "Yığında henüz `K` elemandan az varsa doğrudan eklenir; doluysa ve `x` en küçük aday `h[0]`'dan büyükse kök `x` ile değiştirilir."
+            },
+            {
+              "type": "multi",
+              "question": "Heap Sort algoritması hakkında doğru olan ifadeleri seçin.",
+              "answers": [
+                "Yardımcı dizi açmadan $O(1)$ ek bellekle yerinde çalışır",
+                "Eşit anahtarlı elemanların göreli sırasını bozabileceği için kararsız (unstable) bir sıralamadır"
+              ],
+              "distractors": [
+                "Zaten sıralı bir dizide $O(n^2)$ en kötü duruma düşer",
+                "Kararlılık gerektiren çok sütunlu sıralamalar için ilk tercihtir"
+              ],
+              "explanation": "Heap Sort her girdide $O(n \\log n)$ ve $O(1)$ bellek garantisi verir, ancak kök-son takasları nedeniyle kararsızdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Heap Sort Neden Pratikte Quick Sort'tan Yavaştır?",
+              "back": "Her ikisi de ortalama O(n log n) olsa da Heap Sort sift-down sırasında bellekte uzak indekslere (2i+1) sıçradığından önbellek ıskalamaları (cache miss) artar; Quick Sort ise belleği ardışık tarar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Graf Gezinmesi, Topolojik Sıralama ve En Kısa Yollar",
+      "description": "Komşuluk listesi ve matrisi kıyası, BFS ile en kısa yol ve ızgara adaları, DFS ile döngü tespiti, Kahn topolojik sıralaması ve Dijkstra.",
+      "emoji": "🕸️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Graf Temsilleri: Komşuluk Listesi ve Komşuluk Matrisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Komşuluk Matrisi ve Komşuluk Listesi",
+              "body": "Bir graf $V$ düğüm ve $E$ kenardan oluşur; yönlü/yönsüz veya ağırlıklı olabilir. **Komşuluk Matrisi**, $V \\times V$ boyutlu tabloda kenarları saklar: bellek $O(V^2)$, `(u, v)` kenar kontrolü $O(1)$, bir düğümün tüm komşularını gezme $O(V)$ sürer. **Komşuluk Listesi** ise her düğümün yalnızca kendi komşularını tutar: bellek **$O(V + E)$**, komşuları gezme $O(\\deg(u))$ olur.",
+              "example": "V = 100.000 şehirli yol haritası: matris 10^10 hücre, liste yalnızca birkaç yüz bin kayıt."
+            },
+            {
+              "type": "choice",
+              "question": "$V = 100.000$ kullanıcı ve ortalama 20 arkadaşa sahip ($E \\approx 1.000.000$) seyrek bir sosyal ağ için neden komşuluk matrisi yerine komşuluk listesi seçilir?",
+              "answer": "Matris $O(V^2) = 10^{10}$ hücreyle belleği tüketirken liste yalnızca $O(V + E)$ bellek harcar",
+              "distractors": [
+                "Matris yönsüz grafları temsil edemediği için",
+                "Listede her kenar kontrolü her zaman matristen hızlı olduğu için",
+                "Matris ağırlıklı kenar değerlerini saklayamadığı için"
+              ],
+              "explanation": "Seyrek graflarda matrisin neredeyse tamamı sıfırlarla dolar; komşuluk listesi yalnızca var olan kenarları saklayarak dev bellek tasarrufu sağlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yönsüz bir grafın komşuluk matrisi ana köşegene göre simetriktir; yani her `(u, v)` çifti için `M[u][v] == M[v][u]` sağlanır.",
+              "answer": true,
+              "explanation": "Yönsüz kenar her iki yönde de geçerli olduğundan `u`'dan `v`'ye ve `v`'den `u`'ya aynı değer yazılır."
+            },
+            {
+              "type": "number",
+              "question": "$V = 6$ düğümlü, kendine döngü ve paralel kenar içermeyen **yönsüz** bir grafta olabilecek en fazla kenar sayısı $\\frac{V(V - 1)}{2}$ kaçtır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "kenar",
+              "hint": "6 düğümden kaç farklı 2'li çift seçilebilir?",
+              "solution": "Maksimum yönsüz kenar = V * (V - 1) / 2\nV = 6 için: 6 * 5 / 2 = 30 / 2\nSonuç = 15 kenar.",
+              "explanation": "Her düğüm diğer 5 düğümle bağlanırsa $6 \\times 5 = 30$ uç oluşur; her yönsüz kenar iki kez sayıldığı için ikiye bölünerek `15` bulunur."
+            },
+            {
+              "type": "info",
+              "title": "Seyrek-Yoğun Kıyası ve Karma Kümesi Listesi",
+              "body": "Kenar sayısı $E \\approx O(V)$ olan graflar **seyrek (sparse)**, $E \\approx O(V^2)$ olanlar **yoğun (dense)** olarak adlandırılır. Dizi tabanlı komşuluk listesinde `(u, v)` kenar kontrolü $O(\\deg(u))$ sürer; ancak her düğümün komşuları 2. ünitedeki **Karma Kümesi (Hash Set)** içinde saklanırsa hem $O(V + E)$ bellek korunur hem de kenar kontrolü ortalama **$O(1)$** olur.",
+              "example": "adj[u] bir Hash Set ise `v in adj[u]` sorgusu ortalama O(1) sürede yanıtlanır."
+            },
+            {
+              "type": "match",
+              "question": "Graf işlemlerini ilgili temsilin karmaşıklığıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Komşuluk matrisinde `(u, v)` kenar kontrolü",
+                  "$O(1)$"
+                ],
+                [
+                  "Komşuluk matrisinde `u`'nun tüm komşularını gezme",
+                  "$O(V)$"
+                ],
+                [
+                  "Komşuluk listesinde tüm grafın belleği",
+                  "$O(V + E)$"
+                ],
+                [
+                  "Dizi tabanlı komşuluk listesinde `(u, v)` kenar kontrolü",
+                  "$O(\\deg(u))$"
+                ]
+              ],
+              "explanation": "Matris kenar varlığını doğrudan indeksle $O(1)$'de kontrol eder; ancak bir düğümün tek bir komşusu bile olsa tüm $V$ sütunu tarar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki durumları Komşuluk Listesi ve Komşuluk Matrisi tercihlerine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Komşuluk Listesi Uygun",
+                  "items": [
+                    "Milyonlarca düğümlü seyrek yol haritası",
+                    "BFS ve DFS ile tüm kenarları O(V + E) sürede gezmek",
+                    "Az kenarlı sosyal ağlarda bellek tasarrufu sağlamak"
+                  ]
+                },
+                {
+                  "name": "Komşuluk Matrisi Uygun",
+                  "items": [
+                    "Düğüm sayısı küçük ve neredeyse tüm çiftler bağlı (yoğun)",
+                    "En kötü durumda bile kesin O(1) kenar ağırlığı okumak",
+                    "Matris çarpımı temelli graf işlemleri yapmak"
+                  ]
+                }
+              ],
+              "explanation": "Seyrek büyük graflarda komşuluk listesi standarttır; küçük ve yoğun graflarda matrisin kesin $O(1)$ erişimi avantajlıdır."
+            },
+            {
+              "type": "number",
+              "question": "$V = 10$ düğüm ve $E = 14$ kenarlı **yönsüz** bir grafın komşuluk listesinde tüm listelerdeki toplam komşu kaydı ($2E$) kaçtır?",
+              "answer": 28,
+              "tolerance": 0,
+              "unit": "kayıt",
+              "hint": "Yönsüz her kenar iki uç düğümün listesine de eklenir.",
+              "solution": "Her yönsüz (u, v) kenarı hem adj[u] hem adj[v] listesinde yer alır.\nToplam kayıt = 2 * E\nE = 14 için: 2 * 14 = 28 kayıt.",
+              "explanation": "Yönlü grafta toplam kayıt $E$ iken, yönsüz grafta her kenar iki tarafta tutulduğu için toplam $2E = 28$ olur (dereceler toplamı $2E$)."
+            },
+            {
+              "type": "fill",
+              "text": "Yol ve sosyal ağlar kenarları az olduğundan {{seyrek}} graflardır ve bellek için {{komşuluk listesi}} ile tutulur; her düğümün komşuları {{karma kümesi}} yapısında tutulursa kenar varlığı ortalama $O(1)$'de kontrol edilir.",
+              "distractors": [
+                "yoğun",
+                "komşuluk matrisi",
+                "yığın"
+              ],
+              "explanation": "Karma kümesi tabanlı komşuluk listesi, seyrek bellekle hızlı kenar kontrolünü birleştiren pratik bir mühendislik çözümüdür."
+            },
+            {
+              "type": "build",
+              "question": "Yönsüz bir grafta `(u, v)` kenarını komşuluk listesi `adj` yapısına ekleyen iki ifadeyi oluşturun.",
+              "answer": [
+                "adj[u].append(v)",
+                "adj[v].append(u)"
+              ],
+              "distractors": [
+                "adj[u][v] = 1",
+                "adj[u].pop(v)"
+              ],
+              "explanation": "Yönsüz grafta bağlantı iki yönlü olduğu için `v` hem `u`'nun listesine hem de `u`, `v`'nin listesine eklenir."
+            },
+            {
+              "type": "multi",
+              "question": "Graf temsilleri hakkında doğru ifadeleri seçin.",
+              "answers": [
+                "Komşuluk listesinde tüm grafı gezen BFS/DFS $O(V + E)$ sürede çalışır",
+                "Komşuluk matrisinde aynı BFS/DFS tüm satırları taradığı için $O(V^2)$ sürer"
+              ],
+              "distractors": [
+                "Komşuluk listesi ağırlıklı grafları saklayamaz",
+                "Yönlü grafların komşuluk matrisi her zaman simetriktir"
+              ],
+              "explanation": "Komşuluk listesi `(komsu, agirlik)` çiftleriyle ağırlıklı grafları rahatça tutar; yönlü matris ise genel olarak simetrik değildir."
+            },
+            {
+              "type": "type",
+              "question": "Yönsüz bir grafta bir düğüme doğrudan bağlı olan kenar sayısına ne ad verilir?",
+              "answer": "derece",
+              "accept": [
+                "degree",
+                "düğüm derecesi",
+                "dugum derecesi"
+              ],
+              "explanation": "Bir düğümün komşu sayısı o düğümün derecesi (`deg(u)`) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "BFS ile Ağırlıksız En Kısa Yol ve Izgara (Grid) Adaları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ağırlıksız En Kısa Yol ve Ziyaret Kümesi",
+              "body": "Grafta **BFS (Genişlik Öncelikli Arama)** bir FIFO kuyruk ve `ziyaret` kümesiyle kaynaktan $0, 1, 2, \\dots$ kenar uzaklıktaki katmanları sırayla keşfeder. Bu sayede tüm kenar ağırlıklarının eşit (ağırlıksız) olduğu graflarda hedefe ilk ulaştığı yol kesinlikle **en kısa yoldur**. Zaman karmaşıklığı $O(V + E)$'dir ve düğüm **kuyruğa eklenirken** ziyaret edildi diye işaretlenir.",
+              "example": "ziyaret.add(komsu); kuyruk.append((komsu, mesafe + 1))"
+            },
+            {
+              "type": "choice",
+              "question": "BFS'te bir komşu düğüm neden kuyruktan çıkarılırken değil de **kuyruğa eklenirken** `ziyaret` kümesine alınmalıdır?",
+              "answer": "Aynı düğümün başka komşular tarafından kuyruğa defalarca eklenmesini önlemek için",
+              "distractors": [
+                "Kuyruktan çıkarma işlemi $O(n)$ sürdüğü için",
+                "Kuyruk LIFO (son giren ilk çıkar) çalıştığı için",
+                "Ziyaret kümesine yalnızca hedef düğüm eklendiği için"
+              ],
+              "explanation": "Çıkarılırken işaretlenirse aynı katmandaki birden çok düğüm aynı komşuyu tekrar tekrar kuyruğa atar; bu da bellek ve zaman patlamasına yol açabilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "3. ünitedeki ikili ağaç BFS'inden farklı olarak, genel graflar döngü içerebildiği için `ziyaret` kümesi olmadan graf BFS sonsuz döngüye girebilir.",
+              "answer": true,
+              "explanation": "Ağaçlarda çevrim yoktur ve yön hep aşağıdır; genel graflarda komşular arası geri dönüşler bulunduğu için `ziyaret` kümesi şarttır."
+            },
+            {
+              "type": "number",
+              "question": "`A-B`, `A-C`, `B-D`, `C-E`, `D-F`, `E-F`, `B-E` kenarlarına sahip ağırlıksız yönsüz grafta `A`'dan `F`'ye en kısa yol kaç kenar uzunluğundadır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "kenar",
+              "hint": "A'dan başlayarak uzaklık 1, uzaklık 2 ve uzaklık 3 katmanlarını yazın.",
+              "solution": "Mesafe 0: {A}\nMesafe 1: {B, C}\nMesafe 2: {D, E} (B'den D ve E'ye, C'den E'ye)\nMesafe 3: {F} (D veya E'den F'ye)\nEn kısa yol uzunluğu = 3 kenar.",
+              "explanation": "`A -> B -> D -> F` (veya `A -> C -> E -> F`) yolu 3 kenarlıdır; 2 kenarda `F`'ye ulaşan bir yol yoktur."
+            },
+            {
+              "type": "info",
+              "title": "2B Izgara (Grid) Problemleri: Labirent ve Adalar",
+              "body": "$R$ satır ve $C$ sütunlu bir 2B ızgara örtük bir graftır: her hücre düğüm, dört yönlü yatay ve dikey komşular kenardır. Hücre başına en fazla 4 komşu olduğundan $V = R \\cdot C$ ve $E = O(R \\cdot C)$ olur; labirentte en kısa adım veya kara adası sayımı BFS ile **$O(R \\cdot C)$** sürede çözülür.",
+              "example": "4 yön vektörü: (-1,0), (1,0), (0,-1), (0,1). Ziyaret edilmemiş her '1'den BFS başlat."
+            },
+            {
+              "type": "choice",
+              "question": "$R \\times C$ boyutlu bir labirentte her adım 1 birim maliyetliyse, başlangıçtan çıkışa en az adımda ulaşmak için en uygun yöntem ve zaman karmaşıklığı nedir?",
+              "answer": "BFS, $O(R \\cdot C)$ zaman",
+              "distractors": [
+                "DFS, $O(R \\cdot C)$ zamanda her zaman ilk bulduğu yol en kısadır",
+                "Quick Sort, $O(R \\log C)$ zaman",
+                "İkili arama, $O(\\log(R \\cdot C))$ zaman"
+              ],
+              "explanation": "Her adım eşit (1) maliyetli olduğundan BFS hedefe ilk ulaştığında en kısa yolu garanti eder ve her hücreyi en fazla bir kez işler: $O(R \\cdot C)$."
+            },
+            {
+              "type": "order",
+              "question": "Ağırlıksız grafta `baslangic` düğümünden `hedef` düğümüne en kısa mesafeyi bulan BFS adımlarını sıraya dizin.",
+              "items": [
+                "Kuyruğu `(baslangic, 0)` ile başlat ve `baslangic` düğümünü `ziyaret` kümesine ekle",
+                "Kuyruk boş değilken önünden `(u, mesafe)` çiftini çıkar",
+                "`u == hedef` ise `mesafe` değerini en kısa yol olarak hemen döndür",
+                "`u`'nun ziyaret edilmemiş her `v` komşusunu işaretle ve `(v, mesafe + 1)` olarak kuyruğa ekle"
+              ],
+              "explanation": "FIFO sırası mesafeleri artan biçimde işlediğinden `u == hedef` olduğu ilk anda bulunan mesafe kesinlikle minimumdur."
+            },
+            {
+              "type": "build",
+              "question": "2B ızgarada `(nr, nc)` komşu hücresinin sınırlar içinde ve ziyaret edilmemiş olduğunu doğrulayan `if` koşulunu oluşturun.",
+              "answer": [
+                "if",
+                "0 <= nr < R",
+                "and",
+                "0 <= nc < C",
+                "and (nr, nc) not in ziyaret:"
+              ],
+              "distractors": [
+                "0 < nr <= R",
+                "and (nr, nc) in ziyaret:"
+              ],
+              "explanation": "0-tabanlı $R \\times C$ ızgarada geçerli indeksler `0 <= nr < R` ve `0 <= nc < C` aralığındadır; ek olarak hücre daha önce gezilmemiş olmalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Ağırlıksız graflarda BFS katman katman ilerlediği için ilk ulaştığı yol kesinlikle {{en kısa}} yoldur; komşuluk listesiyle toplam karmaşıklığı {{O(V + E)}} olur, ancak farklı kenar ağırlıkları varsa BFS tek başına {{yetersiz}} kalır.",
+              "distractors": [
+                "en uzun",
+                "O(V²)",
+                "garantili"
+              ],
+              "explanation": "Kenar ağırlıkları farklılaştığında en az kenarlı yol en ucuz yol olmayabilir; o durumda Dijkstra gibi ağırlık duyarlı algoritmalar gerekir."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki $3 \\times 4$'lük haritada `1` kara, `0` sudur (yalnızca 4-yönlü yatay/dikey komşuluk bağlar):\nSatır 0: `1 1 0 0`\nSatır 1: `1 0 0 1`\nSatır 2: `0 0 1 1`\nBu haritada kaç ayrı kara adası vardır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "ada",
+              "hint": "Çapraz hücrelerin 4-yönlü komşu olmadığını unutmayın.",
+              "solution": "1. ada: (0,0), (0,1), (1,0) birbirine yatay/dikey bağlı.\n2. ada: (1,3), (2,3), (2,2) birbirine yatay/dikey bağlı.\nİki bölge arasında 4-yönlü bağlantı yok -> toplam 2 ada.",
+              "explanation": "Ziyaret edilmemiş ilk `1` olan `(0,0)`'dan başlayan BFS 3 hücrelik ilk adayı, `(1,3)`'ten başlayan ikinci BFS 3 hücrelik ikinci adayı işaretler."
+            },
+            {
+              "type": "multi",
+              "question": "2B ızgara üzerinde BFS çalıştırmak hakkında hangileri doğrudur?",
+              "answers": [
+                "Her hücre en fazla bir kez ziyaret edildiği ve en fazla 4 komşusuna bakıldığı için zaman $O(R \\cdot C)$ olur",
+                "Birden fazla başlangıç noktası varsa hepsi başta mesafe 0 ile kuyruğa konarak çok kaynaklı (multi-source) BFS yapılabilir"
+              ],
+              "distractors": [
+                "Izgarayı önce $O((RC)^2)$ boyutlu komşuluk matrisine dönüştürmek zorunludur",
+                "BFS yalnızca kare ($R = C$) ızgaralarda çalışır"
+              ],
+              "explanation": "Izgara zaten 4-yönlü komşulukla örtük bir graftır; ayrıca çok kaynaklı BFS (ör. en yakın çıkışa uzaklık) aynı $O(R \\cdot C)$ sürede çözülür."
+            },
+            {
+              "type": "flashcard",
+              "front": "BFS Ağırlıklı Grafta Neden Yetmez?",
+              "back": "BFS en az kenar sayısını eniyiler. Toplam ağırlığı 100 olan 1 kenarlık yol, toplam ağırlığı 6 olan 3 kenarlık yoldan önce bulunacağı için pozitif ağırlıklı graflarda Dijkstra kullanılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "DFS, Bağlı Bileşenler ve Döngü Tespiti",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Graf DFS ve Bağlı Bileşenler",
+              "body": "**DFS (Derinlik Öncelikli Arama)** bir dalda gidebildiği kadar derine iner ve çıkmaza ulaşınca geri döner; komşuluk listesinde zamanı **$O(V + E)$**'dir. Yönsüz bir grafta **bağlı bileşen (connected component)** sayısını bulmak için tüm düğümler gezilir; henüz ziyaret edilmemiş her düğümden yeni bir DFS başlatılıp bileşen sayacı 1 artırılır.",
+              "example": "Bağlantısız tek bir düğüm (kenarsız) bile tek başına 1 bağlı bileşen sayılır."
+            },
+            {
+              "type": "choice",
+              "question": "$V = 7$ düğümlü (`0..6`) yönsüz bir grafta kenarlar yalnızca `(0, 1)`, `(1, 2)`, `(3, 4)` ve `(5, 6)` ise bu grafta kaç bağlı bileşen vardır?",
+              "answer": "`3`",
+              "distractors": [
+                "`4`",
+                "`2`",
+                "`1`"
+              ],
+              "explanation": "Düğümler `{0, 1, 2}`, `{3, 4}` ve `{5, 6}` olmak üzere birbirinden bağımsız 3 bağlı bileşene ayrılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yönsüz bir grafta DFS yaparken zaten ziyaret edilmiş bir `v` komşusu görülürse ve `v` mevcut düğüme doğrudan gelinen `ebeveyn` (parent) düğümü değilse, grafta kesinlikle döngü vardır.",
+              "answer": true,
+              "explanation": "Yönsüz kenar iki yönlü olduğu için doğrudan ebeveyne geri bakmak normaldir; ancak ebeveyn dışında daha önce ziyaret edilmiş bir düğüme ulaşmak ikinci bir yol, yani döngü demektir."
+            },
+            {
+              "type": "info",
+              "title": "Yönlü Graflarda 3-Durumlu Döngü Tespiti",
+              "body": "Yönlü graflarda tek bir `ziyaret` kümesi yetmez! Örneğin elmas şeklindeki `A -> B -> D` ve `A -> C -> D` yönlü grafında döngü yoktur, ama `D` iki yoldan görülür. Çözüm **3 durum (renk)** tutmaktır: `0` (ziyaret edilmedi), `1` (aktif çağrı yığınında), `2` (tamamlandı). Yalnızca durumu **`1`** olan düğüme kenar (geri kenar) çıkarsa yönlü döngü vardır.",
+              "example": "Elmas grafta C->D anında D'nin durumu 2'dir; dolayısıyla sahte döngü uyarısı verilmez."
+            },
+            {
+              "type": "choice",
+              "question": "`A -> B`, `A -> C`, `B -> D`, `C -> D` kenarlı yönlü grafta DFS önce `A -> B -> D` dalını bitirip `D`'yi durum `2` (tamamlandı) yapar. Sonra `C -> D` kenarı incelendiğinde ne sonuç çıkar?",
+              "answer": "Döngü yoktur; çünkü `D` aktif çağrı yığınında (`1`) değil, tamamlanmış (`2`) durumdadır",
+              "distractors": [
+                "Döngü vardır; çünkü `D` daha önce ziyaret edilmiştir",
+                "Döngü vardır; çünkü `D`'nin giriş derecesi 2'dir",
+                "Algoritma `D`'yi tekrar `1` yapıp sonsuz döngüye girer"
+              ],
+              "explanation": "Yönlü grafta yalnızca şu an üstünde bulunduğumuz ata düğümlerden birine (durum `1`) dönüş yapmak çevrim oluşturur; tamamlanmış (`2`) bir düğüme birleşmek çevrim değildir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki döngü tespiti kurallarını Yönsüz ve Yönlü graf olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Yönsüz Graf Döngü Tespiti",
+                  "items": [
+                    "Tek bir ziyaret kümesi ve `ebeveyn` parametresi yeterlidir",
+                    "`v != ebeveyn` olan ziyaretli komşu döngü kanıtlar",
+                    "Kenarlar çift yönlü olduğundan ebeveyne dönüş yoksayılır"
+                  ]
+                },
+                {
+                  "name": "Yönlü Graf Döngü Tespiti",
+                  "items": [
+                    "3 durum (0: yeni, 1: aktif yığında, 2: tamamlandı) gerekir",
+                    "Yalnızca durum `1` düğümüne giden geri kenar döngü kanıtlar",
+                    "Elmas (diamond) şeklindeki çapraz/ileri kenarlar döngü değildir"
+                  ]
+                }
+              ],
+              "explanation": "Yönlü kenarlarda iki farklı dalın aynı düğümde birleşmesi çevrim oluşturmadığı için aktif yol (`1`) ile bitmiş düğüm (`2`) ayrılmalıdır."
+            },
+            {
+              "type": "match",
+              "question": "Yönlü DFS'teki 3 durum kodunu anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Durum `0` (Beyaz)",
+                  "Henüz hiç keşfedilmemiş düğüm"
+                ],
+                [
+                  "Durum `1` (Gri)",
+                  "Aktif çağrı yığınında işlenen düğüm; buraya kenar = döngü"
+                ],
+                [
+                  "Durum `2` (Siyah)",
+                  "Kendisi ve tüm komşu dalları bitmiş düğüm; buraya kenar güvenli"
+                ]
+              ],
+              "explanation": "Üç renkli (beyaz-gri-siyah) durum izleme, yönlü graflarda döngü tespitinin standart ve $O(V + E)$ yöntemidir."
+            },
+            {
+              "type": "build",
+              "question": "Yönlü grafta 3-durumlu `dfs(u)` içinde `u`'nun komşularını tarayarak döngü tespit eden bloğu kurun.",
+              "answer": [
+                "for v in adj[u]:",
+                "if durum[v] == 1:",
+                "return True",
+                "if durum[v] == 0 and dfs(v):",
+                "return True"
+              ],
+              "distractors": [
+                "if durum[v] == 2:",
+                "return False"
+              ],
+              "explanation": "Komşu `v` aktif yığındaysa (`1`) hemen `True` (döngü var) döner; henüz gezilmediyse (`0`) özyinelemeli araştırılır."
+            },
+            {
+              "type": "fill",
+              "text": "Yönsüz grafta döngü tespitinde doğrudan geri dönülen {{ebeveyn}} düğümü elenir; yönlü grafta ise yalnızca {{aktif yığın}} (durum 1) içindeki bir düğüme ulaşan geri kenar döngü olduğunu kanıtlar.",
+              "distractors": [
+                "kök",
+                "tamamlanmış",
+                "kuyruk"
+              ],
+              "explanation": "Bu ayrım, yönlü çevrimsiz graflarda (DAG) sahte döngü alarmlarını engeller."
+            },
+            {
+              "type": "order",
+              "question": "3-durumlu yönlü DFS'te bir `u` düğümü ziyaret edilirken gerçekleşen olayları doğru sıraya dizin.",
+              "items": [
+                "`u` düğümünün durumunu `1` (aktif yığında) olarak işaretle",
+                "`u`'nun her `v` komşusu için durum `1` kontrolü yap (varsa döngü bildir)",
+                "Durumu `0` olan komşular için `dfs(v)` özyinelemesini çağır",
+                "Tüm komşular döngüsüz bitince `u`'nun durumunu `2` (tamamlandı) yap"
+              ],
+              "explanation": "Düğüm yığına girerken `1`, yığından çıkarken `2` yapılır; böylece durum `1` kümesi her an tam olarak aktif çağrı yolunu temsil eder."
+            },
+            {
+              "type": "number",
+              "question": "6 düğümlü (`0..5`) yönsüz bir grafta yalnızca `(0, 1)`, `(1, 2)` ve `(3, 4)` kenarları vardır (`5` düğümünün hiç kenarı yoktur). Bu grafta toplam kaç bağlı bileşen bulunur?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "bileşen",
+              "hint": "Kenarsız tek başına duran `5` düğümünü de saymayı unutmayın.",
+              "solution": "1. bileşen: {0, 1, 2}\n2. bileşen: {3, 4}\n3. bileşen: {5} (izole düğüm)\nToplam = 3 bağlı bileşen.",
+              "explanation": "İzole bir düğüm tek başına 1 bağlı bileşen oluşturur; bu nedenle tüm düğümler üzerinde dış döngü çalıştırılır."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki derslerle birlikte düşünüldüğünde, BFS ve DFS hakkında hangileri doğrudur?",
+              "answers": [
+                "Her ikisi de komşuluk listesiyle $O(V + E)$ zamanda tüm erişilebilir düğümleri gezer",
+                "Yönsüz grafta bağlı bileşen saymak için hem BFS hem DFS kullanılabilir"
+              ],
+              "distractors": [
+                "DFS ağırlıksız graflarda daima en kısa yolu ilk adımda garanti eder",
+                "DFS bellek karmaşıklığı her zaman $O(1)$'dir"
+              ],
+              "explanation": "DFS en kısa yolu garantilemez ve yığın için $O(V)$'ye kadar bellek kullanabilir; ancak erişilebilirlik, bileşen sayma ve döngü tespitinde $O(V + E)$ ile çok etkilidir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Topolojik Sıralama (DAG) ve Dijkstra En Kısa Yol",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "DAG ve Kahn Topolojik Sıralaması",
+              "body": "**Topolojik sıralama**, yalnızca **yönlü çevrimsiz graflarda (DAG)** tanımlıdır ve her `u -> v` bağımlılığı için `u`'nun `v`'den önce geldiği sıradır (ör. ders önkoşulları). **Kahn algoritması**, her düğümün giriş derecesini (`in-degree`) sayar, `0` olanları kuyruğa atar ve çıkardıkça komşuların derecesini azaltır ($O(V + E)$). Çıktı boyutu $V$'den küçükse grafta **döngü** vardır!",
+              "example": "Giriş derecesi 0 olan tüm önkoşulsuz dersler önce alınabilir."
+            },
+            {
+              "type": "choice",
+              "question": "`A -> B`, `A -> C`, `B -> D` ve `C -> D` önkoşullarına sahip bir DAG'da aşağıdakilerden hangisi geçerli bir topolojik sıralamadır?",
+              "answer": "`A, C, B, D`",
+              "distractors": [
+                "`A, D, B, C`",
+                "`B, A, C, D`",
+                "`D, B, C, A`"
+              ],
+              "explanation": "`A` hem `B` hem `C`'den önce, `D` ise hem `B` hem `C`'den sonra gelmelidir. `B` ve `C` arasında bağımlılık olmadığından `A, B, C, D` ve `A, C, B, D` ikisi de geçerlidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kahn algoritması bittiğinde üretilen topolojik sıradaki düğüm sayısı toplam düğüm sayısı $V$'den küçükse, grafta mutlaka yönlü bir döngü vardır.",
+              "answer": true,
+              "explanation": "Döngü içindeki düğümlerin giriş derecesi birbirine bağımlı olduğundan asla sıfıra düşmez ve kuyruğa giremez; bu da döngüyü kesin biçimde ortaya çıkarır."
+            },
+            {
+              "type": "number",
+              "question": "`0 -> 2`, `1 -> 2`, `2 -> 3`, `1 -> 3` kenarlarına sahip 4 düğümlü (`0..3`) bir DAG'da, Kahn algoritmasının başlangıcında `in-degree == 0` olan kaç düğüm kuyruğa eklenir?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "düğüm",
+              "hint": "Her düğüme gelen ok sayısını (`in-degree`) ayrı ayrı sayın.",
+              "solution": "in-degree(0) = 0\nin-degree(1) = 0\nin-degree(2) = 2 (0 ve 1'den)\nin-degree(3) = 2 (1 ve 2'den)\nBaşlangıçta 0 dereceli 2 düğüm (0 ve 1) kuyruğa girer.",
+              "explanation": "Yalnızca `0` ve `1` düğümlerinin önkoşulu yoktur; bu nedenle başlangıç kuyruğuna 2 düğüm alınır."
+            },
+            {
+              "type": "info",
+              "title": "Pozitif Ağırlıklı En Kısa Yol: Dijkstra",
+              "body": "Kenar ağırlıkları negatif olmayan ($w \\ge 0$) bir grafta tek kaynaktan tüm düğümlere en kısa yolu **Dijkstra algoritması** bulur. 3. ünitedeki **Min-Heap** ile şu ana dek en küçük mesafeli düğüm `u` seçilir ve komşuları gevşetilir (`dist[u] + w < dist[v]`). Toplam zaman **$O((V + E) \\log V)$**'dir. Ancak **negatif kenar ağırlığı** varsa Dijkstra doğru sonucu garanti etmez!",
+              "example": "Navigasyonda süreler/mesafeler pozitif olduğu için Dijkstra tabanlı algoritmalar kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Kenar ağırlıklarından biri negatif olduğunda Dijkstra algoritması neden hatalı sonuç üretebilir?",
+              "answer": "Min-Heap'ten çekilip kesinleştirilen bir düğümün mesafesi, sonradan geçilen negatif bir kenarla daha da kısalabileceğinden",
+              "distractors": [
+                "Min-Heap negatif sayıları karşılaştıramadığı için",
+                "Negatif kenar olduğunda komşuluk listesi kurulamayacağı için",
+                "Negatif ağırlık grafı otomatik olarak yönsüz yaptığı için"
+              ],
+              "explanation": "Dijkstra açgözlü biçimde kuyruktan çekilen en küçük mesafenin artık küçülemeyeceğini varsayar; negatif kenar bu varsayımı bozar."
+            },
+            {
+              "type": "order",
+              "question": "Min-Heap tabanlı Dijkstra algoritmasının yürütme adımlarını doğru sıraya dizin.",
+              "items": [
+                "Tüm mesafeleri sonsuz (`∞`), kaynağın mesafesini `0` yap ve `(0, kaynak)` çiftini Min-Heap'e ekle",
+                "Min-Heap'ten en küçük mesafeli `(d, u)` çiftini çıkar; `d > dist[u]` ise eski kayıt olduğu için atla",
+                "`u`'nun her `(v, w)` komşusu için `d + w < dist[v]` kontrolü yap",
+                "Daha kısa yol bulunduysa `dist[v] = d + w` güncelle ve `(dist[v], v)` çiftini Min-Heap'e ekle"
+              ],
+              "explanation": "Eski (stale) heap kayıtlarını `d > dist[u]` ile atlayarak her düğümü yalnızca en kısa mesafesi kesinleştiğinde gevşetiriz."
+            },
+            {
+              "type": "build",
+              "question": "Dijkstra algoritmasında `(u, v)` kenarı ağırlığı `w` iken yapılan kenar gevşetme (relaxation) kodunu birleştirin.",
+              "answer": [
+                "if",
+                "dist[u] + w < dist[v]:",
+                "dist[v] = dist[u] + w",
+                "heappush(pq, (dist[v], v))"
+              ],
+              "distractors": [
+                "dist[u] + w > dist[v]:",
+                "dist[v] = w"
+              ],
+              "explanation": "`u` üzerinden `v`'ye gitmek bilinen `dist[v]` değerinden daha ucuzsa `dist[v]` güncellenir ve yeni mesafe Min-Heap'e eklenir."
+            },
+            {
+              "type": "number",
+              "question": "Yönlü ağırlıklı bir grafta `S -> A (4)`, `S -> B (1)`, `B -> A (2)`, `A -> T (3)` ve `B -> T (8)` kenarları vardır. Dijkstra ile `S`'den `T`'ye en kısa yolun toplam maliyeti kaçtır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "`S -> A` doğrudan 4 tutsa da `B` üzerinden `A`'ya daha ucuza gidilebilir mi?",
+              "solution": "Başlangıç: dist[S] = 0\nS'den gevşetme: dist[B] = 1, dist[A] = 4\nB(1) seçilir: dist[A] = min(4, 1+2) = 3, dist[T] = 1+8 = 9\nA(3) seçilir: dist[T] = min(9, 3+3) = 6\nEn kısa yol S -> B -> A -> T = 6.",
+              "explanation": "`S -> B -> A -> T` yolu `1 + 2 + 3 = 6` maliyetle hem `S -> A -> T` (`7`) hem `S -> B -> T` (`9`) yollarından daha kısadır."
+            },
+            {
+              "type": "match",
+              "question": "Bu ünitedeki tüm graf problemlerini en uygun algoritmayla eşleştirin.",
+              "pairs": [
+                [
+                  "Ağırlıksız grafta en kısa yol",
+                  "BFS — $O(V + E)$"
+                ],
+                [
+                  "Pozitif ağırlıklı grafta tek kaynak en kısa yol",
+                  "Dijkstra + Min-Heap — $O((V + E) \\log V)$"
+                ],
+                [
+                  "Önkoşullu görevleri sıralama (DAG)",
+                  "Kahn Topolojik Sıralama — $O(V + E)$"
+                ],
+                [
+                  "Yönlü grafta döngü tespiti",
+                  "3-Durumlu DFS — $O(V + E)$"
+                ]
+              ],
+              "explanation": "Ağırlık ve yön yapısına göre doğru graf algoritmasını seçmek hem doğruluğu hem optimal hızı belirler."
+            },
+            {
+              "type": "fill",
+              "text": "Topolojik sıralama yalnızca {{DAG}} yapısındaki graflarda geçerlidir; pozitif ağırlıklı en kısa yolda Dijkstra sıradaki en yakın düğümü {{Min-Heap}} ile seçerek {{O((V + E) log V)}} sürede çalışır.",
+              "distractors": [
+                "yönsüz döngülü",
+                "Max-Heap",
+                "O(V + E)"
+              ],
+              "explanation": "3. ünitedeki Min-Heap yapısı, Dijkstra'nın her adımda minimum mesafeli düğümü $O(\\log V)$'de çekmesini sağlar."
+            },
+            {
+              "type": "type",
+              "question": "Yönlü çevrimsiz graflarda giriş derecesi (`in-degree`) sıfır olan düğümleri kuyruğa alarak topolojik sıralama yapan algoritmanın adı nedir?",
+              "answer": "Kahn",
+              "accept": [
+                "kahn",
+                "kahn algoritması",
+                "kahn algoritmasi"
+              ],
+              "explanation": "Kahn algoritması, giriş derecesi tabanlı kuyruk yaklaşımıyla $O(V + E)$ sürede topolojik sıralama üretir ve döngüleri tespit eder."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Dinamik Programlama ve Açgözlü Stratejilere Giriş",
+      "description": "Optimal alt yapı ve örtüşen alt problemler, Memoization ve Tabulation, 1B ve 2B temel DP problemleri ile Greedy vs DP sentezi.",
+      "emoji": "🧩",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "DP'nin İki Temeli: Memoization ve Tabulation",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Optimal Alt Yapı ve Örtüşen Alt Problemler",
+              "body": "**Dinamik Programlama (DP)** iki koşul bir aradaysa güçlüdür: **Optimal Alt Yapı** (büyük problemin en iyi çözümü alt çözümlerden kurulur) ve **Örtüşen Alt Problemler** (aynı alt problem tekrar tekrar hesaplanır). Saf özyinelemeli Fibonacci $F(n) = F(n-1) + F(n-2)$ aynı değerleri defalarca hesaplayarak üstel $O(2^n)$ sürer; DP ile bu **$O(n)$** zamana iner!",
+              "example": "Saf fib(5) içinde fib(2) tam 3 kez, fib(1) tam 5 kez yeniden hesaplanır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte Fibonacci $F(n)$ hesabında saf özyinelemenin çağrı sayısı ile DP tablolamanın adım sayısı karşılaştırılıyor. $n = 12$ için saf özyineleme, DP tablolamanın yaklaşık kaç katı işlem yapmaktadır?",
+              "chart": {
+                "type": "line",
+                "title": "Fibonacci F(n) Hesabında Saf Özyineleme ve DP Tablolama İşlem Sayısı",
+                "labels": [
+                  "n=4",
+                  "n=6",
+                  "n=8",
+                  "n=10",
+                  "n=12"
+                ],
+                "series": [
+                  {
+                    "name": "Saf Özyineleme (Çağrı)",
+                    "values": [
+                      9,
+                      25,
+                      67,
+                      177,
+                      465
+                    ]
+                  },
+                  {
+                    "name": "DP Tablolama (n+1 Adım)",
+                    "values": [
+                      5,
+                      7,
+                      9,
+                      11,
+                      13
+                    ]
+                  }
+                ],
+                "y": "Çağrı / adım sayısı"
+              },
+              "answer": "Yaklaşık 36 katı",
+              "distractors": [
+                "Yaklaşık 4 katı",
+                "Yaklaşık 12 katı",
+                "Yaklaşık 100 katı"
+              ],
+              "explanation": "Grafikte $n = 12$ için saf özyineleme `465` çağrı, DP tablolama `13` adım yapar; $465 / 13 \\approx 35{,}8 \\approx 36$ katıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "1. ünitedeki Merge Sort'ta sol ve sağ alt diziler birbirinden tamamen bağımsız olup örtüşmediği için Merge Sort bir Dinamik Programlama değil, Böl-ve-Yönet algoritmasıdır.",
+              "answer": true,
+              "explanation": "Böl-ve-yönet bağımsız alt problemleri çözerken, Dinamik Programlama aynı alt problemler tekrar tekrar karşımıza çıktığında (örtüşme) sonuçları saklayıp yeniden kullanır."
+            },
+            {
+              "type": "info",
+              "title": "Memoization (Yukarıdan Aşağı) vs Tabulation (Aşağıdan Yukarı)",
+              "body": "**Memoization (Önbellekleme)** yukarıdan aşağıya özyineleme ile yazılır; her sonuç sözlük/dizide saklanır, yalnızca gerekli alt durumlar hesaplanır ama çağrı yığını belleği kullanır. **Tabulation (Tablolama)** ise aşağıdan yukarıya döngü ile taban durumdan hedefe doldurur; yığın taşması riski yoktur ve sadece son birkaç durum lazımsa bellek **$O(1)$**'e sıkıştırılabilir.",
+              "example": "Tablolama Fibonacci: a, b = 0, 1; döngüde a, b = b, a + b -> O(n) zaman, O(1) bellek."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri Memoization ve Tabulation arasında sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Memoization (Yukarıdan Aşağıya)",
+                  "items": [
+                    "Özyineleme (recursion) ve önbellek sözlüğü kullanır",
+                    "Yalnızca hedefe ulaşmak için gereken alt durumları hesaplar",
+                    "Çok derin durumlarda çağrı yığını taşma riski taşır"
+                  ]
+                },
+                {
+                  "name": "Tabulation (Aşağıdan Yukarıya)",
+                  "items": [
+                    "Taban durumdan başlayıp döngüyle DP tablosunu doldurur",
+                    "Özyineleme çağrı yığını maliyeti oluşturmaz",
+                    "Önceki 1-2 satır yeterliyse kolayca O(1) belleğe indirgenir"
+                  ]
+                }
+              ],
+              "explanation": "Memoization doğal özyinelemeli yazımıyla sezgiseldir; Tabulation ise döngüsel hızı ve bellek sıkıştırma kolaylığıyla öne çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "$F(n) = F(n - 1) + F(n - 2)$ tablolama döngüsünde her adımda yalnızca son iki sayıya ihtiyaç duyulduğu fark edilirse yardımcı bellek $O(n)$'den neye indirilebilir?",
+              "answer": "$O(1)$",
+              "distractors": [
+                "$O(\\log n)$",
+                "$O(\\sqrt{n})$",
+                "$O(n^2)$"
+              ],
+              "explanation": "Tüm `dp[0..n]` dizisini tutmak yerine yalnızca `onceki2` ve `onceki1` değişkenlerini güncellemek $O(1)$ bellek yeterlidir."
+            },
+            {
+              "type": "build",
+              "question": "Önbellekli (`memo`) Fibonacci fonksiyonunda taban durum kontrolünden sonraki hesaplama ve saklama bloğunu oluşturun.",
+              "answer": [
+                "if n in memo: return memo[n]",
+                "memo[n] = fib(n - 1) + fib(n - 2)",
+                "return memo[n]"
+              ],
+              "distractors": [
+                "if n not in memo: return 0",
+                "memo[n] = fib(n) + fib(n - 1)"
+              ],
+              "explanation": "Önce `n` önbellekte var mı bakılır; yoksa alt çağrılarla hesaplanıp `memo[n]` içine kaydedilir ve döndürülür."
+            },
+            {
+              "type": "fill",
+              "text": "Dinamik Programlama uygulanabilmesi için problemde {{optimal alt yapı}} ve {{örtüşen alt problemler}} özellikleri bulunmalıdır; Fibonacci tablolamasında sadece son iki değer tutularak bellek {{O(1)}} seviyesine indirilir.",
+              "distractors": [
+                "sıralı girdi",
+                "negatif ağırlık",
+                "O(log n)"
+              ],
+              "explanation": "Örtüşen alt problemler olmasaydı önbelleklemenin bir kazancı olmazdı; optimal alt yapı olmasaydı alt çözümlerden ana çözüm kurulamazdı."
+            },
+            {
+              "type": "match",
+              "question": "Dinamik Programlama temel kavramlarını açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Optimal Alt Yapı",
+                  "En iyi çözümün alt problemlerin en iyi çözümlerinden kurulabilmesi"
+                ],
+                [
+                  "Örtüşen Alt Problemler",
+                  "Aynı alt durumun çözüm ağacında defalarca tekrar edilmesi"
+                ],
+                [
+                  "Memoization",
+                  "Özyineleme + sonuç önbelleği (yukarıdan aşağıya)"
+                ],
+                [
+                  "Tabulation",
+                  "Taban durumdan hedefe döngüyle tablo doldurma (aşağıdan yukarıya)"
+                ]
+              ],
+              "explanation": "Bu dört kavram tüm 1B ve 2B Dinamik Programlama algoritmalarının ortak temelidir."
+            },
+            {
+              "type": "number",
+              "question": "$F(0) = 0$, $F(1) = 1$ ve $F(n) = F(n - 1) + F(n - 2)$ tanımıyla tablolama yapılırken `dp[7]` değeri kaçtır?",
+              "answer": 13,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "`dp[0]`'dan başlayarak sırayla `dp[7]`'ye kadar toplayın.",
+              "solution": "dp[0] = 0, dp[1] = 1\ndp[2] = 1, dp[3] = 2, dp[4] = 3\ndp[5] = 5, dp[6] = 8\ndp[7] = 5 + 8 = 13.",
+              "explanation": "Her adımda bir önceki iki eleman toplanarak tek doğrusal geçişte `dp[7] = 13` elde edilir."
+            },
+            {
+              "type": "multi",
+              "question": "1. ünitedeki karmaşıklık analiziyle birlikte düşünüldüğünde, DP yaklaşımları hakkında hangileri doğrudur?",
+              "answers": [
+                "Hem Memoization hem Tabulation, Fibonacci'yi $O(2^n)$ üstel süreden $O(n)$ doğrusal süreye indirir",
+                "Durum sayısı $S$ ve durum başına geçiş maliyeti $T$ ise toplam DP zamanı $O(S \\cdot T)$ olur"
+              ],
+              "distractors": [
+                "Memoization her zaman Tabulation'dan daha az bellek harcar",
+                "DP yalnızca sıralı diziler üzerinde çalışır"
+              ],
+              "explanation": "DP karmaşıklığı temel olarak `(farklı durum sayısı) x (durum başına geçiş süresi)` formülüyle hesaplanır."
+            },
+            {
+              "type": "type",
+              "question": "Özyinelemeli fonksiyonlarda daha önce çözülen alt problemlerin sonuçlarını sözlük veya dizide saklayarak tekrar hesaplamayı önleyen tekniğin yaygın İngilizce adı nedir?",
+              "answer": "memoization",
+              "accept": [
+                "önbellekleme",
+                "onbellekleme",
+                "memoizasyon"
+              ],
+              "explanation": "Memoization (önbellekleme), yukarıdan aşağıya Dinamik Programlamanın temel mekanizmasıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "1B Dinamik Programlama: Merdiven, Komşusuz Toplam ve Bozuk Para",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "1B Durum Tanımı: Merdiven ve Komşusuz Toplam",
+              "body": "1B DP'de tek bir indis (`dp[i]`) durumu temsil eder. Her adımda 1 veya 2 basamak çıkılan merdivende $dp[i] = dp[i-1] + dp[i-2]$ ($dp[0]=1, dp[1]=1$) olur. **Komşusuz Maksimum Toplam (House Robber)** probleminde ise yan yana iki eleman alınamaz: $i$. elemanı atlamak `dp[i-1]`, almak `dp[i-2] + A[i]` verir -> $dp[i] = \\max(dp[i-1],\\ dp[i-2] + A[i])$. ",
+              "example": "A = [2, 7, 9, 3, 1]: dp = [2, 7, 11, 11, 12] -> seçilenler 2 + 9 + 1 = 12."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste gördüğümüz gibi, Komşusuz Maksimum Toplam probleminde de her durum yalnızca `dp[i-1]` ve `dp[i-2]`'ye bağlı olduğundan bellek karmaşıklığı $O(n)$ yerine $O(1)$ yapılabilir.",
+              "answer": true,
+              "explanation": "Sadece iki adım önceki ve bir adım önceki en iyi toplamları iki değişkende tutmak $O(1)$ bellek ile aynı sonucu verir."
+            },
+            {
+              "type": "number",
+              "question": "Her adımda 1 veya 2 basamak çıkarak 5 basamaklı bir merdivenin tepesine kaç farklı yoldan ulaşılabilir? ($dp[0] = 1, dp[1] = 1$).",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "yol",
+              "hint": "$dp[i] = dp[i-1] + dp[i-2]$ bağıntısını $i = 5$'e kadar ilerletin.",
+              "solution": "dp[0] = 1, dp[1] = 1\ndp[2] = 1 + 1 = 2\ndp[3] = 2 + 1 = 3\ndp[4] = 3 + 2 = 5\ndp[5] = 5 + 3 = 8 yol.",
+              "explanation": "5. basamağa ya 4. basamaktan 1 adım ya da 3. basamaktan 2 adım atarak gelinir: $5 + 3 = 8$ farklı yol."
+            },
+            {
+              "type": "build",
+              "question": "Komşusuz Maksimum Toplam (House Robber) probleminde `dp[i]` geçiş denklemini doğru parçalarla oluşturun.",
+              "answer": [
+                "dp[i]",
+                "=",
+                "max(",
+                "dp[i - 1],",
+                "dp[i - 2] + A[i])"
+              ],
+              "distractors": [
+                "min(",
+                "dp[i - 1] + A[i])"
+              ],
+              "explanation": "`i`. elemanı almazsak en iyi toplam `dp[i - 1]`, alırsak `i - 1` atlanmak zorunda olduğundan `dp[i - 2] + A[i]` olur; ikisinin maksimumu seçilir."
+            },
+            {
+              "type": "info",
+              "title": "Minimum Bozuk Para Değişimi (Coin Change)",
+              "body": "$k$ farklı madeni para değeriyle hedef $T$ tutarını **en az sayıda** parayla oluşturmak istiyoruz. `dp[t]`, `t` tutarı için gereken minimum para adedi olsun (`dp[0] = 0`, diğerleri `∞`). Her $t = 1..T$ için $dp[t] = \\min_{c \\le t}(dp[t - c] + 1)$ hesaplanır. Toplam zaman **$O(T \\cdot k)$**, bellek **$O(T)$** olur.",
+              "example": "Paralar {1, 3, 4}, T = 6 -> dp[6] = min(dp[5]+1, dp[3]+1, dp[2]+1) = 2 (3 + 3)."
+            },
+            {
+              "type": "choice",
+              "question": "Madeni para birimleri `{1, 3, 4}` ve hedef tutar $T = 6$ olduğunda Minimum Bozuk Para Değişimi DP algoritması `dp[6]` için hangi sonucu üretir?",
+              "answer": "`2` (3 + 3)",
+              "distractors": [
+                "`3` (4 + 1 + 1)",
+                "`6` (altı adet 1)",
+                "`1` (tek para ile oluşur)"
+              ],
+              "explanation": "`dp[3] = 1` olduğundan $c = 3$ denendiğinde `dp[6 - 3] + 1 = 2` bulunur; bu `4 + 1 + 1` (3 para) seçeneğinden daha iyidir."
+            },
+            {
+              "type": "order",
+              "question": "Tablolama ile Minimum Bozuk Para Değişimi (`Coin Change`, hedef `T`) algoritmasının adımlarını sıraya dizin.",
+              "items": [
+                "`T + 1` uzunluklu `dp` dizisini `∞` ile doldur ve taban durum `dp[0] = 0` yap",
+                "Dış döngüde `t` tutarını `1`'den `T`'ye kadar sırayla ilerlet",
+                "İç döngüde `c <= t` sağlayan her madeni para için `dp[t] = min(dp[t], dp[t - c] + 1)` güncelle",
+                "`dp[T]` hâlâ `∞` ise tutar oluşturulamaz (`-1`), değilse `dp[T]` değerini döndür"
+              ],
+              "explanation": "Küçük tutarlardan `T`'ye doğru gidildiğinde `dp[t - c]` değeri her zaman daha önce hesaplanmış ve kesinleşmiş olur."
+            },
+            {
+              "type": "fill",
+              "text": "Minimum Bozuk Para Değişimi'nde 0 tutar için taban durum {{dp[0] = 0}} olarak belirlenir; $k$ çeşit para ve $T$ hedef için zaman {{O(T · k)}}, bellek {{O(T)}} olur.",
+              "distractors": [
+                "dp[0] = 1",
+                "O(T + k)",
+                "O(1)"
+              ],
+              "explanation": "`dp[t]` en büyük para değeri kadar geriye bakabileceği için Coin Change'de tüm `T + 1` uzunluklu dizi tutulur (`O(T)` bellek)."
+            },
+            {
+              "type": "number",
+              "question": "Komşusuz Maksimum Toplam (House Robber) probleminde `A = [2, 7, 9, 3, 1]` dizisinden yan yana iki eleman seçmeden elde edilebilecek **en büyük toplam** kaçtır?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Her indeks için `dp[i] = max(dp[i-1], dp[i-2] + A[i])` tablosunu doldurun.",
+              "solution": "dp[0] = 2\ndp[1] = max(2, 7) = 7\ndp[2] = max(7, 2 + 9) = 11\ndp[3] = max(11, 7 + 3) = 11\ndp[4] = max(11, 11 + 1) = 12.",
+              "explanation": "`2`, `9` ve `1` elemanları (indeks 0, 2, 4) komşu olmadan seçilir ve en yüksek toplam olan `12` elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "Madeni para birimleri `{1, 5, 6}` ve hedef tutar $T = 10$ için en az kaç adet madeni para gerekir?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "para",
+              "hint": "`6` liralık parayı seçmek yerine iki adet `5` seçilirse ne olur?",
+              "solution": "dp[0]=0, dp[1]=1, dp[4]=4, dp[5]=1, dp[6]=1\ndp[10] için adaylar:\nc=1 -> dp[9]+1 = 5\nc=5 -> dp[5]+1 = 2 (5 + 5)\nc=6 -> dp[4]+1 = 5 (6+1+1+1+1)\nMinimum = 2 para.",
+              "explanation": "DP tüm geçerli son para hamlelerini kıyaslayarak `5 + 5 = 10` (2 para) çözümünü kesin biçimde bulur."
+            },
+            {
+              "type": "multi",
+              "question": "1B Dinamik Programlama problemleri hakkında hangileri doğrudur?",
+              "answers": [
+                "Merdiven çıkma ve Komşusuz Maksimum Toplam problemleri $O(n)$ zaman ve $O(1)$ ek bellekle çözülebilir",
+                "Coin Change probleminde `dp[t]` değeri başlangıçta `∞` yapılır ki ulaşılabilir en küçük adet `min` ile doğru güncellensin"
+              ],
+              "distractors": [
+                "Coin Change'de tüm `dp` dizisini başlangıçta `0` yapmak en küçük sayıyı doğru bulur",
+                "Komşusuz Maksimum Toplam her zaman yalnızca çift indeksleri veya yalnızca tek indeksleri seçer"
+              ],
+              "explanation": "Örneğin `[2, 1, 1, 2]` dizisinde en iyi seçim indeks 0 ve 3'tür (`2 + 2 = 4`, yani tek-çift karışık); `min` için de başlangıç değeri `0` değil `∞` olmalıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "1B DP Tasarım Şablonu",
+              "back": "1) dp[i] durumunun neyi temsil ettiğini net yaz, 2) taban durumları belirle, 3) dp[i]'yi daha küçük durumlara bağlayan geçiş denklemini kur, 4) tablo sırasını ve bellek sıkıştırma fırsatını kontrol et."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "2B Dinamik Programlama: Izgara Yolları ve 0/1 Sırt Çantası",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "2B Izgara Yolları (Yalnızca Sağa ve Aşağı)",
+              "body": "Karar iki değişkene bağlıysa 2B DP tablosu `dp[r][c]` kullanılır. $R \\times C$ boyutlu bir ızgarada yalnızca **sağa ve aşağı** gidilebiliyorsa `(r, c)` hücresine sadece yukarıdan `(r-1, c)` veya soldan `(r, c-1)` gelinir: yol sayısı için $dp[r][c] = dp[r-1][c] + dp[r][c-1]$, minimum maliyetli yol için $grid[r][c] + \\min(dp[r-1][c], dp[r][c-1])$. Zaman $O(R \\cdot C)$'dir.",
+              "example": "İlk satır ve ilk sütundaki her hücreye yalnızca 1 farklı yoldan ulaşılır."
+            },
+            {
+              "type": "choice",
+              "question": "4. ünitedeki ızgara BFS'i ile bu dersteki 2B DP'yi kıyaslayalım: 4 yöne (yukarı, aşağı, sola, sağa) hareket edilebilen ağırlıksız bir labirentte en kısa adım için neden 2B DP yerine **BFS** seçilir?",
+              "answer": "4 yönlü hareket döngü içerdiğinden hücreler tek yönlü bir DP doldurma sırasına (DAG) oturtulamaz; BFS ise ağırlıksız en kısa yolu garantiler",
+              "distractors": [
+                "BFS $O(\\log(R \\cdot C))$ sürede çalıştığı için",
+                "2B DP yalnızca kare olmayan ızgaralarda çalıştığı için",
+                "BFS bellek kullanmadığı için"
+              ],
+              "explanation": "DP geçiş grafının çevrimsiz (DAG) olması gerekir; yalnızca sağa/aşağı izin verildiğinde graf DAG olur ve 2B DP çalışır, 4 yönde ise döngüler oluşur."
+            },
+            {
+              "type": "number",
+              "question": "Yalnızca **sağa veya aşağı** hareket edilebilen $3 \\times 3$'lük bir ızgarada sol üst `(0, 0)` hücresinden sağ alt `(2, 2)` hücresine kaç farklı yoldan ulaşılabilir?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "yol",
+              "hint": "İlk satır ve ilk sütunu `1` yapıp iç hücreleri yukarı + sol şeklinde toplayın.",
+              "solution": "Satır 0: [1, 1, 1]\nSatır 1: [1, 1+1=2, 2+1=3]\nSatır 2: [1, 1+2=3, 3+3=6]\n(2, 2) hücresine toplam 6 farklı yol vardır.",
+              "explanation": "Toplam 2 sağa ve 2 aşağı hamlenin farklı sıralamaları (kombinasyon olarak $\\binom{4}{2} = 6$) 2B DP tablosuyla doğrusal geçişte hesaplanır."
+            },
+            {
+              "type": "info",
+              "title": "0/1 Sırt Çantası (0/1 Knapsack)",
+              "body": "Kapasitesi $W$ olan çantaya her biri en fazla **1 kez** alınabilen $N$ eşya (ağırlık $wt_i$, değer $val_i$) seçilir. `dp[i][w]`, ilk $i$ eşyayla $w$ kapasitede en yüksek değerdir: eşyayı almazsan `dp[i-1][w]`, sığıyorsa alırsan `val[i] + dp[i-1][w - wt[i]]` ikilisinin maksimumu seçilir. Zaman **$O(N \\cdot W)$**, 1B diziye sıkıştırılmış bellek **$O(W)$** olur.",
+              "example": "Her eşya için karar ikilidir: ya hiç alma (0) ya da bir kez al (1)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "0/1 Sırt Çantası'nda 2B `dp[i][w]` tablosu 1B `dp[0..W]` dizisine sıkıştırıldığında, iç ağırlık döngüsü **geriye doğru** (`W`'den `wt[i]`'ye) dönmelidir.",
+              "answer": true,
+              "explanation": "Geriye doğru dönerken `dp[w - wt[i]]` hâlâ bir önceki satırın (`i - 1`) değerini taşır; böylece aynı eşyanın aynı turda tekrar kullanılması engellenir."
+            },
+            {
+              "type": "choice",
+              "question": "0/1 Sırt Çantası'nın 1B `dp[0..W]` sıkıştırmasında ağırlık döngüsü yanlışlıkla **ileriye doğru** (`wt[i]`'den `W`'ye) yazılırsa algoritma hangi problemi çözmüş olur?",
+              "answer": "Aynı eşyanın birden fazla kez alınabildiği Sınırsız Sırt Çantası (Unbounded Knapsack) problemini",
+              "distractors": [
+                "Hiçbir eşyanın alınamadığı boş çanta problemini",
+                "Yalnızca en ağır eşyayı seçen açgözlü problemi",
+                "Minimum ağırlıklı ızgara yolu problemini"
+              ],
+              "explanation": "İleriye giderken güncellenmiş `dp[w - wt[i]]` aynı eşyayı zaten içeriyor olabilir; bu da o eşyayı tekrar tekrar eklemeye izin verir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki temel DP problemlerini doğal durum boyutuna (1B vs 2B) göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "1B Dinamik Programlama",
+                  "items": [
+                    "1 veya 2 basamakla merdiven çıkma",
+                    "Komşusuz Maksimum Toplam (House Robber)",
+                    "Minimum Bozuk Para Değişimi (Coin Change)"
+                  ]
+                },
+                {
+                  "name": "2B Dinamik Programlama",
+                  "items": [
+                    "Izgarada sağa/aşağı minimum maliyetli yol",
+                    "0/1 Sırt Çantası (eşya indeksi ve kalan kapasite)",
+                    "İki metin arasında ortak alt dizi karşılaştırması"
+                  ]
+                }
+              ],
+              "explanation": "Tek bir indeks veya hedef tutar yeterli olanlar 1B; iki farklı kısıt/indeks (satır-sütun veya eşya-kapasite) gerektirenler 2B DP olarak modellenir."
+            },
+            {
+              "type": "build",
+              "question": "0/1 Sırt Çantası'nda $wt_i \\le w$ koşulu sağlandığında `dp[i][w]` geçiş denklemini oluşturun.",
+              "answer": [
+                "dp[i][w] =",
+                "max(",
+                "dp[i - 1][w],",
+                "val[i] + dp[i - 1][w - wt[i]])"
+              ],
+              "distractors": [
+                "min(",
+                "val[i] + dp[i][w - wt[i]])"
+              ],
+              "explanation": "Hem eşyayı almama (`dp[i - 1][w]`) hem alma (`val[i] + dp[i - 1][w - wt[i]]`) dalları bir önceki eşya satırı olan `i - 1`'e başvurur."
+            },
+            {
+              "type": "fill",
+              "text": "0/1 Sırt Çantası'nda $N$ eşya ve $W$ kapasite için zaman karmaşıklığı {{O(N · W)}} olur; 1B bellek sıkıştırmasında bellek {{O(W)}} değerine düşer ve iç döngü ağırlıkta {{geriye doğru}} ilerler.",
+              "distractors": [
+                "O(N + W)",
+                "O(N)",
+                "ileriye doğru"
+              ],
+              "explanation": "Tablonun her satırı yalnızca bir önceki satıra baktığı için bellek $O(N \\cdot W)$'den $O(W)$'ye düşürülebilir."
+            },
+            {
+              "type": "number",
+              "question": "Kapasitesi $W = 5$ olan 0/1 sırt çantası için 3 eşya veriliyor: `(ağırlık=2, değer=3)`, `(ağırlık=3, değer=4)` ve `(ağırlık=4, değer=5)`. Her eşya en fazla 1 kez alınabiliyorsa elde edilebilecek **en yüksek toplam değer** kaçtır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "değer",
+              "hint": "Kapasite 5'i aşmayan tüm eşya birleşimlerini (veya `dp[i][w]` tablosunu) karşılaştırın.",
+              "solution": "Eşya 1 (2, 3) + Eşya 2 (3, 4) -> ağırlık 2+3=5 <= 5, değer 3+4=7\nTek başına Eşya 3 (4, 5) -> ağırlık 4, değer 5\nEşya 3 ile başka eşya sığmaz (4+2=6 > 5).\nEn yüksek değer = 7.",
+              "explanation": "İlk iki eşya toplam 5 ağırlıkla `7` değer üretir; üçüncü eşya tek başına yüksek değerli görünse de diğerleriyle sığmadığından `5`'te kalır."
+            },
+            {
+              "type": "multi",
+              "question": "2B Dinamik Programlama ve 0/1 Sırt Çantası hakkında hangileri doğrudur?",
+              "answers": [
+                "Izgarada yalnızca sağa ve aşağı hareket edilirken satır satır bellek sıkıştırmasıyla bellek $O(C)$'ye indirilebilir",
+                "0/1 Sırt Çantası'nda `wt[i] > w` ise eşya sığmadığı için doğrudan `dp[i][w] = dp[i - 1][w]` alınır"
+              ],
+              "distractors": [
+                "0/1 Sırt Çantası'nın $O(N \\cdot W)$ süresi kapasite $W = 10^{12}$ iken de çok hızlı çalışır",
+                "2B DP tablosu her zaman $O(1)$ bellekle saklanabilir"
+              ],
+              "explanation": "Çok büyük $W$ değerlerinde $O(N \\cdot W)$ tablo oluşturmak pratik değildir; ancak makul kapasitelerde kesin optimumu verir."
+            },
+            {
+              "type": "flashcard",
+              "front": "0/1 Sırt Çantası Neden Sözde-Polinomdur?",
+              "back": "O(N · W) süresi eşya sayısı N yanında kapasite W'nin sayısal değerine de bağlıdır. W çok büyük (örneğin 10^9) olduğunda tablo bellek ve zaman sınırlarını aşar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Açgözlü (Greedy) Strateji ve DP vs Greedy Vaka Sentezi",
+          "context": "Vaka Senaryosu: Bir lojistik ve bulut yazılım ekibi aynı hafta dört optimizasyon modülü tasarlıyor: (1) Tek bir yükleme rampasına çakışmadan en fazla sayıda randevu yerleştirmek, (2) Standart dışı {1, 3, 4} puanlık kuponlarla müşteriye en az sayıda kupon vermek, (3) Kapasitesi sabit bir konteynere bölünemeyen kutuları en yüksek kârla koymak ve (4) Şehirler arası pozitif süreli yollarda en hızlı kargo rotasını hesaplamak. Ekip her modül için doğru stratejiyi seçmek zorundadır.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Açgözlü (Greedy) Strateji ve Aralık Planlama",
+              "body": "**Açgözlü (Greedy)** strateji her adımda yerel olarak en iyi seçimi yapar ve geri dönmez; yalnızca **açgözlü seçim özelliği** geçerliyse küresel optimumu garanti eder. Vaka modül (1) klasik **Aralık Planlama (Interval Scheduling)** problemidir: tek rampaya en fazla çakışmayan randevuyu sığdırmak için etkinlikler **en erken bitiş saatine** göre sıralanır ($O(n \\log n)$) ve çakışmayan ilk etkinlik seçilir.",
+              "example": "Erken biten etkinlik, geri kalan zamanı en geniş bıraktığı için gelecek seçim şansını maksimize eder."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka modül (1)'de tek bir yükleme rampasına çakışmadan en fazla sayıda randevu sığdırmak için hangi açgözlü sıralama kuralı küresel en iyi çözümü her zaman garanti eder?",
+              "answer": "En erken bitiş saatine göre artan sıralama",
+              "distractors": [
+                "En erken başlangıç saatine göre artan sıralama",
+                "En kısa süreye (`bitiş - başlangıç`) göre artan sıralama",
+                "En geç başlangıç saatine göre azalan sıralama"
+              ],
+              "explanation": "En erken başlayan uzun bir randevu (ör. `[0, 10]`) tüm günü bloklayabilir; en kısa randevu da (ör. `[4, 6]`) iki komşusunu (`[1, 5]` ve `[5, 9]`) bozabilir. Yalnızca en erken bitiş saatine göre sıralama her zaman optimaldir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aralık planlama probleminde etkinlikleri en kısa süreye göre sıralamak her girdi için en fazla çakışmayan etkinlik sayısını garanti eder.",
+              "answer": false,
+              "explanation": "Karşı-örnek: `[1, 5]`, `[4, 6]` ve `[5, 9]` aralıklarında en kısa olan `[4, 6]` seçilirse diğer ikisi elenir (1 etkinlik); oysa `[1, 5]` ve `[5, 9]` ile 2 etkinlik sığar."
+            },
+            {
+              "type": "number",
+              "question": "Vaka modül (1) için 5 yükleme randevusu verilmiştir: `[1, 4]`, `[3, 5]`, `[0, 6]`, `[5, 7]`, `[8, 9]`. En erken bitiş saatine göre açgözlü seçim yapıldığında çakışmadan en fazla kaç randevu planlanabilir?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "randevu",
+              "hint": "Randevular zaten bitiş saatine göre sıralıdır; önceki bitişten küçük başlangıçlıları eleyin.",
+              "solution": "Bitişe göre sıra: [1,4], [3,5], [0,6], [5,7], [8,9]\n1) [1,4] seçilir (son_bitis = 4)\n2) [3,5] ve [0,6] başlangıç < 4 olduğu için atlanır\n3) [5,7] seçilir (5 >= 4, son_bitis = 7)\n4) [8,9] seçilir (8 >= 7) -> toplam 3 randevu.",
+              "explanation": "`[1, 4]`, `[5, 7]` ve `[8, 9]` randevuları çakışmadan tek rampaya sığan maksimum 3 etkinliktir."
+            },
+            {
+              "type": "info",
+              "title": "Greedy Ne Zaman Bozulur? DP vs Greedy",
+              "body": "Açgözlü seçim her optimizasyonda çalışmaz! Vaka modül (2)'de `{1, 3, 4}` kuponlarıyla `6` puanı oluştururken Greedy önce `4`'ü seçip `4+1+1` (3 kupon) bulur; DP ise `3+3` (2 kupon) bulur. Vaka modül (3)'te ise bölünebilir (Kesirli) sırt çantasında `değer/ağırlık` oranına göre Greedy doğrudur, fakat bölünemeyen **0/1 Sırt Çantası**'nda Greedy bozulur ve **DP** gerekir.",
+              "example": "Karşı-örnek bulabiliyorsan Greedy güvenli değildir -> Dinamik Programlama düşün!"
+            },
+            {
+              "type": "choice",
+              "question": "Vaka modül (3)'te kapasitesi `W = 50` olan konteynere üç bölünemeyen kutu sunuluyor: `A(10 kg, 60 TL)`, `B(20 kg, 100 TL)`, `C(30 kg, 120 TL)`. Değer/ağırlık oranına göre Greedy `A` ve `B`'yi seçip `160 TL` bulur; 0/1 DP hangi daha iyi çözümü bulur?",
+              "answer": "`B` ve `C` kutularını seçerek tam `50 kg` ile `220 TL` kâr elde eder",
+              "distractors": [
+                "`A` ve `C` kutularını seçerek `180 TL` kâr elde eder (maksimum budur)",
+                "Üç kutuyu birden seçerek `280 TL` kâr elde eder",
+                "Greedy'nin bulduğu `160 TL` zaten en iyi çözümdür"
+              ],
+              "explanation": "`A` (6 TL/kg) en yüksek orana sahip olsa da kalan `40 kg` boşluğu verimsiz bırakır; `B + C` (`20 + 30 = 50 kg`) tam kapasiteyi doldurarak `220 TL` ile `A + C` (`180 TL`) ve `A + B` (`160 TL`)'yi geçer."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki problemleri Açgözlü (Greedy) garantili olanlar ve Dinamik Programlama (DP) gerektirenler olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Açgözlü (Greedy) Optimal",
+                  "items": [
+                    "Tek salonda en çok çakışmayan etkinlik (Aralık Planlama)",
+                    "Eşyaların bölünebildiği Kesirli Sırt Çantası",
+                    "Pozitif ağırlıklı en kısa yolda Dijkstra düğüm seçimi"
+                  ]
+                },
+                {
+                  "name": "Dinamik Programlama (DP) Gerekli",
+                  "items": [
+                    "Standart dışı {1, 3, 4} kuponlarla en az kupon sayısı",
+                    "Eşyaların bölünemediği 0/1 Sırt Çantası",
+                    "Komşusuz Maksimum Toplam (House Robber)"
+                  ]
+                }
+              ],
+              "explanation": "Yerel seçim gelecekteki daha iyi bir kombinasyonu engelliyorsa (0/1 çanta, genel bozuk para, komşusuz toplam) açgözlü yaklaşım yerine DP seçilmelidir."
+            },
+            {
+              "type": "match",
+              "question": "Vaka senaryosundaki dört modülü en uygun algoritma ve karmaşıklıkla eşleştirin.",
+              "pairs": [
+                [
+                  "Modül 1: En fazla çakışmayan randevu",
+                  "Greedy (bitiş saatine göre sırala) — $O(n \\log n)$"
+                ],
+                [
+                  "Modül 2: {1, 3, 4} kuponlarla en az adet",
+                  "1B Dinamik Programlama — $O(T \\cdot k)$"
+                ],
+                [
+                  "Modül 3: Bölünemeyen konteyner kutuları",
+                  "2B DP (0/1 Sırt Çantası) — $O(N \\cdot W)$"
+                ],
+                [
+                  "Modül 4: Pozitif süreli şehirler arası rota",
+                  "Dijkstra + Min-Heap — $O((V + E) \\log V)$"
+                ]
+              ],
+              "explanation": "Doğru paradigma seçimi hem mühendislik doğruluğunu hem de üretim ortamındaki hız ve bellek sınırlarını güvence altına alır."
+            },
+            {
+              "type": "order",
+              "question": "Aralık Planlama (Interval Scheduling) açgözlü algoritmasının adımlarını doğru sıraya dizin.",
+              "items": [
+                "Tüm `(baslangic, bitis)` aralıklarını `bitis` değerine göre küçükten büyüğe sırala",
+                "`son_bitis = -∞` ve `secilen = 0` başlangıç değerlerini ata",
+                "Sıralı listedeki her aralık için `baslangic >= son_bitis` koşulunu kontrol et",
+                "Koşul sağlanıyorsa etkinliği seç (`secilen += 1`) ve `son_bitis = bitis` güncelle"
+              ],
+              "explanation": "Sıralama $O(n \\log n)$, tek geçişli seçim döngüsü $O(n)$ sürer; toplam karmaşıklık $O(n \\log n)$ olur."
+            },
+            {
+              "type": "build",
+              "question": "Bitiş saatine göre sıralı `etkinlikler` listesinde çakışmayan randevuları sayan açgözlü döngüyü kurun.",
+              "answer": [
+                "for bas, bit in etkinlikler:",
+                "if bas >= son_bitis:",
+                "secilen += 1",
+                "son_bitis = bit"
+              ],
+              "distractors": [
+                "if bit >= son_bitis:",
+                "son_bitis = bas"
+              ],
+              "explanation": "Yeni etkinliğin başlangıcı (`bas`), son seçilen etkinliğin bitişinden (`son_bitis`) büyük veya eşitse çakışma yoktur ve yeni sınır `bit` olur."
+            },
+            {
+              "type": "fill",
+              "text": "Aralık planlamada etkinlikleri {{bitiş saatine}} göre sıralamak küresel optimumu verir; bölünemeyen eşyalı 0/1 sırt çantasında açgözlü oran bozulduğu için {{dinamik programlama}} gerekir; pozitif ağırlıklı en kısa yolda ise {{Dijkstra}} öncelik kuyruğuyla doğru sonucu bulur.",
+              "distractors": [
+                "başlangıç saatine",
+                "ikili arama",
+                "Kahn"
+              ],
+              "explanation": "Beş ünite boyunca gördüğümüz sıralama, öncelik kuyruğu, graf arama, DP ve Greedy araçları problem kısıtlarına göre birlikte seçilir."
+            },
+            {
+              "type": "multi",
+              "question": "Tüm kursu kapsayan mühendislik sentezi açısından aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Bir problemde açgözlü kural için tek bir karşı-örnek bile bulunuyorsa Greedy bırakılıp DP veya graf aramasına geçilmelidir",
+                "Veri yapısı seçimi (Karma Tablosu, Min-Heap, Ön-ek Dizisi, Komşuluk Listesi) çoğu kez algoritmanın Big-O sınıfını doğrudan belirler"
+              ],
+              "distractors": [
+                "Dinamik Programlama her zaman Açgözlü algoritmalardan daha hızlı çalışır",
+                "Büyük veri akışında en büyük 10 elemanı bulmak için tüm akışı Merge Sort ile sıralamak en düşük bellekli yoldur"
+              ],
+              "explanation": "Greedy doğru olduğu yerde DP'den daha hızlı ve az bellekli olabilir; Top-K akışında da Merge Sort değil boyut-$K$ Min-Heap ($O(K)$ bellek) en uygundur."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

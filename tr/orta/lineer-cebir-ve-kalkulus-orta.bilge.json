@@ -1,0 +1,2938 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "lineer-cebir-ve-kalkulus-orta",
+  "title": "Lineer Cebir ve Kalkülüs: Orta Seviye",
+  "description": "Gauss eleme, determinant ve özdeğerlerden zincir kuralına, integral tekniklerine, Taylor yaklaşımlarına ve kısmi türev-gradyan sezgisine orta seviye matematik kursu.",
+  "emoji": "📐",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Gauss Eleme, Matris Tersi ve Determinant",
+    "Vektör Uzayları, Dik İzdüşüm ve Özdeğerlere Giriş",
+    "İleri Türev Teknikleri ve Optimizasyon",
+    "İntegral Teknikleri, Alan ve Taylor Yaklaşımı",
+    "Çok Değişkenli Fonksiyonlara Köprü"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Gauss Eleme, Matris Tersi ve Determinant",
+      "description": "Satır işlemleriyle Gauss eleme, eşelon biçim, lineer bağımsızlık, rank, 2×2 ve 3×3 determinantlar, alan ölçekleme ve matris tersi.",
+      "emoji": "🧮",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Satır İşlemleri ve Gauss Eleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Genişletilmiş Matris ve Üç Temel Satır İşlemi",
+              "body": "Doğrusal denklem sistemi $A\\mathbf{x} = \\mathbf{b}$, katsayılar ve sabitleri tek tabloda toplayan genişletilmiş matris $[A \\mid \\mathbf{b}]$ biçiminde yazılır. Çözüm kümesini bozmadan yalnızca üç temel satır işlemi yapılabilir: iki satırı yer değiştirme, bir satırı sıfırdan farklı bir sayıyla çarpma ve bir satırın katını başka bir satıra ekleme.",
+              "example": "$x + 2y = 5,\\; 3x + 8y = 19 \\Rightarrow \\begin{bmatrix} 1 & 2 & | & 5 \\\\ 3 & 8 & | & 19 \\end{bmatrix}$"
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki işlemlerden hangisi bir doğrusal sistemin çözüm kümesini değiştirerek geçersiz bir satır işlemi oluşturur?",
+              "answer": "İkinci satırın tüm elemanlarına $+2$ sabit sayısını eklemek",
+              "distractors": [
+                "Birinci ve üçüncü satırların yerlerini değiştirmek",
+                "İkinci satırı $-\\frac{1}{2}$ skaler katsayısıyla çarpmak",
+                "Birinci satırın $-3$ katını ikinci satıra eklemek"
+              ],
+              "explanation": "Bir denklemin her iki tarafına sabit sayı eklemek yerine katsayılara sabit eklemek denklemin anlamını bozar. Yalnızca satır değişimi, sıfır dışı ölçekleme ve bir satırın katını diğerine ekleme çözüm kümesini korur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir matrisin herhangi bir satırını $0$ ile çarpmak geçerli bir temel satır işlemidir.",
+              "answer": false,
+              "explanation": "Bir satırı $0$ ile çarpmak o denklemi tamamen siler ve geri döndürülemez biçimde bilgi kaybına yol açar. Ölçekleme işleminde çarpan her zaman sıfırdan farklı olmalıdır."
+            },
+            {
+              "type": "match",
+              "question": "Gauss eleme notasyonlarını karşılık gelen işlemlerle eşleştirin.",
+              "pairs": [
+                [
+                  "$R_1 \\leftrightarrow R_2$",
+                  "1. ve 2. satırın yerini değiştir"
+                ],
+                [
+                  "$R_2 \\to 3R_2$",
+                  "2. satırı 3 ile çarp"
+                ],
+                [
+                  "$R_2 \\to R_2 - 2R_1$",
+                  "1. satırın $-2$ katını 2. satıra ekle"
+                ],
+                [
+                  "$[A \\mid \\mathbf{b}]$",
+                  "Katsayı ve sabitleri içeren genişletilmiş matris"
+                ]
+              ],
+              "explanation": "Çift ok satır değişimini, tek ok hedef satırın güncellenmesini, $[A \\mid \\mathbf{b}]$ ise sistemin genişletilmiş matris temsilini gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Satır Eşelon Biçim, Pivot ve Geriye Yerine Koyma",
+              "body": "Gauss elemenin amacı matrisi satır eşelon (üst üçgen) biçime getirmektir. Her sıfır olmayan satırın soldan ilk sıfır dışı elemanına pivot denir ve her pivotun altı sıfırlanır. Eşelon biçime ulaşılınca en alttaki denklemden başlayıp yukarı doğru bilinmeyenleri bulma adımına geriye yerine koyma denir.",
+              "example": "$x + 2y = 5,\\; 2y = 4 \\Rightarrow y = 2 \\Rightarrow x = 5 - 4 = 1$"
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki işlemleri çözüm kümesini koruyan geçerli satır işlemleri ve çözüm kümesini bozan geçersiz işlemler olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Geçerli Satır İşlemi",
+                  "items": [
+                    "$R_1 \\leftrightarrow R_3$",
+                    "$R_2 \\to -4R_2$",
+                    "$R_3 \\to R_3 + 5R_1$"
+                  ]
+                },
+                {
+                  "name": "Geçersiz İşlem",
+                  "items": [
+                    "$R_2 \\to 0 \\cdot R_2$",
+                    "Satırın tüm elemanlarının karesini alma",
+                    "Yalnızca iki sütunun yerini değiştirme"
+                  ]
+                }
+              ],
+              "explanation": "Sıfırla çarpma, kare alma ve bilinmeyen sırasını değiştirmeden sütun yer değiştirme orijinal denklem sistemini bozar; temel satır işlemleri ise eşdeğer sistem üretir."
+            },
+            {
+              "type": "order",
+              "question": "Bir doğrusal sistemi Gauss eleme ile çözme adımlarını baştan sona doğru sıralayın.",
+              "items": [
+                "Denklemleri genişletilmiş matris $[A \\mid \\mathbf{b}]$ biçiminde yaz",
+                "İlk sütunda sıfır olmayan bir pivot seç (gerekirse satır değiştir)",
+                "Satır işlemleriyle her pivotun altındaki elemanları sıfırla",
+                "Elde edilen üst üçgen sistemde alttan yukarı geriye yerine koyma uygula"
+              ],
+              "explanation": "Gauss eleme önce matris kurulumu ve ileri eleme ile üst üçgen form oluşturur, ardından geriye yerine koyma ile tüm bilinmeyenleri bulur."
+            },
+            {
+              "type": "fill",
+              "text": "Satır eşelon biçimde her sıfır olmayan satırın ilk sıfır dışı elemanına {{pivot}} denir; bu elemanların altını sıfırladıktan sonra alttan yukarı çözüm bulma adımına {{geriye yerine koyma}} adı verilir.",
+              "distractors": [
+                "determinant",
+                "transpoz",
+                "özvektör"
+              ],
+              "explanation": "Pivotlar eşelon merdiveninin köşe taşlarıdır. İleri eleme bitince bilinmeyenler en alt satırdan yukarı doğru geriye yerine koyma ile hesaplanır."
+            },
+            {
+              "type": "number",
+              "question": "Genişletilmiş matriste $R_1 = [1, 2, -1 \\mid 4]$ ve $R_2 = [3, 8, 1 \\mid 18]$ olsun. $R_2 \\to R_2 - 3R_1$ işlemi uygulandığında yeni 2. satırın sağ taraf sabiti kaç olur?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İşlemi sağ taraftaki sabit terime de uygulayın: $18 - 3 \\cdot 4$.",
+              "solution": "1. Satır kuralı: $R_2^{\\text{yeni}} = R_2 - 3R_1$\n2. Sağ taraf sabitleri: $b_1 = 4$, $b_2 = 18$\n3. Hesap: $18 - 3 \\cdot 4 = 18 - 12 = 6$",
+              "explanation": "Satır işlemi katsayılarla birlikte sağ taraf sabit sütununa da uygulanır; böylece $R_2^{\\text{yeni}} = [0, 2, 4 \\mid 6]$ elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "Gauss eleme sonunda elde edilen üst üçgen sistem $2x + y = 11$ ve $3y = 9$ biçimindedir. Geriye yerine koyma ile $x$ değerini bulun.",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce alttaki denklemden $y$ değerini bulun, sonra ilk denklemde yerine koyun.",
+              "solution": "1. İkinci denklemden: $3y = 9 \\Rightarrow y = 3$\n2. İlk denklemde yerine koy: $2x + 3 = 11$\n3. Çözüm: $2x = 8 \\Rightarrow x = 4$",
+              "explanation": "Üst üçgen yapı sayesinde en alttaki denklem tek bilinmeyenlidir; $y = 3$ bulunduktan sonra $x = 4$ doğrudan çıkar."
+            },
+            {
+              "type": "build",
+              "question": "$R_1 = [2, 1 \\mid 5]$ kullanarak $R_2 = [6, 5 \\mid 19]$ satırının ilk elemanını sıfırlayan satır işlemi kuralını sırayla oluşturun.",
+              "answer": [
+                "$R_2 \\to$",
+                "$R_2$",
+                "$- 3R_1$"
+              ],
+              "distractors": [
+                "$+ 3R_1$",
+                "$- 6R_1$"
+              ],
+              "explanation": "İkinci satırın ilk elemanı $6$, birinci satırın pivotu $2$ olduğundan $6 - 3(2) = 0$ yapmak için $R_2 \\to R_2 - 3R_1$ uygulanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gauss Eleme ve Pivot Nedir?",
+              "back": "Gauss eleme, üç temel satır işlemiyle $[A \\mid \\mathbf{b}]$ matrisini üst üçgen (satır eşelon) biçime dönüştürme yöntemidir. Her sıfır olmayan satırın ilk sıfır dışı elemanı pivot olarak adlandırılır; pivotların altı sıfırlanır ve geriye yerine koyma ile çözüm bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Lineer Bağımsızlık, Rank ve Çözüm Türleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Lineer Bağımsızlık Testi",
+              "body": "Vektörler $\\mathbf{v}_1, \\dots, \\mathbf{v}_k$ için $c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0}$ denklemi yalnızca $c_1 = \\dots = c_k = 0$ (önemsiz çözüm) ile sağlanıyorsa vektörler lineer bağımsızdır. Sıfır dışı bir katsayı seti varsa en az bir vektör diğerlerinin birleşimidir ve küme lineer bağımlıdır.",
+              "example": "$(1, 2)$ ve $(3, 6)$ bağımlıdır çünkü $3(1, 2) - 1(3, 6) = (0, 0)$."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki vektör çiftlerinden hangisi lineer bağımlıdır?",
+              "answer": "$(2, -4)$ ve $(-3, 6)$",
+              "distractors": [
+                "$(1, 0)$ ve $(0, 1)$",
+                "$(2, 1)$ ve $(1, 3)$",
+                "$(3, 2)$ ve $(6, 5)$"
+              ],
+              "explanation": "$(-3, 6) = -\\frac{3}{2}(2, -4)$ olduğundan iki vektör aynı doğru üzerindedir ve lineer bağımlıdır. Diğer çiftlerde vektörler birbirinin katı değildir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıfır vektörünü $\\mathbf{0}$ içeren herhangi bir vektör kümesi her zaman lineer bağımlıdır.",
+              "answer": true,
+              "explanation": "Örneğin $5\\cdot\\mathbf{0} + 0\\cdot\\mathbf{v}_1 = \\mathbf{0}$ eşitliğinde sıfır vektörünün katsayısı sıfırdan farklı seçilebilir; bu da lineer bağımlılık tanımını doğrudan sağlar."
+            },
+            {
+              "type": "multi",
+              "question": "Lineer bağımsızlıkla ilgili doğru ifadelerin tümünü seçin.",
+              "answers": [
+                "İki vektörün lineer bağımlı olması için birinin diğerinin skaler katı olması yeterlidir",
+                "$\\mathbb{R}^2$ düzleminde üç vektör her zaman lineer bağımlıdır",
+                "Bağımsız vektörlerden hiçbiri diğerlerinin lineer birleşimi olarak yazılamaz"
+              ],
+              "distractors": [
+                "İki vektörün toplamı sıfır değilse kesinlikle lineer bağımsızdırlar",
+                "Sıfır vektörü tek başına lineer bağımsız bir küme oluşturur"
+              ],
+              "explanation": "Boyutu $n$ olan $\\mathbb{R}^n$ uzayında $n$'den fazla vektör mutlaka bağımlıdır. Toplamın sıfır olmaması bağımsızlık garantilemez; örneğin $(1, 1)$ ve $(2, 2)$ bağımlıdır."
+            },
+            {
+              "type": "info",
+              "title": "Rank, Pivot Sayısı ve Üç Çözüm Türü",
+              "body": "Bir matrisin eşelon biçimindeki pivot (sıfır olmayan satır) sayısına matrisin rankı ($\\text{rank}(A)$) denir. $[A \\mid \\mathbf{b}]$ eşelon biçiminde $[0\\; 0 \\mid c]$ ($c \\neq 0$) satırı çıkarsa sistem tutarsızdır (çözüm yok). Tutarsızlık yoksa tüm sütunlar pivotluysa tek çözüm, pivotsuz (serbest) değişken varsa sonsuz çözüm vardır.",
+              "example": "$[0\\; 0 \\mid 5] \\Rightarrow 0 = 5$ çelişkisi (çözüm yok); $[0\\; 0 \\mid 0] \\Rightarrow$ serbest değişken."
+            },
+            {
+              "type": "match",
+              "question": "Eşelon biçimdeki $3 \\times 3$ sistem durumlarını çözüm türleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "3 pivot sütunu var, çelişki yok",
+                  "Tek (benzersiz) çözüm"
+                ],
+                [
+                  "2 pivot var, son satır $[0\\; 0\\; 0 \\mid 0]$",
+                  "Sonsuz çözüm (1 serbest değişken)"
+                ],
+                [
+                  "Son satır $[0\\; 0\\; 0 \\mid 7]$",
+                  "Çözüm yok (tutarsız sistem)"
+                ],
+                [
+                  "Pivotsuz sütuna karşılık gelen bilinmeyen",
+                  "Serbest değişken"
+                ]
+              ],
+              "explanation": "Çelişkili satır ($0 = 7$) çözümü imkânsız kılar. Tutarlı bir sistemde her değişken pivotluysa tek çözüm, en az bir serbest değişken varsa sonsuz çözüm oluşur."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen $2 \\times 2$ genişletilmiş eşelon matrisleri çözüm türlerine göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Tek Çözüm",
+                  "items": [
+                    "$\\begin{bmatrix} 1 & 2 & | & 3 \\\\ 0 & 4 & | & 8 \\end{bmatrix}$",
+                    "$\\begin{bmatrix} 2 & -1 & | & 0 \\\\ 0 & 1 & | & 5 \\end{bmatrix}$"
+                  ]
+                },
+                {
+                  "name": "Sonsuz Çözüm",
+                  "items": [
+                    "$\\begin{bmatrix} 1 & 3 & | & 4 \\\\ 0 & 0 & | & 0 \\end{bmatrix}$",
+                    "$\\begin{bmatrix} 2 & -2 & | & 6 \\\\ 0 & 0 & | & 0 \\end{bmatrix}$"
+                  ]
+                },
+                {
+                  "name": "Çözüm Yok",
+                  "items": [
+                    "$\\begin{bmatrix} 1 & 1 & | & 2 \\\\ 0 & 0 & | & 5 \\end{bmatrix}$",
+                    "$\\begin{bmatrix} 3 & -1 & | & 4 \\\\ 0 & 0 & | & -2 \\end{bmatrix}$"
+                  ]
+                }
+              ],
+              "explanation": "İkinci satırda $0 \\neq c$ çelişkisi varsa çözüm yoktur; tümü sıfırsa $y$ serbesttir (sonsuz çözüm); iki pivot varsa sistem tek çözümlüdür."
+            },
+            {
+              "type": "fill",
+              "text": "Bir matrisin satır eşelon biçimindeki pivot sayısına {{rank}} denir; tutarlı bir sistemde pivot bulunmayan sütunlar {{serbest değişken}} üretir ve sistemin {{sonsuz}} çözümü olur.",
+              "distractors": [
+                "determinant",
+                "tek",
+                "sıfır"
+              ],
+              "explanation": "Pivot sayısı bağımsız denklem sayısını (rankı) gösterir. Değişken sayısı ranktan büyükse aradaki fark kadar serbest değişken ortaya çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Satır eşelon biçimdeki $A = \\begin{pmatrix} 1 & 2 & -1 \\\\ 0 & 4 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$ matrisinin rankı kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Sıfır olmayan satırların (pivotların) sayısını sayın.",
+              "solution": "1. 1. satırda pivot $= 1$ (1. sütun)\n2. 2. satırda pivot $= 4$ (2. sütun)\n3. 3. satır tamamen sıfır olduğundan pivot yoktur\n4. Toplam pivot sayısı $= \\text{rank}(A) = 2$",
+              "explanation": "Matrisin eşelon formunda iki sıfır dışı satır ve iki pivot bulunduğundan $\\text{rank}(A) = 2$'dir."
+            },
+            {
+              "type": "type",
+              "question": "Eşelon biçimdeki bir sistemde sütununda pivot bulunmayan ve istenen reel değeri alabilen değişkene ne ad verilir?",
+              "answer": "serbest değişken",
+              "accept": [
+                "serbest değişken",
+                "serbest degisken",
+                "serbest"
+              ],
+              "explanation": "Pivot sütunlarındaki değişkenler temel (bağımlı) değişken, pivotsuz sütunlardaki değişkenler ise serbest değişken olarak adlandırılır."
+            },
+            {
+              "type": "number",
+              "question": "$\\mathbf{v}_1 = (2, 6)$ ve $\\mathbf{v}_2 = (5, k)$ vektörlerinin lineer bağımlı olması için $k$ kaç olmalıdır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İki vektörün bağımlı olması için bileşen oranları eşit olmalıdır: $\\frac{5}{2} = \\frac{k}{6}$.",
+              "solution": "1. Bağımlılık koşulu: $\\mathbf{v}_2 = c\\mathbf{v}_1$\n2. Birinci bileşen: $5 = 2c \\Rightarrow c = 2.5$\n3. İkinci bileşen: $k = 6c = 6 \\cdot 2.5 = 15$",
+              "explanation": "$\\mathbf{v}_2 = 2.5\\,\\mathbf{v}_1$ olduğunda iki vektör aynı doğrultudadır ve lineer bağımlı hale gelir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki temel satır işlemleri göz önüne alındığında, Gauss eleme sırasında bir matrisin rankı nasıl değişir?",
+              "answer": "Hiç değişmez; temel satır işlemleri rankı her zaman korur",
+              "distractors": [
+                "Her satır değişiminde 1 azalır",
+                "Bir satırı 3 ile çarpınca rank da 3 katına çıkar",
+                "Yalnızca üst üçgen matrislerde rank korunur"
+              ],
+              "explanation": "Temel satır işlemleri satırların gerdiği uzayı ve bağımsız denklem sayısını değiştirmez; bu yüzden rankı doğrudan eşelon biçimden okuyabiliriz."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Determinant ve Geometrik Alan Ölçekleme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "2×2 Determinant ve Alan Ölçekleme",
+              "body": "$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ matrisinin determinantı $\\det(A) = ad - bc$ olarak tanımlanır. Geometrik olarak $|\\det(A)|$, $A$ dönüşümünün düzlemdeki birim karenin alanını kaç katına çıkardığını gösterir. $\\det(A) < 0$ ise dönüşüm yönelimi tersine çevirir; $\\det(A) = 0$ ise alan sıfıra çöker.",
+              "example": "$\\det\\begin{pmatrix} 3 & 0 \\\\ 0 & 2 \\end{pmatrix} = 6 \\Rightarrow$ tüm alanlar $6$ katına çıkar."
+            },
+            {
+              "type": "number",
+              "question": "$A = \\begin{pmatrix} 4 & 3 \\\\ 2 & 5 \\end{pmatrix}$ matrisinin determinantı $\\det(A)$ kaçtır?",
+              "answer": 14,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Ana köşegen çarpımından yan köşegen çarpımını çıkarın: $ad - bc$.",
+              "solution": "1. Formül: $\\det(A) = ad - bc$\n2. Yerine koy: $4 \\cdot 5 - 3 \\cdot 2$\n3. Sonuç: $20 - 6 = 14$",
+              "explanation": "Bu matris düzlemdeki her şeklin alanını $14$ katına çıkarır ve pozitif işaret nedeniyle yönelimi korur."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte dört $2 \\times 2$ matris dönüşümünün $|\\det(A)|$ değerleri verilmiştir. Birim kareyi tek bir doğruya sıkıştırıp alanını sıfırlayan dönüşüm hangisidir?",
+              "chart": {
+                "type": "bar",
+                "title": "Matris Dönüşümlerinin Alan Ölçekleme Çarpanı |det(A)|",
+                "labels": [
+                  "Döndürme R",
+                  "Ölçekleme S",
+                  "Kesme K",
+                  "Tekil T"
+                ],
+                "values": [
+                  1,
+                  6,
+                  1,
+                  0
+                ],
+                "y": "|det(A)|"
+              },
+              "answer": "Tekil T",
+              "distractors": [
+                "Döndürme R",
+                "Ölçekleme S",
+                "Kesme K"
+              ],
+              "explanation": "Grafikte Tekil T için $|\\det(T)| = 0$ görülmektedir. Determinantın sıfır olması iki boyutlu alanın bir doğruya veya noktaya çöktüğünü gösterir; Ölçekleme S ise alanı $6$ katına çıkarır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir $2 \\times 2$ dönüşüm matrisinin determinantı negatifse ($\\det(A) < 0$), bu dönüşüm düzlemde yönelimi tersine çevirir (ayna yansıması etkisi içerir).",
+              "answer": true,
+              "explanation": "Alan çarpanı mutlak değer $|\\det(A)|$ ile ölçülürken, negatif işaret saat yönünün tersine dizili birim vektörlerin saat yönüne döndüğünü (yönelimin terslendiğini) bildirir."
+            },
+            {
+              "type": "info",
+              "title": "3×3 Kofaktör Açılımı ve Üçgensel Matris Kuralı",
+              "body": "$3 \\times 3$ bir matrisin determinantı herhangi bir satır veya sütun boyunca işaret dama tahtası ($+, -, +$) kullanılarak $2 \\times 2$ alt determinantlarla (kofaktör açılımı) hesaplanır. En çok sıfır içeren satırı seçmek işlemi hızlandırır. Üst veya alt üçgen matrislerde ise determinant doğrudan ana köşegen elemanlarının çarpımıdır.",
+              "example": "$\\det\\begin{pmatrix} d_1 & * & * \\\\ 0 & d_2 & * \\\\ 0 & 0 & d_3 \\end{pmatrix} = d_1 d_2 d_3$"
+            },
+            {
+              "type": "match",
+              "question": "Matris özelliklerini determinant sonuçlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Birim matris $I$",
+                  "$\\det = 1$"
+                ],
+                [
+                  "Üst üçgen matris",
+                  "Ana köşegen elemanlarının çarpımı"
+                ],
+                [
+                  "İki satırı birbirinin aynısı olan matris",
+                  "$\\det = 0$"
+                ],
+                [
+                  "İki satırın yerini değiştirme ($R_i \\leftrightarrow R_j$)",
+                  "Determinantın işareti değişir"
+                ]
+              ],
+              "explanation": "Birim dönüşüm alanı değiştirmez ($\\det I = 1$). Satır değişimi yönelimi tersler ($-\\det$), eşit iki satır ise bağımlılık yarattığından determinantı sıfırlar."
+            },
+            {
+              "type": "fill",
+              "text": "Bir matris dönüşümünün alan ölçekleme çarpanı {{mutlak değer}} $|\\det(A)|$ ile verilir; üst üçgen bir matriste determinant {{ana köşegen}} elemanlarının çarpımına eşittir.",
+              "distractors": [
+                "satır toplamı",
+                "yan köşegen",
+                "rank"
+              ],
+              "explanation": "Alan negatif olamayacağından ölçekleme faktörü $|\\det(A)|$'dir. Eşelon/üst üçgen yapıda ise kofaktör açılımı doğrudan köşegen çarpımına indirgenir."
+            },
+            {
+              "type": "number",
+              "question": "Üst üçgen $B = \\begin{pmatrix} 2 & 5 & -1 \\\\ 0 & -3 & 7 \\\\ 0 & 0 & 4 \\end{pmatrix}$ matrisinin determinantı kaçtır?",
+              "answer": -24,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Üst üçgen matriste yalnızca ana köşegendeki sayıları çarpın.",
+              "solution": "1. Üst üçgen kuralı: $\\det(B) = b_{11} \\cdot b_{22} \\cdot b_{33}$\n2. Köşegen elemanları: $2, -3, 4$\n3. Çarpım: $2 \\cdot (-3) \\cdot 4 = -24$",
+              "explanation": "Köşegenin altındaki tüm elemanlar sıfır olduğundan köşegen dışındaki terimler determinantı etkilemez; sonuç $-24$'tür."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki dersteki lineer bağımlılık kavramıyla birlikte düşünüldüğünde, bir $3 \\times 3$ matrisin determinantının $0$ olmasını garanti eden durumları seçin.",
+              "answers": [
+                "Matrisin bir satırının tamamen sıfırlardan oluşması",
+                "Bir sütunun başka bir sütunun $-2$ katına eşit olması",
+                "Matrisin rankının $3$'ten küçük olması"
+              ],
+              "distractors": [
+                "Ana köşegende negatif sayıların bulunması",
+                "Matrisin üst üçgen biçimde olması"
+              ],
+              "explanation": "Sıfır satır, bağımlı sütunlar veya eksik rank ($\\text{rank} < n$) uzayda hacmi sıfıra çökertir ve $\\det(A) = 0$ sonucunu doğurur."
+            },
+            {
+              "type": "number",
+              "question": "$C = \\begin{pmatrix} 1 & 0 & 2 \\\\ 3 & 4 & 1 \\\\ 0 & 5 & 2 \\end{pmatrix}$ matrisinin determinantını 1. satır boyunca kofaktör açılımıyla hesaplayın.",
+              "answer": 33,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "1. satırda ortadaki eleman $0$ olduğu için yalnızca $+1 \\cdot \\det\\begin{pmatrix}4&1\\\\5&2\\end{pmatrix} + 2 \\cdot \\det\\begin{pmatrix}3&4\\\\0&5\\end{pmatrix}$ hesaplayın.",
+              "solution": "1. 1. satır açılımı: $+1 \\cdot (4\\cdot 2 - 1\\cdot 5) - 0 + 2 \\cdot (3\\cdot 5 - 4\\cdot 0)$\n2. Alt determinantlar: $8 - 5 = 3$ ve $15 - 0 = 15$\n3. Toplam: $1(3) + 2(15) = 3 + 30 = 33$",
+              "explanation": "Sıfır içeren 1. satır (veya 1. sütun) seçilerek üç yerine yalnızca iki $2 \\times 2$ determinant hesaplanır ve $\\det(C) = 33$ bulunur."
+            },
+            {
+              "type": "build",
+              "question": "$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ dönüşümü sonrası yeni alanın eski alanla ilişkisini kuran eşitliği sıralayın.",
+              "answer": [
+                "$\\text{Yeni Alan}$",
+                "$=$",
+                "$|ad - bc|$",
+                "$\\cdot \\text{Eski Alan}$"
+              ],
+              "distractors": [
+                "$|ab - cd|$",
+                "$+ \\text{Eski Alan}$"
+              ],
+              "explanation": "$\\det(A) = ad - bc$ olduğundan $2 \\times 2$ matris dönüşümü herhangi bir bölgenin alanını $|ad - bc|$ çarpanıyla ölçekler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Determinantın Geometrik Anlamı",
+              "back": "2B'de $|\\det(A)|$ alan, 3B'de hacim ölçekleme katsayısıdır. $\\det(A) > 0$ yönelimi korur, $\\det(A) < 0$ yönelimi ters çevirir ve $\\det(A) = 0$ şekli daha düşük boyuta sıkıştırarak alan veya hacmi sıfırlar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Matris Tersi ve Tekil Matris Koşulu",
+          "context": "Bir endüstriyel sensör kalibrasyon ünitesinde gerçek basınç ve sıcaklık değerleri $\\mathbf{x} = (x_1, x_2)^T$, iki sensörden okunan karışık ölçümlere $A\\mathbf{x} = \\mathbf{b}$ doğrusal modeliyle dönüşür. Ölçümlerden gerçek sinyali $\\mathbf{x} = A^{-1}\\mathbf{b}$ formülüyle geri kazanabilmek için $A$ matrisinin tersinir olması, yani tekil (singular) olmaması şarttır.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ters Matris, 2×2 Formülü ve Tekil Matris",
+              "body": "Kare bir $A$ matrisi için $AA^{-1} = A^{-1}A = I$ eşitliğini sağlayan $A^{-1}$ matrisine ters matris denir. $2 \\times 2$ matriste $A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$ formülü geçerlidir. Eğer $\\det(A) = 0$ ise bölme tanımsızdır; $A$'nın tersi yoktur ve $A$ tekil (singular) matris olarak adlandırılır.",
+              "example": "$\\det(A) \\neq 0 \\iff A^{-1}$ vardır; $\\det(A) = 0 \\iff A$ tekildir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki $2 \\times 2$ matrislerden hangisi tekildir (tersi yoktur)?",
+              "answer": "$\\begin{pmatrix} 3 & 6 \\\\ 2 & 4 \\end{pmatrix}$",
+              "distractors": [
+                "$\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$",
+                "$\\begin{pmatrix} 1 & 0 \\\\ 5 & 2 \\end{pmatrix}$",
+                "$\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$"
+              ],
+              "explanation": "$\\det\\begin{pmatrix} 3 & 6 \\\\ 2 & 4 \\end{pmatrix} = 3\\cdot 4 - 6\\cdot 2 = 12 - 12 = 0$ olduğundan bu matris tekildir. Diğer seçeneklerin determinantları sırasıyla $10, 2$ ve $1$'dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tersinir bir $n \\times n$ matrisin rankı her zaman tamdır, yani $\\text{rank}(A) = n$'dir.",
+              "answer": true,
+              "explanation": "Bir $n \\times n$ matrisin tersinin bulunması, eşelon biçimde $n$ adet pivot bulunmasına, sütunların lineer bağımsız olmasına ve $\\det(A) \\neq 0$ koşuluna denktir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir $n \\times n$ kare matris $A$'nın tersinir olmasına eşdeğer olan koşulları seçin.",
+              "answers": [
+                "$\\det(A) \\neq 0$",
+                "Her $\\mathbf{b}$ için $A\\mathbf{x} = \\mathbf{b}$ sisteminin tek çözümü vardır",
+                "$A$'nın sütun vektörleri lineer bağımsızdır"
+              ],
+              "distractors": [
+                "$A$'nın tüm elemanları sıfırdan farklıdır",
+                "$A$'nın en az bir serbest değişkeni vardır"
+              ],
+              "explanation": "Birim matris $I$'da sıfır elemanlar olmasına rağmen tersinirdir; serbest değişken ise rankın eksik (tekil) olduğunu gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Gauss-Jordan ile Ters Alma ve Sistem Çözümü",
+              "body": "$3 \\times 3$ ve daha büyük matrislerde ters bulmak için $[A \\mid I]$ bloğu kurulur ve temel satır işlemleriyle sol taraf birim matrise indirgenir: $[A \\mid I] \\to [I \\mid A^{-1}]$. Ters matris bulunduğunda aynı katsayı matrisine sahip tüm $A\\mathbf{x} = \\mathbf{b}$ sistemleri $\\mathbf{x} = A^{-1}\\mathbf{b}$ çarpımıyla hızla çözülür.",
+              "example": "$A\\mathbf{x} = \\mathbf{b} \\Rightarrow A^{-1}A\\mathbf{x} = A^{-1}\\mathbf{b} \\Rightarrow \\mathbf{x} = A^{-1}\\mathbf{b}$"
+            },
+            {
+              "type": "order",
+              "question": "Gauss-Jordan yöntemiyle tersinir bir $A$ matrisinin tersini bulma adımlarını doğru sıraya dizin.",
+              "items": [
+                "$A$'nın yanına aynı boyutta birim matrisi ekleyerek $[A \\mid I]$ matrisini kur",
+                "İleri Gauss eleme ile sol bloktaki pivotların altını sıfırla",
+                "Geri eleme ile sol bloktaki pivotların üstünü de sıfırla",
+                "Her satırı kendi pivotuna bölerek sol bloğu $I$ yap ve sağ bloktan $A^{-1}$ matrisini oku"
+              ],
+              "explanation": "Gauss-Jordan, sol bloğu adım adım birim matris $I$'ya dönüştürürken aynı satır işlemlerini sağdaki $I$'ya uygular ve sonuçta $A^{-1}$ elde edilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki $2 \\times 2$ matrisleri tekil ve tersinir olarak gruplandırın.",
+              "categories": [
+                {
+                  "name": "Tekil ($\\det = 0$)",
+                  "items": [
+                    "$\\begin{pmatrix} 2 & 4 \\\\ 1 & 2 \\end{pmatrix}$",
+                    "$\\begin{pmatrix} 5 & 0 \\\\ 3 & 0 \\end{pmatrix}$",
+                    "$\\begin{pmatrix} -1 & 3 \\\\ 2 & -6 \\end{pmatrix}$"
+                  ]
+                },
+                {
+                  "name": "Tersinir ($\\det \\neq 0$)",
+                  "items": [
+                    "$\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$",
+                    "$\\begin{pmatrix} 4 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+                    "$\\begin{pmatrix} 1 & 3 \\\\ 2 & 5 \\end{pmatrix}$"
+                  ]
+                }
+              ],
+              "explanation": "Sıfır sütunu veya orantılı satırları olan matrislerin determinantı $0$'dır (tekil); diğerlerinin determinantları sırasıyla $3, -4$ ve $-1$ olup tersinirdir."
+            },
+            {
+              "type": "number",
+              "question": "$A = \\begin{pmatrix} 4 & 2 \\\\ 3 & 2 \\end{pmatrix}$ matrisinin tersi $A^{-1}$ hesaplandığında, 1. satır 2. sütun elemanı $(A^{-1})_{12}$ kaç olur?",
+              "answer": -1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $\\det(A) = 4\\cdot 2 - 2\\cdot 3$ değerini bulun, sonra yan köşegenin işaretini değiştirip determinanta bölün.",
+              "solution": "1. $\\det(A) = 4 \\cdot 2 - 2 \\cdot 3 = 8 - 6 = 2$\n2. $A^{-1} = \\frac{1}{2}\\begin{pmatrix} 2 & -2 \\\\ -3 & 4 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ -1.5 & 2 \\end{pmatrix}$\n3. 1. satır 2. sütun elemanı: $(A^{-1})_{12} = -1$",
+              "explanation": "$2 \\times 2$ ters formülünde ana köşegen yer değiştirir, yan köşegen işaret değiştirir ve tüm elemanlar $\\det(A) = 2$'ye bölünür."
+            },
+            {
+              "type": "fill",
+              "text": "Kare bir $A$ matrisinin tersinin bulunabilmesi için determinantının {{sıfırdan farklı}} olması gerekir; tersi varsa $A\\mathbf{x} = \\mathbf{b}$ denkleminin iki yanı $A^{-1}$ ile {{soldan}} çarpılarak $\\mathbf{x} = A^{-1}\\mathbf{b}$ çözümü elde edilir.",
+              "distractors": [
+                "sıfıra eşit",
+                "sağdan",
+                "negatif"
+              ],
+              "explanation": "Matris çarpımında sıra önemlidir: $A\\mathbf{x} = \\mathbf{b}$ eşitliğinin her iki yanı soldan $A^{-1}$ ile çarpılır; $A^{-1}A = I$ olduğundan $\\mathbf{x} = A^{-1}\\mathbf{b}$ elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "Sensör dönüşüm matrisi $M = \\begin{pmatrix} 3 & k \\\\ 2 & 4 \\end{pmatrix}$ olarak modellenmiştir. Hangi $k$ değerinde bu matris tekil hale gelir ve sinyal geri kazanımı başarısız olur?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Tekillik koşulu $\\det(M) = 0$ denklemini $k$ için çözün.",
+              "solution": "1. Tekillik koşulu: $\\det(M) = 0$\n2. Determinant: $3 \\cdot 4 - 2k = 12 - 2k = 0$\n3. Çözüm: $2k = 12 \\Rightarrow k = 6$",
+              "explanation": "$k = 6$ olduğunda birinci satır ikinci satırın $1.5$ katı olur; iki sensör bağımlı bilgi ürettiğinden gerçek değerler ayrıştırılamaz."
+            },
+            {
+              "type": "type",
+              "question": "Determinantı sıfır olan ve bu nedenle tersi bulunmayan kare matrislere ne ad verilir?",
+              "answer": "tekil matris",
+              "accept": [
+                "tekil matris",
+                "tekil",
+                "singular",
+                "singular matris"
+              ],
+              "explanation": "Determinantı $0$ olan matrisler tekil (singular) matris olarak adlandırılır; alan/hacim çökmesi yaşadıkları için işlemleri geri alınamaz."
+            },
+            {
+              "type": "number",
+              "question": "Kalibrasyon vakasında $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}$ ve sensör ölçüm vektörü $\\mathbf{b} = \\begin{pmatrix} 7 \\\\ 5 \\end{pmatrix}$ verilmiştir. Gerçek sinyal vektörü $\\mathbf{x} = A^{-1}\\mathbf{b}$'nin ilk bileşeni $x_1$ kaçtır?",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$A^{-1}$ matrisinin 1. satırını $\\mathbf{b}$ sütunu ile iç çarpım yapın.",
+              "solution": "1. Formül: $\\mathbf{x} = A^{-1}\\mathbf{b}$\n2. İlk bileşen: $x_1 = 2 \\cdot 7 + (-1) \\cdot 5$\n3. Hesap: $14 - 5 = 9$",
+              "explanation": "$\\mathbf{x} = \\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$ bulunur; kalibrasyon matrisinin tersi bir kez hesaplandığında yeni ölçümler tek çarpımla anında çözülebilir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Vektör Uzayları, Dik İzdüşüm ve Özdeğerlere Giriş",
+      "description": "Alt uzaylar, taban ve boyut, iç çarpım ve dik izdüşüm, özdeğer-özvektör geometrisi, 2×2 karakteristik denklem ve köşegenleştirme sezgisi.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Alt Uzay, Taban (Basis) ve Boyut",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Alt Uzay ve Üç Kapanış Koşulu",
+              "body": "$\\mathbb{R}^n$ içindeki boş olmayan bir $W$ kümesinin alt uzay olabilmesi için üç koşul sağlanmalıdır: sıfır vektörünü ($\\mathbf{0} \\in W$) içermeli, toplama altında kapalı olmalı ($\\mathbf{u}, \\mathbf{v} \\in W \\Rightarrow \\mathbf{u}+\\mathbf{v} \\in W$) ve skaler çarpma altında kapalı olmalıdır ($c\\mathbf{u} \\in W$). Geometrik olarak alt uzaylar orijinden geçen doğrular, düzlemler veya tüm uzaydır.",
+              "example": "$\\mathbb{R}^2$'de $y = 2x$ doğrusu alt uzaydır; $y = 2x + 1$ doğrusu $(0, 0)$'ı içermediğinden alt uzay değildir."
+            },
+            {
+              "type": "choice",
+              "question": "$\\mathbb{R}^2$ düzlemindeki aşağıdaki kümelerden hangisi bir alt uzay oluşturur?",
+              "answer": "Orijinden geçen $y = -3x$ doğrusu üzerindeki tüm noktalar",
+              "distractors": [
+                "$y = 2x + 4$ doğrusu üzerindeki tüm noktalar",
+                "Yalnızca birinci bölgedeki ($x \\ge 0, y \\ge 0$) tüm vektörler",
+                "Birim çember ($x^2 + y^2 = 1$) üzerindeki tüm noktalar"
+              ],
+              "explanation": "$y = -3x$ orijini içerir ve toplama ile skaler çarpma altında kapalıdır. Birinci bölge negatif skalerle çarpımda dışarı taşar; diğer iki küme ise $(0, 0)$'ı bile içermez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$\\mathbb{R}^3$ uzayında orijinden geçmeyen $x + y + z = 5$ düzlemi bir alt uzay değildir.",
+              "answer": true,
+              "explanation": "$(0, 0, 0)$ noktası $0 + 0 + 0 = 5$ eşitliğini sağlamadığı için sıfır vektörü bu düzlemde yer almaz; dolayısıyla alt uzay koşulu bozulur."
+            },
+            {
+              "type": "categorize",
+              "question": "$\\mathbb{R}^2$ ve $\\mathbb{R}^3$ içindeki aşağıdaki kümeleri alt uzay olanlar ve olmayanlar diye ayırın.",
+              "categories": [
+                {
+                  "name": "Alt Uzaydır",
+                  "items": [
+                    "Yalnızca $\\{(0, 0)\\}$ kümesi",
+                    "$\\mathbb{R}^3$'te $x + 2y - z = 0$ düzlemi",
+                    "$\\mathbb{R}^2$'de $x$-ekseni ($y = 0$)"
+                  ]
+                },
+                {
+                  "name": "Alt Uzay Değildir",
+                  "items": [
+                    "$\\mathbb{R}^2$'de $x + y = 1$ doğrusu",
+                    "Uzunluğu $1$ olan vektörler kümesi",
+                    "$y = x^2$ parabolü üzerindeki noktalar"
+                  ]
+                }
+              ],
+              "explanation": "Orijinden geçen doğrular, düzlemler ve tek başına $\\{\\mathbf{0}\\}$ üç kapanış koşulunu sağlar. Parabol toplama/ölçeklemede eğriden çıkar; $x + y = 1$ ve birim çember orijini içermez."
+            },
+            {
+              "type": "info",
+              "title": "Germe (Span), Taban (Basis) ve Boyut",
+              "body": "Bir vektör kümesinin tüm lineer birleşimlerinin oluşturduğu alt uzaya germe (span) denir. Hem bir alt uzayı geren hem de lineer bağımsız olan vektör kümesine o uzayın tabanı (basis) adı verilir. Bir uzayın her tabanında aynı sayıda vektör bulunur; bu sabit sayıya uzayın boyutu ($\\dim$) denir.",
+              "example": "$\\mathbf{e}_1 = (1, 0)$ ve $\\mathbf{e}_2 = (0, 1)$, $\\mathbb{R}^2$'nin standart tabanıdır; $\\dim(\\mathbb{R}^2) = 2$."
+            },
+            {
+              "type": "multi",
+              "question": "Bir vektör kümesinin $\\mathbb{R}^2$ uzayı için taban (basis) oluşturabilmesi için hangi özellikler gereklidir?",
+              "answers": [
+                "Kümedeki vektörler lineer bağımsız olmalıdır",
+                "Kümedeki vektörler tüm $\\mathbb{R}^2$ düzlemini germelidir (span)",
+                "Kümede tam olarak $2$ adet vektör bulunmalıdır"
+              ],
+              "distractors": [
+                "Vektörlerin mutlaka birbirine dik ve birim uzunlukta olması şarttır",
+                "Kümede en az $3$ vektör bulunmalıdır"
+              ],
+              "explanation": "Taban vektörlerinin dik veya birim uzunlukta olması zorunlu değildir; örneğin $(1, 0)$ ve $(1, 1)$ dik olmamalarına rağmen $\\mathbb{R}^2$ için geçerli bir tabandır."
+            },
+            {
+              "type": "match",
+              "question": "Vektör uzayı kavramlarını tanımlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Germe (Span)",
+                  "Vektörlerin tüm lineer birleşimlerinin kümesi"
+                ],
+                [
+                  "Taban (Basis)",
+                  "Uzayı geren ve lineer bağımsız en küçük vektör kümesi"
+                ],
+                [
+                  "Boyut ($\\dim$)",
+                  "Uzayın bir tabanında bulunan vektör sayısı"
+                ],
+                [
+                  "Alt uzay",
+                  "Sıfırı içeren, toplama ve skaler çarpmaya kapalı alt küme"
+                ]
+              ],
+              "explanation": "Taban, gereksiz (bağımlı) vektör barındırmadan tüm uzayı üreten koordinat iskeletidir; bu iskeletteki vektör sayısı uzayın boyutunu verir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir alt uzayın {{taban}} kümesi hem uzayı germeli hem de {{lineer bağımsız}} vektörlerden oluşmalıdır; bu kümedeki vektör sayısına uzayın {{boyutu}} denir.",
+              "distractors": [
+                "determinantı",
+                "lineer bağımlı",
+                "rankı"
+              ],
+              "explanation": "Herhangi bir taban uzaydaki her vektörü tek bir biçimde ifade etmemizi sağlar ve tüm tabanlar aynı sayıda (boyut kadar) vektör içerir."
+            },
+            {
+              "type": "number",
+              "question": "$\\mathbb{R}^3$ uzayında lineer bağımsız iki vektör olan $\\mathbf{v}_1 = (1, 0, 2)$ ve $\\mathbf{v}_2 = (0, 1, -1)$ vektörlerinin gerdiği alt uzayın boyutu kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Lineer bağımsız iki vektör kendi gerdikleri alt uzay için doğrudan bir taban oluşturur.",
+              "solution": "1. $\\mathbf{v}_1$ ve $\\mathbf{v}_2$ birbirinin katı olmadığından lineer bağımsızdır\n2. Bu iki vektör gerdikleri düzlem için bir taban oluşturur\n3. Tabandaki vektör sayısı $= 2 \\Rightarrow$ alt uzayın boyutu $= 2$",
+              "explanation": "$\\mathbb{R}^3$ içinde orijinden geçen bir düzlem iki bağımsız yönle tanımlanır; bu nedenle alt uzayın boyutu $2$'dir."
+            },
+            {
+              "type": "type",
+              "question": "Bir vektör uzayının herhangi bir tabanında bulunan vektör sayısına ne ad verilir?",
+              "answer": "boyut",
+              "accept": [
+                "boyut",
+                "boyutu",
+                "dimension",
+                "dim"
+              ],
+              "explanation": "Bir uzay sonsuz farklı tabana sahip olabilir, ancak her tabandaki vektör sayısı değişmez ve bu sayı uzayın boyutunu verir."
+            },
+            {
+              "type": "choice",
+              "question": "1. ünitedeki tersinirlik koşuluyla birleştirildiğinde, $3 \\times 3$ tersinir bir $A$ matrisinin sütun vektörleri hakkında ne söylenebilir?",
+              "answer": "Lineer bağımsızdırlar ve $\\mathbb{R}^3$ için bir taban oluştururlar",
+              "distractors": [
+                "Yalnızca 2 boyutlu bir düzlemi gererler",
+                "En az biri sıfır vektörüdür",
+                "Lineer bağımlı oldukları için $\\mathbb{R}^3$'ü geremezler"
+              ],
+              "explanation": "$A$ tersinirse $\\text{rank}(A) = 3$ ve $\\det(A) \\neq 0$'dır. Bu durum $3$ sütunun lineer bağımsız olduğunu ve dolayısıyla $\\mathbb{R}^3$'ün bir tabanını oluşturduğunu garantiler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Taban ve Boyut İlişkisi",
+              "back": "Bir vektör uzayının tabanı, uzayı eksiksiz geren ve kendi içinde lineer bağımsız olan vektör kümesidir. Uzaydaki her vektör taban vektörlerinin tek bir lineer birleşimi olarak yazılır; tabandaki vektör sayısı ise uzayın boyutudur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Dik Vektörler ve Doğru Üzerine Dik İzdüşüm",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İç Çarpım, Norm ve Diklik Koşulu",
+              "body": "İki vektörün iç (nokta) çarpımı $\\mathbf{u} \\cdot \\mathbf{v} = u_1 v_1 + u_2 v_2 + \\dots + u_n v_n$ biçiminde hesaplanır. Bir vektörün uzunluğu (normu) $\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}}$'dir. Sıfır olmayan iki vektör ancak ve ancak iç çarpımları sıfır ise ($\\mathbf{u} \\cdot \\mathbf{v} = 0$) birbirine diktir ($\\mathbf{u} \\perp \\mathbf{v}$).",
+              "example": "$(2, -3) \\cdot (6, 4) = 12 - 12 = 0 \\Rightarrow (2, -3) \\perp (6, 4)$."
+            },
+            {
+              "type": "number",
+              "question": "$\\mathbf{u} = (3, -2)$ ve $\\mathbf{v} = (4, k)$ vektörlerinin birbirine dik olması için $k$ kaç olmalıdır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Diklik koşulu $\\mathbf{u} \\cdot \\mathbf{v} = 0$ denklemini kurun.",
+              "solution": "1. Diklik koşulu: $\\mathbf{u} \\cdot \\mathbf{v} = 0$\n2. İç çarpım: $3 \\cdot 4 + (-2) \\cdot k = 0$\n3. Çözüm: $12 - 2k = 0 \\Rightarrow k = 6$",
+              "explanation": "$k = 6$ için $(3, -2) \\cdot (4, 6) = 12 - 12 = 0$ olduğundan iki vektör arasında tam $90^\\circ$ açı bulunur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıfırdan farklı ve birbirine dik olan iki vektör her zaman lineer bağımsızdır.",
+              "answer": true,
+              "explanation": "Birbirine $90^\\circ$ açı yapan iki sıfır dışı vektörden biri diğerinin skaler katı olamaz; dolayısıyla diklik lineer bağımsızlığı otomatik olarak garanti eder."
+            },
+            {
+              "type": "info",
+              "title": "Doğru Üzerine Dik İzdüşüm ve Artık Vektör",
+              "body": "Bir $\\mathbf{u}$ vektörünün sıfır olmayan $\\mathbf{v}$ doğrusu üzerindeki gölgesine dik izdüşüm denir ve $\\mathbf{p} = \\text{proj}_{\\mathbf{v}}(\\mathbf{u}) = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{v} \\cdot \\mathbf{v}}\\,\\mathbf{v}$ formülüyle bulunur. Fark vektörü $\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$ (artık/hata vektörü) her zaman $\\mathbf{v}$ doğrusuna diktir ($\\mathbf{e} \\cdot \\mathbf{v} = 0$) ve $\\mathbf{p}$, doğru üzerinde $\\mathbf{u}$'ya en yakın noktadır.",
+              "example": "$\\mathbf{u} = \\mathbf{p} + \\mathbf{e}$ ayrıştırmasında $\\mathbf{p} \\parallel \\mathbf{v}$ ve $\\mathbf{e} \\perp \\mathbf{v}$ sağlanır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $\\mathbf{u} = (4, 2)$ vektörü ve $x$-ekseni üzerindeki dik izdüşümü $\\mathbf{p} = (4, 0)$ gösterilmiştir. Bu ayrıştırmada $x$-eksenine dik olan artık (hata) vektörü $\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$ hangisidir?",
+              "chart": {
+                "type": "scatter",
+                "title": "u = (4, 2) Vektörü ve x-Eksenindeki Dik İzdüşümü p = (4, 0)",
+                "x": "x bileşeni",
+                "y": "y bileşeni",
+                "series": [
+                  {
+                    "name": "u = (4, 2)",
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        4,
+                        2
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "İzdüşüm p = (4, 0)",
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        4,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "answer": "$(0, 2)$",
+              "distractors": [
+                "$(4, 0)$",
+                "$(2, 0)$",
+                "$(-4, 2)$"
+              ],
+              "explanation": "$\\mathbf{e} = \\mathbf{u} - \\mathbf{p} = (4, 2) - (4, 0) = (0, 2)$ bulunur. Dikkat edilirse $(0, 2) \\cdot (4, 0) = 0$ olup hata vektörü $x$-eksenine tam diktir."
+            },
+            {
+              "type": "match",
+              "question": "Dik izdüşüm bileşenlerini geometrik anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$\\mathbf{u} \\cdot \\mathbf{v} = 0$",
+                  "İki vektör birbirine diktir"
+                ],
+                [
+                  "$\\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{v} \\cdot \\mathbf{v}}$",
+                  "İzdüşümün $\\mathbf{v}$ boyunca skaler çarpanı"
+                ],
+                [
+                  "$\\mathbf{p} = \\text{proj}_{\\mathbf{v}}(\\mathbf{u})$",
+                  "$\\mathbf{v}$ doğrusu üzerinde $\\mathbf{u}$'ya en yakın vektör"
+                ],
+                [
+                  "$\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$",
+                  "$\\mathbf{v}$ doğrusuna dik olan artık (hata) vektörü"
+                ]
+              ],
+              "explanation": "İzdüşüm, $\\mathbf{u}$ vektörünü $\\mathbf{v}$'ye paralel $\\mathbf{p}$ ve $\\mathbf{v}$'ye dik $\\mathbf{e}$ şeklinde iki dik bileşene ayırır."
+            },
+            {
+              "type": "build",
+              "question": "$\\mathbf{u}$ vektörünün $\\mathbf{v}$ doğrultusuna dik izdüşüm formülünü doğru sırayla kurun.",
+              "answer": [
+                "$\\text{proj}_{\\mathbf{v}}(\\mathbf{u})$",
+                "$=$",
+                "$\\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{v} \\cdot \\mathbf{v}}$",
+                "$\\,\\mathbf{v}$"
+              ],
+              "distractors": [
+                "$\\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{u} \\cdot \\mathbf{u}}$",
+                "$\\,\\mathbf{u}$"
+              ],
+              "explanation": "Paydada her zaman üzerine izdüşüm alınan hedef vektörün kare normu ($\\mathbf{v} \\cdot \\mathbf{v}$) yer alır ve bu skaler oran $\\mathbf{v}$ ile çarpılır."
+            },
+            {
+              "type": "fill",
+              "text": "Bir $\\mathbf{u}$ vektörü doğru üzerindeki izdüşümü $\\mathbf{p}$ ve artık vektörü $\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$ biçiminde ayrıştırıldığında, $\\mathbf{e}$ ile doğru yönü $\\mathbf{v}$ arasındaki iç çarpım {{sıfır}} olur; yani artık vektör doğruya {{diktir}}.",
+              "distractors": [
+                "bir",
+                "paraleldir",
+                "eşittir"
+              ],
+              "explanation": "Kısa mesafe her zaman dik çizgiyle elde edilir; bu nedenle $\\mathbf{e} \\perp \\mathbf{v}$ ve $\\mathbf{e} \\cdot \\mathbf{v} = 0$ sağlanır."
+            },
+            {
+              "type": "number",
+              "question": "$\\mathbf{u} = (5, 5)$ vektörünün $\\mathbf{v} = (3, 1)$ vektörü üzerine dik izdüşümündeki skaler katsayı $c = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{v} \\cdot \\mathbf{v}}$ kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $\\mathbf{u} \\cdot \\mathbf{v}$ ve $\\mathbf{v} \\cdot \\mathbf{v}$ iç çarpımlarını ayrı ayrı hesaplayın.",
+              "solution": "1. Pay: $\\mathbf{u} \\cdot \\mathbf{v} = 5 \\cdot 3 + 5 \\cdot 1 = 15 + 5 = 20$\n2. Payda: $\\mathbf{v} \\cdot \\mathbf{v} = 3^2 + 1^2 = 9 + 1 = 10$\n3. Katsayı: $c = \\frac{20}{10} = 2$",
+              "explanation": "$c = 2$ bulunduğundan dik izdüşüm vektörü $\\mathbf{p} = 2(3, 1) = (6, 2)$ olur."
+            },
+            {
+              "type": "order",
+              "question": "$\\mathbf{u}$ vektörünün $\\mathbf{v}$ doğrusu üzerine dik izdüşümünü ve hata vektörünü hesaplama adımlarını sıraya dizin.",
+              "items": [
+                "$\\mathbf{u} \\cdot \\mathbf{v}$ ve $\\mathbf{v} \\cdot \\mathbf{v}$ iç çarpımlarını hesapla",
+                "Skaler çarpan $c = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\mathbf{v} \\cdot \\mathbf{v}}$ değerini bul",
+                "İzdüşüm vektörünü $\\mathbf{p} = c\\,\\mathbf{v}$ olarak yaz",
+                "Artık vektörünü $\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$ ile bul ve $\\mathbf{e} \\cdot \\mathbf{v} = 0$ kontrolü yap"
+              ],
+              "explanation": "Son adımda $\\mathbf{e} \\cdot \\mathbf{v} = 0$ kontrolü yapmak hesaplama hatası yapılmadığını doğrulamanın en hızlı yoludur."
+            },
+            {
+              "type": "number",
+              "question": "Önceki hesapta $\\mathbf{u} = (5, 5)$ için izdüşüm $\\mathbf{p} = (6, 2)$ bulundu. Artık vektör $\\mathbf{e} = \\mathbf{u} - \\mathbf{p}$'nin uzunluğunun karesi $\\|\\mathbf{e}\\|^2$ kaçtır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $\\mathbf{e} = (5-6, 5-2)$ bileşenlerini bulun, sonra karelerini toplayın.",
+              "solution": "1. Artık vektör: $\\mathbf{e} = (5, 5) - (6, 2) = (-1, 3)$\n2. Diklik kontrolü: $(-1)(3) + (3)(1) = 0$\n3. Kare uzunluk: $\\|\\mathbf{e}\\|^2 = (-1)^2 + 3^2 = 1 + 9 = 10$",
+              "explanation": "Pisagor teoremi de sağlanır: $\\|\\mathbf{p}\\|^2 + \\|\\mathbf{e}\\|^2 = 40 + 10 = 50 = \\|\\mathbf{u}\\|^2$."
+            },
+            {
+              "type": "choice",
+              "question": "Veri biliminde ve en küçük kareler yaklaşımında dik izdüşüm neden merkezi bir role sahiptir?",
+              "answer": "Hedef vektöre verilen alt uzay içindeki en yakın (minimum hatalı) yaklaşımı verdiği için",
+              "distractors": [
+                "Vektörün uzunluğunu her zaman iki katına çıkardığı için",
+                "Determinantı sıfır olan matrislerin tersini hesapladığı için",
+                "Vektörlerin koordinat sayısını artırdığı için"
+              ],
+              "explanation": "Hata vektörü alt uzaya dik olduğunda $\\|\\mathbf{u} - \\mathbf{p}\\|$ uzaklığı mutlak minimumuna ulaşır; bu fikir doğrusal regresyonun geometrik temelidir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Özdeğer ve Özvektör Geometrisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Özdeğer ve Özvektör: Yönünü Koruyan Doğrular",
+              "body": "Bir kare $A$ matrisi çoğu vektörü hem döndürür hem ölçekler. Ancak $A\\mathbf{v} = \\lambda\\mathbf{v}$ eşitliğini sağlayan sıfırdan farklı özel $\\mathbf{v}$ vektörlerinin doğrultusu değişmez; $A$ bunları yalnızca $\\lambda$ katı kadar uzatır, kısaltır veya ters çevirir. Bu özel vektöre özvektör, $\\lambda$ skalerine ise özdeğer denir.",
+              "example": "$A\\mathbf{v} = 3\\mathbf{v} \\Rightarrow \\mathbf{v}$ aynı yönde $3$ kat uzar."
+            },
+            {
+              "type": "choice",
+              "question": "Bir $A$ dönüşüm matrisi bir özvektör üzerinde $A\\mathbf{v} = -3\\mathbf{v}$ etkisini yapıyorsa, bunun geometrik anlamı nedir?",
+              "answer": "$\\mathbf{v}$ vektörünün yönü tam tersine çevrilir ve uzunluğu $3$ katına çıkar",
+              "distractors": [
+                "$\\mathbf{v}$ vektörü $90^\\circ$ döndürülür ve uzunluğu $3$ birim azalır",
+                "$\\mathbf{v}$ vektörü aynı yönde kalır ve uzunluğu üçte birine iner",
+                "$\\mathbf{v}$ vektörü sıfır vektörüne çöker"
+              ],
+              "explanation": "Negatif işaret ($-$) vektörü zıt yöne çevirir ($180^\\circ$), mutlak değer $|-3| = 3$ ise boyunu $3$ katına ölçekler; yine aynı doğru üzerinde kalır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sıfır vektörü $\\mathbf{v} = \\mathbf{0}$, her $\\lambda$ sayısı için $A\\mathbf{0} = \\lambda\\mathbf{0}$ eşitliğini sağladığından geçerli bir özvektör kabul edilir.",
+              "answer": false,
+              "explanation": "Sıfır vektörünün belirli bir yönü yoktur ve her sayıyı özdeğer yapacağı için tanım gereği özvektörler mutlaka sıfırdan farklı ($\\mathbf{v} \\neq \\mathbf{0}$) seçilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Bir reel $\\lambda$ özdeğerinin $\\mathbf{v}$ özvektörü üzerindeki geometrik etkisini gruplandırın.",
+              "categories": [
+                {
+                  "name": "Aynı Yönde Uzatma veya Koruma",
+                  "items": [
+                    "$\\lambda = 4$",
+                    "$\\lambda = 1$"
+                  ]
+                },
+                {
+                  "name": "Aynı Yönde Daraltma veya Çökertme",
+                  "items": [
+                    "$\\lambda = 0.5$",
+                    "$\\lambda = 0$"
+                  ]
+                },
+                {
+                  "name": "Yönü Tersine Çevirme",
+                  "items": [
+                    "$\\lambda = -1$",
+                    "$\\lambda = -2.5$"
+                  ]
+                }
+              ],
+              "explanation": "$\\lambda \\ge 1$ aynı yönde korur/uzatır, $0 \\le \\lambda < 1$ kısaltır ya da sıfıra çökertir, $\\lambda < 0$ ise vektörü ters yöne çevirir."
+            },
+            {
+              "type": "info",
+              "title": "Özvektör Kontrolü, Kuvvetler ve Tekillik Bağı",
+              "body": "Verilen bir $\\mathbf{v}$ vektörünün özvektör olup olmadığını anlamak için $A\\mathbf{v}$ çarpımı yapılır ve sonucun $\\mathbf{v}$'nin katı olup olmadığına bakılır. Eğer $A\\mathbf{v} = \\lambda\\mathbf{v}$ ise $A$ ardışık uygulandığında $A^k\\mathbf{v} = \\lambda^k\\mathbf{v}$ olur. Ayrıca $\\lambda = 0$'ın özdeğer olması ($A\\mathbf{v} = \\mathbf{0}, \\mathbf{v} \\neq \\mathbf{0}$) matrisin tekil ($\\det A = 0$) olmasıyla eşdeğerdir.",
+              "example": "$A\\mathbf{v} = 2\\mathbf{v} \\Rightarrow A^2\\mathbf{v} = A(2\\mathbf{v}) = 2(2\\mathbf{v}) = 4\\mathbf{v}$."
+            },
+            {
+              "type": "number",
+              "question": "$A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$ matrisi için $\\mathbf{v} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ bir özvektördür. Buna karşılık gelen $\\lambda$ özdeğeri kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$A\\mathbf{v}$ çarpımını hesaplayın ve sonucun $(1, 1)^T$'nin kaç katı olduğuna bakın.",
+              "solution": "1. Çarpım: $A\\mathbf{v} = \\begin{pmatrix} 4\\cdot 1 + 1\\cdot 1 \\\\ 2\\cdot 1 + 3\\cdot 1 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 5 \\end{pmatrix}$\n2. Karşılaştırma: $\\begin{pmatrix} 5 \\\\ 5 \\end{pmatrix} = 5\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$\n3. Özdeğer: $\\lambda = 5$",
+              "explanation": "Her iki satırın toplamı $5$ olduğundan $(1, 1)^T$ vektörü $A$ altında yönünü korur ve tam $5$ katına uzar."
+            },
+            {
+              "type": "multi",
+              "question": "$A\\mathbf{v} = \\lambda\\mathbf{v}$ ($\\mathbf{v} \\neq \\mathbf{0}$) eşitliği sağlandığında kesinlikle doğru olan ifadeleri seçin.",
+              "answers": [
+                "Sıfırdan farklı her $c$ reel sayısı için $c\\mathbf{v}$ de aynı $\\lambda$ özdeğerine ait bir özvektördür",
+                "$A^2\\mathbf{v} = \\lambda^2\\mathbf{v}$ eşitliği sağlanır",
+                "$\\lambda = 0$ bir özdeğerse $A$ tekil (tersi olmayan) bir matristir"
+              ],
+              "distractors": [
+                "$A\\mathbf{v} = \\lambda\\mathbf{v}$ yalnızca $A$ köşegen matrisse mümkün olabilir",
+                "Özdeğerler her zaman pozitif reel sayılardır"
+              ],
+              "explanation": "Özvektörün herhangi bir sıfır dışı katı aynı doğru üzerinde olduğundan yine özvektördür. Özdeğerler negatif, sıfır veya karmaşık olabilir."
+            },
+            {
+              "type": "fill",
+              "text": "1. ünitedeki tekillik kavramıyla bağlantılı olarak, bir $A$ matrisinin $\\lambda = 0$ özdeğerine sahip olması $\\det(A) =$ {{sıfır}} anlamına gelir ve matrisin {{tekil}} olduğunu gösterir.",
+              "distractors": [
+                "bir",
+                "tersinir",
+                "birim"
+              ],
+              "explanation": "$A\\mathbf{v} = 0\\mathbf{v} = \\mathbf{0}$ için sıfır dışı $\\mathbf{v}$ varsa $A\\mathbf{x} = \\mathbf{0}$'ın önemsiz olmayan çözümü vardır; yani $A$ tekildir ve $\\det(A) = 0$'dır."
+            },
+            {
+              "type": "number",
+              "question": "Bir $A$ matrisi ve sıfır dışı $\\mathbf{v}$ vektörü için $A\\mathbf{v} = 2\\mathbf{v}$ veriliyor. $A^3\\mathbf{v} = k\\mathbf{v}$ eşitliğinde $k$ kaçtır?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$A^k\\mathbf{v} = \\lambda^k\\mathbf{v}$ özelliğini $k = 3$ için kullanın.",
+              "solution": "1. Kural: $A^3\\mathbf{v} = \\lambda^3\\mathbf{v}$\n2. $\\lambda = 2$ yerine koy: $2^3 = 8$\n3. Sonuç: $A^3\\mathbf{v} = 8\\mathbf{v} \\Rightarrow k = 8$",
+              "explanation": "Her matris uygulaması $\\mathbf{v}$ vektörünü tekrar $2$ ile çarptığından $3$ uygulamada çarpan $2^3 = 8$ olur."
+            },
+            {
+              "type": "match",
+              "question": "Özel $2 \\times 2$ dönüşüm matrislerini özdeğerleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Birim matris $I$",
+                  "Tüm özdeğerler $\\lambda = 1$"
+                ],
+                [
+                  "Eşit ölçekleme matrisi $3I$",
+                  "Tüm özdeğerler $\\lambda = 3$"
+                ],
+                [
+                  "$x$-eksenine göre yansıtma $\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+                  "Özdeğerler $\\lambda_1 = 1$ ve $\\lambda_2 = -1$"
+                ],
+                [
+                  "Sıfır matrisi $0$",
+                  "Tüm özdeğerler $\\lambda = 0$"
+                ]
+              ],
+              "explanation": "Yansıtma matrisinde $x$-ekseni sabit kalır ($\\lambda = 1$), $y$-ekseni ise ters çevrilir ($\\lambda = -1$)."
+            },
+            {
+              "type": "type",
+              "question": "$A\\mathbf{v} = \\lambda\\mathbf{v}$ denkleminde özvektörün kaç kat ölçeklendiğini gösteren $\\lambda$ skaler sayısına ne ad verilir?",
+              "answer": "özdeğer",
+              "accept": [
+                "özdeğer",
+                "ozdeger",
+                "eigenvalue"
+              ],
+              "explanation": "Türkçede $\\lambda$ katsayısına özdeğer (eigenvalue), sıfır dışı $\\mathbf{v}$ vektörüne ise özvektör (eigenvector) denir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Özvektörün Geometrik Değişmezliği",
+              "back": "Bir matris dönüşümü altında özvektörlerin doğrultusu bozulmaz; yalnızca $\\lambda$ katsayısıyla ölçeklenirler. Bu değişmez yönler, karmaşık matris işlemlerini ve tekrarlı sistem dinamiklerini ($A^k$) anlamayı dramatik biçimde basitleştirir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Karakteristik Denklem ve Köşegenleştirme Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karakteristik Denklem, İz ve Determinant",
+              "body": "$A\\mathbf{v} = \\lambda\\mathbf{v}$ eşitliği $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ biçiminde yazılır. Sıfırdan farklı $\\mathbf{v}$ bulunabilmesi için $A - \\lambda I$ tekil olmalıdır: $\\det(A - \\lambda I) = 0$. Bu karakteristik denklem $2 \\times 2$ matriste $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$ olur; özdeğerlerin toplamı ize ($a+d$), çarpımı determinanta eşittir.",
+              "example": "$\\lambda_1 + \\lambda_2 = \\text{tr}(A)$ ve $\\lambda_1 \\cdot \\lambda_2 = \\det(A)$."
+            },
+            {
+              "type": "choice",
+              "question": "Özdeğerleri bulmak için neden mutlaka $\\det(A - \\lambda I) = 0$ denklemini çözeriz?",
+              "answer": "$(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ sisteminin sıfırdan farklı $\\mathbf{v}$ çözümüne sahip olması için $A - \\lambda I$ tekil olmalıdır",
+              "distractors": [
+                "$A$ matrisinin her zaman tersi olmadığını göstermek için",
+                "Birim matrisin determinantı sıfır olduğu için",
+                "Özvektörlerin her zaman birim uzunlukta çıkmasını sağlamak için"
+              ],
+              "explanation": "Eğer $\\det(A - \\lambda I) \\neq 0$ olsaydı $A - \\lambda I$ tersinir olurdu ve tek çözüm $\\mathbf{v} = \\mathbf{0}$ çıkardı; oysa özvektör sıfır olamaz."
+            },
+            {
+              "type": "number",
+              "question": "Üst üçgen $A = \\begin{pmatrix} 5 & 2 \\\\ 0 & 3 \\end{pmatrix}$ matrisinin özdeğerlerinin toplamı kaçtır?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Üçgensel matrislerde özdeğerler doğrudan ana köşegendedir; ayrıca özdeğerler toplamı iz $\\text{tr}(A)$'ya eşittir.",
+              "solution": "1. Üst üçgen matrisin özdeğerleri ana köşegendir: $\\lambda_1 = 5$, $\\lambda_2 = 3$\n2. Toplam (iz): $\\lambda_1 + \\lambda_2 = 5 + 3 = 8$",
+              "explanation": "$\\det(A - \\lambda I) = (5 - \\lambda)(3 - \\lambda) = 0$ olduğundan üçgensel ve köşegen matrislerin özdeğerleri doğrudan ana köşegenden okunur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Özdeğerleri $\\lambda_1 = 3$ ve $\\lambda_2 = -2$ olan bir $2 \\times 2$ matrisin determinantı $-6$, izi (köşegen toplamı) ise $1$'dir.",
+              "answer": true,
+              "explanation": "Özdeğerlerin çarpımı $\\det(A) = 3 \\cdot (-2) = -6$ ve toplamı $\\text{tr}(A) = 3 + (-2) = 1$ verir; bu iki özellik hızlı doğrulama için çok kullanışlıdır."
+            },
+            {
+              "type": "info",
+              "title": "Köşegenleştirme: $A = PDP^{-1}$ Sezgisi",
+              "body": "$n \\times n$ bir $A$ matrisinin $n$ adet lineer bağımsız özvektörü varsa, özvektörleri $P$ matrisinin sütunlarına ve özdeğerleri köşegen $D$ matrisine yerleştirerek $A = PDP^{-1}$ yazabiliriz. Böylece $A$ işlemini özvektör tabanında basit bir eksen ölçeklemesine dönüştürür ve yüksek kuvvetleri hızla $A^k = PD^kP^{-1}$ ile hesaplarız.",
+              "example": "$D = \\begin{pmatrix} 2 & 0 \\\\ 0 & 3 \\end{pmatrix} \\Rightarrow D^5 = \\begin{pmatrix} 32 & 0 \\\\ 0 & 243 \\end{pmatrix}$."
+            },
+            {
+              "type": "number",
+              "question": "$B = \\begin{pmatrix} 4 & 2 \\\\ 1 & 3 \\end{pmatrix}$ matrisinin karakteristik denklemini çözerek büyük özdeğerini bulun.",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\text{tr}(B) = 7$ ve $\\det(B) = 10$ olduğundan $\\lambda^2 - 7\\lambda + 10 = 0$ denklemini çarpanlara ayırın.",
+              "solution": "1. İz ve determinant: $\\text{tr}(B) = 4 + 3 = 7$, $\\det(B) = 4\\cdot 3 - 2\\cdot 1 = 10$\n2. Karakteristik denklem: $\\lambda^2 - 7\\lambda + 10 = 0$\n3. Çarpanlar: $(\\lambda - 5)(\\lambda - 2) = 0 \\Rightarrow \\lambda_1 = 5, \\lambda_2 = 2$\n4. Büyük özdeğer $= 5$",
+              "explanation": "Toplamları $7$, çarpımları $10$ olan iki sayı $5$ ve $2$'dir; dolayısıyla büyük özdeğer $5$ bulunur."
+            },
+            {
+              "type": "order",
+              "question": "$2 \\times 2$ bir matrisin özdeğerlerini ve özvektörlerini bulma adımlarını sıraya dizin.",
+              "items": [
+                "$A - \\lambda I$ matrisini oluştur",
+                "$\\det(A - \\lambda I) = 0$ karakteristik denklemini kur",
+                "İkinci derece denklemin kökleri olan $\\lambda_1, \\lambda_2$ özdeğerlerini bul",
+                "Her $\\lambda$ için $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ sisteminden sıfır dışı özvektörleri çöz"
+              ],
+              "explanation": "Önce tekillik koşulundan özdeğerler bulunur, ardından her özdeğer tek tek yerine konarak karşılık gelen özvektör doğrultuları belirlenir."
+            },
+            {
+              "type": "match",
+              "question": "Köşegenleştirme $A = PDP^{-1}$ ve karakteristik denklem öğelerini anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$\\text{tr}(A)$ (Matrisin izi)",
+                  "Özdeğerlerin toplamı"
+                ],
+                [
+                  "$\\det(A)$",
+                  "Özdeğerlerin çarpımı"
+                ],
+                [
+                  "Köşegen $D$ matrisi",
+                  "Ana köşegende $A$'nın özdeğerlerini taşır"
+                ],
+                [
+                  "$P$ matrisinin sütunları",
+                  "$A$'nın lineer bağımsız özvektörlerinden oluşur"
+                ]
+              ],
+              "explanation": "$P^{-1}$ vektörü özvektör koordinatlarına çevirir, $D$ her bileşeni kendi özdeğeriyle çarpar, $P$ ise sonucu standart koordinatlara geri taşır."
+            },
+            {
+              "type": "fill",
+              "text": "$2 \\times 2$ bir matrisin karakteristik denklemi $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$ biçimindedir; burada özdeğerlerin toplamı matrisin {{izine}}, çarpımı ise {{determinantına}} eşittir.",
+              "distractors": [
+                "rankına",
+                "boyutuna",
+                "tersine"
+              ],
+              "explanation": "Kökler toplamı ve çarpımı formülleri, karakteristik polinomda doğrudan matrisin izini ve determinantını verir."
+            },
+            {
+              "type": "build",
+              "question": "Köşegenleştirilebilen bir $A = PDP^{-1}$ matrisinin $k$. kuvvetini hızlıca veren ifadeyi sırayla kurun.",
+              "answer": [
+                "$A^k$",
+                "$=$",
+                "$P$",
+                "$D^k$",
+                "$P^{-1}$"
+              ],
+              "distractors": [
+                "$P^k$",
+                "$D^{-1}$"
+              ],
+              "explanation": "$A^2 = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PD^2P^{-1}$ olduğundan aradaki $P^{-1}P = I$ terimleri sadeleşir ve $A^k = PD^kP^{-1}$ kalır."
+            },
+            {
+              "type": "number",
+              "question": "Bir $2 \\times 2$ matrisin izi $\\text{tr}(M) = 9$ ve determinantı $\\det(M) = 14$ olarak bilinmektedir. Bu matrisin küçük özdeğeri kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Toplamları $9$, çarpımları $14$ olan iki özdeğeri bulun.",
+              "solution": "1. Karakteristik denklem: $\\lambda^2 - 9\\lambda + 14 = 0$\n2. Çarpanlara ayırma: $(\\lambda - 2)(\\lambda - 7) = 0$\n3. Özdeğerler: $\\lambda_1 = 2, \\lambda_2 = 7$\n4. Küçük özdeğer $= 2$",
+              "explanation": "Matrisin elemanlarını tek tek bilmeden bile yalnızca iz ve determinant değerleriyle $2 \\times 2$ matrisin özdeğerleri tam olarak belirlenebilir."
+            },
+            {
+              "type": "choice",
+              "question": "2. ünitenin ilk dersiyle bağlantı kurulduğunda, $A = PDP^{-1}$ köşegenleştirmesinin yapılabilmesi için $n$ adet özvektörün neden lineer bağımsız bir taban oluşturması şarttır?",
+              "answer": "Özvektörlerden kurulan $P$ matrisinin tersinir ($P^{-1}$'in var) olması ancak sütunları lineer bağımsızsa mümkündür",
+              "distractors": [
+                "Lineer bağımlı özvektörler her zaman negatif özdeğer üretir",
+                "Köşegen $D$ matrisinin determinantı ancak o zaman $1$ olur",
+                "Birim matrisin izi sıfır olduğu için"
+              ],
+              "explanation": "Sütunları özvektörler olan $P$ matrisinin tersini ($P^{-1}$) alabilmek için sütunların lineer bağımsız olması, yani $\\mathbb{R}^n$ için bir taban oluşturması zorunludur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "İleri Türev Teknikleri ve Optimizasyon",
+      "description": "Çarpım ve bölüm kuralları, bileşke fonksiyonlarda zincir kuralı, L'Hôpital ile belirsiz limitler, ikinci türevle içbükeylik ve uygulamalı optimizasyon.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Çarpım ve Bölüm Kuralları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çarpım Kuralı: $(fg)' = f'g + fg'$",
+              "body": "İki türevlenebilir fonksiyonun çarpımının türevi, türevlerin çarpımına eşit değildir! Doğru kural $(f(x)g(x))' = f'(x)g(x) + f(x)g'(x)$ biçimindedir. Yani sırayla birinci fonksiyonun türevini alıp ikinciyi aynen yazar, ardından birinciyi aynen bırakıp ikincinin türeviyle çarparak toplarız.",
+              "example": "$(x^2 \\sin x)' = (2x)\\sin x + x^2(\\cos x)$."
+            },
+            {
+              "type": "choice",
+              "question": "$h(x) = x^2 e^x$ fonksiyonunun türevi $h'(x)$ aşağıdakilerden hangisidir?",
+              "answer": "$2xe^x + x^2 e^x$",
+              "distractors": [
+                "$2xe^x$",
+                "$2x + e^x$",
+                "$x^2 e^x$"
+              ],
+              "explanation": "Çarpım kuralıyla $(x^2)'e^x + x^2(e^x)' = 2xe^x + x^2e^x = x(2+x)e^x$ elde edilir. Yalnızca $2xe^x$ yazmak türevlerin çarpımını alma tuzağıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Türevlenebilir iki fonksiyonun çarpımının türevi, her zaman bu iki fonksiyonun türevlerinin çarpımına ($f' \\cdot g'$) eşittir.",
+              "answer": false,
+              "explanation": "Örneğin $x \\cdot x = x^2$ fonksiyonunun türevi $2x$'tir; oysa $x' \\cdot x' = 1 \\cdot 1 = 1$ olur. Doğru formül $f'g + fg'$ kuralıdır."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = x^3 \\ln x$ fonksiyonu için $f'(1)$ değeri kaçtır? ($\\ln 1 = 0$ ve $(\\ln x)' = \\frac{1}{x}$)",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Çarpım kuralıyla $f'(x) = 3x^2 \\ln x + x^3 \\cdot \\frac{1}{x}$ yazın ve $x = 1$ koyun.",
+              "solution": "1. Çarpım kuralı: $f'(x) = (3x^2)\\ln x + x^3 \\cdot \\frac{1}{x}$\n2. Sadeleştir: $f'(x) = 3x^2 \\ln x + x^2$\n3. $x = 1$ için: $f'(1) = 3(1)^2(0) + 1^2 = 1$",
+              "explanation": "$x = 1$ noktasında $\\ln 1 = 0$ olduğundan ilk terim sıfırlanır ve geriye yalnızca $1^2 = 1$ kalır."
+            },
+            {
+              "type": "info",
+              "title": "Bölüm Kuralı: İşaret ve Sıra Hassasiyeti",
+              "body": "$g(x) \\neq 0$ olmak üzere iki fonksiyonun bölümünün türevi $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$ kuralıyla bulunur. Çarpım kuralındaki artı işareti burada eksiye dönüştüğü için terim sırası kritiktir: önce payın türevi çarpı payda, eksi pay çarpı paydanın türevi, bölü paydanın karesi.",
+              "example": "$\\left(\\frac{x}{e^x}\\right)' = \\frac{1\\cdot e^x - x\\cdot e^x}{(e^x)^2} = \\frac{1 - x}{e^x}$."
+            },
+            {
+              "type": "build",
+              "question": "$\\frac{f(x)}{g(x)}$ fonksiyonunun türevini veren bölüm kuralının pay kısmını doğru sırayla oluşturun.",
+              "answer": [
+                "$f'(x)g(x)$",
+                "$-$",
+                "$f(x)g'(x)$"
+              ],
+              "distractors": [
+                "$+$",
+                "$g'(x)f'(x)$"
+              ],
+              "explanation": "Bölüm kuralının payı $f'g - fg'$ sırasındadır; terimleri ters yazmak türevin işaretini tersine çevirir."
+            },
+            {
+              "type": "match",
+              "question": "Aşağıdaki çarpım ve bölüm ifadelerini doğru türevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$x \\sin x$",
+                  "$\\sin x + x \\cos x$"
+                ],
+                [
+                  "$\\frac{e^x}{x}$",
+                  "$\\frac{xe^x - e^x}{x^2}$"
+                ],
+                [
+                  "$x^2 \\cos x$",
+                  "$2x \\cos x - x^2 \\sin x$"
+                ],
+                [
+                  "$\\tan x = \\frac{\\sin x}{\\cos x}$",
+                  "$\\frac{1}{\\cos^2 x}$"
+                ]
+              ],
+              "explanation": "$(\\tan x)'$ bölüm kuralıyla $\\frac{\\cos^2 x - (-\\sin^2 x)}{\\cos^2 x} = \\frac{1}{\\cos^2 x}$ olarak doğrudan ispatlanır."
+            },
+            {
+              "type": "number",
+              "question": "$g(x) = \\frac{x + 1}{x - 1}$ fonksiyonu için $g'(2)$ değeri kaçtır?",
+              "answer": -2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Payın türevi $1$, paydanın türevi $1$'dir; bölüm kuralında yerine koyup $x = 2$ yazın.",
+              "solution": "1. Bölüm kuralı: $g'(x) = \\frac{1\\cdot(x-1) - (x+1)\\cdot 1}{(x-1)^2}$\n2. Payı sadeleştir: $(x-1) - (x+1) = -2$\n3. $x = 2$ için: $g'(2) = \\frac{-2}{(2-1)^2} = -2$",
+              "explanation": "Payda $(x-1)^2$ daima pozitif, pay ise $-2$ olduğundan bu fonksiyon tanımlı olduğu her aralıkta azalandır."
+            },
+            {
+              "type": "fill",
+              "text": "Çarpım kuralında terimler arasında {{artı}} işareti bulunur; bölüm kuralında ise paydaki iki terim arasında {{eksi}} işareti yer alır ve sonuç paydanın {{karesine}} bölünür.",
+              "distractors": [
+                "türevine",
+                "kendisine",
+                "çarpım"
+              ],
+              "explanation": "Çarpım kuralı $f'g + fg'$ iken bölüm kuralı $\\frac{f'g - fg'}{g^2}$ biçimindedir."
+            },
+            {
+              "type": "number",
+              "question": "$f(2) = 3$, $f'(2) = 4$, $g(2) = 5$ ve $g'(2) = -1$ verildiğine göre $(fg)'(2)$ kaçtır?",
+              "answer": 17,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$(fg)'(2) = f'(2)g(2) + f(2)g'(2)$ formülüne sayıları yerleştirin.",
+              "solution": "1. Formül: $(fg)'(2) = f'(2)g(2) + f(2)g'(2)$\n2. Yerine koy: $4 \\cdot 5 + 3 \\cdot (-1)$\n3. Sonuç: $20 - 3 = 17$",
+              "explanation": "Fonksiyonların açık formüllerini bilmeden yalnızca bir noktadaki değer ve türev bilgileriyle çarpımın o noktadaki anlık değişim hızı bulunabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki türev eşitliklerinden doğru olanların tümünü seçin.",
+              "answers": [
+                "$(x e^x)' = (1 + x)e^x$",
+                "$\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}$",
+                "$(\\ln x \\cdot x)' = \\ln x + 1$"
+              ],
+              "distractors": [
+                "$\\left(\\frac{x^2}{x+1}\\right)' = \\frac{2x}{1} = 2x$",
+                "$(x^2 \\sin x)' = 2x \\cos x$"
+              ],
+              "explanation": "Bölüm ve çarpım türevleri doğrudan pay-payda veya çarpanların ayrı türevlerinin oranı/çarpımı değildir; ilk üç şık kurallara tam uygundur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çarpım ve Bölüm Kuralı Özeti",
+              "back": "Çarpım kuralı: $(fg)' = f'g + fg'$. Bölüm kuralı: $(f/g)' = \\frac{f'g - fg'}{g^2}$ ($g \\neq 0$). Bölüm kuralında çıkarma sırasını korumak ve paydayı karesiyle yazmak esastır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Zincir Kuralı: Bileşke Fonksiyonların Türevi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Zincir Kuralı: Dış Türev Çarpı İç Türev",
+              "body": "Bir fonksiyon başka bir fonksiyonun içine yerleştirildiğinde bileşke $y = f(g(x))$ oluşur. Zincir kuralına göre türev $(f(g(x)))' = f'(g(x)) \\cdot g'(x)$ olur. Leibniz gösteriminde $u = g(x)$ olmak üzere $\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$ yazılır: önce dış fonksiyonun türevi iç ifadeyi koruyarak alınır, sonra içinin türeviyle çarpılır.",
+              "example": "$\\frac{d}{dx}[\\sin(x^3)] = \\cos(x^3) \\cdot 3x^2$."
+            },
+            {
+              "type": "choice",
+              "question": "$h(x) = (3x - 2)^4$ fonksiyonunun türevi $h'(x)$ hangisidir?",
+              "answer": "$12(3x - 2)^3$",
+              "distractors": [
+                "$4(3x - 2)^3$",
+                "$4(3)^3$",
+                "$12x^3$"
+              ],
+              "explanation": "Dış fonksiyon $u^4$'ün türevi $4u^3$, iç fonksiyon $3x - 2$'nin türevi $3$'tür. İkisinin çarpımı $4(3x-2)^3 \\cdot 3 = 12(3x-2)^3$ verir."
+            },
+            {
+              "type": "match",
+              "question": "Bileşke fonksiyonları zincir kuralıyla elde edilen türevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$e^{5x}$",
+                  "$5e^{5x}$"
+                ],
+                [
+                  "$\\sin(3x)$",
+                  "$3\\cos(3x)$"
+                ],
+                [
+                  "$\\ln(x^2 + 1)$",
+                  "$\\frac{2x}{x^2 + 1}$"
+                ],
+                [
+                  "$\\sqrt{2x + 1}$",
+                  "$\\frac{1}{\\sqrt{2x + 1}}$"
+                ]
+              ],
+              "explanation": "Her örnekte dış fonksiyonun standart türevi iç ifade korunarak alınmış ve iç fonksiyonun türeviyle çarpılmıştır; örneğin $(\\sqrt{2x+1})' = \\frac{1}{2\\sqrt{2x+1}} \\cdot 2 = \\frac{1}{\\sqrt{2x+1}}$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$g(x) > 0$ ve türevlenebilir olmak üzere $\\frac{d}{dx}[\\ln(g(x))] = \\frac{g'(x)}{g(x)}$ eşitliği her zaman geçerlidir.",
+              "answer": true,
+              "explanation": "Dış fonksiyon $\\ln u$'nun türevi $\\frac{1}{u}$ olduğundan zincir kuralı doğrudan $\\frac{1}{g(x)} \\cdot g'(x) = \\frac{g'(x)}{g(x)}$ sonucunu verir."
+            },
+            {
+              "type": "info",
+              "title": "Çok Katmanlı Zincir ve Kuralların Birleşimi",
+              "body": "Gerçek problemler sıklıkla zincir kuralını çarpım veya bölüm kuralıyla birlikte kullanmayı gerektirir. Örneğin $x e^{-x^2}$ ifadesinde en dış yapı çarpım olduğu için önce çarpım kuralı açılır, ardından $e^{-x^2}$ parçasında zincir kuralı devreye girer. Dıştan içe doğru soyma alışkanlığı hatayı önler.",
+              "example": "$(x e^{-x^2})' = 1\\cdot e^{-x^2} + x\\cdot e^{-x^2}(-2x) = (1 - 2x^2)e^{-x^2}$."
+            },
+            {
+              "type": "number",
+              "question": "$h(x) = (2x + 1)^3$ fonksiyonu için $h'(1)$ değeri kaçtır?",
+              "answer": 54,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İç fonksiyon $2x+1$'in türevi olan $2$ çarpanını unutmayın.",
+              "solution": "1. Zincir kuralı: $h'(x) = 3(2x + 1)^2 \\cdot 2 = 6(2x + 1)^2$\n2. $x = 1$ yerine koy: $2(1) + 1 = 3$\n3. Hesap: $6 \\cdot 3^2 = 6 \\cdot 9 = 54$",
+              "explanation": "İç türev $2$'yi unutmak cevabı yanlış biçimde $27$ çıkarır; doğru sonuç $6 \\cdot 9 = 54$'tür."
+            },
+            {
+              "type": "order",
+              "question": "$y = \\sin(x^2 + 1)$ fonksiyonunun türevini zincir kuralıyla hesaplama adımlarını sıraya dizin.",
+              "items": [
+                "İç fonksiyonu $u = x^2 + 1$ ve dış fonksiyonu $y = \\sin u$ olarak belirle",
+                "Dış türevi $\\frac{dy}{du} = \\cos u$ ve iç türevi $\\frac{du}{dx} = 2x$ olarak hesapla",
+                "Zincir kuralıyla iki türevi çarp: $\\frac{dy}{dx} = \\cos(u) \\cdot 2x$",
+                "$u = x^2 + 1$ ifadesini geri yazarak $2x\\cos(x^2 + 1)$ sonucuna ulaş"
+              ],
+              "explanation": "Ara değişken $u$ kullanmak özellikle üç katmanlı bileşke fonksiyonlarda bile hata olasılığını sıfıra yaklaştırır."
+            },
+            {
+              "type": "number",
+              "question": "$f(u) = u^2$ ve $g(x) = x^3 + 1$ verildiğine göre bileşke fonksiyon $(f \\circ g)'(1)$ değeri kaçtır?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$(f \\circ g)'(1) = f'(g(1)) \\cdot g'(1)$ eşitliğinde önce $g(1)$'i bulun.",
+              "solution": "1. $g(1) = 1^3 + 1 = 2$ ve $g'(x) = 3x^2 \\Rightarrow g'(1) = 3$\n2. $f'(u) = 2u \\Rightarrow f'(g(1)) = f'(2) = 4$\n3. Zincir kuralı: $4 \\cdot 3 = 12$",
+              "explanation": "Açık açılımla $(x^3+1)^2 = x^6 + 2x^3 + 1$ olup türevi $6x^5 + 6x^2$, $x = 1$'de yine $12$ verir."
+            },
+            {
+              "type": "fill",
+              "text": "Leibniz gösteriminde $y = f(u)$ ve $u = g(x)$ iken zincir kuralı $\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$ biçiminde yazılır; önce {{dış}} fonksiyonun türevi alınır, sonra {{iç}} fonksiyonun türeviyle çarpılır.",
+              "distractors": [
+                "ters",
+                "sabit",
+                "ikinci"
+              ],
+              "explanation": "Değişim hızları oranların çarpımı gibi zincirlenir: $x$'teki değişim $u$'yu, $u$'daki değişim de $y$'yi etkiler."
+            },
+            {
+              "type": "categorize",
+              "question": "Önceki dersi de hatırlayarak aşağıdaki fonksiyonların türevinde en dışta öncelikli uygulanması gereken kuralı seçin.",
+              "categories": [
+                {
+                  "name": "Çarpım Kuralı",
+                  "items": [
+                    "$x^3 \\cos x$",
+                    "$e^x \\ln x$"
+                  ]
+                },
+                {
+                  "name": "Bölüm Kuralı",
+                  "items": [
+                    "$\\frac{x^2 + 1}{x - 3}$",
+                    "$\\frac{\\sin x}{x}$"
+                  ]
+                },
+                {
+                  "name": "Zincir Kuralı",
+                  "items": [
+                    "$\\cos(4x^2)$",
+                    "$e^{3x + 5}$"
+                  ]
+                }
+              ],
+              "explanation": "En dış işlem çarpma ise çarpım kuralı, bölme ise bölüm kuralı, bir fonksiyon başka bir ifadenin içine gömülüyse zincir kuralı ile başlanır."
+            },
+            {
+              "type": "number",
+              "question": "$y = e^{2x - 4}$ eğrisinin $x = 2$ noktasındaki teğet doğrusunun eğimi kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Teğet eğimi $y'(2)$ değeridir; $e^0 = 1$ olduğunu kullanın.",
+              "solution": "1. Zincir kuralı: $y' = e^{2x - 4} \\cdot 2 = 2e^{2x - 4}$\n2. $x = 2$ yerine koy: $2e^{4 - 4} = 2e^0$\n3. Sonuç: $2 \\cdot 1 = 2$",
+              "explanation": "Üstel fonksiyonun üssü doğrusal olduğunda türev yalnızca üssün eğimi olan $2$ ile çarpılır; $x = 2$'de eğim $2$'dir."
+            },
+            {
+              "type": "type",
+              "question": "İç içe geçmiş bileşke fonksiyonların türevini almak için kullanılan temel türev kuralının adı nedir?",
+              "answer": "zincir kuralı",
+              "accept": [
+                "zincir kuralı",
+                "zincir kurali",
+                "chain rule"
+              ],
+              "explanation": "Zincir kuralı, çok katmanlı fonksiyonların ve ileride göreceğimiz yapay sinir ağı geri yayılımının matematiksel temelidir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "L'Hôpital Kuralı ve Belirsiz Limitler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "0/0 ve ∞/∞ Belirsizlikleri ile L'Hôpital Kuralı",
+              "body": "$\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ limitinde hem pay hem payda $0$'a ($0/0$) ya da sonsuza ($\\infty/\\infty$) gidiyorsa sonuç belirsizdir. L'Hôpital kuralı, bu iki belirsizlikte $\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$ eşitliğini verir. Dikkat: Bölüm kuralı uygulanmaz; pay ve paydanın türevleri ayrı ayrı alınır!",
+              "example": "$\\lim_{x \\to 0} \\frac{\\sin x}{x} = \\lim_{x \\to 0} \\frac{\\cos x}{1} = 1$ ($0/0$ belirsizliği)."
+            },
+            {
+              "type": "choice",
+              "question": "$\\frac{0}{0}$ belirsizliğine sahip bir $\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ limitinde L'Hôpital kuralı uygulandığında ne yapılır?",
+              "answer": "Payın türevi $f'(x)$ ile paydanın türevi $g'(x)$ ayrı ayrı alınıp oranlarının limiti incelenir",
+              "distractors": [
+                "İfadeye bölüm kuralı $\\frac{f'g - fg'}{g^2}$ uygulanır",
+                "Yalnızca payın türevi alınır, payda sabit bırakılır",
+                "Pay ve payda $x$'e bölünüp türev alınmadan bırakılır"
+              ],
+              "explanation": "L'Hôpital kuralında kesrin türevi alınmaz; iki fonksiyonun değişim hızlarının oranı $\\frac{f'(x)}{g'(x)}$ karşılaştırılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$\\lim_{x \\to 1} \\frac{x + 3}{x + 1}$ limitini hesaplamak için L'Hôpital kuralını uygulamak doğrudur.",
+              "answer": false,
+              "explanation": "$x = 1$ konduğunda kesir $\\frac{4}{2} = 2$ olur, yani ortada $0/0$ veya $\\infty/\\infty$ belirsizliği yoktur. Koşulsuz L'Hôpital uygulansa $\\frac{1}{1} = 1$ gibi yanlış sonuç çıkar!"
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki limitleri L'Hôpital kuralının doğrudan uygulanabildiği ve uygulanamadığı durumlar olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Doğrudan Uygulanabilir ($0/0$ veya $\\infty/\\infty$)",
+                  "items": [
+                    "$\\lim_{x \\to 0} \\frac{e^x - 1}{x}$",
+                    "$\\lim_{x \\to \\infty} \\frac{\\ln x}{x}$",
+                    "$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$"
+                  ]
+                },
+                {
+                  "name": "Doğrudan Uygulanamaz",
+                  "items": [
+                    "$\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 2}$",
+                    "$\\lim_{x \\to 0} \\frac{\\cos x}{x^2 + 1}$",
+                    "$\\lim_{x \\to 0^+} \\frac{1}{x}$"
+                  ]
+                }
+              ],
+              "explanation": "Her adımda mutlaka önce yerine koyma testi yapılmalıdır; limit $2/3$, $1/1$ veya $1/0$ biçimindeyse L'Hôpital kuralı geçerli değildir."
+            },
+            {
+              "type": "info",
+              "title": "Ardışık L'Hôpital ve Büyüme Hızı Hiyerarşisi",
+              "body": "Bir kez L'Hôpital uygulandıktan sonra elde edilen $\\lim \\frac{f'(x)}{g'(x)}$ hâlâ $0/0$ veya $\\infty/\\infty$ belirsizliği taşıyorsa kural belirsizlik kalkana dek tekrar uygulanabilir. Bu yöntem $x \\to \\infty$ iken üstel fonksiyonların polinomlardan, polinomların da logaritmalardan çok daha hızlı büyüdüğünü ($\\ln x \\ll x^p \\ll e^x$) kesin olarak kanıtlar.",
+              "example": "$\\lim_{x \\to \\infty} \\frac{x^2}{e^x} = \\lim_{x \\to \\infty} \\frac{2x}{e^x} = \\lim_{x \\to \\infty} \\frac{2}{e^x} = 0$."
+            },
+            {
+              "type": "number",
+              "question": "L'Hôpital ve zincir kuralını birlikte kullanarak $\\lim_{x \\to 0} \\frac{\\sin(4x)}{x}$ limitinin değerini bulun.",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$0/0$ belirsizliği vardır; payın türevi $4\\cos(4x)$, paydanın türevi $1$'dir.",
+              "solution": "1. Kontrol: $x = 0$ için $\\frac{\\sin 0}{0} = \\frac{0}{0}$ (uygulanabilir)\n2. L'Hôpital + zincir: $\\lim_{x \\to 0} \\frac{4\\cos(4x)}{1}$\n3. Değer: $4 \\cdot \\cos(0) = 4 \\cdot 1 = 4$",
+              "explanation": "Önceki dersteki zincir kuralı payın türevinden $4$ çarpanını getirir; sonuç $4$'tür."
+            },
+            {
+              "type": "fill",
+              "text": "L'Hôpital kuralı yalnızca {{0/0}} veya $\\infty/\\infty$ belirsizliklerinde geçerlidir; $x \\to \\infty$ iken büyüme hızı sıralamasında $\\ln x$ en yavaş, {{üstel}} fonksiyon $e^x$ ise polinomlardan çok daha {{hızlı}} büyür.",
+              "distractors": [
+                "1/0",
+                "logaritmik",
+                "yavaş"
+              ],
+              "explanation": "L'Hôpital kuralı ardışık uygulandığında $x^p$'nin türevleri sabit sayıya inerken $e^x$ kendini korur; bu yüzden $e^x$ tüm polinomlara baskın çıkar."
+            },
+            {
+              "type": "number",
+              "question": "$\\lim_{x \\to 0} \\frac{e^{3x} - 1}{x}$ limitinin değeri kaçtır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$x = 0$ koyunca $\\frac{1 - 1}{0} = \\frac{0}{0}$ çıkar; pay ve paydanın türevini ayrı ayrı alın.",
+              "solution": "1. Belirsizlik kontrolü: $\\frac{e^0 - 1}{0} = \\frac{0}{0}$\n2. L'Hôpital: $\\lim_{x \\to 0} \\frac{3e^{3x}}{1}$\n3. Değer: $3e^0 = 3 \\cdot 1 = 3$",
+              "explanation": "$e^{3x}$ eğrisinin $x = 0$'daki eğimi $3$ olduğundan bu limit aslında türev tanımıyla da doğrudan $3$'e eşittir."
+            },
+            {
+              "type": "multi",
+              "question": "$x \\to \\infty$ iken limiti $0$'a eşit olan ifadelerin tümünü seçin.",
+              "answers": [
+                "$\\frac{\\ln x}{x}$",
+                "$\\frac{x^2}{e^x}$",
+                "$\\frac{5x}{x^2 + 1}$"
+              ],
+              "distractors": [
+                "$\\frac{e^x}{x^3}$",
+                "$\\frac{3x^2}{x^2 + 4}$"
+              ],
+              "explanation": "Payda paydan kesin olarak daha hızlı büyüyorsa oran $0$'a gider. $\\frac{e^x}{x^3} \\to \\infty$, $\\frac{3x^2}{x^2+4} \\to 3$ olur."
+            },
+            {
+              "type": "order",
+              "question": "$\\lim_{x \\to 0} \\frac{e^{2x} - 1 - 2x}{x^2}$ limitini ardışık L'Hôpital kuralıyla çözme adımlarını doğru sıraya dizin.",
+              "items": [
+                "$x = 0$ koyarak $\\frac{1 - 1 - 0}{0} = \\frac{0}{0}$ belirsizliğini doğrula",
+                "İlk L'Hôpital adımını uygula ve $\\lim_{x \\to 0} \\frac{2e^{2x} - 2}{2x}$ elde et",
+                "Yeni ifadenin hâlâ $\\frac{0}{0}$ belirsizliği taşıdığını kontrol et",
+                "İkinci L'Hôpital adımını uygulayıp $\\lim_{x \\to 0} \\frac{4e^{2x}}{2} = 2$ sonucunu bul"
+              ],
+              "explanation": "Her L'Hôpital adımından sonra tekrar belirsizlik kontrolü yapmak yanlışlıkla fazladan türev almayı engeller."
+            },
+            {
+              "type": "number",
+              "question": "Ardışık L'Hôpital kullanarak $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$ limitinin değerini ondalık olarak bulun.",
+              "answer": 0.5,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "İlk L'Hôpital $\\frac{\\sin x}{2x}$ verir (hâlâ $0/0$); kuralı bir kez daha uygulayın.",
+              "solution": "1. Kontrol: $\\frac{1 - 1}{0} = \\frac{0}{0}$\n2. 1. L'Hôpital: $\\lim_{x \\to 0} \\frac{\\sin x}{2x}$ (hâlâ $0/0$)\n3. 2. L'Hôpital: $\\lim_{x \\to 0} \\frac{\\cos x}{2} = \\frac{1}{2} = 0.5$",
+              "explanation": "Bu önemli limit, küçük açılarda $1 - \\cos x \\approx \\frac{x^2}{2}$ olduğunu gösterir ve 4. ünitedeki Taylor yaklaşımının habercisidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "L'Hôpital Kuralı Tuzağı",
+              "back": "L'Hôpital kuralı YALNIZCA $0/0$ veya $\\infty/\\infty$ belirsizliklerinde uygulanır ve bölüm kuralı değildir: pay ve paydanın türevleri ayrı ayrı alınır. Belirsizlik kalktığı anda türev almayı durdurup limiti doğrudan hesaplamalısınız."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "İçbükeylik, Büküm Noktası ve Uygulamalı Optimizasyon",
+          "context": "Bir ambalaj mühendisi sabit malzeme kısıtı altında maksimum hacimli kutu tasarlamak, bir fabrika yöneticisi ise günlük üretim maliyetini en aza indirmek istiyor. Birinci türevi sıfır yapan kritik noktalar aday çözümleri verir; ikinci türev ($f''$) ise eğrinin bükülme yönünü göstererek aday noktanın gerçekten yerel minimum mu yoksa maksimum mu olduğunu kesinleştirir.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İkinci Türev, İçbükeylik ve Büküm Noktası",
+              "body": "İkinci türev $f''(x)$, eğimin değişim hızını ölçer. $f''(x) > 0$ olan aralıkta grafik yukarı bakan dışbükey (konveks), $f''(x) < 0$ olan aralıkta aşağı bakan içbükey (konkav) biçimdedir. Kritik $c$ ($f'(c) = 0$) noktasında $f''(c) > 0$ yerel minimum, $f''(c) < 0$ yerel maksimum verir; $f''$'nin işaret değiştirdiği yer büküm noktasıdır.",
+              "example": "$f(x) = x^3$ için $f''(x) = 6x$, $x = 0$'da negatiften pozitife geçer $\\Rightarrow x = 0$ büküm noktasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $f(x) = x^3 - 3x$ (birinci eğri) ve türevi $f'(x) = 3x^2 - 3$ (ikinci eğri) verilmiştir. $x = 1$ noktasında grafikler bize neyi gösterir?",
+              "chart": {
+                "type": "function",
+                "title": "f(x) = x^3 - 3x ve Türevi f'(x) = 3x^2 - 3 (-2.5 <= x <= 2.5)",
+                "fn": [
+                  "x^3 - 3*x",
+                  "3*x^2 - 3"
+                ],
+                "from": -2.5,
+                "to": 2.5,
+                "x": "x",
+                "y": "Değer"
+              },
+              "answer": "$f'(1) = 0$ olup türev negatiften pozitife geçtiğinden $f(x)$ yerel minimumuna ($-2$) ulaşır",
+              "distractors": [
+                "$f(x)$ bu noktada yerel maksimumuna ($+2$) ulaşır",
+                "$x = 1$ noktasında ikinci türev $f''(1) = 0$ olduğundan büküm noktası vardır",
+                "Türev $x = 1$'de pozitiften negatife geçtiği için eğri aşağı bükülür"
+              ],
+              "explanation": "$x = 1$'de $f'(1) = 0$ ve $f''(1) = 6(1) = 6 > 0$ olduğundan grafik yukarı bükülür ve yerel minimum $f(1) = -2$ gerçekleşir. Yerel maksimum $x = -1$'de, büküm noktası ise $x = 0$'dadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$f''(c) = 0$ eşitliğinin sağlanması, $x = c$ noktasının kesinlikle bir büküm noktası olduğunu garanti eder.",
+              "answer": false,
+              "explanation": "Örneğin $f(x) = x^4$ için $f''(x) = 12x^2$ olup $f''(0) = 0$'dır; ancak $f''(x)$ sıfırın iki yanında da pozitiftir (işaret değiştirmez). Büküm noktası için $f''$ mutlaka işaret değiştirmelidir."
+            },
+            {
+              "type": "match",
+              "question": "Birinci ve ikinci türev koşullarını geometrik anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$f''(x) > 0$",
+                  "Grafik yukarı doğru bükülür (dışbükey/konveks)"
+                ],
+                [
+                  "$f''(x) < 0$",
+                  "Grafik aşağı doğru bükülür (içbükey/konkav)"
+                ],
+                [
+                  "$f'(c) = 0$ ve $f''(c) > 0$",
+                  "$x = c$ noktasında yerel minimum vardır"
+                ],
+                [
+                  "$f''(x)$'in $x = c$'de işaret değiştirmesi",
+                  "$x = c$ bir büküm noktasıdır"
+                ]
+              ],
+              "explanation": "İkinci türev testi, kritik noktada eğrinin bir vadi tabanı ($f'' > 0$) mı yoksa tepe noktası ($f'' < 0$) mı oluşturduğunu hemen ayırır."
+            },
+            {
+              "type": "info",
+              "title": "Uygulamalı Optimizasyon Stratejisi",
+              "body": "Bir mühendislik veya ekonomi optimizasyon probleminde önce maksimize/minimize edilecek amaç fonksiyonu yazılır. Ardından verilen kısıt denklemi (örneğin sabit çevre veya malzeme) kullanılarak amaç fonksiyonu tek değişkene indirgenir. $f'(x) = 0$ kritik noktaları bulunur; ikinci türev testi ve tanım aralığının uç noktaları kontrol edilerek en iyi çözüm kesinleştirilir.",
+              "example": "Çevre $2x + 2y = 20 \\Rightarrow y = 10 - x \\Rightarrow$ Alan $A(x) = x(10 - x)$."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = x^3 - 6x^2 + 9x + 2$ fonksiyonunun büküm noktasının $x$ koordinatı kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İkinci türev $f''(x)$'i bulup sıfıra eşitleyin ve işaret değişimini kontrol edin.",
+              "solution": "1. Birinci türev: $f'(x) = 3x^2 - 12x + 9$\n2. İkinci türev: $f''(x) = 6x - 12$\n3. $f''(x) = 0 \\Rightarrow 6x = 12 \\Rightarrow x = 2$ (işaret $-$'den $+$'ya değişir)",
+              "explanation": "$x < 2$ için $f''(x) < 0$ (içbükey), $x > 2$ için $f''(x) > 0$ (dışbükey) olduğundan $x = 2$ büküm noktasıdır."
+            },
+            {
+              "type": "order",
+              "question": "Kısıtlı bir uygulamalı optimizasyon problemini çözme adımlarını baştan sona sıralayın.",
+              "items": [
+                "Enbüyütülecek veya enküçültülecek amaç fonksiyonunu ve kısıt denklemini yaz",
+                "Kısıt yardımıyla amaç fonksiyonunu tek bir değişkene indirge ve geçerli aralığı belirle",
+                "Birinci türevi sıfıra eşitleyerek ($f'(x) = 0$) kritik noktaları bul",
+                "İkinci türev testi ve uç noktalarla global maksimum/minimumu doğrula"
+              ],
+              "explanation": "Kısıtı kullanarak tek değişkene indirmek tek değişkenli kalkülüs araçlarını doğrudan uygulamamızı sağlar."
+            },
+            {
+              "type": "number",
+              "question": "Çevresi $40\\text{ m}$ olan dikdörtgen bir bahçenin alanı en fazla kaç $\\text{m}^2$ olabilir?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "m²",
+              "hint": "$2x + 2y = 40 \\Rightarrow y = 20 - x$ yazıp $A(x) = x(20 - x)$ fonksiyonunu maksimize edin.",
+              "solution": "1. Kısıt: $x + y = 20 \\Rightarrow y = 20 - x$\n2. Alan: $A(x) = 20x - x^2 \\Rightarrow A'(x) = 20 - 2x = 0 \\Rightarrow x = 10$\n3. Kontrol: $A''(10) = -2 < 0$ (maksimum)\n4. Maksimum alan: $A(10) = 10 \\cdot 10 = 100\\text{ m}^2$",
+              "explanation": "Sabit çevreye sahip dikdörtgenler içinde maksimum alanı her zaman kare ($10\\text{ m} \\times 10\\text{ m}$) verir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir kritik noktada $f'(c) = 0$ iken $f''(c) > 0$ olması grafiğin yukarı doğru {{dışbükey}} olduğunu ve $c$ noktasında yerel {{minimum}} bulunduğunu; $f''(c) < 0$ olması ise yerel {{maksimum}} bulunduğunu gösterir.",
+              "distractors": [
+                "içbükey",
+                "büküm",
+                "süreksiz"
+              ],
+              "explanation": "Yukarı bakan çanak ($f'' > 0$) tabanında minimum, aşağı bakan kemer ($f'' < 0$) zirvesinde maksimum üretir."
+            },
+            {
+              "type": "number",
+              "question": "Vaka analizinde bir atölyenin günlük toplam maliyeti $C(q) = q^2 - 12q + 50$ (bin TL) ile modellenmiştir. Toplam maliyeti minimum yapan günlük üretim miktarı $q$ kaç adettir?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "adet",
+              "hint": "Marjinal maliyeti ($C'(q)$) sıfıra eşitleyip $C''(q) > 0$ olduğunu kontrol edin.",
+              "solution": "1. Birinci türev: $C'(q) = 2q - 12 = 0 \\Rightarrow q = 6$\n2. İkinci türev: $C''(q) = 2 > 0$ (kesin minimum)\n3. Minimum maliyet $q = 6$ adette gerçekleşir ($C(6) = 14$ bin TL)",
+              "explanation": "$C''(q) = 2 > 0$ tüm aralıkta pozitif olduğundan maliyet eğrisi dışbükeydir ve $q = 6$ tek global minimumdur."
+            },
+            {
+              "type": "choice",
+              "question": "Zincir kuralı ve ikinci türev testini birleştirerek $f(x) = e^{-x^2}$ fonksiyonunun yerel maksimumunun hangi noktada bulunduğunu belirleyin.",
+              "answer": "$x = 0$",
+              "distractors": [
+                "$x = 1$",
+                "$x = -1$",
+                "$x = 2$"
+              ],
+              "explanation": "Zincir kuralıyla $f'(x) = -2xe^{-x^2} = 0 \\Rightarrow x = 0$ tek kritik noktadır. $f''(x) = (4x^2 - 2)e^{-x^2}$ olup $f''(0) = -2 < 0$ olduğundan $x = 0$'da yerel maksimum ($f(0) = 1$) vardır."
+            },
+            {
+              "type": "number",
+              "question": "Mühendislik kutu vakasında kare tabanlı bir kutunun taban kenarı $x$ ve yüksekliği $h$ arasında $x + h = 12\\text{ cm}$ kısıtı vardır. Hacmi $V(x) = x^2 h = 12x^2 - x^3$ maksimize eden pozitif $x$ uzunluğu kaç cm'dir?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "cm",
+              "hint": "$V'(x) = 24x - 3x^2 = 0$ denkleminin pozitif kökünü bulun ve $V''(x) < 0$ doğrulaması yapın.",
+              "solution": "1. Türev: $V'(x) = 24x - 3x^2 = 3x(8 - x) = 0$\n2. Pozitif kritik nokta: $x = 8\\text{ cm}$ ($h = 4\\text{ cm}$)\n3. İkinci türev: $V''(8) = 24 - 6(8) = -24 < 0$ (maksimum)",
+              "explanation": "$x = 8\\text{ cm}$ ve $h = 4\\text{ cm}$ seçildiğinde maksimum hacim $V(8) = 64 \\cdot 4 = 256\\text{ cm}^3$ olur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "İntegral Teknikleri, Alan ve Taylor Yaklaşımı",
+      "description": "Değişken değiştirme (u-dönüşümü), kısmi integrasyon, iki eğri arasında kalan alan, fonksiyonun ortalama değeri ve Taylor polinomu yaklaşımları.",
+      "emoji": "∫",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Değişken Değiştirme (u-Dönüşümü)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Zincir Kuralının Tersi: u-Dönüşümü",
+              "body": "3. ünitedeki zincir kuralı $[F(g(x))]' = F'(g(x))g'(x)$ eşitliğini veriyordu. Bu kuralı tersine okuduğumuzda değişken değiştirme ($u$-dönüşümü) doğar: $u = g(x)$ ve $du = g'(x)\\,dx$ seçerek $\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$ yazarız. İdeal $u$, türevi integralin içinde çarpan olarak bulunan iç fonksiyondur.",
+              "example": "$\\int 2x(x^2 + 1)^3\\,dx \\Rightarrow (u = x^2 + 1) \\Rightarrow \\int u^3\\,du = \\frac{(x^2+1)^4}{4} + C$."
+            },
+            {
+              "type": "choice",
+              "question": "$\\int 2x (x^2 + 5)^4\\,dx$ integralini tek adımda basitleştirmek için en uygun $u$ seçimi hangisidir?",
+              "answer": "$u = x^2 + 5$",
+              "distractors": [
+                "$u = 2x$",
+                "$u = x^4$",
+                "$u = (x^2 + 5)^4$"
+              ],
+              "explanation": "$u = x^2 + 5$ seçildiğinde $du = 2x\\,dx$ doğrudan integrandın geri kalanıyla örtüşür ve integral $\\int u^4\\,du$ biçimine sadeleşir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Belirli bir integralde $u$-dönüşümü yaparken integral sınırlarını da $u(a)$ ve $u(b)$ olarak güncellersek sonucu tekrar $x$ değişkenine geri çevirmeye gerek kalmaz.",
+              "answer": true,
+              "explanation": "Sınırlar $u$ değişkenine taşındığında $\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$ eşitliği doğrudan nihai sayısal değeri verir."
+            },
+            {
+              "type": "match",
+              "question": "Verilen integralleri en verimli $u$ seçimleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$\\int 6x e^{3x^2}\\,dx$",
+                  "$u = 3x^2$"
+                ],
+                [
+                  "$\\int \\frac{2x}{x^2 + 1}\\,dx$",
+                  "$u = x^2 + 1$"
+                ],
+                [
+                  "$\\int \\cos(5x)\\,dx$",
+                  "$u = 5x$"
+                ],
+                [
+                  "$\\int \\frac{\\ln x}{x}\\,dx$",
+                  "$u = \\ln x$"
+                ]
+              ],
+              "explanation": "Her seçimde $du$ ifadesi integralin kalan kısmıyla (en fazla bir sabit çarpan farkıyla) birebir eşleşir; örneğin $u = \\ln x$ için $du = \\frac{1}{x}\\,dx$."
+            },
+            {
+              "type": "info",
+              "title": "Sabit Çarpan Ayarlama ve Sınır Değişimi",
+              "body": "Çoğu zaman $du = g'(x)\\,dx$ ifadesi integralde tam olarak bulunmaz, yalnızca sabit bir çarpanla eksik veya fazla olabilir. Örneğin $u = 2x + 1$ için $du = 2\\,dx$ ise $dx = \\frac{1}{2}\\,du$ yazılır. Belirli integralde $x = a \\to u = g(a)$ ve $x = b \\to u = g(b)$ dönüşümü yapılarak işlem hızlandırılır.",
+              "example": "$\\int_0^1 e^{2x}\\,dx = \\frac{1}{2}\\int_0^2 e^u\\,du = \\frac{e^2 - 1}{2}$."
+            },
+            {
+              "type": "number",
+              "question": "Belirli integral $\\int_0^1 6x(x^2 + 1)^2\\,dx$ işleminin sonucunu $u = x^2 + 1$ dönüşümüyle hesaplayın.",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$du = 2x\\,dx$ olduğundan $6x\\,dx = 3\\,du$ olur; sınırlar $u = 1$'den $u = 2$'ye gider.",
+              "solution": "1. $u = x^2 + 1 \\Rightarrow du = 2x\\,dx \\Rightarrow 6x\\,dx = 3\\,du$\n2. Yeni sınırlar: $x = 0 \\to u = 1$, $x = 1 \\to u = 2$\n3. İntegral: $\\int_1^2 3u^2\\,du = [u^3]_1^2 = 2^3 - 1^3 = 7$",
+              "explanation": "Sınırları $u$ cinsine çevirmek $(x^2+1)^3$ ifadesini açma zahmetinden kurtarır ve doğrudan $8 - 1 = 7$ verir."
+            },
+            {
+              "type": "order",
+              "question": "Belirli bir integrali $u$-dönüşümüyle hesaplama adımlarını doğru sıraya dizin.",
+              "items": [
+                "Türevi integrandda çarpan olarak görünen iç ifadeyi $u = g(x)$ seç",
+                "$du = g'(x)\\,dx$ diferansiyelini hesapla ve $dx$ terimini $du$ cinsinden yaz",
+                "Alt ve üst sınırları $u(a)$ ve $u(b)$ yeni değerlerine dönüştür",
+                "$u$ değişkenine göre integrali alıp yeni sınırlarda farkı hesapla"
+              ],
+              "explanation": "Sınırları $u$'ya güncellemeyi unutup $x$ sınırlarını $u$'lu ifadeye yazmak en sık yapılan hatadır; bu sıra hatayı engeller."
+            },
+            {
+              "type": "number",
+              "question": "$\\int_0^{\\pi/2} 2\\sin(x)\\cos(x)\\,dx$ belirli integralinin değeri kaçtır?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$u = \\sin x$ seçerseniz $du = \\cos x\\,dx$ olur; $\\sin(0) = 0$ ve $\\sin(\\pi/2) = 1$.",
+              "solution": "1. Dönüşüm: $u = \\sin x \\Rightarrow du = \\cos x\\,dx$\n2. Sınırlar: $x = 0 \\to u = 0$, $x = \\pi/2 \\to u = 1$\n3. Hesap: $\\int_0^1 2u\\,du = [u^2]_0^1 = 1^2 - 0^2 = 1$",
+              "explanation": "Trigonometrik özdeşliklerle uğraşmadan $u = \\sin x$ seçimi integrali anında $\\int_0^1 2u\\,du = 1$ hâline indirger."
+            },
+            {
+              "type": "fill",
+              "text": "Değişken değiştirme tekniği türevdeki {{zincir}} kuralının tersidir; belirli integralde $u = g(x)$ seçildiğinde $dx$ ile birlikte integral {{sınırları}} da $u$ değişkenine uyarlanmalıdır.",
+              "distractors": [
+                "bölüm",
+                "kökleri",
+                "derecesi"
+              ],
+              "explanation": "Sınırları ve diferansiyeli birlikte dönüştürmek belirli integralde en temiz ve hatasız sonucu verir."
+            },
+            {
+              "type": "build",
+              "question": "Belirsiz integralde $u = g(x)$ ve $du = g'(x)\\,dx$ değişken değiştirme eşitliğini kurun.",
+              "answer": [
+                "$\\int f(g(x))g'(x)\\,dx$",
+                "$=$",
+                "$\\int$",
+                "$f(u)\\,du$"
+              ],
+              "distractors": [
+                "$f'(u)\\,du$",
+                "$\\int f(x)\\,du$"
+              ],
+              "explanation": "İç fonksiyon $g(x)$ yerine $u$, dışarıdaki $g'(x)\\,dx$ bloğu yerine ise doğrudan $du$ yazılır."
+            },
+            {
+              "type": "number",
+              "question": "$\\int_0^4 \\frac{3}{\\sqrt{2x + 1}}\\,dx$ belirli integralinin değerini $u = 2x + 1$ dönüşümüyle bulun.",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$du = 2\\,dx \\Rightarrow dx = \\frac{1}{2}\\,du$ ve yeni sınırlar $u = 1$ ile $u = 9$'dur.",
+              "solution": "1. $u = 2x + 1 \\Rightarrow dx = \\frac{1}{2}\\,du$; sınırlar: $1 \\to 9$\n2. İntegral: $\\frac{3}{2}\\int_1^9 u^{-1/2}\\,du = \\frac{3}{2}\\left[2\\sqrt{u}\\right]_1^9$\n3. Hesap: $3(\\sqrt{9} - \\sqrt{1}) = 3(3 - 1) = 6$",
+              "explanation": "$\\frac{1}{2}$ ve $2$ çarpanları sadeleşir; geriye yalnızca $3\\sqrt{u}$ fonksiyonunun $9$ ve $1$ değerleri farkı olan $6$ kalır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Değişken Değiştirme İpucu",
+              "back": "İntegralin içinde bir fonksiyon ve onun türevine (sabit çarpan hariç) benzeyen bir parça yan yanaysa $u$-dönüşümü ilk tercihinizdir. Belirli integralde sınırları $u(a)$ ve $u(b)$ olarak güncellemeyi asla unutmayın."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kısmi İntegrasyon (Integration by Parts)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çarpım Kuralının Tersi: Kısmi İntegrasyon",
+              "body": "3. ünitedeki çarpım kuralı $(uv)' = u'v + uv'$ eşitliğinin her iki yanının integralini alıp düzenlediğimizde kısmi integrasyon formülü çıkar: $\\int u\\,dv = uv - \\int v\\,du$. Amaç, çözülmesi zor bir çarpım integralini $u$'nun türevini ve $dv$'nin integralini alarak daha kolay bir $\\int v\\,du$ integraline dönüştürmektir.",
+              "example": "$\\int x e^x\\,dx$: $u = x$, $dv = e^x\\,dx \\Rightarrow xe^x - \\int e^x\\,dx = xe^x - e^x + C$."
+            },
+            {
+              "type": "choice",
+              "question": "$\\int x e^x\\,dx$ integralinde neden $u = x$ ve $dv = e^x\\,dx$ seçimi tercih edilir?",
+              "answer": "$u = x$'in türevi $du = dx$ olarak basitleşirken $e^x$'in integrali yine $e^x$ kalır",
+              "distractors": [
+                "$e^x$ fonksiyonunun türevi alınamadığı için",
+                "$x$ fonksiyonunun integrali bulunamadığı için",
+                "Bu seçimde $\\int v\\,du$ terimi otomatik olarak sıfır çıktığı için"
+              ],
+              "explanation": "Tersini seçseydik ($u = e^x, dv = x\\,dx$) yeni integral $\\int \\frac{x^2}{2}e^x\\,dx$ şeklinde daha karmaşık hâle gelirdi. Doğru $u$ seçimi polinomun derecesini düşürür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kısmi integrasyon formülü $\\int u\\,dv = uv - \\int v\\,du$, türevdeki çarpım kuralının integral alınmış hâlidir.",
+              "answer": true,
+              "explanation": "$d(uv) = u\\,dv + v\\,du$ eşitliğinden $\\int u\\,dv = uv - \\int v\\,du$ doğrudan elde edilir; yani değişken değiştirme zincir kuralının, kısmi integrasyon ise çarpım kuralının tersidir."
+            },
+            {
+              "type": "build",
+              "question": "Kısmi integrasyon temel formülünü doğru sırayla oluşturun.",
+              "answer": [
+                "$\\int u\\,dv$",
+                "$=$",
+                "$uv$",
+                "$-$",
+                "$\\int v\\,du$"
+              ],
+              "distractors": [
+                "$+$",
+                "$\\int u\\,du$"
+              ],
+              "explanation": "Aradaki işaret her zaman eksidir: $\\int u\\,dv = uv - \\int v\\,du$."
+            },
+            {
+              "type": "info",
+              "title": "LAPTÜ Stratejisi ve Belirli İntegral",
+              "body": "Hangi çarpanı $u$ seçeceğimize karar verirken LAPTÜ sırası pratik bir rehberdir: Logaritmik ($\\ln x$), Arkus (ters trigonometrik), Polinom ($x^n$), Trigonometrik ($\\sin x, \\cos x$), Üstel ($e^x$). Bu sırada daha önde yer alan tür $u$ seçilir. Belirli integralde ise $\\int_a^b u\\,dv = [uv]_a^b - \\int_a^b v\\,du$ uygulanır.",
+              "example": "$\\int x \\ln x\\,dx$ için Logaritmik Polinomdan önce geldiğinden $u = \\ln x$, $dv = x\\,dx$ seçilir."
+            },
+            {
+              "type": "order",
+              "question": "LAPTÜ stratejisine göre $u$ seçimi önceliğini en yüksekten en düşüğe doğru sıralayın.",
+              "items": [
+                "Logaritmik fonksiyonlar ($\\ln x$)",
+                "Arkus / ters trigonometrik fonksiyonlar ($\\arctan x$)",
+                "Polinomlar ($x, x^2$)",
+                "Trigonometrik fonksiyonlar ($\\sin x, \\cos x$)",
+                "Üstel fonksiyonlar ($e^x$)"
+              ],
+              "explanation": "Logaritmik ve ters trigonometrik fonksiyonların türevleri cebirsel ifadelere sadeleşir; üstel ve trigonometrik fonksiyonların ise integralleri kolay alınır."
+            },
+            {
+              "type": "categorize",
+              "question": "Önceki dersle karşılaştırarak her integral için ilk akla gelmesi gereken en uygun tekniği seçin.",
+              "categories": [
+                {
+                  "name": "Değişken Değiştirme (u-Dönüşümü)",
+                  "items": [
+                    "$\\int 2x e^{x^2}\\,dx$",
+                    "$\\int \\frac{\\ln x}{x}\\,dx$",
+                    "$\\int 3x^2 \\cos(x^3)\\,dx$"
+                  ]
+                },
+                {
+                  "name": "Kısmi İntegrasyon",
+                  "items": [
+                    "$\\int x e^x\\,dx$",
+                    "$\\int x \\cos x\\,dx$",
+                    "$\\int \\ln x\\,dx$"
+                  ]
+                }
+              ],
+              "explanation": "İç fonksiyonun türevi dışarıda çarpan olarak varsa $u$-dönüşümü ($2x e^{x^2}$); farklı türde iki fonksiyon türev bağı olmadan çarpılıyorsa ($x e^x$) kısmi integrasyon kullanılır."
+            },
+            {
+              "type": "number",
+              "question": "Kısmi integrasyon kullanarak $\\int_0^1 x e^x\\,dx$ belirli integralinin değerini hesaplayın.",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$u = x, dv = e^x\\,dx$ seçin; $[xe^x - e^x]_0^1$ ifadesinde $e$ terimleri birbirini götürür.",
+              "solution": "1. $u = x \\Rightarrow du = dx$; $dv = e^x\\,dx \\Rightarrow v = e^x$\n2. Formül: $[xe^x]_0^1 - \\int_0^1 e^x\\,dx = (1\\cdot e - 0) - [e^x]_0^1$\n3. Hesap: $e - (e - e^0) = e - e + 1 = 1$",
+              "explanation": "$e^1$ terimleri birbirini sadeleştirdiğinden belirli integral tam sayı olarak $1$ çıkar."
+            },
+            {
+              "type": "fill",
+              "text": "Kısmi integrasyonda $\\int \\ln x\\,dx$ hesaplanırken $u = \\ln x$ ve $dv = 1\\,dx$ seçilir; böylece $du =$ {{1/x dx}} ve $v =$ {{x}} bulunur.",
+              "distractors": [
+                "x dx",
+                "ln x",
+                "1/x"
+              ],
+              "explanation": "Tek başına görünen $\\ln x$ ifadesi $1 \\cdot \\ln x$ olarak düşünülür; sonuç $x\\ln x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\ln x - x + C$ olur."
+            },
+            {
+              "type": "match",
+              "question": "Kısmi integrasyon uygulanacak integralleri LAPTÜ kuralına göre en uygun $(u, dv)$ seçimiyle eşleştirin.",
+              "pairs": [
+                [
+                  "$\\int x \\cos x\\,dx$",
+                  "$u = x,\\; dv = \\cos x\\,dx$"
+                ],
+                [
+                  "$\\int x \\ln x\\,dx$",
+                  "$u = \\ln x,\\; dv = x\\,dx$"
+                ],
+                [
+                  "$\\int x^2 e^x\\,dx$",
+                  "$u = x^2,\\; dv = e^x\\,dx$"
+                ],
+                [
+                  "$\\int \\ln x\\,dx$",
+                  "$u = \\ln x,\\; dv = dx$"
+                ]
+              ],
+              "explanation": "LAPTÜ sırasına göre logaritma her zaman polinoma üstün gelir ($x\\ln x$'te $u = \\ln x$); polinom ise trigonometrik ve üstele üstün gelir."
+            },
+            {
+              "type": "number",
+              "question": "Kısmi integrasyon ile $\\int_1^e 3\\ln x\\,dx$ belirli integralinin değerini hesaplayın.",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\int \\ln x\\,dx = x\\ln x - x + C$ sonucunu kullanın ve $\\ln e = 1, \\ln 1 = 0$ değerlerini yerine koyun.",
+              "solution": "1. $u = \\ln x \\Rightarrow du = \\frac{1}{x}\\,dx$; $dv = 3\\,dx \\Rightarrow v = 3x$\n2. Formül: $[3x\\ln x]_1^e - \\int_1^e 3\\,dx = [3x\\ln x - 3x]_1^e$\n3. Sınırlar: $(3e\\cdot 1 - 3e) - (0 - 3\\cdot 1) = 0 - (-3) = 3$",
+              "explanation": "Üst sınırda $3e - 3e = 0$ olur; alt sınırdaki $-3$'ün eksiyle çarpılması kesin sonucu $3$ verir."
+            },
+            {
+              "type": "type",
+              "question": "Kısmi integrasyonda hangi çarpanın $u$ seçileceğini hatırlatan beş harfli Türkçe öncelik kısaltması nedir?",
+              "answer": "LAPTÜ",
+              "accept": [
+                "LAPTÜ",
+                "laptü",
+                "LAPTU",
+                "laptu",
+                "LIATE",
+                "liate"
+              ],
+              "explanation": "LAPTÜ (Logaritmik, Arkus, Polinom, Trigonometrik, Üstel) uluslararası LIATE kuralının Türkçedeki standart karşılığıdır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "İki Eğri Arasındaki Alan ve Ortalama Değer",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Eğri Arasında Kalan Alan",
+              "body": "$[a, b]$ aralığında $f(x) \\ge g(x)$ olmak üzere iki eğri arasında kalan kapalı bölgenin alanı $A = \\int_a^b [f(x) - g(x)]\\,dx$ (üst eğri eksi alt eğri) formülüyle hesaplanır. Sınırlar verilmemişse önce $f(x) = g(x)$ denklemi çözülerek eğrilerin kesişim noktaları bulunur. Eğriler aralık içinde yer değiştiriyorsa integral kesişim noktasında bölünür.",
+              "example": "Her dikey şeridin yüksekliği $h(x) = y_{\\text{üst}} - y_{\\text{alt}}$ olduğundan alan $\\int_a^b h(x)\\,dx$'tir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $y = x$ doğrusu ve $y = x^2$ parabolü gösterilmiştir. İki eğrinin sınırladığı kapalı bölge hakkında aşağıdakilerden hangisi doğrudur?",
+              "chart": {
+                "type": "function",
+                "title": "İki Eğri Arasında Alan: y = x ve y = x^2 (0 <= x <= 1.5)",
+                "fn": [
+                  "x",
+                  "x^2"
+                ],
+                "from": 0,
+                "to": 1.5,
+                "x": "x",
+                "y": "y"
+              },
+              "answer": "Eğriler $x = 0$ ve $x = 1$'de kesişir; bu aralıkta üstte $y = x$ bulunduğundan alan $\\int_0^1 (x - x^2)\\,dx$'tir",
+              "distractors": [
+                "Eğriler $x = 0$ ve $x = 1.5$'te kesişir; üstte $y = x^2$ bulunur",
+                "$[0, 1]$ aralığında $y = x^2$ daima $y = x$'in üstündedir",
+                "Alan $\\int_0^1 (x + x^2)\\,dx$ formülüyle bulunur"
+              ],
+              "explanation": "Grafikten açıkça görüldüğü gibi $0 < x < 1$ iken $x > x^2$ (doğru üsttedir); $x = 1$'den sonra parabol üste geçer. Kapalı bölgenin alanı $\\int_0^1 (x - x^2)\\,dx = \\frac{1}{6}$'dır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki eğri arasındaki alan integralinin her zaman pozitif çıkması için her alt aralıkta üstteki fonksiyondan alttaki fonksiyon çıkarılmalıdır.",
+              "answer": true,
+              "explanation": "Tersini çıkarmak ($g(x) - f(x)$) aynı sayının negatifini verir; ayrıca iki eğri ortada yer değiştiriyorsa tek integralde pozitif ve negatif parçalar birbirini kısmen yok eder."
+            },
+            {
+              "type": "number",
+              "question": "$y = 6x$ doğrusu ile $y = 3x^2$ parabolü arasında kalan kapalı bölgenin alanı kaç birim karedir?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $6x = 3x^2$ denkleminden kesişim noktalarını ($x = 0$ ve $x = 2$) bulun, sonra $\\int_0^2 (6x - 3x^2)\\,dx$ hesaplayın.",
+              "solution": "1. Kesişim: $6x = 3x^2 \\Rightarrow 3x(2 - x) = 0 \\Rightarrow x = 0, 2$\n2. $[0, 2]$ aralığında $6x \\ge 3x^2$ (ör. $x = 1$'de $6 > 3$)\n3. Alan: $\\int_0^2 (6x - 3x^2)\\,dx = [3x^2 - x^3]_0^2 = (12 - 8) - 0 = 4$",
+              "explanation": "Kesişim sınırları $0$ ve $2$ bulunduktan sonra üst eğriden alt eğri çıkarılarak integral alınır ve alan $4$ birim kare çıkar."
+            },
+            {
+              "type": "info",
+              "title": "Bir Fonksiyonun Ortalama Değeri",
+              "body": "Sonlu sayıda verinin ortalaması toplamın adet sayısına bölümüdür; sürekli bir $f(x)$ fonksiyonunun $[a, b]$ aralığındaki ortalama değeri ise integralin aralık uzunluğuna bölümüdür: $f_{\\text{ort}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$. Geometrik olarak $f_{\\text{ort}}$, eğrinin altındaki alanla aynı alana sahip olan dikdörtgenin yüksekliğidir.",
+              "example": "Sıcaklık $T(t)$'nin $24$ saatlik ortalaması $\\frac{1}{24}\\int_0^{24} T(t)\\,dt$ ile bulunur."
+            },
+            {
+              "type": "match",
+              "question": "Bu ünitede öğrendiğiniz dört integral aracını doğru formülleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "İki eğri arası alan",
+                  "$\\int_a^b [f_{\\text{üst}}(x) - f_{\\text{alt}}(x)]\\,dx$"
+                ],
+                [
+                  "Fonksiyonun ortalama değeri",
+                  "$\\frac{1}{b - a}\\int_a^b f(x)\\,dx$"
+                ],
+                [
+                  "Değişken değiştirme",
+                  "$\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$"
+                ],
+                [
+                  "Kısmi integrasyon",
+                  "$\\int u\\,dv = uv - \\int v\\,du$"
+                ]
+              ],
+              "explanation": "İlk iki teknik integrali hesaplama araçları, son ikisi ise belirli integralin geometrik ve fiziksel yorumlarıdır."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = 3x^2$ fonksiyonunun $[0, 4]$ aralığındaki ortalama değeri $f_{\\text{ort}}$ kaçtır?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\frac{1}{4 - 0}\\int_0^4 3x^2\\,dx$ ifadesini hesaplayın.",
+              "solution": "1. Formül: $f_{\\text{ort}} = \\frac{1}{4 - 0}\\int_0^4 3x^2\\,dx$\n2. İntegral: $[x^3]_0^4 = 4^3 - 0 = 64$\n3. Ortalama değer: $\\frac{64}{4} = 16$",
+              "explanation": "Tabanı $4$, yüksekliği $16$ olan dikdörtgenin alanı $64$ olup $y = 3x^2$ eğrisinin $[0, 4]$ üzerindeki alanına tam eşittir."
+            },
+            {
+              "type": "fill",
+              "text": "Sürekli bir fonksiyonun $[a, b]$ aralığındaki {{ortalama}} değerini bulmak için belirli integrali aralık {{uzunluğuna}} $(b - a)$ böleriz; iki eğri arası alanda ise üstteki fonksiyondan alttaki {{çıkarılır}}.",
+              "distractors": [
+                "maksimum",
+                "orta noktasına",
+                "toplanır"
+              ],
+              "explanation": "Ortalama değer, toplam birikimi aralığın genişliğine bölerek birim genişlik başına düşen yüksekliği verir."
+            },
+            {
+              "type": "order",
+              "question": "Sınırları önceden verilmeyen iki eğri arasında kalan alanı hesaplama adımlarını sıraya dizin.",
+              "items": [
+                "$f(x) = g(x)$ denklemini çözerek kesişim noktalarını ($a$ ve $b$) bul",
+                "Aralıktan bir test noktası seçerek hangi eğrinin üstte olduğunu belirle",
+                "$\\int_a^b [f_{\\text{üst}}(x) - f_{\\text{alt}}(x)]\\,dx$ belirli integralini kur",
+                "Ters türevi hesaplayıp sınır değerlerini yerine koyarak pozitif alanı bul"
+              ],
+              "explanation": "Kesişimler arasındaki test noktası (örneğin orta nokta) üst-alt sırasını kesin olarak doğrular."
+            },
+            {
+              "type": "number",
+              "question": "$y = 12 - 3x^2$ parabolü ile $x$-ekseni ($y = 0$) arasında kalan kapalı bölgenin alanı kaç birim karedir?",
+              "answer": 32,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Kesişim noktaları $12 - 3x^2 = 0 \\Rightarrow x = -2$ ve $x = 2$'dir.",
+              "solution": "1. Kesişim: $12 - 3x^2 = 0 \\Rightarrow x^2 = 4 \\Rightarrow x = -2, 2$\n2. Alan: $\\int_{-2}^2 (12 - 3x^2)\\,dx = [12x - x^3]_{-2}^2$\n3. Hesap: $(24 - 8) - (-24 + 8) = 16 - (-16) = 32$",
+              "explanation": "Fonksiyon çift (simetrik) olduğundan $2\\int_0^2 (12 - 3x^2)\\,dx = 2(16) = 32$ şeklinde de hızla hesaplanabilir."
+            },
+            {
+              "type": "multi",
+              "question": "$[a, b]$ aralığında sürekli bir $f(x)$ fonksiyonunun ortalama değeri $f_{\\text{ort}}$ hakkında doğru olan ifadeleri seçin.",
+              "answers": [
+                "Sabit bir $f(x) = c$ fonksiyonunun her aralıktaki ortalama değeri $c$'dir",
+                "$f_{\\text{ort}} \\cdot (b - a)$ çarpımı $\\int_a^b f(x)\\,dx$ integraline eşittir",
+                "$f$ sürekli olduğundan aralıkta $f(c) = f_{\\text{ort}}$ sağlayan en az bir $c$ noktası vardır"
+              ],
+              "distractors": [
+                "Ortalama değer her zaman $\\frac{f(a) + f(b)}{2}$ aritmetik ortalamasına eşittir",
+                "Ortalama değer yalnızca fonksiyon pozitifse tanımlanabilir"
+              ],
+              "explanation": "$\\frac{f(a)+f(b)}{2}$ yalnızca doğrusal fonksiyonlar için doğrudur; eğrisel fonksiyonlarda ortalama değer integralle hesaplanır ve negatif değerler de alabilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Fonksiyonun Ortalama Değeri",
+              "back": "$f_{\\text{ort}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$, sürekli bir niceliğin (hız, sıcaklık, güç) $[a, b]$ aralığındaki tam ortalamasıdır. Geometrik olarak eğrinin altındaki alanın, aynı tabana sahip eşdeğer yükseklikteki dikdörtgene düzleştirilmiş hâlidir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Taylor Polinomu ile Fonksiyon Yaklaşımı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğrusal ve İkinci Derece Taylor Polinomu",
+              "body": "Karmaşık fonksiyonları ($e^x, \\sin x, \\sqrt{x}$) bir $x = a$ noktası civarında basit polinomlarla taklit edebiliriz. Birinci derece Taylor polinomu teğet doğrusudur: $P_1(x) = f(a) + f'(a)(x - a)$. Eğriliği de ekleyen ikinci derece yaklaşım ise $P_2(x) = f(a) + f'(a)(x - a) + \\frac{f''(a)}{2!}(x - a)^2$ biçimindedir.",
+              "example": "$a = 0$ seçildiğinde elde edilen özel duruma Maclaurin polinomu denir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $e^x$, doğrusal yaklaşım $1 + x$ ve ikinci derece Taylor polinomu $1 + x + 0.5x^2$ çizilmiştir. $x = 1$ noktasında grafikler hakkında hangi yorum doğrudur?",
+              "chart": {
+                "type": "function",
+                "title": "e^x ve 1. / 2. Derece Taylor Polinomları (-1.5 <= x <= 1.5)",
+                "fn": [
+                  "exp(x)",
+                  "1 + x",
+                  "1 + x + 0.5*x^2"
+                ],
+                "from": -1.5,
+                "to": 1.5,
+                "x": "x",
+                "y": "Değer"
+              },
+              "answer": "Üç eğri $x = 0$'da tam çakışır; $x = 1$'de ikinci derece polinom $1 + x + 0.5x^2$ ($2.5$), doğru $1 + x$'ten ($2$) $e^1 \\approx 2.72$'ye belirgin biçimde daha yakındır",
+              "distractors": [
+                "Doğrusal yaklaşım $1 + x$, $x = 1$'de $e^x$'e ikinci derece polinomdan daha yakındır",
+                "Üç fonksiyon da $x = 1$'de aynı değere sahiptir",
+                "$1 + x + 0.5x^2$ eğrisi $x = 0$'da $e^x$ ile kesişmez"
+              ],
+              "explanation": "İkinci derece terim $\\frac{x^2}{2}$, $e^x$'in yukarı bükülen eğriliğini ($f''(0) = 1$) yakaladığı için merkezden uzaklaştıkça doğrusal teğete kıyasla hatayı ciddi biçimde azaltır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir fonksiyonun $x = a$ merkezli 1. derece Taylor polinomu $P_1(x)$, fonksiyonun $x = a$ noktasındaki teğet doğrusunun denklemidir.",
+              "answer": true,
+              "explanation": "$P_1(x) = f(a) + f'(a)(x - a)$ denklemi $(a, f(a))$ noktasından geçer ve eğimi $f'(a)$'dır; bu da tam olarak teğet doğrusudur."
+            },
+            {
+              "type": "match",
+              "question": "Temel fonksiyonları $a = 0$ merkezli (Maclaurin) Taylor yaklaşımlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$e^x$",
+                  "$1 + x + \\frac{x^2}{2}$"
+                ],
+                [
+                  "$\\cos x$",
+                  "$1 - \\frac{x^2}{2}$"
+                ],
+                [
+                  "$\\sin x$",
+                  "$x - \\frac{x^3}{6}$"
+                ],
+                [
+                  "$\\frac{1}{1 - x}$ ($|x| < 1$)",
+                  "$1 + x + x^2$"
+                ]
+              ],
+              "explanation": "$\\cos x$ çift fonksiyon olduğu için yalnız çift kuvvetler ($1, x^2$), $\\sin x$ tek fonksiyon olduğu için yalnız tek kuvvetler ($x, x^3$) içerir."
+            },
+            {
+              "type": "info",
+              "title": "Merkeze Uzaklık ve Yaklaşım Hatası",
+              "body": "Taylor polinomunun genel $n$. terimi $\\frac{f^{(n)}(a)}{n!}(x - a)^n$ biçimindedir. $|x - a|$ küçükken $(x - a)^3$ gibi yüksek kuvvetler hızla küçüldüğünden $P_2(x)$ olağanüstü hassas tahmin verir. Merkez $a$'dan uzaklaştıkça yaklaşım hatası büyür; bu nedenle hesaplama yapılacak değere en yakın kolay hesaplanan $a$ noktası merkez seçilir.",
+              "example": "$\\sqrt{4.4}$ tahmini için $a = 4$ seçilir çünkü $\\sqrt{4} = 2$ tam bilinir ve $|4.4 - 4| = 0.4$ küçüktür."
+            },
+            {
+              "type": "build",
+              "question": "$a = 0$ merkezli ikinci derece Taylor (Maclaurin) polinomu $P_2(x)$ ifadesini sırayla oluşturun.",
+              "answer": [
+                "$P_2(x) =$",
+                "$f(0)$",
+                "$+ f'(0)x$",
+                "$+ \\frac{f''(0)}{2}x^2$"
+              ],
+              "distractors": [
+                "$+ f''(0)x^2$",
+                "$+ \\frac{f'(0)}{2}x$"
+              ],
+              "explanation": "İkinci türev katsayısı mutlaka $2! = 2$'ye bölünür; böylece $P_2''(0) = f''(0)$ eşitliği tam olarak sağlanır."
+            },
+            {
+              "type": "number",
+              "question": "$e^x \\approx 1 + x + \\frac{x^2}{2}$ ikinci derece Taylor polinomunu kullanarak $e^{0.2}$ değerini yaklaşık olarak hesaplayın.",
+              "answer": 1.22,
+              "tolerance": 0.005,
+              "unit": "",
+              "hint": "$x = 0.2$ yerine koyun: $1 + 0.2 + \\frac{0.04}{2}$.",
+              "solution": "1. Polinom: $P_2(x) = 1 + x + \\frac{x^2}{2}$\n2. $x = 0.2$ için: $0.2^2 = 0.04 \\Rightarrow \\frac{0.04}{2} = 0.02$\n3. Toplam: $1 + 0.2 + 0.02 = 1.22$",
+              "explanation": "Gerçek değer $e^{0.2} \\approx 1.2214$'tür; yalnızca üç terimli bir polinomla binde bir düzeyinde doğruluk elde edilmiştir."
+            },
+            {
+              "type": "fill",
+              "text": "$x = a$ civarında 1. derece Taylor polinomu fonksiyonun {{teğet}} doğrusunu verir; 2. derece terimde ikinci türevin {{2!}} faktöriyeline bölünmesi eğriliğin tam eşleşmesini sağlar.",
+              "distractors": [
+                "normal",
+                "3!",
+                "sıfıra"
+              ],
+              "explanation": "$\\frac{d^2}{dx^2}\\left(\\frac{f''(a)}{2!}(x-a)^2\\right) = f''(a)$ olduğundan $2!$ bölümü tam eşleşme için zorunludur."
+            },
+            {
+              "type": "number",
+              "question": "$\\cos x \\approx 1 - \\frac{x^2}{2}$ ikinci derece Taylor yaklaşımını kullanarak $\\cos(0.4)$ (radyan) değerini yaklaşık olarak bulun.",
+              "answer": 0.92,
+              "tolerance": 0.005,
+              "unit": "",
+              "hint": "$(0.4)^2 = 0.16$ olduğunu kullanıp yarısını $1$'den çıkarın.",
+              "solution": "1. Polinom: $P_2(x) = 1 - \\frac{x^2}{2}$\n2. $x = 0.4$ için: $\\frac{0.4^2}{2} = \\frac{0.16}{2} = 0.08$\n3. Sonuç: $1 - 0.08 = 0.92$",
+              "explanation": "Gerçek değer $\\cos(0.4) \\approx 0.9211$ olup $0.92$ tahmini hesap makinesi olmadan harika bir hassasiyet sunar."
+            },
+            {
+              "type": "choice",
+              "question": "3. ünitedeki L'Hôpital dersiyle bağlantı kurulduğunda, $\\cos x \\approx 1 - \\frac{x^2}{2}$ yaklaşımı $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$ limitini doğrudan kaç olarak gösterir?",
+              "answer": "$0.5$",
+              "distractors": [
+                "$0$",
+                "$1$",
+                "$2$"
+              ],
+              "explanation": "$1 - \\cos x \\approx \\frac{x^2}{2}$ yerine konduğunda $\\frac{x^2 / 2}{x^2} = \\frac{1}{2} = 0.5$ sonucu iki kez L'Hôpital uygulamaya bile gerek kalmadan anında görülür."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = \\sqrt{x}$ için $a = 4$ merkezli doğrusal yaklaşım $P_1(x) = 2 + \\frac{1}{4}(x - 4)$ kullanılarak $\\sqrt{4.4}$ değerini tahmin edin.",
+              "answer": 2.1,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "$x - 4 = 0.4$ değerini $\\frac{1}{4}$ ile çarpıp $2$'ye ekleyin.",
+              "solution": "1. $f(4) = \\sqrt{4} = 2$ ve $f'(4) = \\frac{1}{2\\sqrt{4}} = 0.25$\n2. Doğrusal yaklaşım: $P_1(4.4) = 2 + 0.25(4.4 - 4)$\n3. Hesap: $2 + 0.25 \\cdot 0.4 = 2 + 0.1 = 2.1$",
+              "explanation": "Gerçek değer $\\sqrt{4.4} \\approx 2.0976$ olduğundan teğet doğrusu yalnızca iki işlemle yüzde sıfır virgül bir hata payıyla sonuç verir."
+            },
+            {
+              "type": "multi",
+              "question": "Taylor polinomları hakkında doğru ifadelerin tümünü seçin.",
+              "answers": [
+                "Merkez $a$'ya yeterince yakın noktalarda dereceyi artırmak genellikle yaklaşım hatasını azaltır",
+                "İkinci derece Taylor polinomu $a$ noktasında fonksiyonla aynı değer, aynı eğim ve aynı eğriliğe sahiptir",
+                "$a = 0$ merkezli Taylor polinomuna Maclaurin polinomu denir"
+              ],
+              "distractors": [
+                "Doğrusal yaklaşım $P_1(x)$, $a$'dan ne kadar uzaklaşılırsa o kadar doğru olur",
+                "Taylor polinomu yalnızca polinom fonksiyonlar için yazılabilir"
+              ],
+              "explanation": "Taylor polinomunun gücü üstel, trigonometrik ve köklü fonksiyonları merkez civarında sade polinomlara dönüştürmesidir; merkezden uzaklaştıkça hata büyür."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Çok Değişkenli Fonksiyonlara Köprü",
+      "description": "İki değişkenli fonksiyonlar ve eşyükselti eğrileri, kısmi türevler, gradyan vektörü ve en dik artış yönü, dikdörtgen bölgede çift katlı integral ve optimizasyon sentezi.",
+      "emoji": "🏔️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İki Değişkenli Fonksiyonlar ve Eşyükselti (Kontur) Eğrileri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Değişkenli Fonksiyonlar: $z = f(x, y)$ Yüzeyi",
+              "body": "Gerçek dünyada pek çok nicelik (sıcaklık, maliyet, yükseklik) tek bir değişkene değil birden fazla girdiye bağlıdır. İki değişkenli $z = f(x, y)$ fonksiyonu, $xy$-düzlemindeki her $(x, y)$ noktasına bir $z$ yüksekliği atayarak üç boyutlu uzayda bir yüzey oluşturur. Örneğin $z = x^2 + y^2$ orijinde tabanı olan çanak biçimli bir paraboloiddir.",
+              "example": "$f(x, y) = x^2 + y^2$ için $f(2, 1) = 4 + 1 = 5$."
+            },
+            {
+              "type": "number",
+              "question": "$f(x, y) = 2x^2 - 3xy + y^2$ fonksiyonunun $(3, 1)$ noktasındaki değeri $f(3, 1)$ kaçtır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$x = 3$ ve $y = 1$ değerlerini tüm terimlerde yerine koyun.",
+              "solution": "1. Yerine koy: $2(3)^2 - 3(3)(1) + (1)^2$\n2. Çarpımlar: $2(9) - 9 + 1 = 18 - 9 + 1$\n3. Sonuç: $f(3, 1) = 10$",
+              "explanation": "İki değişkenli fonksiyon değeri hesaplanırken her iki girdi koordinatı eşzamanlı olarak formüle yerleştirilir."
+            },
+            {
+              "type": "choice",
+              "question": "$f(x, y) = x^2 + y^2$ paraboloidinin $c = 9$ seviyesindeki eşyükselti (kontur) eğrisi $xy$-düzleminde hangi şekli oluşturur?",
+              "answer": "Merkezi orijin, yarıçapı $3$ olan çember",
+              "distractors": [
+                "Merkezi orijin, yarıçapı $9$ olan çember",
+                "Eğimi $9$ olan bir doğru",
+                "Tepe noktası $(0, 9)$ olan bir parabol"
+              ],
+              "explanation": "$f(x, y) = 9 \\Rightarrow x^2 + y^2 = 3^2$ denklemi merkezi $(0, 0)$ ve yarıçapı $r = \\sqrt{9} = 3$ olan çemberi tanımlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Eşit yükseklik aralıklarıyla çizilmiş bir eşyükselti (kontur) haritasında eğrilerin birbirine çok sıkışık olması yüzeyin o bölgede çok dik eğimli olduğunu gösterir.",
+              "answer": true,
+              "explanation": "Küçük bir yatay mesafede çok sayıda seviye çizgisi geçilmesi yüksekliğin hızla değiştiğini, yani eğimin dik olduğunu gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Eşyükselti (Kontur) Eğrileri Haritası",
+              "body": "Üç boyutlu bir $z = f(x, y)$ yüzeyini iki boyutta görselleştirmenin en güçlü yolu eşyükselti (kontur/seviye) eğrileridir. Sabit bir $c$ değeri için $f(x, y) = c$ denklemini sağlayan $(x, y)$ noktaları aynı yükseklikteki eğriyi çizer. Düzlemlerin konturları paralel doğrular, $x^2 + y^2$'nin konturları eşmerkezli çemberler, $x^2 + 4y^2$'nin konturları ise elipslerdir.",
+              "example": "Coğrafyadaki izohips haritaları arazi yüksekliğinin $h(x, y) = c$ eşyükselti eğrileridir."
+            },
+            {
+              "type": "match",
+              "question": "İki değişkenli fonksiyonları $f(x, y) = c$ ($c > 0$) eşyükselti eğrilerinin şekilleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "$f(x, y) = x^2 + y^2$",
+                  "Eşmerkezli çemberler"
+                ],
+                [
+                  "$f(x, y) = 2x + 3y$",
+                  "Birbirine paralel doğrular"
+                ],
+                [
+                  "$f(x, y) = x^2 + 4y^2$",
+                  "Eşmerkezli elipsler"
+                ],
+                [
+                  "$f(x, y) = y - x^2$",
+                  "Dikey ötelenmiş paraboller"
+                ]
+              ],
+              "explanation": "$2x + 3y = c$ denklemi her $c$ için aynı eğime ($-\\frac{2}{3}$) sahip paralel doğrular üretir; $y - x^2 = c$ ise $y = x^2 + c$ parabol ailesidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Eşit aralıklı bir kontur haritasında gözlenen özellikleri dik eğim ve düz/yavaş değişim göstergeleri olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Dik Eğim Göstergesi",
+                  "items": [
+                    "Kontur çizgilerinin birbirine çok yakın sıkışması",
+                    "Kısa mesafede $z$ değerinin hızla sıçraması",
+                    "Uçurum kenarındaki yoğun izohips demeti"
+                  ]
+                },
+                {
+                  "name": "Düz veya Yavaş Değişim Göstergesi",
+                  "items": [
+                    "Kontur çizgileri arasında geniş boşluklar bulunması",
+                    "Geniş bir ovada yükseklik değerinin neredeyse sabit kalması",
+                    "Zirve veya vadi tabanındaki en iç halkanın ortası"
+                  ]
+                }
+              ],
+              "explanation": "Eşit $\\Delta z$ adımları için $\\Delta x$ ne kadar küçükse eğim $\\Delta z / \\Delta x$ o kadar büyük (dik) olur; seyrek çizgiler yumuşak eğimi gösterir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir $z = f(x, y)$ yüzeyinin $z = c$ düzlemiyle kesilip $xy$-düzlemine aktarılmasıyla oluşan {{eşyükselti}} eğrisi boyunca fonksiyon değeri {{sabit}} kalır; çizgiler sıklaştıkça yüzeyin eğimi {{artar}}.",
+              "distractors": [
+                "teğet",
+                "sıfır",
+                "azalır"
+              ],
+              "explanation": "Kontur eğrisi üzerinde hareket ederken ne yükselir ne alçalırsınız ($f(x,y) = c$ sabit); çizgilerin sıklaşması eğimin büyümesi demektir."
+            },
+            {
+              "type": "number",
+              "question": "$f(x, y) = x^2 + y^2$ yüzeyinde $(3, 4)$ noktasından geçen eşyükselti eğrisinin seviye sabiti $c$ kaçtır?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Eşyükselti sabiti doğrudan $c = f(3, 4)$ değeridir.",
+              "solution": "1. Kontur denklemi: $f(x, y) = c$\n2. $(3, 4)$ noktasını yerleştir: $c = 3^2 + 4^2$\n3. Hesap: $9 + 16 = 25$",
+              "explanation": "$(3, 4)$ noktası $x^2 + y^2 = 25$ (yarıçapı $5$ olan) eşyükselti çemberi üzerinde yer alır."
+            },
+            {
+              "type": "type",
+              "question": "İki değişkenli bir fonksiyonun sabit bir $c$ değerini aldığı $(x, y)$ noktalarının $xy$-düzleminde oluşturduğu eğriye ne ad verilir?",
+              "answer": "eşyükselti eğrisi",
+              "accept": [
+                "eşyükselti eğrisi",
+                "esyukselti egrisi",
+                "kontur",
+                "kontur eğrisi",
+                "seviye eğrisi",
+                "seviye egrisi"
+              ],
+              "explanation": "Türkçede eşyükselti eğrisi, kontur eğrisi veya seviye eğrisi terimleri $f(x, y) = c$ kümesini ifade etmek için eşanlamlı kullanılır."
+            },
+            {
+              "type": "multi",
+              "question": "Eşyükselti (kontur) eğrileri hakkında doğru olan ifadelerin tümünü seçin.",
+              "answers": [
+                "Farklı $c_1 \\neq c_2$ seviyelerine ait iki kontur eğrisi aynı noktada kesişemez",
+                "Doğrusal $f(x, y) = ax + by$ fonksiyonunun konturları eşit aralıklı paralel doğrulardır",
+                "Kapalı iç içe halkalar genellikle bir yerel maksimum (tepe) veya yerel minimumu (çukur) çevreler"
+              ],
+              "distractors": [
+                "Bir noktadan aynı anda iki farklı yüksekliğe ait kontur eğrisi geçebilir",
+                "Kontur eğrileri üç boyutlu uzayda değil yalnızca tek boyutlu sayı doğrusunda çizilir"
+              ],
+              "explanation": "Bir fonksiyon her $(x, y)$ girdisine tek bir $z$ çıktısı atadığı için farklı seviyelere ait kontur eğrileri asla kesişemez."
+            },
+            {
+              "type": "flashcard",
+              "front": "Eşyükselti Eğrisi Sezgisi",
+              "back": "$f(x, y) = c$ denklemi aynı çıktı değerine sahip tüm girdi çiftlerini birleştirir. Sıkışık çizgiler dik eğimi, geniş aralıklı çizgiler düzlüğü, iç içe kapalı halkalar ise tepe ya da vadi merkezlerini işaret eder."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kısmi Türevler ve Koordinat Eksenlerinde Eğim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kısmi Türev: Diğer Değişkeni Sabit Tutma",
+              "body": "İki değişkenli $f(x, y)$ fonksiyonunda yalnızca $x$ değişirken $y$'yi sabit bir sayı gibi tutup aldığımız türeve $x$'e göre kısmi türev denir ve $\\frac{\\partial f}{\\partial x}$ veya $f_x$ ile gösterilir. Benzer biçimde $x$'i sabit tutup $y$'ye göre alınan türev $\\frac{\\partial f}{\\partial y} = f_y$'dir. 3. ünitedeki tüm türev kuralları aynen geçerlidir.",
+              "example": "$f(x, y) = x^2 y^3$ için $f_x = 2xy^3$ ($y^3$ sabit) ve $f_y = 3x^2 y^2$ ($x^2$ sabit)."
+            },
+            {
+              "type": "choice",
+              "question": "$f(x, y) = 3x^2 y + 5y^3$ fonksiyonunun $x$'e göre kısmi türevi $\\frac{\\partial f}{\\partial x}$ aşağıdakilerden hangisidir?",
+              "answer": "$6xy$",
+              "distractors": [
+                "$6xy + 15y^2$",
+                "$3x^2 + 15y^2$",
+                "$6x + 5y^3$"
+              ],
+              "explanation": "$x$'e göre türev alırken $y$ sabit kabul edilir: $3x^2 y$ teriminin türevi $6xy$, yalnızca $y$ içeren $5y^3$ sabitinin türevi ise $0$'dır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$\\frac{\\partial f}{\\partial y}$ kısmi türevi hesaplanırken yalnızca $x$'e bağlı olan terimler sabit sayı gibi davranır ve türevleri sıfır olur.",
+              "answer": true,
+              "explanation": "$y$ değişirken $x$ dondurulduğu için örneğin $x^4 + \\sin(x)$ gibi terimler sabit sayıdır ve $y$'ye göre türevleri $0$ çıkar."
+            },
+            {
+              "type": "number",
+              "question": "$f(x, y) = x^3 + 4xy^2 - 2y$ fonksiyonu için $f_x(2, 1)$ kısmi türev değeri kaçtır?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $y$'yi sabit tutarak $f_x(x, y) = 3x^2 + 4y^2$ ifadesini bulun, sonra $(2, 1)$ koyun.",
+              "solution": "1. $x$'e göre kısmi türev: $f_x(x, y) = 3x^2 + 4y^2 - 0$\n2. $(2, 1)$ yerine koy: $3(2)^2 + 4(1)^2$\n3. Hesap: $12 + 4 = 16$",
+              "explanation": "$(2, 1)$ noktasında $y = 1$ sabit tutulup $+x$ yönünde ilerlenirken yüzeyin eğimi $16$'dır."
+            },
+            {
+              "type": "info",
+              "title": "Geometrik Kesit Eğimi ve Karma Kısmi Türev Simetrisi",
+              "body": "Geometrik olarak $f_x(a, b)$, yüzeyi $y = b$ düzlemiyle kestiğimizde çıkan eğrinin $x$-ekseni yönündeki teğet eğimidir; $f_y(a, b)$ ise $x = a$ kesitinin $y$-yönündeki eğimidir. İkinci kısmi türevlerde türev sırası değiştirilebilir: $f_{xy} = \\frac{\\partial}{\\partial y}(f_x)$ ve $f_{yx} = \\frac{\\partial}{\\partial x}(f_y)$ sürekli olduklarında daima eşittir ($f_{xy} = f_{yx}$).",
+              "example": "$f(x, y) = x^2 y^3 \\Rightarrow f_x = 2xy^3 \\Rightarrow f_{xy} = 6xy^2 = f_{yx}$."
+            },
+            {
+              "type": "number",
+              "question": "Aynı $f(x, y) = x^3 + 4xy^2 - 2y$ fonksiyonu için bu kez $f_y(2, 1)$ kısmi türev değeri kaçtır?",
+              "answer": 14,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$x$'i sabit tutarak $f_y(x, y) = 8xy - 2$ bulun ve $(2, 1)$ yerleştirin.",
+              "solution": "1. $y$'ye göre kısmi türev: $f_y(x, y) = 0 + 8xy - 2$\n2. $(2, 1)$ yerine koy: $8(2)(1) - 2$\n3. Hesap: $16 - 2 = 14$",
+              "explanation": "$x^3$ terimi $y$'ye göre sabit olduğundan türevi sıfırdır; $4xy^2$'nin $y$'ye göre türevi $8xy$ olur ve sonuç $14$ çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Aşağıdaki iki değişkenli fonksiyonları $y$'ye göre kısmi türevleri $\\frac{\\partial f}{\\partial y}$ ile eşleştirin.",
+              "pairs": [
+                [
+                  "$f(x, y) = x^2 y^3$",
+                  "$3x^2 y^2$"
+                ],
+                [
+                  "$f(x, y) = e^{2x + 3y}$",
+                  "$3e^{2x + 3y}$"
+                ],
+                [
+                  "$f(x, y) = \\sin(xy)$",
+                  "$x\\cos(xy)$"
+                ],
+                [
+                  "$f(x, y) = 4x + 7y$",
+                  "$7$"
+                ]
+              ],
+              "explanation": "Zincir kuralı kısmi türevde de geçerlidir: $\\sin(xy)$'nin $y$'ye göre türevinde $x$ sabit katsayı olduğundan iç türev $x$ olarak dışarı çıkar."
+            },
+            {
+              "type": "fill",
+              "text": "$\\frac{\\partial f}{\\partial x}$ hesaplanırken {{y}} değişkeni sabit tutulur; düzgün fonksiyonlarda önce $x$ sonra $y$'ye göre türev almakla önce $y$ sonra $x$'e göre türev almak {{eşit}} sonucu verir ($f_{xy} = f_{yx}$).",
+              "distractors": [
+                "x",
+                "zıt işaretli",
+                "sıfır"
+              ],
+              "explanation": "Clairaut simetrisi olarak bilinen $f_{xy} = f_{yx}$ özelliği, pratikte karma kısmi türevleri hangi sırayla daha kolay oluyorsa o sırayla almamızı sağlar."
+            },
+            {
+              "type": "number",
+              "question": "3. ünitedeki zincir kuralını kullanarak $f(x, y) = e^{2x - y}$ fonksiyonu için $f_x(1, 2)$ değerini bulun.",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$y$ sabitken $2x - y$'nin $x$'e göre türevi $2$'dir; $(1, 2)$'de üs $0$ olur.",
+              "solution": "1. Zincir kuralıyla kısmi türev: $f_x(x, y) = e^{2x - y} \\cdot 2 = 2e^{2x - y}$\n2. $(1, 2)$ yerleştir: $2e^{2(1) - 2} = 2e^0$\n3. Sonuç: $2 \\cdot 1 = 2$",
+              "explanation": "Tek değişkenli zincir kuralı, sabit tutulan değişken dışındaki değişkene aynen uygulanır."
+            },
+            {
+              "type": "order",
+              "question": "$f(x, y) = x^2 y + y^3$ fonksiyonu için $f_y(3, 2)$ değerini hesaplama adımlarını sıraya dizin.",
+              "items": [
+                "$x$ değişkenini sabit bir katsayı olarak kabul et",
+                "Her terimin $y$'ye göre türevini alarak $f_y(x, y) = x^2 + 3y^2$ yaz",
+                "Elde edilen türev ifadesinde $x = 3$ ve $y = 2$ değerlerini yerine koy",
+                "$3^2 + 3(2)^2 = 9 + 12 = 21$ işlemini tamamla"
+              ],
+              "explanation": "Önce sembolik kısmi türevi bulup ardından noktayı yerine koymak her zaman en temiz ve güvenilir yöntemdir."
+            },
+            {
+              "type": "number",
+              "question": "$f(x, y) = 5x^2 y^3$ fonksiyonunun karma kısmi türevi $f_{xy}(1, 2)$ kaçtır?",
+              "answer": 120,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $f_x = 10xy^3$ bulun, ardından bunun $y$'ye göre türevi olan $f_{xy} = 30xy^2$'de $(1, 2)$ yazın.",
+              "solution": "1. $x$'e göre türev: $f_x(x, y) = 10xy^3$\n2. Sonra $y$'ye göre türev: $f_{xy}(x, y) = 30xy^2$\n3. $(1, 2)$ değeri: $30(1)(2)^2 = 30 \\cdot 4 = 120$",
+              "explanation": "Ters sırayla $f_y = 15x^2y^2 \\Rightarrow f_{yx} = 30xy^2$ alınsa da aynı $120$ sonucuna ulaşılır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir yüzeyde $f_x(a, b) = -5$ olduğu biliniyor. $(a, b)$ noktasından $y$'yi değiştirmeden $+x$ yönünde çok küçük bir adım atılırsa yüzeyin yüksekliği nasıl değişir?",
+              "answer": "Yükseklik hızla azalır (yaklaşık $5$ kat eğimle alçalır)",
+              "distractors": [
+                "Yükseklik $+5$ birim artar",
+                "Yükseklik sabit kalır",
+                "Yüzey mutlaka bir yerel minimumdadır"
+              ],
+              "explanation": "Negatif kısmi türev $f_x < 0$, pozitif $x$ yönünde ilerlerken yüzeyin aşağı doğru eğimli olduğunu gösterir ($\\Delta z \\approx f_x \\Delta x$)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gradyan Vektörü ve En Dik Artış Yönü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gradyan Vektörü $\\nabla f$ ve En Dik Artış Yönü",
+              "body": "Bir $f(x, y)$ fonksiyonunun iki kısmi türevini tek bir vektörde topladığımızda gradyan vektörü elde edilir: $\\nabla f(x, y) = \\left(\\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y}\\right)$. Gradyan, verilen noktada fonksiyonun en dik artış (en hızlı tırmanış) yönünü gösterir; büyüklüğü $\\|\\nabla f\\| = \\sqrt{f_x^2 + f_y^2}$ ise bu maksimum artış hızıdır. En dik azalış yönü $-\\nabla f$'tir.",
+              "example": "$f(x, y) = x^2 + y^2 \\Rightarrow \\nabla f(x, y) = (2x, 2y)$; her noktada orijinden dışarı tırmanır."
+            },
+            {
+              "type": "choice",
+              "question": "$f(x, y) = x^2 + 3y^2$ fonksiyonunun $(2, 1)$ noktasındaki gradyan vektörü $\\nabla f(2, 1)$ hangisidir?",
+              "answer": "$(4, 6)$",
+              "distractors": [
+                "$(2, 6)$",
+                "$(4, 3)$",
+                "$(6, 4)$"
+              ],
+              "explanation": "$f_x = 2x$ ve $f_y = 6y$ olduğundan $(2, 1)$ noktasında $\\nabla f(2, 1) = (2\\cdot 2, 6\\cdot 1) = (4, 6)$ bulunur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir maliyet fonksiyonu $f(x, y)$'nin değerini bulunulan noktadan itibaren en hızlı biçimde düşürmek için negatif gradyan ($-\\nabla f$) yönünde adım atılmalıdır.",
+              "answer": true,
+              "explanation": "$+\\nabla f$ en hızlı artış (tırmanış) yönü olduğundan tam zıttı olan $-\\nabla f$ en hızlı azalış (iniş) yönünü verir; gradyan inişi algoritması buna dayanır."
+            },
+            {
+              "type": "multi",
+              "question": "Sıfır olmayan $\\nabla f(a, b)$ gradyan vektörünün geometrik özellikleri arasında doğru olanların tümünü seçin.",
+              "answers": [
+                "Fonksiyonun $(a, b)$ noktasındaki en dik artış yönünü gösterir",
+                "$(a, b)$ noktasından geçen eşyükselti (kontur) eğrisine diktir",
+                "Normu $\\|\\nabla f(a, b)\\|$ o noktadaki en büyük yönlü eğim hızına eşittir"
+              ],
+              "distractors": [
+                "Her zaman eşyükselti (kontur) eğrisine teğettir",
+                "İki değişkenli fonksiyon için üç bileşenli bir vektördür"
+              ],
+              "explanation": "Kontur eğrisi boyunca değişim sıfırdır; en hızlı değişim yönü olan gradyan ise kontur teğetine tam $90^\\circ$ diktir ve iki değişkenli fonksiyon için 2B bir vektördür."
+            },
+            {
+              "type": "info",
+              "title": "Kontur Dikliği ve Kritik Nokta Koşulu $\\nabla f = \\mathbf{0}$",
+              "body": "Eşyükselti eğrisi boyunca yükseklik değişmediği için en hızlı artış yönü olan $\\nabla f$ bu eğriye her zaman diktir ($\\nabla f \\perp \\text{kontur}$). Tek değişkenli kalkülüsteki $f'(c) = 0$ koşulunun iki değişkendeki karşılığı $\\nabla f(a, b) = (0, 0)$ (hem $f_x = 0$ hem $f_y = 0$) kritik nokta koşuludur; yerel tepe veya vadiler burada aranır.",
+              "example": "$f(x, y) = (x - 1)^2 + (y - 2)^2$ için $\\nabla f = (2(x-1), 2(y-2)) = (0, 0) \\Rightarrow (1, 2)$."
+            },
+            {
+              "type": "build",
+              "question": "İki değişkenli $f(x, y)$ fonksiyonunun gradyan vektörü tanımını doğru sırayla oluşturun.",
+              "answer": [
+                "$\\nabla f(x, y)$",
+                "$=$",
+                "$(\\frac{\\partial f}{\\partial x},$",
+                "$\\frac{\\partial f}{\\partial y})$"
+              ],
+              "distractors": [
+                "$\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y}$",
+                "$(\\frac{\\partial^2 f}{\\partial x^2},$"
+              ],
+              "explanation": "Gradyan skaler bir toplam değil, bileşenleri birinci dereceden kısmi türevler olan bir vektördür."
+            },
+            {
+              "type": "number",
+              "question": "2. ünitedeki vektör normuyla birleştirerek $f(x, y) = 3x + 4y$ fonksiyonunun gradyan büyüklüğü $\\|\\nabla f\\|$ değerini hesaplayın.",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\nabla f = (3, 4)$ vektörünün Öklid uzunluğunu $\\sqrt{3^2 + 4^2}$ ile hesaplayın.",
+              "solution": "1. Kısmi türevler: $f_x = 3$, $f_y = 4 \\Rightarrow \\nabla f = (3, 4)$\n2. Norm: $\\|\\nabla f\\| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25}$\n3. Sonuç: $\\|\\nabla f\\| = 5$",
+              "explanation": "Bu düzlemin her noktasında en dik tırmanış yönü $(3, 4)$ doğrultusudur ve bu yöndeki eğim sabit $5$'tir."
+            },
+            {
+              "type": "fill",
+              "text": "Gradyan vektörü $\\nabla f$ her noktada eşyükselti eğrisine {{diktir}} ve en dik {{artış}} yönünü gösterir; yerel minimuma inmek için ise ters yön olan {{-∇f}} doğrultusunda ilerlenir.",
+              "distractors": [
+                "teğettir",
+                "azalış",
+                "sabit"
+              ],
+              "explanation": "Gradyanın konturlara dik olması, dağ yamacında en kısa yoldan zirveye çıkmanın veya vadiye inmenin izohipsleri dik kesmekle mümkün olmasının matematiksel karşılığıdır."
+            },
+            {
+              "type": "number",
+              "question": "$f(x, y) = (x - 4)^2 + (y + 3)^2$ fonksiyonunun kritik noktasının ($\\nabla f = (0, 0)$) $x$ koordinatı kaçtır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$f_x(x, y) = 2(x - 4) = 0$ denklemini çözün.",
+              "solution": "1. Kısmi türevler: $f_x = 2(x - 4)$, $f_y = 2(y + 3)$\n2. Kritik nokta: $2(x - 4) = 0 \\Rightarrow x = 4$ ve $y = -3$\n3. $x$ koordinatı $= 4$",
+              "explanation": "İki karenin toplamı her zaman $\\ge 0$ olduğundan $(4, -3)$ noktası bu paraboloidin mutlak minimumudur."
+            },
+            {
+              "type": "match",
+              "question": "Gradyanla ilgili sembolleri geometrik veya optimizasyon anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$+\\nabla f$",
+                  "En dik artış (tırmanış) yönü"
+                ],
+                [
+                  "$-\\nabla f$",
+                  "En dik azalış (iniş) yönü"
+                ],
+                [
+                  "$\\|\\nabla f\\|$",
+                  "O noktadaki maksimum eğim hızı"
+                ],
+                [
+                  "$\\nabla f = (0, 0)$",
+                  "Yatay teğet düzlem / kritik nokta adayı"
+                ]
+              ],
+              "explanation": "Bu dört gösterim, çok değişkenli optimizasyonun ve makine öğrenmesi eğitim algoritmalarının temel dilini oluşturur."
+            },
+            {
+              "type": "type",
+              "question": "İki değişkenli bir fonksiyonun tüm birinci kısmi türevlerini bir araya getiren ve en dik artış yönünü gösteren vektöre ne ad verilir?",
+              "answer": "gradyan",
+              "accept": [
+                "gradyan",
+                "gradyan vektörü",
+                "gradyan vektoru",
+                "gradient"
+              ],
+              "explanation": "Ters üçgen nabla ($\\nabla$) sembolüyle gösterilen gradyan vektörü, tek değişkenli türevin çok boyutlu uzaydaki doğrudan genellemesidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gradyan ve Kontur Dikliği",
+              "back": "Her $(a, b)$ noktasında $\\nabla f(a, b) = (f_x, f_y)$ vektörü $f(x, y) = c$ kontur eğrisine diktir. Bu nedenle yüksekliği en hızlı artırmak için $+\\nabla f$, en hızlı azaltmak için $-\\nabla f$ yönü seçilir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Çift Katlı İntegral ve Optimizasyon Sentez Vakası",
+          "context": "Bir mühendislik ekibi iki görevi birlikte yürütüyor: İlk olarak $R = [0, 2] \\times [0, 1]$ dikdörtgen güneş paneli üzerindeki $f(x, y) = 2x + 3y$ ışınım yoğunluğunu çift katlı integralle toplayıp toplam gücü bulacaklar. İkinci olarak kontrol parametreleri $(x, y)$ için tanımlanan $f(x, y) = x^2 + 2y^2$ hata/maliyet yüzeyinde $(4, 2)$ başlangıç noktasından gradyan inişiyle minimuma yaklaşacaklar.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dikdörtgen Bölgede Çift Katlı İntegral",
+              "body": "Tek değişkenli integral bir eğrinin altındaki alanı verirken, çift katlı integral $\\iint_R f(x, y)\\,dA$ bir yüzeyin $R = [a, b] \\times [c, d]$ dikdörtgeni üzerindeki hacmini (veya toplam yoğunluk birikimini) verir. Hesaplama yinelenen integral olarak içten dışa yapılır: önce $x$ sabitken $y$'ye göre, sonra çıkan sonucun $x$'e göre integrali alınır.",
+              "example": "$\\iint_R f(x, y)\\,dA = \\int_a^b \\left(\\int_c^d f(x, y)\\,dy\\right)dx$."
+            },
+            {
+              "type": "number",
+              "question": "$R = [0, 2] \\times [0, 3]$ dikdörtgen bölgesi üzerinde sabit $f(x, y) = 4$ fonksiyonunun çift katlı integrali $\\iint_R 4\\,dA$ kaçtır?",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Sabit yükseklik $4$ ile dikdörtgenin taban alanını ($2 \\times 3$) çarpın.",
+              "solution": "1. Taban alanı: $(2 - 0) \\cdot (3 - 0) = 6$\n2. Sabit fonksiyonun hacmi: $\\text{yükseklik} \\times \\text{alan} = 4 \\cdot 6 = 24$\n3. Yinelenen kontrol: $\\int_0^2 [4y]_0^3\\,dx = \\int_0^2 12\\,dx = 24$",
+              "explanation": "Sabit $z = 4$ düzleminin altındaki bölge $2 \\times 3 \\times 4$ boyutlarında bir dikdörtgenler prizmasıdır ve hacmi $24$'tür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Dikdörtgen bir $R = [a, b] \\times [c, d]$ bölgesinde sürekli bir $f(x, y)$ fonksiyonu için $\\int_a^b \\int_c^d f(x, y)\\,dy\\,dx$ ile $\\int_c^d \\int_a^b f(x, y)\\,dx\\,dy$ aynı sonucu verir.",
+              "answer": true,
+              "explanation": "Fubini teoremi gereği dikdörtgen bölgede sürekli fonksiyonların integral alma sırası değiştirilebilir; bu da daha kolay integrallenebilir sırayı seçme özgürlüğü tanır."
+            },
+            {
+              "type": "number",
+              "question": "Güneş paneli vakasında $R = [0, 2] \\times [0, 1]$ üzerinde $f(x, y) = 2x + 3y$ yoğunluğunun toplamı $\\int_0^2 \\int_0^1 (2x + 3y)\\,dy\\,dx$ kaçtır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $x$'i sabit tutup $y$'ye göre $0$'dan $1$'e integral alın: $2x + 1.5$. Sonra $x$'e göre $0$'dan $2$'ye integral alın.",
+              "solution": "1. İç integral ($x$ sabit): $\\int_0^1 (2x + 3y)\\,dy = [2xy + 1.5y^2]_0^1 = 2x + 1.5$\n2. Dış integral: $\\int_0^2 (2x + 1.5)\\,dx = [x^2 + 1.5x]_0^2$\n3. Sonuç: $(4 + 3) - 0 = 7$",
+              "explanation": "Ters sırayla $\\int_0^1 \\int_0^2 (2x + 3y)\\,dx\\,dy = \\int_0^1 (4 + 6y)\\,dy = [4y + 3y^2]_0^1 = 7$ alınarak aynı sonuca ulaşılır."
+            },
+            {
+              "type": "info",
+              "title": "Sentez: Gradyan İnişi Güncelleme Kuralı",
+              "body": "Çok değişkenli bir $f(x, y)$ maliyet yüzeyinde minimuma sayısal olarak inmek için gradyan inişi (gradient descent) kullanılır: $\\mathbf{x}_{k+1} = \\mathbf{x}_k - \\eta \\nabla f(\\mathbf{x}_k)$. Burada $\\eta > 0$ adım boyu (öğrenme oranı) parametresidir. Her adımda $-\\nabla f$ yönüne ilerlenir; minimuma yaklaştıkça $\\|\\nabla f\\|$ küçüldüğünden adımlar kendiliğinden yavaşlar ve çözüm yakınsar.",
+              "example": "$x_{k+1} = x_k - \\eta f_x(x_k, y_k)$ ve $y_{k+1} = y_k - \\eta f_y(x_k, y_k)$."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $f(x, y) = x^2 + 2y^2$ maliyet yüzeyinde $(4, 2)$ noktasından $\\eta = 0.1$ adım boyuyla yapılan gradyan inişi iterasyonları verilmiştir. Eğriden hangi gözlem doğru çıkarılır?",
+              "chart": {
+                "type": "line",
+                "title": "Gradyan İnişi Adımlarına Göre Maliyet Fonksiyonu f(x, y)",
+                "labels": [
+                  "Adım 0",
+                  "Adım 1",
+                  "Adım 2",
+                  "Adım 3",
+                  "Adım 4",
+                  "Adım 5"
+                ],
+                "values": [
+                  24.0,
+                  13.1,
+                  7.6,
+                  4.6,
+                  2.8,
+                  1.8
+                ],
+                "x": "İterasyon",
+                "y": "Maliyet f(x, y)"
+              },
+              "answer": "Maliyet her adımda azalır ve minimuma yaklaştıkça gradyan küçüldüğü için adım başına düşüş miktarı da giderek azalır",
+              "distractors": [
+                "Maliyet her iterasyonda sabit $10.9$ birimlik doğrusal düşüş gösterir",
+                "Gradyan inişi 3. adımdan sonra maliyeti artırmaya başlar",
+                "Başlangıç maliyeti $0$'dır ve zamanla $24$'e yükselir"
+              ],
+              "explanation": "İlk adımda maliyet $24.0$'dan $13.1$'e ($10.9$ düşüş) inerken 4. ile 5. adım arasında $2.8$'den $1.8$'e ($1.0$ düşüş) iner; vadi tabanına yaklaştıkça eğim düzleşir."
+            },
+            {
+              "type": "number",
+              "question": "Mühendislik optimizasyon vakasında $f(x, y) = x^2 + 2y^2$ için $(x_0, y_0) = (4, 2)$ noktasında $\\nabla f(4, 2) = (8, 8)$ bulunuyor. Öğrenme oranı $\\eta = 0.25$ ile tek gradyan inişi adımı uygulandığında yeni $x_1$ koordinatı kaç olur?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$x_1 = x_0 - \\eta f_x(4, 2) = 4 - 0.25 \\cdot 8$ işlemini yapın.",
+              "solution": "1. Kısmi türev: $f_x = 2x \\Rightarrow f_x(4, 2) = 8$\n2. Güncelleme kuralı: $x_1 = x_0 - \\eta f_x(4, 2)$\n3. Hesap: $x_1 = 4 - 0.25 \\cdot 8 = 4 - 2 = 2$",
+              "explanation": "$x$ bileşeni $4$'ten minimum olan $0$'a doğru tam yarı mesafe ilerleyerek $2$'ye düşer."
+            },
+            {
+              "type": "order",
+              "question": "Maliyet yüzeyi $f(x, y)$ üzerinde bir gradyan inişi adımını uygulama sırasını baştan sona dizin.",
+              "items": [
+                "Mevcut $(x_k, y_k)$ noktasında $f_x$ ve $f_y$ kısmi türevlerini hesapla",
+                "Gradyan vektörünü $\\nabla f = (f_x, f_y)$ olarak oluştur",
+                "Adım boyu $\\eta$ ile negatif gradyan yönünde $(x_{k+1}, y_{k+1}) = (x_k - \\eta f_x, y_k - \\eta f_y)$ güncellemesini yap",
+                "Yeni noktadaki $f(x_{k+1}, y_{k+1})$ maliyetinin düştüğünü ve durma ölçütünü kontrol et"
+              ],
+              "explanation": "Bu döngü $\\|\\nabla f\\|$ yeterince sıfıra yaklaşıncaya kadar tekrarlanır."
+            },
+            {
+              "type": "number",
+              "question": "Önceki sorudaki aynı adımda ($\\eta = 0.25$, $f_y(4, 2) = 8$) yeni $y_1 = 2 - 0.25 \\cdot 8 = 0$ bulunduğuna göre, yeni $(2, 0)$ noktasındaki maliyet $f(2, 0) = x_1^2 + 2y_1^2$ kaçtır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$x_1 = 2$ ve $y_1 = 0$ değerlerini $f(x, y) = x^2 + 2y^2$ formülünde yerine koyun.",
+              "solution": "1. Yeni koordinatlar: $x_1 = 2$, $y_1 = 2 - 0.25(8) = 0$\n2. Yeni maliyet: $f(2, 0) = 2^2 + 2(0)^2 = 4 + 0 = 4$\n3. Başlangıç maliyeti $f(4, 2) = 24$'ten tek adımda $4$'e indi!",
+              "explanation": "Tek bir gradyan inişi adımı maliyeti $24$'ten $4$'e indirerek hedefin büyük bölümünü anında katetti."
+            },
+            {
+              "type": "categorize",
+              "question": "Kurs genel sentezi: Aşağıdaki matematiksel araçları ait oldukları ana alanlara göre gruplandırın.",
+              "categories": [
+                {
+                  "name": "Lineer Cebir",
+                  "items": [
+                    "Gauss eleme ve eşelon biçim",
+                    "Karakteristik denklem $\\det(A - \\lambda I) = 0$",
+                    "Doğru üzerine dik izdüşüm"
+                  ]
+                },
+                {
+                  "name": "Tek Değişkenli Kalkülüs",
+                  "items": [
+                    "L'Hôpital kuralı ($0/0$)",
+                    "Kısmi integrasyon (LAPTÜ)",
+                    "2. derece Taylor polinomu $P_2(x)$"
+                  ]
+                },
+                {
+                  "name": "Çok Değişkenli Analiz",
+                  "items": [
+                    "Gradyan vektörü $\\nabla f$",
+                    "Dikdörtgen bölgede çift katlı integral"
+                  ]
+                }
+              ],
+              "explanation": "Bu üç sütun birlikte modern mühendislik, fizik ve makine öğrenmesinin temel matematiksel altyapısını oluşturur."
+            },
+            {
+              "type": "fill",
+              "text": "Dikdörtgen bir bölgede çift katlı integral içten dışa {{yinelenen}} integral olarak çözülür ve geometrik olarak yüzeyin altındaki {{hacmi}} verir; gradyan inişinde ise maliyeti azaltmak için adım boyu $\\eta$ ile {{-∇f}} yönünde ilerlenir.",
+              "distractors": [
+                "kısmi",
+                "çevreyi",
+                "+∇f"
+              ],
+              "explanation": "Çift katlı integral iki boyutlu birikimi (hacmi), gradyan inişi ise çok boyutlu eğim bilgisini kullanarak en iyi parametreleri bulmayı sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Büyük kurs sentezi: Beş ünitenin temel kavramlarını temel geometrik veya uygulamalı anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$|\\det(A)|$ (1. Ünite)",
+                  "Dönüşümün alan/hacim ölçekleme katsayısı"
+                ],
+                [
+                  "Özvektör $A\\mathbf{v} = \\lambda\\mathbf{v}$ (2. Ünite)",
+                  "Dönüşüm altında doğrultusunu koruyan özel yön"
+                ],
+                [
+                  "$f''(x)$ işareti (3. Ünite)",
+                  "İçbükeylik-dışbükeylik ve yerel ekstremum testi"
+                ],
+                [
+                  "Taylor polinomu $P_2(x)$ (4. Ünite)",
+                  "Karmaşık fonksiyonun bir nokta civarındaki polinom yaklaşımı"
+                ],
+                [
+                  "Gradyan $\\nabla f$ (5. Ünite)",
+                  "Kontura dik en dik artış yönü vektörü"
+                ]
+              ],
+              "explanation": "Lineer cebir uzayın yapısını ve dönüşümlerini, kalkülüs ise değişim, birikim ve optimizasyonu tanımlar; beş ünitenin tamamı ileri düzey veri bilimi ve analizin temel köprüsüdür."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2943 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "istatistik-ve-veri-bilimi-orta",
+  "title": "İstatistik ve Veri Bilimi: Orta Seviye",
+  "description": "Binom-Poisson-Normal dağılımlarından Merkezi Limit Teoremine, güven aralıkları ve hipotez testlerinden ki-kare, ANOVA, A/B testi ve doğrusal regresyona orta seviye istatistik.",
+  "emoji": "📊",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Olasılık Dağılımları, Beklenen Değer ve Bayes",
+    "Örnekleme Dağılımı, Merkezi Limit Teoremi ve Güven Aralıkları",
+    "Hipotez Testleri, p-Değeri ve Hata Türleri",
+    "Ki-Kare, ANOVA ve A/B Testi Uygulamaları",
+    "Doğrusal Regresyon ve Veri Analizi Akışı"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Olasılık Dağılımları, Beklenen Değer ve Bayes",
+      "description": "Kesikli dağılımlarda beklenen değer ve varyans, Binom-Poisson uygulamaları, Normal dağılımla z-tablosu standartlaştırması ve Bayes kuralı.",
+      "emoji": "🎲",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Kesikli Olasılık Dağılımları, Beklenen Değer ve Varyans",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kesikli Rastgele Değişken ve PMF",
+              "body": "Bir deneyin sayısal sonucunu temsil eden değişkene **rastgele değişken** ($X$) denir. Sayılabilir değerler alan $X$ için her değerin olasılığını veren işleve **olasılık kütle fonksiyonu (PMF)** denir. Geçerli bir PMF için her $x$ değerinde $P(X=x) \\ge 0$ olmalı ve tüm olasılıkların toplamı $\\sum P(X=x) = 1$ şartını sağlamalıdır.",
+              "example": "Bir teslimat kuryesinin günlük gecikme sayısı $X \\in \\{0, 1, 2\\}$ için $P(0)=0.6$, $P(1)=0.3$, $P(2)=0.1$ toplamı $1$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kesikli rastgele değişken $X \\in \\{1, 2, 3\\}$ için $P(X=1) = 0.25$ ve $P(X=2) = 0.45$ ise $P(X=3)$ kaç olmalıdır?",
+              "answer": "$0.30$",
+              "distractors": [
+                "$0.20$",
+                "$0.70$",
+                "$0.35$"
+              ],
+              "explanation": "Geçerli bir olasılık kütle fonksiyonunda tüm olasılıkların toplamı $1$ olmalıdır: $P(X=3) = 1 - (0.25 + 0.45) = 0.30$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir kesikli olasılık dağılımında tek bir sonucun olasılığı $0$ olabilir ancak negatif olamaz.",
+              "answer": true,
+              "explanation": "Olasılık aksiyomları gereği her $x$ için $0 \\le P(X=x) \\le 1$ koşulu geçerlidir; gerçekleşmesi imkansız bir olayın olasılığı $0$'dır."
+            },
+            {
+              "type": "match",
+              "question": "Kesikli olasılık dağılımı kavramlarını tanımlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "PMF $P(X=x)$",
+                  "Kesikli bir değerin tam olasılığını verir"
+                ],
+                [
+                  "Beklenen Değer $E[X]$",
+                  "Olasılıklarla ağırlıklandırılmış uzun dönem ortalaması"
+                ],
+                [
+                  "Varyans $\\text{Var}(X)$",
+                  "Ortalamadan sapmaların karelerinin beklenen değeri"
+                ],
+                [
+                  "Standart Sapma $\\sigma$",
+                  "Varyansın karekökü; $X$ ile aynı birimdedir"
+                ]
+              ],
+              "explanation": "PMF dağılımı tanımlar; $E[X]$ merkezi konumu, $\\text{Var}(X)$ ve $\\sigma$ ise dağılımın yayılımını ölçer."
+            },
+            {
+              "type": "info",
+              "title": "Beklenen Değer ve Varyans Formülleri",
+              "body": "**Beklenen değer** $E[X] = \\mu = \\sum x \\cdot P(X=x)$ ile bulunur ve $X$'in alabileceği değerlerden biri olmak zorunda değildir. **Varyans** ise $\\text{Var}(X) = E[(X-\\mu)^2] = E[X^2] - (E[X])^2$ formülüyle hesaplanır; burada $E[X^2] = \\sum x^2 \\cdot P(X=x)$ olarak bulunur.",
+              "example": "Adil bir zarda $E[X] = 3.5$ çıkar; zar $3.5$ gelmese de binlerce atışın ortalaması $3.5$'e yaklaşır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki rastgele değişkenleri kesikli ve sürekli olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Kesikli Rastgele Değişken",
+                  "items": [
+                    "Bir saatte gelen destek çağrısı sayısı",
+                    "10 üründe kusurlu çıkan parça adedi",
+                    "Web sitesinde günlük üyelik iptal sayısı"
+                  ]
+                },
+                {
+                  "name": "Sürekli Rastgele Değişken",
+                  "items": [
+                    "Bir sunucunun milisaniye cinsinden yanıt süresi",
+                    "Günlük yağış miktarı (mm)",
+                    "Bir paketin gram cinsinden ağırlığı"
+                  ]
+                }
+              ],
+              "explanation": "Sayarak elde edilen adet verileri kesikli; bir aralık içinde sonsuz hassasiyetle ölçülebilen süre, uzunluk ve ağırlık değerleri süreklidir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir kesikli dağılımda {{beklenen değer}} uzun vadeli ağırlıklı ortalamayı verirken, varyansın karekökü olan {{standart sapma}} yayılımı verinin kendi biriminde ifade eder.",
+              "distractors": [
+                "medyan",
+                "mod",
+                "kovaryans"
+              ],
+              "explanation": "$E[X]$ dağılımın ağırlık merkezini, $\\sigma = \\sqrt{\\text{Var}(X)}$ ise ortalamadan tipik sapma büyüklüğünü orijinal birimde gösterir."
+            },
+            {
+              "type": "number",
+              "question": "Bir yatırım aracı %50 olasılıkla $100$ TL, %30 olasılıkla $200$ TL ve %20 olasılıkla $50$ TL getiri sağlıyor. Bu yatırımın beklenen getirisi $E[X]$ kaç TL'dir?",
+              "answer": 120,
+              "tolerance": 0,
+              "unit": "TL",
+              "hint": "Her getiriyi kendi olasılığıyla çarpıp toplayın.",
+              "solution": "E[X] = 100 × 0.50 + 200 × 0.30 + 50 × 0.20\nE[X] = 50 + 60 + 10\nE[X] = 120 TL",
+              "explanation": "Olasılık ağırlıklı toplam $50 + 60 + 10 = 120$ TL olarak bulunur."
+            },
+            {
+              "type": "info",
+              "title": "Doğrusal Dönüşüm Kuralları",
+              "body": "Rastgele bir $X$ değişkeni $Y = aX + b$ biçiminde ölçeklenip kaydırıldığında beklenen değer hem ölçekten hem kaymadan etkilenir: $E[aX+b] = aE[X] + b$. Ancak sabit $b$ eklemek yayılımı değiştirmez; ölçekleme ise varyansı karesiyle büyütür: $\\text{Var}(aX+b) = a^2\\text{Var}(X)$ ve $\\sigma_Y = |a|\\sigma_X$.",
+              "example": "$E[X]=10$ ve $\\text{Var}(X)=4$ ise $Y=3X+5$ için $E[Y]=35$, $\\text{Var}(Y)=9 \\cdot 4 = 36$ olur."
+            },
+            {
+              "type": "multi",
+              "question": "$E[X] = 20$ ve $\\text{Var}(X) = 9$ olan bir rastgele değişken için $Y = 2X + 10$ tanımlanıyor. Aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "$E[Y] = 50$ olur.",
+                "$\\text{Var}(Y) = 36$ olur.",
+                "$Y$'nin standart sapması $\\sigma_Y = 6$'dır."
+              ],
+              "distractors": [
+                "$\\text{Var}(Y) = 28$ olur.",
+                "Sabit $+10$ eklemek varyansı $10$ birim artırır."
+              ],
+              "explanation": "$E[2X+10] = 2(20)+10 = 50$ ve $\\text{Var}(2X+10) = 2^2 \\cdot 9 = 36$, dolayısıyla $\\sigma_Y = \\sqrt{36} = 6$'dır."
+            },
+            {
+              "type": "build",
+              "question": "Varyansı hesaplamada sık kullanılan kısayol eşitliğini doğru sırayla oluşturun.",
+              "answer": [
+                "$\\text{Var}(X)$",
+                "$=$",
+                "$E[X^2]$",
+                "$-$",
+                "$(E[X])^2$"
+              ],
+              "distractors": [
+                "$+$",
+                "$E[X]$"
+              ],
+              "explanation": "Varyansın cebirsel açılımı $\\text{Var}(X) = E[X^2] - (E[X])^2$ biçimindedir."
+            },
+            {
+              "type": "number",
+              "question": "Bir $X$ değişkeni $0$ değerini $0.4$, $2$ değerini $0.6$ olasılıkla alıyor. $\\text{Var}(X)$ değerini hesaplayın.",
+              "answer": 0.96,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "Önce E[X] ve E[X^2] değerlerini bulup E[X^2] - (E[X])^2 işlemini yapın.",
+              "solution": "E[X] = 0 × 0.4 + 2 × 0.6 = 1.2\nE[X^2] = 0^2 × 0.4 + 2^2 × 0.6 = 4 × 0.6 = 2.4\nVar(X) = 2.4 - (1.2)^2 = 2.4 - 1.44 = 0.96",
+              "explanation": "$E[X]=1.2$ ve $E[X^2]=2.4$ olduğundan $\\text{Var}(X) = 2.4 - 1.44 = 0.96$ bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Binom ve Poisson Dağılımları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Binom Dağılımı: Sabit $n$ Denemede Başarı Sayısı",
+              "body": "Yalnızca iki sonucu (başarı/başarısızlık) olan bağımsız ve özdeş $n$ Bernoulli denemesindeki toplam başarı sayısı **Binom dağılımına** uyar: $X \\sim \\text{Binom}(n, p)$. Olasılık formülü $P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$, beklenen değer $E[X] = np$ ve varyans $\\text{Var}(X) = np(1-p)$ olarak hesaplanır.",
+              "example": "Bir e-posta kampanyasında $n=100$ alıcı ve $p=0.15$ açılma oranı için ortalama $15$ açılma beklenir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir deneyin $\\text{Binom}(n, p)$ dağılımıyla modellenebilmesi için aşağıdaki koşullardan hangileri gereklidir?",
+              "answers": [
+                "Deneme sayısı $n$ önceden sabitlenmiştir.",
+                "Her denemede başarı olasılığı $p$ sabittir.",
+                "Denemeler birbirinden bağımsızdır."
+              ],
+              "distractors": [
+                "Başarı olasılığı $p$ her zaman $0.5$ olmalıdır.",
+                "Deneme sayısı sonsuza giderken sonuçlar sürekli olmalıdır."
+              ],
+              "explanation": "Binom dağılımı sabit $n$, iki olası sonuç, bağımsızlık ve sabit $p$ (herhangi bir $0 < p < 1$) koşullarını gerektirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İadesiz (yerine koymadan) küçük bir torbadan art arda çekilen kartların kırmızı çıkma sayısı tam bir Binom dağılımı izler.",
+              "answer": false,
+              "explanation": "İadesiz çekimde her çekimden sonra olasılık değişir ve denemeler bağımsız değildir; bu durum Binom değil Hipergeometrik dağılımla modellenir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Binom dağılımında beklenen değer ve varyans formülleri nelerdir?",
+              "back": "$X \\sim \\text{Binom}(n, p)$ için beklenen değer $E[X] = np$, varyans $\\text{Var}(X) = np(1-p)$ ve standart sapma $\\sigma = \\sqrt{np(1-p)}$ olur."
+            },
+            {
+              "type": "info",
+              "title": "Poisson Dağılımı: Sabit Aralıkta Olay Sayısı",
+              "body": "Belirli bir zaman, alan veya hacimde ortalama $\\lambda$ hızıyla bağımsız gerçekleşen olay sayısı **Poisson dağılımı** izler: $X \\sim \\text{Poisson}(\\lambda)$. Olasılık formülü $P(X=k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}$ olup dikkat çekici özelliği ortalamasının ve varyansının eşit olmasıdır: $E[X] = \\text{Var}(X) = \\lambda$.",
+              "example": "Bir sunucuya dakikada ortalama $\\lambda = 3$ hata düşüyorsa hiç hata olmama olasılığı $P(X=0)=e^{-3} \\approx 0.05$'tir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki veri bilimi senaryolarını en uygun olasılık dağılımına yerleştirin.",
+              "categories": [
+                {
+                  "name": "Binom Dağılımı",
+                  "items": [
+                    "20 müşteriden satın alma yapanların sayısı",
+                    "50 bağımsız sensörden arızalı olanların sayısı",
+                    "10 reklam gösteriminden tıklananların adedi"
+                  ]
+                },
+                {
+                  "name": "Poisson Dağılımı",
+                  "items": [
+                    "Bir saatte acil servise başvuran hasta sayısı",
+                    "Bir kilometrelik fiber kablodaki kesinti sayısı",
+                    "Dakikada ödeme sistemine gelen işlem adedi"
+                  ]
+                }
+              ],
+              "explanation": "Sabit $n$ denemedeki başarı adedi Binom; belirli bir zaman veya mekân aralığında üst sınırı belirsiz olay sayısı Poisson ile modellenir."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte $X \\sim \\text{Binom}(n=5, p=0.4)$ dağılımının yüzdelik olasılıkları verilmiştir. Grafiği okuyarak $P(X \\le 1)$ olasılığını yüzde (%) cinsinden hesaplayın.",
+              "chart": {
+                "type": "bar",
+                "title": "Binom(n=5, p=0.4) Olasılık Dağılımı (%)",
+                "labels": [
+                  "k=0",
+                  "k=1",
+                  "k=2",
+                  "k=3",
+                  "k=4",
+                  "k=5"
+                ],
+                "values": [
+                  7.8,
+                  25.9,
+                  34.6,
+                  23.0,
+                  7.7,
+                  1.0
+                ],
+                "x": "Başarı Sayısı (k)",
+                "y": "Olasılık (%)"
+              },
+              "answer": 33.7,
+              "tolerance": 0.1,
+              "unit": "%",
+              "hint": "P(X <= 1) = P(X=0) + P(X=1) sütunlarının toplamıdır.",
+              "solution": "Grafikten P(X=0) = %7.8 ve P(X=1) = %25.9 okunur.\nP(X <= 1) = 7.8 + 25.9 = %33.7",
+              "explanation": "En fazla $1$ başarı, $k=0$ (%7.8) ve $k=1$ (%25.9) olasılıklarının toplamı olan %33.7'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki doğrusal dönüşüm kuralını hatırlayın: $X \\sim \\text{Poisson}(\\lambda = 9)$ bir çağrı merkezinde saatlik çağrı sayısı olsun. Her çağrı $5$ TL maliyet oluşturuyorsa saatlik maliyet $C = 5X$'in standart sapması kaç TL'dir?",
+              "answer": "$15$ TL",
+              "distractors": [
+                "$45$ TL",
+                "$225$ TL",
+                "$3$ TL"
+              ],
+              "explanation": "Poisson'da $\\text{Var}(X) = \\lambda = 9$ olduğundan $\\sigma_X = 3$'tür. Ölçekleme kuralıyla $\\sigma_{5X} = 5 \\cdot 3 = 15$ TL bulunur."
+            },
+            {
+              "type": "fill",
+              "text": "$X \\sim \\text{Poisson}(\\lambda)$ dağılımında ortalama ile {{varyans}} birbirine eşit olup $\\lambda$ değerini alır; hiç olay gerçekleşmeme olasılığı ise {{e^(-lambda)}} olarak hesaplanır.",
+              "distractors": [
+                "standart sapma",
+                "medyan",
+                "1-lambda"
+              ],
+              "explanation": "Poisson dağılımında $E[X] = \\text{Var}(X) = \\lambda$ ve $k=0$ için $P(X=0) = e^{-\\lambda} \\lambda^0 / 0! = e^{-\\lambda}$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Bir fabrikada üretilen çiplerin %20'si kalite testinde ek kalibrasyon gerektiriyor ($p=0.2$). Rastgele seçilen $n=100$ çipte kalibrasyon gerektiren çip sayısının standart sapması $\\sigma$ kaçtır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "çip",
+              "hint": "Binom varyansı np(1-p) formülünü kullanıp karekökünü alın.",
+              "solution": "Var(X) = n · p · (1 - p) = 100 × 0.2 × 0.8 = 16\nσ = √16 = 4 çip",
+              "explanation": "$\\text{Var}(X) = 100 \\cdot 0.2 \\cdot 0.8 = 16$ olduğundan standart sapma $\\sigma = \\sqrt{16} = 4$ çip olur."
+            },
+            {
+              "type": "type",
+              "question": "Nadir olayların sabit bir zaman veya alan aralığındaki sayısını modelleyen, ortalaması varyansına eşit olan kesikli dağılımın adı nedir?",
+              "answer": "Poisson",
+              "accept": [
+                "poisson",
+                "Poisson dağılımı",
+                "poisson dağılımı",
+                "poisson dagilimi"
+              ],
+              "explanation": "Sabit bir aralıkta bağımsız gerçekleşen olay sayıları Poisson dağılımıyla modellenir ve $E[X]=\\text{Var}(X)=\\lambda$ özelliğini taşır."
+            },
+            {
+              "type": "number",
+              "question": "Bir e-ticaret sitesine dakikada ortalama $\\lambda = 2$ ödeme hatası bildiriliyor. $e^{-2} \\approx 0.135$ bilgisini kullanarak belirli bir dakikada tam olarak $1$ hata gelme olasılığı $P(X=1)$'i bulun.",
+              "answer": 0.27,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "Poisson PMF formülünde k=1 ve λ=2 yerleştirin.",
+              "solution": "P(X=1) = (e^(-2) × 2^1) / 1!\nP(X=1) = 0.135 × 2 = 0.27",
+              "explanation": "$P(X=1) = \\frac{e^{-2} \\cdot 2^1}{1!} = 0.135 \\cdot 2 = 0.27$ (%27) olarak hesaplanır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Normal Dağılım ve z-Tablosu ile Standartlaştırma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sürekli Dağılım ve Standart Normal Eğrisi",
+              "body": "Sürekli bir dağılımda olasılık, yoğunluk eğrisinin altındaki **alandır**; tek bir noktanın olasılığı sıfırdır ($P(X=c)=0$). $X \\sim N(\\mu, \\sigma^2)$ dağılımı $z = \\frac{x-\\mu}{\\sigma}$ dönüşümüyle ortalaması $0$, standart sapması $1$ olan **Standart Normal** dağılıma ($Z \\sim N(0,1)$) çevrilir.",
+              "example": "Aşağıdaki grafik $Z \\sim N(0,1)$ yoğunluk eğrisini gösterir; $z=0$ etrafında tam simetriktir.",
+              "chart": {
+                "type": "function",
+                "title": "Standart Normal Dağılım Yoğunluk Eğrisi N(0, 1)",
+                "fn": "exp(-x^2/2)/sqrt(2*pi)",
+                "from": -3.5,
+                "to": 3.5
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sürekli Normal dağılıma uyan bir ölçümde $P(X \\le 50)$ ile $P(X < 50)$ olasılıkları birbirine eşittir.",
+              "answer": true,
+              "explanation": "Sürekli dağılımlarda tek bir noktanın ($X=50$) alanı sıfır olduğundan küçük-eşit ile kesin küçük ifadeleri aynı olasılığı verir."
+            },
+            {
+              "type": "choice",
+              "question": "Ortalaması $\\mu = 70$ ve standart sapması $\\sigma = 8$ olan bir sınavda $82$ puan alan bir öğrencinin $z$-skoru ve anlamı nedir?",
+              "answer": "$z = +1.5$; puan ortalamanın $1.5$ standart sapma üzerindedir.",
+              "distractors": [
+                "$z = +1.2$; puan ortalamanın $1.2$ standart sapma üzerindedir.",
+                "$z = -1.5$; puan ortalamanın $1.5$ standart sapma altındadır.",
+                "$z = +12$; puan ortalamadan $12$ standart sapma yüksektir."
+              ],
+              "explanation": "$z = (82 - 70)/8 = 12/8 = +1.5$ olup puanın ortalamanın $1.5$ standart sapma üstünde olduğunu gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Standart Normal dağılımda temel $z$ eşiklerini sol kuyruk kümülatif olasılıkları $\\Phi(z) = P(Z \\le z)$ ile eşleştirin.",
+              "pairs": [
+                [
+                  "$z = 0$",
+                  "$\\Phi(0) = 0.5000$ (%50)"
+                ],
+                [
+                  "$z = 1.00$",
+                  "$\\Phi(1.00) \\approx 0.8413$ (%84.1)"
+                ],
+                [
+                  "$z = 1.645$",
+                  "$\\Phi(1.645) \\approx 0.9500$ (%95)"
+                ],
+                [
+                  "$z = 1.96$",
+                  "$\\Phi(1.96) \\approx 0.9750$ (%97.5)"
+                ]
+              ],
+              "explanation": "Bu dört eşik ($0$, $1$, $1.645$ ve $1.96$), güven aralıkları ve hipotez testlerinde en sık başvurulan $z$-tablosu değerleridir."
+            },
+            {
+              "type": "info",
+              "title": "Simetri, Aralık Olasılığı ve Ters Dönüşüm",
+              "body": "Standart Normal tablosu sol kuyruk alanı $\\Phi(z) = P(Z \\le z)$ değerini verir. Simetriden $\\Phi(-z) = 1 - \\Phi(z)$ ve sağ kuyruk $P(Z > z) = 1 - \\Phi(z)$ elde edilir. İki değer arası $P(a < Z < b) = \\Phi(b) - \\Phi(a)$ olur. Verilen bir yüzdelikten ham puana dönmek için $x = \\mu + z\\sigma$ kullanılır.",
+              "example": "En üst %5'lik dilim $P(Z \\le z) = 0.95$ olduğundan $z = 1.645$ eşiğine karşılık gelir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $n = 200$ büyük ve $p = 0.5$ iken $X \\sim \\text{Binom}(200, 0.5)$ dağılımının beklenen değeri ve standart sapması kaçtır?",
+              "answer": "$E[X] = 100$ ve $\\sigma \\approx 7.07$",
+              "distractors": [
+                "$E[X] = 100$ ve $\\sigma = 50$",
+                "$E[X] = 50$ ve $\\sigma = 10$",
+                "$E[X] = 100$ ve $\\sigma = 5$"
+              ],
+              "explanation": "$E[X]=200\\cdot 0.5=100$ ve $\\text{Var}(X)=200\\cdot 0.5\\cdot 0.5=50$ olduğundan $\\sigma = \\sqrt{50} \\approx 7.07$ bulunur."
+            },
+            {
+              "type": "order",
+              "question": "$X \\sim N(\\mu, \\sigma^2)$ için $P(X > x_0)$ sağ kuyruk olasılığını $z$-tablosuyla bulma adımlarını doğru sıraya koyun.",
+              "items": [
+                "Verilen $x_0$ değerini $z = (x_0 - \\mu)/\\sigma$ ile standartlaştır",
+                "$z$-tablosundan sol kuyruk alanı $\\Phi(z) = P(Z \\le z)$ değerini oku",
+                "Sağ kuyruk için $1 - \\Phi(z)$ çıkarımını hesapla",
+                "Sonucu bağlama göre oran veya yüzde olarak yorumla"
+              ],
+              "explanation": "Önce $z$-skoru bulunur, ardından standart tablodaki sol alan okunup sağ kuyruk için $1$'den çıkarılır."
+            },
+            {
+              "type": "fill",
+              "text": "Normal dağılımın simetrisi gereği $P(Z \\le -1.96)$ sol kuyruk alanı, $P(Z \\ge 1.96)$ {{sağ kuyruk}} alanına eşittir ve her biri yaklaşık {{0.025}} değerindedir.",
+              "distractors": [
+                "orta bölge",
+                "0.05",
+                "0.975"
+              ],
+              "explanation": "$\\Phi(1.96) = 0.975$ olduğundan sağ ve sol kuyrukların her biri $1 - 0.975 = 0.025$ (%2.5) alan taşır."
+            },
+            {
+              "type": "number",
+              "question": "Bir makinenin doldurduğu kahve paketlerinin ağırlığı $N(500, 10^2)$ gram dağılıyor. $485$ gram gelen bir paketin $z$-skoru kaçtır?",
+              "answer": -1.5,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "z = (x - μ) / σ formülünü uygulayın; işaretin negatif olabileceğini unutmayın.",
+              "solution": "z = (485 - 500) / 10\nz = -15 / 10 = -1.5",
+              "explanation": "$485$ gram ortalamanın $15$ gram, yani $1.5$ standart sapma altındadır: $z = -1.5$."
+            },
+            {
+              "type": "build",
+              "question": "Belirli bir $z$ yüzdeliğinden orijinal $x$ değerini geri hesaplayan ters dönüşüm formülünü kurun.",
+              "answer": [
+                "$x$",
+                "$=$",
+                "$\\mu$",
+                "$+$",
+                "$z \\cdot \\sigma$"
+              ],
+              "distractors": [
+                "$/$",
+                "$\\sigma^2$"
+              ],
+              "explanation": "$z = (x - \\mu)/\\sigma$ eşitliği $x$ için çözüldüğünde $x = \\mu + z\\sigma$ elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "$\\Phi(1.0) = 0.8413$ ve $\\Phi(2.0) = 0.9772$ bilgisiyle $Z \\sim N(0,1)$ için $P(1.0 < Z < 2.0)$ olasılığını yüzde (%) cinsinden 2 ondalık basamakla bulun.",
+              "answer": 13.59,
+              "tolerance": 0.05,
+              "unit": "%",
+              "hint": "P(a < Z < b) = Φ(b) - Φ(a) farkını alıp 100 ile çarpın.",
+              "solution": "P(1.0 < Z < 2.0) = Φ(2.0) - Φ(1.0)\n= 0.9772 - 0.8413 = 0.1359\nYüzde olarak: %13.59",
+              "explanation": "İki $z$ değeri arasındaki alan kümülatif olasılıkların farkıdır: $0.9772 - 0.8413 = 0.1359$ (%13.59)."
+            },
+            {
+              "type": "number",
+              "question": "Bir giriş sınavının puanları $N(60, 10^2)$ dağılıyor. Yalnızca en üst %5'lik dilime giren adaylar kabul edilecekse ($z_{0.95} = 1.645$), minimum kabul puanı kaç olmalıdır?",
+              "answer": 76.45,
+              "tolerance": 0.05,
+              "unit": "puan",
+              "hint": "x = μ + z · σ formülünde z = 1.645 kullanın.",
+              "solution": "En üst %5 için sol alan 0.95, yani z = 1.645.\nx = 60 + 1.645 × 10\nx = 60 + 16.45 = 76.45 puan",
+              "explanation": "Ters normal dönüşümüyle $x = 60 + 1.645(10) = 76.45$ puan ve üzeri alan adaylar en üst %5'e girer."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Koşullu Olasılık ve Bayes Kuralı Uygulamaları",
+          "context": "Bir şehir hastanesinde nadir bir metabolik bozukluk için yeni bir kan tarama testi uygulanıyor. Toplumda bu bozukluğun yaygınlığı (ön olasılık) $P(H) = 0.02$ (%2) olarak biliniyor. Klinik doğrulama çalışmaları, testin duyarlılığının (hasta kişide pozitif çıkma olasılığı) $P(+ \\mid H) = 0.90$ ve yanlış pozitif oranının (sağlıklı kişide pozitif çıkma olasılığı) $P(+ \\mid H') = 0.05$ olduğunu göstermektedir. Bu derste koşullu olasılık ilkelerini ve bu tarama testinin Bayesçi güncellemesini analiz edeceğiz.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Koşullu Olasılık ve Yön Farkı",
+              "body": "$B$ olayının gerçekleştiği bilindiğinde $A$'nın olasılığı **koşullu olasılık** olarak adlandırılır: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ ($P(B)>0$). İstatistikte en kritik ayrım $P(A \\mid B)$ ile $P(B \\mid A)$'nın aynı şey olmamasıdır; bir hastada testin pozitif çıkması ile testi pozitif çıkanın hasta olması farklı olasılıklardır.",
+              "example": "Bağlamdaki $P(+ \\mid H) = 0.90$ testin performansını gösterir; hastanın merak ettiği ise $P(H \\mid +)$ olasılığıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Hastane bağlamına göre, testi pozitif çıkan bir kişinin gerçekten hasta olma olasılığı hangi koşullu olasılıkla gösterilir?",
+              "answer": "$P(H \\mid +)$",
+              "distractors": [
+                "$P(+ \\mid H)$",
+                "$P(H \\cap +)$",
+                "$P(+ \\mid H')$"
+              ],
+              "explanation": "Bilinen koşul testin pozitif çıkması ($+$), aranan olay ise hastalık ($H$) olduğundan doğru gösterim $P(H \\mid +)$'dir."
+            },
+            {
+              "type": "match",
+              "question": "Bayesçi güncelleme ve tanı testi terimlerini doğru açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Ön Olasılık (Prior) $P(H)$",
+                  "Test yapılmadan önceki toplum yaygınlığı"
+                ],
+                [
+                  "Duyarlılık $P(+ \\mid H)$",
+                  "Gerçekten hasta olanda pozitif test olasılığı"
+                ],
+                [
+                  "Yanlış Pozitif $P(+ \\mid H')$",
+                  "Sağlıklı kişide testin hatalı pozitif çıkması"
+                ],
+                [
+                  "Son Olasılık (Posterior) $P(H \\mid +)$",
+                  "Pozitif test kanıtıyla güncellenen hastalık olasılığı"
+                ]
+              ],
+              "explanation": "Bayes kuralı, ön olasılığı yeni kanıtın olabilirliğiyle birleştirerek son olasılığa dönüştürür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Testin duyarlılığı %90 ve yanlış pozitif oranı yalnızca %5 olduğundan, testi pozitif çıkan rastgele bir kişinin hasta olma olasılığı kesinlikle %90'a yakındır.",
+              "answer": false,
+              "explanation": "Bu, klasik taban oranı ihmalidir (base-rate fallacy). Hastalık toplumda %2 gibi düşük bir oranda olduğundan sağlıklı %98'lik gruptan gelen %5'lik yanlış pozitifler sayıca gerçek pozitifleri geçebilir."
+            },
+            {
+              "type": "info",
+              "title": "Toplam Olasılık Yasası ve Bayes Teoremi",
+              "body": "Pozitif test sonucu hem hasta hem sağlıklı gruptan gelebilir; **Toplam Olasılık Yasası** $P(+) = P(+ \\mid H)P(H) + P(+ \\mid H')P(H')$ verir. **Bayes Teoremi** ise son olasılığı hesaplar: $$P(H \\mid +) = \\frac{P(+ \\mid H) \\cdot P(H)}{P(+)}$$ Böylece yeni kanıt ışığında inanç matematiksel olarak güncellenir.",
+              "example": "1000 kişilik bir grupta 20 hasta (18 pozitif) ve 980 sağlıklı (49 yanlış pozitif) bulunur; toplam 67 pozitifin yalnızca 18'i hastadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Taban oranı ihmali (base-rate fallacy) ne demektir?",
+              "back": "Bir olayın koşullu olabilirliğine ($P(+ \\mid H)$) odaklanıp olayın genel yaygınlığını yani ön olasılığını ($P(H)$) göz ardı ederek son olasılığı yanlış tahmin etme hatasıdır."
+            },
+            {
+              "type": "order",
+              "question": "Bayes kuralıyla $P(H \\mid +)$ son olasılığını hesaplama adımlarını doğru sıraya dizin.",
+              "items": [
+                "Ön olasılık $P(H)$ ve tamamlayıcısı $P(H') = 1 - P(H)$ değerlerini belirle",
+                "Gerçek pozitif ortak olasılığı $P(+ \\mid H)P(H)$ çarpımını hesapla",
+                "Yanlış pozitif payını ekleyerek toplam pozitif olasılığı $P(+)$ değerini bul",
+                "Gerçek pozitif payını $P(+)$ değerine bölerek $P(H \\mid +)$ sonucuna ulaş"
+              ],
+              "explanation": "Bayes hesabı sırasıyla ön olasılık, pay (gerçek pozitif), payda (toplam pozitif) ve oranlama adımlarından oluşur."
+            },
+            {
+              "type": "fill",
+              "text": "Bayes teoreminde payda yer alan {{P(+|H)P(H)}} ifadesi hem hasta olup hem pozitif çıkma olasılığını verirken, paydadaki $P(+)$ değeri {{Toplam Olasılık Yasası}} ile hesaplanır.",
+              "distractors": [
+                "P(H)+P(+)",
+                "Merkezi Limit Teoremi",
+                "P(+|H')"
+              ],
+              "explanation": "Bayes kesrinin payı ortak olasılık $P(H \\cap +) = P(+ \\mid H)P(H)$, paydası ise tüm dalların toplamı olan $P(+)$'dir."
+            },
+            {
+              "type": "number",
+              "question": "Hastane bağlamındaki verilere göre ($P(H)=0.02$, $P(+ \\mid H)=0.90$, $P(+ \\mid H')=0.05$) rastgele test edilen bir kişinin pozitif sonuç alma olasılığı $P(+)$ yüzde (%) kaçtır?",
+              "answer": 6.7,
+              "tolerance": 0.05,
+              "unit": "%",
+              "hint": "P(+) = P(+|H)P(H) + P(+|H')P(H') formülünde P(H') = 0.98 alın.",
+              "solution": "P(H') = 1 - 0.02 = 0.98\nP(+) = (0.90 × 0.02) + (0.05 × 0.98)\nP(+) = 0.018 + 0.049 = 0.067\nYüzde olarak: %6.7",
+              "explanation": "Gerçek pozitifler $0.018$, yanlış pozitifler $0.049$ olup toplumun %6.7'si pozitif sonuç alır."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $Z \\sim N(0,1)$ için $P(Z \\le 1.645) = 0.95$ ise $P(Z > 1.645)$ olasılığı kaçtır?",
+              "answer": "$0.05$",
+              "distractors": [
+                "$0.95$",
+                "$0.025$",
+                "$0.10$"
+              ],
+              "explanation": "Toplam alan $1$ olduğundan sağ kuyruk olasılığı $1 - 0.95 = 0.05$ olur."
+            },
+            {
+              "type": "type",
+              "question": "Yeni bir kanıt gözlendikten sonra Bayes kuralıyla güncellenen olasılığa verilen Türkçe (veya İngilizce) terim nedir?",
+              "answer": "son olasılık",
+              "accept": [
+                "posterior",
+                "son olasilik",
+                "sonsal olasılık",
+                "sonsal olasilik",
+                "posterior olasılık"
+              ],
+              "explanation": "Kanıt öncesi olasılığa ön olasılık (prior), kanıt sonrası güncellenen olasılığa son olasılık (posterior) denir."
+            },
+            {
+              "type": "number",
+              "question": "Hastane bağlamında testi pozitif çıkan bir kişinin gerçekten hasta olma olasılığı $P(H \\mid +)$ yüzde (%) kaçtır? (1 ondalık basamağa yuvarlayın.)",
+              "answer": 26.9,
+              "tolerance": 0.2,
+              "unit": "%",
+              "hint": "Gerçek pozitif payı 0.018 değerini toplam pozitif olasılığı 0.067'ye bölün.",
+              "solution": "P(H | +) = [P(+ | H) × P(H)] / P(+)\nP(H | +) = 0.018 / 0.067 ≈ 0.2687\nYüzde olarak: %26.9",
+              "explanation": "Duyarlılık %90 olsa da düşük taban oranı (%2) nedeniyle ilk pozitif testten sonra hastalık olasılığı yalnızca %26.9'a yükselir; doğrulama testi şarttır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Örnekleme Dağılımı, Merkezi Limit Teoremi ve Güven Aralıkları",
+      "description": "Örneklem ortalamasının standart hatası, Merkezi Limit Teoremi koşulları, ortalama ve oran için güven aralığı hesabı ve örneklem büyüklüğü planlaması.",
+      "emoji": "🎯",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Örnekleme Dağılımı ve Standart Hata",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Parametre, İstatistik ve Örnekleme Dağılımı",
+              "body": "Kitlenin gerçek ama genellikle bilinmeyen sayısal özelliklerine **parametre** ($\\mu, \\sigma, p$), örneklemden hesaplanan tahminlere **istatistik** ($\\bar{x}, s, \\hat{p}$) denir. Aynı büyüklükte ($n$) pek çok rastgele örneklem çekildiğinde her örneklem farklı bir $\\bar{x}$ verir; tüm olası $\\bar{x}$ değerlerinin oluşturduğu olasılık dağılımına **örnekleme dağılımı** denir.",
+              "example": "Bir ülkedeki tüm seçmenlerin gerçek oy oranı $p$ sabittir; farklı 1000 kişilik anketlerin verdiği $\\hat{p}$ değerleri değişkendir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ölçümleri kitle parametresi ve örneklem istatistiği olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Kitle Parametresi",
+                  "items": [
+                    "Tüm kullanıcıların gerçek ortalama harcaması $\\mu$",
+                    "Fabrikadaki tüm ürünlerin gerçek kusur oranı $p$",
+                    "Tüm nüfusun boy standart sapması $\\sigma$"
+                  ]
+                },
+                {
+                  "name": "Örneklem İstatistiği",
+                  "items": [
+                    "Seçilen 120 müşterinin ortalama sepet tutarı $\\bar{x}$",
+                    "Ankete katılan 500 kişideki memnuniyet oranı $\\hat{p}$",
+                    "Örneklemdeki 40 ölçümün standart sapması $s$"
+                  ]
+                }
+              ],
+              "explanation": "Kitle parametreleri ($\\mu, p, \\sigma$) tüm evrene aittir; örneklem istatistikleri ($\\bar{x}, \\hat{p}, s$) veriden hesaplanarak parametreleri tahmin eder."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Örneklem büyüklüğü $n$ arttıkça, örneklem ortalaması $\\bar{X}$'in yayılımını ölçen standart hata ($\\text{SE}$) küçülür.",
+              "answer": true,
+              "explanation": "$\\text{SE}(\\bar{X}) = \\sigma / \\sqrt{n}$ olduğundan $n$ büyüdükçe örneklem ortalamaları gerçek $\\mu$ etrafında daha sıkı toplanır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $\\sigma = 20$ olan bir kitleden çekilen farklı $n$ büyüklükleri için standart hata $\\text{SE} = \\sigma / \\sqrt{n}$ eğrisi verilmiştir. Grafiğe göre $n$ değerini $16$'dan $64$'e (4 katına) çıkarmak standart hatayı nasıl değiştirir?",
+              "chart": {
+                "type": "line",
+                "title": "Örneklem Büyüklüğüne (n) Göre Standart Hata (σ = 20)",
+                "labels": [
+                  "n=4",
+                  "n=16",
+                  "n=25",
+                  "n=64",
+                  "n=100",
+                  "n=400"
+                ],
+                "values": [
+                  10.0,
+                  5.0,
+                  4.0,
+                  2.5,
+                  2.0,
+                  1.0
+                ],
+                "x": "Örneklem Büyüklüğü (n)",
+                "y": "Standart Hata (SE)"
+              },
+              "answer": "$5.0$'ten $2.5$'e düşerek tam yarıya iner.",
+              "distractors": [
+                "$5.0$'ten $1.25$'e düşerek dörtte birine iner.",
+                "$10.0$'dan $2.5$'e düşerek dörtte birine iner.",
+                "$5.0$'ten $4.0$'e düşerek %20 azalır."
+              ],
+              "explanation": "Grafikten $n=16$ için $\\text{SE}=5.0$ ve $n=64$ için $\\text{SE}=2.5$ okunur; paydadaki $\\sqrt{n}$ nedeniyle $4$ kat örneklem standart hatayı yarıya indirir."
+            },
+            {
+              "type": "info",
+              "title": "Ortalama ve Oran İçin Standart Hata",
+              "body": "Bağımsız $n$ gözlemden elde edilen örneklem ortalamasının beklenen değeri $E[\\bar{X}] = \\mu$ ve **standart hatası** $\\text{SE}(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}$ olur. Benzer biçimde bir ikili değişkende örneklem oranının standart hatası $\\text{SE}(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{n}}$ formülüyle hesaplanır ($\\sigma$ veya $p$ bilinmiyorsa $s$ ve $\\hat{p}$ konur).",
+              "example": "Standart sapma $\\sigma$ tekil gözlemlerin yayılımını, standart hata $\\text{SE}$ ise örneklem tahmininin belirsizliğini ölçer."
+            },
+            {
+              "type": "match",
+              "question": "Örnekleme dağılımı sembollerini doğru anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$\\sigma$",
+                  "Kitledeki tekil gözlemlerin standart sapması"
+                ],
+                [
+                  "$\\sigma / \\sqrt{n}$",
+                  "Örneklem ortalaması $\\bar{X}$'in standart hatası"
+                ],
+                [
+                  "$\\sqrt{p(1-p)/n}$",
+                  "Örneklem oranı $\\hat{p}$'nin standart hatası"
+                ],
+                [
+                  "$E[\\bar{X}] = \\mu$",
+                  "Örneklem ortalamasının yansız (unbiased) olması"
+                ]
+              ],
+              "explanation": "Tekil veri yayılımı $\\sigma$ sabit kalırken, tahmin belirsizliği olan standart hata $\\sqrt{n}$ ile ters orantılı küçülür."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki üniteden hatırlama: $X \\sim \\text{Binom}(n, p)$ başarı sayısı iken örneklem oranı $\\hat{p} = X/n$'dir. Doğrusal ölçekleme kuralıyla $\\text{Var}(\\hat{p}) = \\text{Var}(X/n)$ aşağıdakilerden hangisine eşittir?",
+              "answer": "$\\frac{p(1-p)}{n}$",
+              "distractors": [
+                "$np(1-p)$",
+                "$\\frac{p(1-p)}{n^2}$",
+                "$p(1-p)$"
+              ],
+              "explanation": "$\\text{Var}(X/n) = \\frac{1}{n^2}\\text{Var}(X) = \\frac{np(1-p)}{n^2} = \\frac{p(1-p)}{n}$ bulunur; bunun karekökü $\\text{SE}(\\hat{p})$'yi verir."
+            },
+            {
+              "type": "fill",
+              "text": "Kitle standart sapması $\\sigma$ tekil gözlemlerin yayılımını gösterirken, {{standart hata}} farklı rastgele örneklemlerden elde edilen {{örneklem ortalaması}} tahminlerinin ne kadar dalgalandığını ölçer.",
+              "distractors": [
+                "medyan",
+                "mod",
+                "çarpıklık"
+              ],
+              "explanation": "Standart hata, bir istatistiğin (örneğin $\\bar{X}$ veya $\\hat{p}$) örneklemden örnekleme değişkenliğini ifade eder."
+            },
+            {
+              "type": "number",
+              "question": "Bir lojistik ağında paket teslim sürelerinin kitle standart sapması $\\sigma = 15$ saattir. Rastgele seçilen $n = 25$ paketin ortalama teslim süresinin standart hatası $\\text{SE}(\\bar{X})$ kaç saattir?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "saat",
+              "hint": "SE = σ / √n formülünü uygulayın.",
+              "solution": "SE(X̄) = σ / √n\nSE(X̄) = 15 / √25 = 15 / 5 = 3 saat",
+              "explanation": "$n=25$ olduğundan $\\sqrt{n}=5$ ve standart hata $15 / 5 = 3$ saat olarak bulunur."
+            },
+            {
+              "type": "build",
+              "question": "Örneklem ortalamasının standart hatasını veren formülü doğru sırayla kurun.",
+              "answer": [
+                "$\\text{SE}(\\bar{X})$",
+                "$=$",
+                "$\\sigma$",
+                "$/$",
+                "$\\sqrt{n}$"
+              ],
+              "distractors": [
+                "$n$",
+                "$\\sigma^2$"
+              ],
+              "explanation": "Örneklem ortalamasının standart hatası kitle standart sapmasının örneklem büyüklüğünün kareköküne oranıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir mobil uygulamada kullanıcıların %50'sinin ($p = 0.5$) bildirimleri açık bıraktığı biliniyor. $n = 100$ rastgele kullanıcıdaki örneklem oranının standart hatası $\\text{SE}(\\hat{p})$ kaçtır?",
+              "answer": 0.05,
+              "tolerance": 0.005,
+              "unit": "",
+              "hint": "SE(p̂) = √[p(1-p)/n] formülünü kullanın.",
+              "solution": "SE(p̂) = √[0.5 × (1 - 0.5) / 100]\n= √(0.25 / 100) = √0.0025 = 0.05",
+              "explanation": "$\\sqrt{0.25 / 100} = 0.5 / 10 = 0.05$ (%5) elde edilir."
+            },
+            {
+              "type": "type",
+              "question": "Bir örneklem istatistiğinin (örneğin örneklem ortalamasının) örnekleme dağılımının standart sapmasına ne ad verilir?",
+              "answer": "standart hata",
+              "accept": [
+                "Standart hata",
+                "standart sapma hatası",
+                "SE"
+              ],
+              "explanation": "Örnekleme dağılımının standart sapması istatistikte standart hata (standard error, SE) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Merkezi Limit Teoremi (CLT)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Merkezi Limit Teoremi (CLT) Ne Söyler?",
+              "body": "Kitle dağılımı sağa çarpık, tekdüze veya kesikli olsa bile sonlu varyanslı ($\\sigma^2 < \\infty$) bir kitleden bağımsız çekilen $n$ gözlemin ortalaması $\\bar{X}$, $n$ yeterince büyük olduğunda yaklaşık Normal dağılır: $$\\bar{X} \\approx N\\!\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$$ Pratikte aşırı aykırı değer yoksa $n \\ge 30$ kuralı sıkça kullanılır.",
+              "example": "Gelir dağılımı güçlü biçimde sağa çarpık olsa da 100 kişilik rastgele örneklemlerin ortalama gelirleri çan eğrisine benzer."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Merkezi Limit Teoremi'ne göre örneklem büyüklüğü $n \\ge 30$ olduğunda, örneklemdeki ham bireysel verilerin histogramı her zaman Normal dağılıma dönüşür.",
+              "answer": false,
+              "explanation": "En yaygın CLT yanılgısı budur: $n$ büyüdükçe ham verilerin dağılımı kitle şekline (çarpıksa çarpık kalmaya) yakınsar; normale yaklaşan şey örneklem ortalaması $\\bar{X}$'in dağılımıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Oldukça sağa çarpık bir e-ticaret sipariş tutarı dağılımından her biri $n = 64$ siparişlik binlerce bağımsız örneklem alınıp her birinin ortalaması $\\bar{x}$ çizilirse bu ortalamaların dağılımı nasıl görünür?",
+              "answer": "Kitlenin $\\mu$ değeri etrafında yaklaşık simetrik ve Normal dağılıma yakın görünür.",
+              "distractors": [
+                "Ham verilerle aynı derecede sağa çarpık kalır.",
+                "Daima standart sapması $1$ olan bir eğriye dönüşür.",
+                "Örneklem büyüklüğü $n$ arttıkça daha geniş ve yayvan hale gelir."
+              ],
+              "explanation": "CLT gereği $n=64$ gibi yeterince büyük bağımsız örneklemlerde $\\bar{X}$'in örnekleme dağılımı $\\mu$ etrafında daralarak Normal dağılıma yaklaşır."
+            },
+            {
+              "type": "multi",
+              "question": "Merkezi Limit Teoremi'nin güvenilir biçimde uygulanabilmesi için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Örneklemdeki gözlemler birbirinden bağımsız olmalıdır.",
+                "Kitle çok aşırı çarpıksa $n=30$ yetmeyebilir, daha büyük $n$ gerekir.",
+                "Kitle zaten Normal dağılıyorsa küçük $n$ değerlerinde bile $\\bar{X}$ tam Normal dağılır."
+              ],
+              "distractors": [
+                "Kitle dağılımı mutlaka simetrik olmak zorundadır.",
+                "$n$ büyüdükçe örneklem ortalamasının beklenen değeri $E[\\bar{X}]$ artar."
+              ],
+              "explanation": "Bağımsızlık temel koşuldur; kitle normalse her $n$ için kesin normallik vardır, aşırı çarpıklıkta ise $30$'dan büyük $n$ gerekir."
+            },
+            {
+              "type": "info",
+              "title": "Oranlar İçin CLT ve $\\bar{X}$ İçin $z$-Skoru",
+              "body": "Örneklem oranı $\\hat{p}$ de $0$ ve $1$'lerin ortalaması olduğundan CLT'ye uyar; ancak $p$ uçlarda ($0$'a veya $1$'e çok yakın) ise dağılım çarpık kalır. Bu nedenle oranlarda **başarı-başarısızlık koşulu** aranır: $np \\ge 10$ ve $n(1-p) \\ge 10$. Ortalama için olasılık hesaplarken $z = \\frac{\\bar{x} - \\mu}{\\sigma / \\sqrt{n}}$ kullanılır.",
+              "example": "$p = 0.02$ olan bir tıklama oranında $np \\ge 10$ için en az $n = 500$ gösterim gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Örneklem oranı için Merkezi Limit Teoremi normallik koşulu nedir?",
+              "back": "Hem beklenen başarı sayısı hem de beklenen başarısızlık sayısı en az 10 olmalıdır: $np \\ge 10$ ve $n(1-p) \\ge 10$."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki senaryoları CLT'nin uygulanabilirliği açısından sınıflandırın.",
+              "categories": [
+                {
+                  "name": "CLT Güvenle Uygulanabilir",
+                  "items": [
+                    "Hafif çarpık kitleden bağımsız $n=50$ gözlemin ortalaması",
+                    "$p=0.4$ ve $n=100$ için örneklem oranı ($np=40, n(1-p)=60$)",
+                    "Normal dağılan kitleden bağımsız $n=12$ gözlemin ortalaması"
+                  ]
+                },
+                {
+                  "name": "CLT Koşulu Yetersiz / İhlal",
+                  "items": [
+                    "$p=0.03$ ve $n=100$ için örneklem oranı ($np=3 < 10$)",
+                    "Güçlü sağa çarpık kitleden yalnızca $n=8$ gözlemin ortalaması",
+                    "Birbirine yüksek bağımlı ardışık borsa verilerinin ortalaması"
+                  ]
+                }
+              ],
+              "explanation": "Bağımsızlık, oranlar için $np \\ge 10, n(1-p) \\ge 10$ ve çarpık kitlelerde yeterli $n$ sağlanmadığında CLT yaklaşımı bozulur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $\\sigma = 24$ olan bir kitleden $n = 36$ gözlem seçildiğinde $\\bar{X}$'in standart hatası kaçtır?",
+              "answer": "$4$",
+              "distractors": [
+                "$0.67$",
+                "$6$",
+                "$144$"
+              ],
+              "explanation": "$\\text{SE}(\\bar{X}) = \\sigma / \\sqrt{n} = 24 / \\sqrt{36} = 24 / 6 = 4$ olarak hesaplanır."
+            },
+            {
+              "type": "fill",
+              "text": "Örneklem ortalaması $\\bar{X}$ için standartlaştırma yaparken paydada kitle standart sapması $\\sigma$ yerine {{standart hata}} olan $\\sigma/\\sqrt{n}$ kullanılır; çünkü ilgilendiğimiz yayılım tek bir gözleme değil {{örneklem ortalamasına}} aittir.",
+              "distractors": [
+                "varyans",
+                "medyana",
+                "kitle toplamına"
+              ],
+              "explanation": "$z = (\\bar{x}-\\mu)/(\\sigma/\\sqrt{n})$ formülü, ortalamanın kendi örnekleme yayılımına göre kaç birim saptığını ölçer."
+            },
+            {
+              "type": "number",
+              "question": "Bir abonelik hizmetinde aylık iptal oranı $p = 0.05$'tir. Örneklem oranı $\\hat{p}$ için CLT'nin $np \\ge 10$ ve $n(1-p) \\ge 10$ koşulunu sağlayan en küçük örneklem büyüklüğü $n$ kaçtır?",
+              "answer": 200,
+              "tolerance": 0,
+              "unit": "kullanıcı",
+              "hint": "n · 0.05 >= 10 eşitsizliğini n için çözün.",
+              "solution": "n × 0.05 >= 10  =>  n >= 10 / 0.05 = 200\nKontrol: n(1-p) = 200 × 0.95 = 190 >= 10\nMinimum örneklem: n = 200 kullanıcı",
+              "explanation": "Küçük olasılık ($p=0.05$) kısıtlayıcı taraftır; $np \\ge 10$ için en az $n = 200$ gerekir."
+            },
+            {
+              "type": "order",
+              "question": "CLT kullanarak $P(\\bar{X} > c)$ olasılığını hesaplama adımlarını doğru sıraya koyun.",
+              "items": [
+                "Bağımsızlık ve örneklem büyüklüğü ($n \\ge 30$ veya normal kitle) koşullarını denetle",
+                "Standart hatayı $\\text{SE} = \\sigma / \\sqrt{n}$ formülüyle hesapla",
+                "Örneklem ortalamasını $z = (c - \\mu)/\\text{SE}$ ile standartlaştır",
+                "$z$-tablosundan sağ kuyruk alanı $1 - \\Phi(z)$ değerini bul"
+              ],
+              "explanation": "Önce CLT koşulları doğrulanır, ardından $\\text{SE}$ hesaplanıp $z$-skoru ve kuyruk olasılığı bulunur."
+            },
+            {
+              "type": "number",
+              "question": "Bir çağrı merkezinde görüşme sürelerinin kitle ortalaması $\\mu = 50$ saniye ve standart sapması $\\sigma = 12$ saniyedir. Rastgele seçilen $n = 36$ görüşmenin ortalamasının $54$ saniyeyi aşma olasılığı $P(\\bar{X} > 54)$ yüzde (%) kaçtır? ($\\Phi(2.0) = 0.9772$ alın.)",
+              "answer": 2.28,
+              "tolerance": 0.05,
+              "unit": "%",
+              "hint": "Önce SE = 12 / √36 = 2 bulun, sonra z = (54 - 50)/2 hesaplayın.",
+              "solution": "SE = 12 / √36 = 12 / 6 = 2 saniye\nz = (54 - 50) / 2 = 2.0\nP(X̄ > 54) = 1 - Φ(2.0) = 1 - 0.9772 = 0.0228\nYüzde olarak: %2.28",
+              "explanation": "$n=36$ olduğundan CLT geçerlidir; $\\text{SE}=2$ ve $z=2.0$ için sağ kuyruk olasılığı %2.28 bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Ortalama ve Oran İçin %95 Güven Aralığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Güven Aralığının Yapısı ve Doğru Yorumu",
+              "body": "**Güven aralığı (GA)**, bilinmeyen kitle parametresi için makul değerler kümesi sunar: $$\\text{Nokta Tahmini} \\pm \\underbrace{\\text{Kritik Değer} \\times \\text{SE}}_{\\text{Hata Payı (ME)}}$$ %95 güven düzeyinin doğru yorumu: *Aynı örnekleme yöntemi pek çok kez tekrarlansa, üretilen aralıkların uzun vadede %95'i gerçek parametreyi kapsar.*",
+              "example": "Bir anket sonucu [%47, %53] çıktığında gerçek kitle oranı $p$ sabittir; rastgele olan şey örneklemden ürettiğimiz aralıktır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir şehirdeki ortalama kira için %95 güven aralığı $[24\\,000\\text{ TL},\\, 28\\,000\\text{ TL}]$ olarak hesaplanmıştır. Bu sonucun istatistiksel olarak **doğru** yorumu hangisidir?",
+              "answer": "Bu aralık, uzun vadede oluşturduğu aralıkların %95'i gerçek kitle ortalamasını kapsayan bir yöntemle üretilmiştir.",
+              "distractors": [
+                "Şehirdeki kiraların %95'i $24\\,000$ TL ile $28\\,000$ TL arasındadır.",
+                "Örneklem ortalaması $\\bar{x}$'in bu aralıkta bulunma olasılığı %95'tir.",
+                "Farklı bir örneklem seçersek yeni ortalamanın bu aralıkta çıkma olasılığı %95'tir."
+              ],
+              "explanation": "Güven düzeyi, bireysel kiraların değil yöntemin tekrarlı örneklemlerde gerçek $\\mu$ parametresini yakalama oranını ifade eder."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hesaplanmış tek bir sabit %95 güven aralığı $[68.4,\\, 75.6]$ için \"gerçek kitle ortalaması $\\mu$'nün şu an bu aralığın içinde olma olasılığı %95'tir\" demek klasik (frekansçı) istatistikte kesinlikle doğrudur.",
+              "answer": false,
+              "explanation": "Frekansçı çerçevede $\\mu$ sabit, hesaplanmış $[68.4, 75.6]$ aralığı da artık sabittir; $\\mu$ bu aralığın ya içindedir ya değildir. %95 güven, aralığı üreten *prosedüre* aittir."
+            },
+            {
+              "type": "match",
+              "question": "Güven düzeylerini ve dağılım seçimlerini karşılık gelen kritik değer veya kullanımla eşleştirin.",
+              "pairs": [
+                [
+                  "%90 Güven Düzeyi ($z^*$)",
+                  "$1.645$"
+                ],
+                [
+                  "%95 Güven Düzeyi ($z^*$)",
+                  "$1.96$"
+                ],
+                [
+                  "%99 Güven Düzeyi ($z^*$)",
+                  "$2.576$"
+                ],
+                [
+                  "$\\sigma$ bilinmiyor, $s$ kullanılıyor",
+                  "$df = n-1$ serbestlik dereceli $t^*$ kritik değeri"
+                ]
+              ],
+              "explanation": "Güven düzeyi yükseldikçe kritik $z^*$ değeri büyür; $\\sigma$ yerine örneklem sapması $s$ kullanıldığında ek belirsizlik için $t$-dağılımı tercih edilir."
+            },
+            {
+              "type": "info",
+              "title": "Ortalama ($z$/$t$) ve Oran Güven Aralığı Formülleri",
+              "body": "Kitle sapması $\\sigma$ biliniyorsa ortalama için $\\bar{x} \\pm z^* \\frac{\\sigma}{\\sqrt{n}}$; bilinmiyorsa $s$ ve $df=n-1$ ile **Student $t$-aralığı** $\\bar{x} \\pm t^*_{df} \\frac{s}{\\sqrt{n}}$ kullanılır ($t^* > z^*$). Oran için ise $n\\hat{p} \\ge 10$ ve $n(1-\\hat{p}) \\ge 10$ şartıyla $\\hat{p} \\pm z^* \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$ hesaplanır.",
+              "example": "$n=15$ gibi küçük örneklemlerde $t^*_{14, 0.025} = 2.145$ değeri $z^* = 1.96$'dan büyüktür ve aralığı biraz daha geniş tutar."
+            },
+            {
+              "type": "multi",
+              "question": "Diğer tüm etkenler sabit tutulduğunda, ortalama için bir güven aralığını **daha geniş** yapan değişiklikler hangileridir?",
+              "answers": [
+                "Güven düzeyini %95'ten %99'a yükseltmek",
+                "Örneklem büyüklüğü $n$'yi azaltmak",
+                "Örneklem standart sapması $s$'nin daha büyük olması"
+              ],
+              "distractors": [
+                "Örneklem büyüklüğü $n$'yi artırmak",
+                "Güven düzeyini %95'ten %90'a düşürmek"
+              ],
+              "explanation": "Aralık genişliği $2 \\cdot z^* \\cdot (s/\\sqrt{n})$ olduğundan yüksek güven düzeyi, büyük $s$ veya küçük $n$ aralığı genişletir."
+            },
+            {
+              "type": "fill",
+              "text": "Kitle standart sapması $\\sigma$ bilinmediğinde örneklem sapması $s$ kullanılır ve kritik değer olarak $df = n-1$ serbestlik dereceli {{t-dağılımı}} seçilir; bu dağılım Normal dağılıma göre daha {{kalın kuyruklu}} yapıdadır.",
+              "distractors": [
+                "Poisson dağılımı",
+                "çarpık",
+                "dar kuyruklu"
+              ],
+              "explanation": "$s$ tahmininin ek belirsizliğini yansıtmak için $t$-dağılımı daha kalın kuyruklara sahiptir; $n$ büyüdükçe $N(0,1)$'e yakınsar."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $n = 200$ kişilik bir ankette $\\hat{p} = 0.03$ çıkarsa standart oran güven aralığı formülü neden dikkatle sorgulanmalıdır?",
+              "answer": "$n\\hat{p} = 6 < 10$ olduğu için normallik (CLT) koşulu sağlanmamaktadır.",
+              "distractors": [
+                "$n = 200$ değeri $30$'dan büyük olmadığı için CLT geçersizdir.",
+                "$\\hat{p}$ değeri $0.5$'ten küçük olduğu için standart hata negatif çıkar.",
+                "Oranlar için yalnızca $t$-dağılımı kullanılabilir."
+              ],
+              "explanation": "Oran güven aralığında beklenen başarı ve başarısızlık sayıları en az $10$ olmalıdır; burada yalnızca $6$ başarı vardır."
+            },
+            {
+              "type": "build",
+              "question": "$\\sigma$ biliniyorken kitle ortalaması $\\mu$ için güven aralığı formülünü doğru sırayla oluşturun.",
+              "answer": [
+                "$\\bar{x}$",
+                "$\\pm$",
+                "$z^*$",
+                "$\\cdot$",
+                "$\\frac{\\sigma}{\\sqrt{n}}$"
+              ],
+              "distractors": [
+                "$\\frac{s^2}{n}$",
+                "$\\mu$"
+              ],
+              "explanation": "Güven aralığı nokta tahmini ($\\bar{x}$) artı-eksi kritik değer ($z^*$) çarpı standart hata ($\\sigma/\\sqrt{n}$) biçimindedir."
+            },
+            {
+              "type": "number",
+              "question": "Bir kalite kontrol testinde $n = 25$ ürünün ortalama dayanım puanı $\\bar{x} = 72$ ve bilinen kitle standart sapması $\\sigma = 10$'dur. $z^* = 1.96$ kullanarak %95 güven aralığının **üst sınırını** hesaplayın.",
+              "answer": 75.92,
+              "tolerance": 0.02,
+              "unit": "puan",
+              "hint": "SE = 10 / √25 = 2, hata payı ME = 1.96 × 2, üst sınır = x̄ + ME.",
+              "solution": "SE = 10 / √25 = 10 / 5 = 2\nME = 1.96 × 2 = 3.92\nÜst sınır = 72 + 3.92 = 75.92 puan",
+              "explanation": "%95 güven aralığı $72 \\pm 3.92 = [68.08,\\, 75.92]$ olup üst sınır $75.92$ puandır."
+            },
+            {
+              "type": "number",
+              "question": "$n = 400$ kullanıcılık rastgele bir ankette yeni arayüzü beğenenlerin oranı $\\hat{p} = 0.50$ çıkmıştır. $z^* = 1.96$ ile bu oran için %95 güven aralığının **hata payı (ME)** kaç yüzde puandır?",
+              "answer": 4.9,
+              "tolerance": 0.05,
+              "unit": "%",
+              "hint": "SE = √(0.5 × 0.5 / 400) = 0.025; ME = 1.96 × SE değerini yüzdeye çevirin.",
+              "solution": "SE = √(0.50 × 0.50 / 400) = √(0.25 / 400) = 0.025\nME = 1.96 × 0.025 = 0.049\nYüzde puan olarak: %4.9",
+              "explanation": "$n=400$ için $\\text{SE} = 0.025$ ve %95 hata payı $\\pm 4.9$ yüzde puandır."
+            },
+            {
+              "type": "type",
+              "question": "Güven aralığında kritik değer ile standart hatanın çarpımından ($z^* \\cdot \\text{SE}$) elde edilen ve aralığın yarı genişliğini veren terim nedir?",
+              "answer": "hata payı",
+              "accept": [
+                "Hata payı",
+                "hata payi",
+                "margin of error",
+                "ME"
+              ],
+              "explanation": "Nokta tahminine eklenip çıkarılan $z^* \\cdot \\text{SE}$ niceliğine hata payı (margin of error) denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Hata Payı, Hassasiyet ve Örneklem Büyüklüğü Planlaması",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hata Payını Yarıya İndirmenin Maliyeti: $4\\times$ Kuralı",
+              "body": "Hata payı $E = z^* \\frac{\\sigma}{\\sqrt{n}}$ formülünde örneklem büyüklüğü karekök içinde yer alır. Bu nedenle hata payını **yarıya indirmek** ($E/2$) için örneklem büyüklüğünü $2$'ye değil, $2^2 = 4$ katına çıkarmak gerekir. Benzer şekilde hata payını üçte birine düşürmek $3^2 = 9$ kat daha fazla veri gerektirir.",
+              "example": "Bir ankette hata payını $\\pm\\%4$'ten $\\pm\\%2$'ye düşürmek için 600 yerine 2400 kişiyle görüşmek gerekir."
+            },
+            {
+              "type": "choice",
+              "question": "Aynı güven düzeyinde bir müşteri memnuniyeti anketinin hata payını $\\pm\\%6$'dan $\\pm\\%3$'e indirmek isteyen veri ekibi, örneklem büyüklüğünü kaç katına çıkarmalıdır?",
+              "answer": "$4$ katına",
+              "distractors": [
+                "$2$ katına",
+                "$6$ katına",
+                "$9$ katına"
+              ],
+              "explanation": "Hata payı $1/\\sqrt{n}$ ile orantılı olduğundan $E$'yi $2$ kat küçültmek için $n$'yi $2^2 = 4$ kat büyütmek gerekir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Örneklem büyüklüğünü $n = 200$'den $n = 400$'e iki katına çıkardığımızda, %95 güven aralığının hata payı tam olarak yarıya iner.",
+              "answer": false,
+              "explanation": "$n$'yi $2$ katına çıkarmak hata payını yalnızca $\\sqrt{2} \\approx 1.41$ kat küçültür (yaklaşık %29 azalma); yarıya indirmek için $4$ kat ($n=800$) gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ön bilgi yokken oran için örneklem büyüklüğü planlamasında neden p = 0.5 seçilir?",
+              "back": "$p(1-p)$ çarpımı $p = 0.5$ noktasında maksimum değerini ($0.25$) alır. Bu muhafazakar seçim, gerçek $p$ ne olursa olsun hedeflenen hata payı $E$'nin aşılmamasını garanti eder."
+            },
+            {
+              "type": "info",
+              "title": "Gerekli Örneklem Büyüklüğü Formülleri",
+              "body": "Hedef hata payı $E$ için eşitlik $n$ cinsinden çözülürse ortalama için $n = \\left(\\frac{z^* \\sigma}{E}\\right)^2$, oran için ise $n = \\frac{(z^*)^2 p(1-p)}{E^2}$ bulunur. $p$ bilinmiyorsa en güvenli üst sınır için $p=0.5$ alınır. Çıkan sonuç ondalıklıysa hedef hassasiyeti garanti etmek için **daima bir üst tam sayıya** yuvarlanır.",
+              "example": "Hesaplama $n = 384.16$ çıkarsa $384$ yetersiz kalır; gerekli minimum örneklem $385$ olarak alınır."
+            },
+            {
+              "type": "choice",
+              "question": "İki farklı araştırma ekibi aynı hata payı ($E = 0.03$) ve %95 güven düzeyiyle oran tahmini yapacak. A ekibi pilot çalışmadan $p = 0.10$ bekliyor, B ekibi ise hiç ön bilgisi olmadığı için muhafazakar $p = 0.50$ alıyor. Hangi ekip daha büyük örneklem gerektirir?",
+              "answer": "B ekibi; çünkü $0.50 \\cdot 0.50 = 0.25$ varyansı $0.10 \\cdot 0.90 = 0.09$'dan büyüktür.",
+              "distractors": [
+                "A ekibi; çünkü küçük oranlarda her zaman daha fazla veri gerekir.",
+                "İki ekip tam olarak aynı örneklem büyüklüğüne ihtiyaç duyar.",
+                "A ekibi; çünkü $1 - 0.10 = 0.90$ değeri $0.50$'den büyüktür."
+              ],
+              "explanation": "Oran varyansı $p(1-p)$ değeri $p=0.50$'de en yüksektir ($0.25$ vs $0.09$); bu yüzden B ekibi yaklaşık $2.8$ kat fazla katılımcı toplar."
+            },
+            {
+              "type": "order",
+              "question": "Bir saha araştırmasında hedef hata payına göre örneklem büyüklüğü planlama adımlarını doğru sıraya dizin.",
+              "items": [
+                "Hedef güven düzeyini (ör. %95 için $z^*=1.96$) ve kabul edilebilir hata payı $E$'yi belirle",
+                "Pilot çalışmadan $\\sigma$ veya $p$ tahmini edin (yoksa oran için muhafazakar $p=0.5$ al)",
+                "Örneklem büyüklüğü formülüyle ham $n$ değerini hesapla",
+                "Elde edilen $n$ ondalıklıysa daima bir üst tam sayıya yuvarla"
+              ],
+              "explanation": "Planlama veri toplanmadan önce yapılır: güven düzeyi ve $E$ seçilir, yayılım tahmin edilir, formül uygulanır ve yukarı yuvarlanır."
+            },
+            {
+              "type": "fill",
+              "text": "Hata payını dörtte birine ($E/4$) düşürmek için örneklem büyüklüğü {{16}} katına çıkarılmalı; formülden çıkan ondalıklı $n$ değeri hedef hassasiyeti korumak için daima {{yukarı}} yuvarlanmalıdır.",
+              "distractors": [
+                "4",
+                "8",
+                "aşağı"
+              ],
+              "explanation": "Hata payı $k$ kat azaltılmak istendiğinde $n$, $k^2 = 4^2 = 16$ katına çıkar ve kesirli $n$ her zaman yukarı yuvarlanır."
+            },
+            {
+              "type": "number",
+              "question": "Mevcut $n = 50$ kişilik bir çalışmada hata payı $\\pm 4$ birim çıkmıştır. Aynı koşullarda hata payını $\\pm 1$ birime düşürmek için toplam kaç gözlem ($n$) gerekir?",
+              "answer": 800,
+              "tolerance": 0,
+              "unit": "gözlem",
+              "hint": "Hata payı 4 kat küçülecek; n kaç katına çıkmalı?",
+              "solution": "Hata payı 4'ten 1'e (4 kat) küçülüyor.\nGerekli çarpan = 4^2 = 16\nYeni n = 50 × 16 = 800 gözlem",
+              "explanation": "Hata payını $4$ kat azaltmak için $4^2 = 16$ kat örneklem gerekir: $50 \\cdot 16 = 800$."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $n = 18$ küçük bir örneklemde kitle standart sapması $\\sigma$ bilinmiyor ve veri yaklaşık normal dağılıyor. Güven aralığında $z^*$ yerine $t^*_{17}$ kullanmak aralığı nasıl etkiler?",
+              "answer": "$t^*_{17} > z^*$ olduğundan güven aralığı biraz daha geniş olur.",
+              "distractors": [
+                "$t^*_{17} < z^*$ olduğundan güven aralığı daha dar olur.",
+                "Kritik değer değişmez, yalnızca $\\bar{x}$ yeniden hesaplanır.",
+                "Güven aralığının merkezi $0$'a kayar."
+              ],
+              "explanation": "Örneklem standart sapması $s$ ek belirsizlik getirdiğinden $t$-dağılımı daha kalın kuyrukludur ve $t^* > z^*$ ile daha temkinli (geniş) aralık verir."
+            },
+            {
+              "type": "number",
+              "question": "Bir batarya ömrü testinde kitle standart sapmasının $\\sigma = 15$ saat olduğu biliniyor. $z^* = 2$ (yaklaşık %95 güven) kullanarak ortalama ömrü en fazla $E = 3$ saat hata payıyla tahmin etmek için en az kaç batarya ($n$) test edilmelidir?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "batarya",
+              "hint": "n = (z* · σ / E)^2 formülünü uygulayın.",
+              "solution": "n = (z* × σ / E)^2\nn = (2 × 15 / 3)^2 = (30 / 3)^2\nn = 10^2 = 100 batarya",
+              "explanation": "$n = (2 \\cdot 15 / 3)^2 = 100$ batarya ile $\\text{SE} = 1.5$ ve $E = 2 \\cdot 1.5 = 3$ saat elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "Seçmen anketinde ön bilgi olmadan ($p = 0.5$) %95 güven düzeyi ($z^* = 1.96$) ve en fazla $\\pm\\%5$ ($E = 0.05$) hata payı hedefleniyor. Gerekli minimum örneklem büyüklüğü $n$ kaç kişidir? (Yukarı yuvarlama kuralını unutmayın.)",
+              "answer": 385,
+              "tolerance": 0,
+              "unit": "kişi",
+              "hint": "n = (1.96^2 × 0.5 × 0.5) / 0.05^2 hesabını yapıp üst tam sayıya yuvarlayın.",
+              "solution": "n = (1.96^2 × 0.25) / 0.05^2\n= (3.8416 × 0.25) / 0.0025\n= 0.9604 / 0.0025 = 384.16\nYukarı yuvarlama: n = 385 kişi",
+              "explanation": "Hesap $384.16$ verir; $384$ kişi hata payını hafifçe aşacağından anketlerdeki meşhur %5 eşiği en az $385$ kişidir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Hipotez Testleri, p-Değeri ve Hata Türleri",
+      "description": "Sıfır ve alternatif hipotez kurulumu, tek ve çift yönlü z/t testleri, p-değerinin doğru yorumu, Tip I/II hata dengesi ve pratik anlamlılık.",
+      "emoji": "⚖️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sıfır ($H_0$) ve Alternatif ($H_1$) Hipotez Kurma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hipotez Testi Mantığı: $H_0$ ve $H_1$",
+              "body": "**Sıfır hipotezi ($H_0$)** mevcut durumu, fark veya etki olmadığını temsil eder ve her zaman eşitlik ($=$, $\\le$ veya $\\ge$) içerir. **Alternatif hipotez ($H_1$)** ise kanıt aranan iddiadır ($\\neq$, $>$ veya $<$). Hipotezler daima bilinmeyen **kitle parametreleri** ($\\mu, p$) üzerine yazılır; örneklem istatistikleri ($\\bar{x}, \\hat{p}$) üzerine yazılmaz.",
+              "example": "Yeni pilin ortalama 10 saatten uzun dayandığı iddia ediliyorsa: $H_0: \\mu = 10$ ve $H_1: \\mu > 10$ (sağ kuyruk testi)."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kahve makinesinin standart dolumu $250$ ml olarak ayarlıdır. Kalite ekibi, makinenin ortalama dolumunun $250$ ml'den **farklı** (az ya da fazla) olup olmadığını denetlemek istiyor. Doğru hipotez çifti hangisidir?",
+              "answer": "$H_0: \\mu = 250$ ve $H_1: \\mu \\neq 250$",
+              "distractors": [
+                "$H_0: \\bar{x} = 250$ ve $H_1: \\bar{x} \\neq 250$",
+                "$H_0: \\mu \\neq 250$ ve $H_1: \\mu = 250$",
+                "$H_0: \\mu = 250$ ve $H_1: \\mu > 250$"
+              ],
+              "explanation": "Hipotezler kitle parametresi $\\mu$ ile yazılır, eşitlik $H_0$'da bulunur ve iki yönlü fark arandığı için $H_1: \\mu \\neq 250$ seçilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Örneklem ortalaması $\\bar{x} = 53$ çıktığı için sıfır hipotezini $H_0: \\bar{x} = 50$ şeklinde kurmak doğru bir yaklaşımdır.",
+              "answer": false,
+              "explanation": "Örneklem ortalaması $\\bar{x}$ zaten gözlenen bilinen bir sayıdır; hipotez testi bilinmeyen kitle parametresi $\\mu$ hakkında çıkarım yapmak için kurulur."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki araştırma sorularını alternatif hipotezin ($H_1$) yönüne göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Sağ Kuyruk ($>$)",
+                  "items": [
+                    "Yeni algoritma teslimat hızını artırdı mı?",
+                    "Kampanya sonrası dönüşüm oranı %8'i aştı mı?"
+                  ]
+                },
+                {
+                  "name": "Sol Kuyruk ($<$)",
+                  "items": [
+                    "Yeni ilaç tansiyonu ortalamada düşürdü mü?",
+                    "Güncelleme sonrası sayfa yükleme süresi azaldı mı?"
+                  ]
+                },
+                {
+                  "name": "Çift Yönlü ($\\neq$)",
+                  "items": [
+                    "İki şehirde ortalama kira birbirinden farklı mı?",
+                    "Paket ağırlığı hedeflenen 500 gramdan sapıyor mu?"
+                  ]
+                }
+              ],
+              "explanation": "Artış/aşma sağ kuyruk, düşüş/azalma sol kuyruk, yön belirtmeyen herhangi bir fark veya sapma ise çift yönlü test gerektirir."
+            },
+            {
+              "type": "info",
+              "title": "Anlamlılık Düzeyi ($\\alpha$) ve Test Yönü Seçimi",
+              "body": "Test istatistiği, verinin $H_0$'dan kaç standart hata uzaklaştığını ölçer. **Anlamlılık düzeyi ($\\alpha$)** (genellikle $0.05$), $H_0$ doğruyken onu yanlışlıkla reddetmek için kabul edilen en yüksek risktir. Tek yönlü veya çift yönlü test kararı **veriyi incelemeden önce** teorik gerekçeyle belirlenmelidir.",
+              "example": "Veride ortalamanın yükseldiğini görüp sonradan tek yönlü teste geçmek, ret eşiğini yapay biçimde kolaylaştırarak hatayı şişirir."
+            },
+            {
+              "type": "match",
+              "question": "Hipotez testi temel bileşenlerini görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Sıfır Hipotezi ($H_0$)",
+                  "Aksi kanıtlanana dek varsayılan etki yok / eşitlik durumu"
+                ],
+                [
+                  "Alternatif Hipotez ($H_1$)",
+                  "Verinin destekleyip desteklemediği araştırma iddiası"
+                ],
+                [
+                  "Anlamlılık Düzeyi ($\\alpha$)",
+                  "$H_0$'ı reddetmek için önceden belirlenen risk eşiği"
+                ],
+                [
+                  "Test İstatistiği",
+                  "Gözlenen farkı standart hata birimine çeviren ölçüt"
+                ]
+              ],
+              "explanation": "Bu dört unsur, her parametrik ve parametrik olmayan hipotez testinin ortak mimarisini oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki üniteden hatırlama: Kitle ortalaması için kurulan %95 güven aralığı $[12.4,\\, 18.6]$ olarak bulundu. Bu aralıkla aynı veride yapılan çift yönlü $H_0: \\mu = 10$ testinde ($\\alpha = 0.05$) ne beklenir?",
+              "answer": "$10$ değeri aralığın dışında kaldığı için $H_0$ reddedilir.",
+              "distractors": [
+                "$10$ değeri aralığın dışında kaldığı için $H_0$ kabul edilir.",
+                "Güven aralığı ile çift yönlü hipotez testi arasında hiçbir bağlantı yoktur.",
+                "Örneklem büyüklüğü bilinmeden karar verilemez."
+              ],
+              "explanation": "%95 güven aralığı, $\\alpha=0.05$ düzeyinde reddedilmeyecek $\\mu_0$ değerlerinin kümesidir; $10$ dışarıda olduğundan $H_0$ reddedilir."
+            },
+            {
+              "type": "fill",
+              "text": "Hipotez testinde eşitlik ifadesi her zaman {{sıfır hipotezi}} içinde yer alır ve testin tek yönlü mü çift yönlü mü olacağına veriye bakmadan {{önce}} karar verilmelidir.",
+              "distractors": [
+                "alternatif hipotez",
+                "sonra",
+                "örneklem ortalaması"
+              ],
+              "explanation": "Eşitlik $H_0$'da tanımlanır; test yönü veriyi gördükten sonra değiştirilirse $\\alpha$ kontrolü bozulur."
+            },
+            {
+              "type": "order",
+              "question": "Bir hipotez testini bilimsel standartlara uygun yürütme sırasını belirleyin.",
+              "items": [
+                "Araştırma sorusuna göre $H_0$, $H_1$ ve anlamlılık düzeyi $\\alpha$'yı belirle",
+                "Veri tipine uygun test istatistiğini seç ve varsayımları denetle",
+                "Örneklem verisinden test istatistiği ve $p$-değerini hesapla",
+                "$p \\le \\alpha$ ölçütüne göre $H_0$'ı reddet veya reddedeme ve bağlamda yorumla"
+              ],
+              "explanation": "Hipotezler ve $\\alpha$ her zaman veri analizinden önce tanımlanır; hesaplama ve karar bunu izler."
+            },
+            {
+              "type": "multi",
+              "question": "Çift yönlü test yerine tek yönlü test seçimiyle ilgili aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "Tek yönlü test tüm $\\alpha$ alanını tek bir kuyruğa topladığı için o yöndeki farkı daha kolay yakalar.",
+                "Ters yönde beklenmedik ama büyük bir etki oluşursa tek yönlü test bunu istatistiksel olarak yakalayamaz.",
+                "Çift yönlü test çoğu uygulamada daha muhafazakar ve güvenli bir standarttır."
+              ],
+              "distractors": [
+                "Tek yönlü test her zaman çift yönlü testten daha yüksek örneklem büyüklüğü gerektirir.",
+                "Veriye bakıp farkın yönünü gördükten sonra tek yönlü teste geçmek bilimsel olarak önerilir."
+              ],
+              "explanation": "Tek yönlü test yalnızca tek tarafta ret bölgesi açar; ters yöndeki değişimleri körleştirir ve kesinlikle veriden önce gerekçelendirilmelidir."
+            },
+            {
+              "type": "build",
+              "question": "Bir müşteri destek ekibi ortalama yanıt süresinin $12$ dakikanın altına indiğini iddia ediyor. Alternatif hipotezi ($H_1$) doğru parçalarla kurun.",
+              "answer": [
+                "$H_1:$",
+                "$\\mu$",
+                "$<$",
+                "$12$"
+              ],
+              "distractors": [
+                "$\\bar{x}$",
+                "$=$",
+                "$>$"
+              ],
+              "explanation": "İddia kitle ortalaması $\\mu$'nün $12$'den küçük olması yönünde olduğundan $H_1: \\mu < 12$ yazılır."
+            },
+            {
+              "type": "type",
+              "question": "İstatistiksel hipotez testinde etki olmadığını veya eşitliği ifade eden ve $H_0$ ile gösterilen hipotezin Türkçe adı nedir?",
+              "answer": "sıfır hipotezi",
+              "accept": [
+                "Sıfır hipotezi",
+                "sifir hipotezi",
+                "boş hipotez",
+                "bos hipotez",
+                "yokluk hipotezi"
+              ],
+              "explanation": "$H_0$, literatürde sıfır hipotezi (veya boş/yokluk hipotezi) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tek ve Çift Yönlü z-Testi ve t-Testi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "$z$-Testi ve $t$-Testi Arasındaki Seçim",
+              "body": "Kitle ortalamasını test ederken kitle standart sapması $\\sigma$ biliniyorsa **tek örneklem $z$-testi** ($z = \\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt{n}}$) kullanılır. Gerçek veri analizinde $\\sigma$ neredeyse hiç bilinmediğinden $s$ ile **Student $t$-testi** ($t = \\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}$, $df=n-1$) uygulanır. Tek oran için ise $z$-testi paydasında $p_0$ kullanılır.",
+              "example": "Oran testinde $H_0: p = p_0$ doğru varsayıldığı için standart hata $\\text{SE}_0 = \\sqrt{p_0(1-p_0)/n}$ ile hesaplanır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki senaryoları en uygun $t$-testi türüne yerleştirin.",
+              "categories": [
+                {
+                  "name": "Tek Örneklem t-Testi",
+                  "items": [
+                    "30 çalışanın ortalama mesai süresini 40 saatlik standartla kıyaslamak",
+                    "25 paketin ortalama ağırlığını etiket değeri olan 500 g ile kıyaslamak"
+                  ]
+                },
+                {
+                  "name": "Eşleştirilmiş (Paired) t-Testi",
+                  "items": [
+                    "Aynı 20 hastanın ilaç öncesi ve sonrası kan şekerini kıyaslamak",
+                    "Aynı 18 öğrencinin kurs başı ve sonu sınav puanlarını kıyaslamak"
+                  ]
+                },
+                {
+                  "name": "Bağımsız İki Örneklem t-Testi",
+                  "items": [
+                    "Ankara ve İzmir şubelerindeki farklı müşterilerin sepet tutarını kıyaslamak",
+                    "Rastgele ayrılan kontrol ve deney gruplarının ortalama harcamasını kıyaslamak"
+                  ]
+                }
+              ],
+              "explanation": "Tek grubu sabit hedefle kıyaslama tek örneklem; aynı bireylerden öncesi-sonrası ölçüm eşleştirilmiş; iki ayrı rastgele grup bağımsız iki örneklem $t$-testidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek oran $z$-testinde $H_0: p = p_0$ sınanırken, standart hata paydasında örneklem oranı $\\hat{p}$ yerine sıfır hipotezindeki $p_0$ değeri kullanılır.",
+              "answer": true,
+              "explanation": "Hipotez testleri $H_0$'ın doğru olduğu varsayımı altında örnekleme dağılımını kurduğu için $\\text{SE}_0 = \\sqrt{p_0(1-p_0)/n}$ kullanılır (güven aralığında ise $\\hat{p}$ kullanılır)."
+            },
+            {
+              "type": "choice",
+              "question": "Küçük örneklemlerde ($n=10$ gibi) aynı $\\alpha = 0.05$ düzeyinde $t$-testinin kritik eşiği neden $z$-testinin $1.96$ eşiğinden daha büyüktür?",
+              "answer": "$\\sigma$ yerine örneklem sapması $s$ kullanılması ek belirsizlik yaratır ve $t$-dağılımının kuyruklarını kalınlaştırır.",
+              "distractors": [
+                "$t$-dağılımı simetrik olmayıp sağa çarpıktır.",
+                "$t$-testinde standart hata her zaman $\\sqrt{n}$ yerine $n$ ile bölünür.",
+                "$t$-testi yalnızca tek yönlü hipotezler için tasarlanmıştır."
+              ],
+              "explanation": "$s$ tahmininin değişkenliği dağılımın kuyruklarını kalınlaştırır; $df = n-1$ büyüdükçe $t$-dağılımı standart normale yakınsar."
+            },
+            {
+              "type": "info",
+              "title": "Test İstatistikleri ve $\\alpha = 0.05$ Kritik Eşikleri",
+              "body": "Oran testi: $z = \\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}$. Eşleştirilmiş $t$-testi: Her çiftin farkı $d_i$ alınarak tek örneklem gibi $t = \\frac{\\bar{d}}{s_d/\\sqrt{n}}$ ($df=n-1$) hesaplanır. Standart $z$-testinde $\\alpha=0.05$ için kritik sınırlar: **çift yönlüde** $|z| > 1.96$, **tek yönlüde** $z > 1.645$ (veya $z < -1.645$) şeklindedir.",
+              "example": "Çift yönlü bir $z$-testinde $z = 2.15$ çıkarsa $|2.15| > 1.96$ olduğundan $\\alpha=0.05$ düzeyinde $H_0$ reddedilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Eşleştirilmiş t-testinde 16 katılımcıdan öncesi ve sonrası toplam 32 ölçüm alındığında serbestlik derecesi (df) kaçtır?",
+              "back": "Eşleştirilmiş test, $n = 16$ bireysel fark ($d_i$) üzerinden çalışır; bu nedenle serbestlik derecesi $df = n - 1 = 16 - 1 = 15$ olur ($32 - 2$ değil!)."
+            },
+            {
+              "type": "fill",
+              "text": "$\\alpha = 0.05$ anlamlılık düzeyinde çift yönlü $z$-testinin ret eşiği $|z| >$ {{1.96}} iken, sağ kuyruk tek yönlü $z$-testinin ret eşiği $z >$ {{1.645}} olur.",
+              "distractors": [
+                "2.576",
+                "1.28",
+                "0.05"
+              ],
+              "explanation": "Çift yönlüde %5 iki kuyruğa (%2.5 + %2.5) bölündüğünden $1.96$, tek yönlüde tüm %5 tek kuyrukta olduğundan $1.645$ eşiği kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: İki yönlü bir $z$-testinde $z = -1.80$ hesaplandıysa $\\alpha = 0.05$ düzeyinde karar ne olmalıdır?",
+              "answer": "$|-1.80| < 1.96$ olduğu için $H_0$ reddedilemez.",
+              "distractors": [
+                "$-1.80 < -1.645$ olduğu için $H_0$ çift yönlü testte reddedilir.",
+                "$z$ negatif çıktığı için test geçersizdir.",
+                "$H_0$ kesin olarak doğru kanıtlanmıştır."
+              ],
+              "explanation": "Çift yönlü $\\alpha=0.05$ ret eşiği $\\pm 1.96$'dır; $|z|=1.80$ bu eşiği aşmadığından $H_0$ reddedilemez (ama kanıtlanmış da sayılmaz)."
+            },
+            {
+              "type": "number",
+              "question": "Bir bilişsel testin kitle ortalaması $\\mu_0 = 100$ ve standart sapması $\\sigma = 15$'tir. Yeni bir çalışma programını tamamlayan $n = 25$ kişinin ortalaması $\\bar{x} = 106$ çıkmıştır. Tek örneklem $z$-test istatistiği kaçtır?",
+              "answer": 2,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "Önce SE = 15 / √25 hesaplayıp (106 - 100) / SE oranını bulun.",
+              "solution": "SE = 15 / √25 = 15 / 5 = 3\nz = (106 - 100) / 3 = 6 / 3 = 2",
+              "explanation": "Örneklem ortalaması $H_0$ değerinin tam $2$ standart hata üzerindedir; $|z|=2 > 1.96$ olduğundan $\\alpha=0.05$ ile çift yönlüde de anlamlıdır."
+            },
+            {
+              "type": "number",
+              "question": "$n = 16$ sporcunun antrenman öncesi ve sonrası dikey sıçrama farklarının ortalaması $\\bar{d} = 4$ cm ve farkların standart sapması $s_d = 8$ cm bulunmuştur. $H_0: \\mu_d = 0$ için eşleştirilmiş $t$-test istatistiği kaçtır?",
+              "answer": 2,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "SE_d = s_d / √n ve t = d̄ / SE_d formülünü uygulayın.",
+              "solution": "SE_d = 8 / √16 = 8 / 4 = 2 cm\nt = (4 - 0) / 2 = 2 (df = 15)",
+              "explanation": "$\\text{SE}_d = 2$ cm ve $t = 4 / 2 = 2.0$ ($df = 15$) olarak hesaplanır."
+            },
+            {
+              "type": "build",
+              "question": "Tek örneklem $t$-testi istatistiğinin formülünü doğru sırayla oluşturun.",
+              "answer": [
+                "$t$",
+                "$=$",
+                "$(\\bar{x} - \\mu_0)$",
+                "$/$",
+                "$(s / \\sqrt{n})$"
+              ],
+              "distractors": [
+                "$(\\sigma / n)$",
+                "$(\\mu_0 - s)$"
+              ],
+              "explanation": "Tek örneklem $t$-istatistiği, örneklem ile hipotez ortalaması farkının tahmin edilen standart hataya ($s/\\sqrt{n}$) bölünmesidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir uygulamada eski tıklama oranı $p_0 = 0.50$'dir. Yeni tasarımda $n = 100$ kullanıcıdan $58$'i tıklamış ($\\hat{p} = 0.58$). Tek oran $z$-test istatistiğini hesaplayın.",
+              "answer": 1.6,
+              "tolerance": 0.02,
+              "unit": "",
+              "hint": "Paydada SE_0 = √(0.50 × 0.50 / 100) = 0.05 kullanın.",
+              "solution": "SE_0 = √(0.50 × 0.50 / 100) = √0.0025 = 0.05\nz = (0.58 - 0.50) / 0.05 = 0.08 / 0.05 = 1.6",
+              "explanation": "Gözlenen oran $p_0$'dan $1.6$ standart hata yukarıdadır ($z = 1.6$); $\\alpha=0.05$ çift yönlü eşiği ($1.96$) aşmaz."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "p-Değeri: Doğru Yorum ve Yaygın Yanılgılar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "$p$-Değeri Tam Olarak Nedir?",
+              "body": "**$p$-değeri**, sıfır hipotezi ($H_0$) **doğru iken**, elimizdeki kadar veya daha uç bir test istatistiğini yalnızca şans eseri gözleme olasılığıdır: $P(\\text{Veri veya daha ucu} \\mid H_0)$. $p \\le \\alpha$ ise sonuç istatistiksel olarak anlamlıdır ve $H_0$ reddedilir. $p > \\alpha$ ise \"$H_0$ reddedilemez\" denir; asla \"$H_0$ kanıtlandı\" denmez.",
+              "example": "$p = 0.012$ demek, gerçekte hiçbir fark yokken bu kadar aşırı bir sonucun şans eseri çıkma ihtimalinin %1.2 olmasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ilaç deneyinde çift yönlü test sonucu $p = 0.02$ çıkmıştır. Bu $p$-değerinin istatistiksel olarak **doğru** yorumu hangisidir?",
+              "answer": "İlacın gerçekte hiçbir etkisi olmasaydı ($H_0$ doğruysa), en az bu kadar büyük bir farkın yalnızca şans eseri gözlenme olasılığı %2 olurdu.",
+              "distractors": [
+                "İlacın etkisiz olma ($H_0$'ın doğru olma) olasılığı %2'dir.",
+                "İlacın hastaların %98'inde işe yarayacağı kanıtlanmıştır.",
+                "Deneyi tekrarlarsak aynı sonucu alma olasılığımız %98'dir."
+              ],
+              "explanation": "$p$-değeri $H_0$ koşulu altında verinin olasılığıdır ($P(\\text{Veri} \\mid H_0)$); $H_0$'ın doğru olma olasılığı ($P(H_0 \\mid \\text{Veri})$) değildir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir hipotez testinde $p = 0.03$ elde edilmesi, sıfır hipotezinin ($H_0$) doğru olma olasılığının %3 olduğunu gösterir.",
+              "answer": false,
+              "explanation": "Bu en yaygın $p$-değeri yanılgısıdır! $P(H_0 \\mid \\text{Veri})$ olasılığını bulmak için Ünite 1'de gördüğümüz gibi Bayes kuralı ve $H_0$'ın ön olasılığı gerekir."
+            },
+            {
+              "type": "multi",
+              "question": "$p$-değeri hakkında yapılan aşağıdaki yorumlardan hangileri **YANLIŞ** (istatistiksel yanılgı) içerir?",
+              "answers": [
+                "\"$p = 0.0001$ çıktığına göre bulduğumuz etki kesinlikle çok büyüktür.\"",
+                "\"$p = 0.24$ olduğu için $H_0$'ın kesinlikle doğru olduğu kanıtlanmıştır.\"",
+                "\"$p = 0.049$ çok güçlü bir kanıtken $p = 0.051$ hiçbir etki olmadığını gösterir.\""
+              ],
+              "distractors": [
+                "\"$p$-değeri küçük oldukça veri ile $H_0$ arasındaki uyumsuzluk artar.\"",
+                "\"$p > \\alpha$ durumunda eldeki kanıt $H_0$'ı reddetmek için yetersizdir.\""
+              ],
+              "explanation": "Küçük $p$ büyük örneklemle minik bir etkiden de gelebilir; yüksek $p$, $H_0$'ı kanıtlamaz ve $0.05$ keskin bir uçurum değil keyfi bir eşiktir."
+            },
+            {
+              "type": "info",
+              "title": "Çift Yönlü $p$-Değeri ve Güven Aralığı İkiliği",
+              "body": "Çift yönlü bir $z$-testinde test istatistiğinin her iki kuyruktaki uç olasılığı toplandığından $$p = 2 \\cdot P(Z \\ge |z|)$$ olur. Ayrıca çift yönlü test ile güven aralığı bire bir örtüşür: $\\alpha = 0.05$ düzeyinde $H_0: \\mu = \\mu_0$ testinin $p < 0.05$ ile reddedilmesi, %95 güven aralığının $\\mu_0$ değerini **içermemesiyle** tamamen eşdeğerdir.",
+              "example": "Ortalama fark için %95 GA $[0.8,\\, 4.2]$ ise $0$ aralık dışında kaldığından çift yönlü testte $p < 0.05$ çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Farklı $p$-değeri sonuçlarını $\\alpha = 0.05$ düzeyindeki doğru yorumlarla eşleştirin.",
+              "pairs": [
+                [
+                  "$p = 0.004$",
+                  "$H_0$'a karşı güçlü kanıt; $\\alpha=0.05$ ve $0.01$'de $H_0$ reddedilir"
+                ],
+                [
+                  "$p = 0.042$",
+                  "$\\alpha=0.05$'te $H_0$ reddedilir, ancak $\\alpha=0.01$'de reddedilemez"
+                ],
+                [
+                  "$p = 0.310$",
+                  "Kanıt yetersiz; $H_0$ reddedilemez (ama kanıtlanmış da sayılmaz)"
+                ],
+                [
+                  "$p = 0.052$",
+                  "Eşiğe çok yakın sınır vaka; ek veri ve güven aralığıyla incelenmeli"
+                ]
+              ],
+              "explanation": "$p$-değeri ikili bir 'evet/hayır' anahtarından ziyade $H_0$'a karşı kanıtın sürekli bir ölçüsü olarak okunmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Ünite 1'deki Bayes dersini hatırlayın: $p$-değerini \"$H_0$'ın doğru olma olasılığı\" sanmak, hangi iki koşullu olasılığı birbirine karıştırmaktır?",
+              "answer": "$P(\\text{Veri} \\mid H_0)$ ile $P(H_0 \\mid \\text{Veri})$ olasılıklarını karıştırmaktır.",
+              "distractors": [
+                "$P(H_0)$ ile $P(H_1)$ olasılıklarını karıştırmaktır.",
+                "$P(\\text{Veri} \\cap H_0)$ ile $P(\\text{Veri} \\cup H_0)$ olasılıklarını karıştırmaktır.",
+                "$P(\\bar{x} > \\mu)$ ile $P(\\sigma > s)$ olasılıklarını karıştırmaktır."
+              ],
+              "explanation": "Tıpkı tıbbi testte $P(+ \\mid H)$ ile $P(H \\mid +)$'yı karıştırmak gibi, $p$-değeri olan $P(\\text{Veri} \\mid H_0)$ ters çevrilerek $P(H_0 \\mid \\text{Veri})$ sanılmaktadır."
+            },
+            {
+              "type": "fill",
+              "text": "Çift yönlü bir testte $p$-değeri tek kuyruk alanının {{iki}} katıdır; eğer $p > \\alpha$ ise $H_0$ kanıtlanmış olmaz, yalnızca {{reddedilemez}} denir.",
+              "distractors": [
+                "yarısı",
+                "kabul edilir",
+                "sıfırlanır"
+              ],
+              "explanation": "İki kuyruklu testte her iki uç yön dikkate alındığından tek kuyruk olasılığı $2$ ile çarpılır; yetersiz kanıt $H_0$'ı doğrulamaz."
+            },
+            {
+              "type": "number",
+              "question": "Çift yönlü bir $z$-testinde test istatistiği $z = 2.0$ bulunmuştur. Standart Normal tablodan $P(Z \\ge 2.0) = 0.0228$ bilindiğine göre **çift yönlü $p$-değeri** kaçtır?",
+              "answer": 0.0456,
+              "tolerance": 0.001,
+              "unit": "",
+              "hint": "Çift yönlü p-değeri = 2 × P(Z >= |z|).",
+              "solution": "Tek kuyruk olasılığı: P(Z >= 2.0) = 0.0228\nÇift yönlü p-değeri = 2 × 0.0228 = 0.0456",
+              "explanation": "Hem $Z \\ge 2.0$ hem $Z \\le -2.0$ kuyrukları toplandığından $p = 2 \\cdot 0.0228 = 0.0456 < 0.05$ elde edilir."
+            },
+            {
+              "type": "order",
+              "question": "Bir veri analistinin $z$-testi çıktısını yorumlayıp raporlama adımlarını doğru sıraya koyun.",
+              "items": [
+                "Örneklem verisinden test istatistiği $z$'yi hesapla",
+                "Alternatif hipotezin yönüne göre (tek veya çift kuyruk) $p$-değerini bul",
+                "$p$-değerini önceden belirlenmiş $\\alpha$ eşiğiyle karşılaştır",
+                "$p$-değerinin yanında güven aralığı ve etki büyüklüğünü de rapora ekle"
+              ],
+              "explanation": "Sağlam istatistiksel raporlama, yalnızca $p$-değeriyle yetinmeyip güven aralığı ve pratik etki büyüklüğünü birlikte sunar."
+            },
+            {
+              "type": "choice",
+              "question": "İki pazarlama kampanyasının ortalama harcama farkı ($\\mu_B - \\mu_A$) için %95 güven aralığı $[-3.5\\text{ TL},\\, +11.2\\text{ TL}]$ çıkmıştır. $\\alpha = 0.05$ ile çift yönlü $H_0: \\mu_B - \\mu_A = 0$ testi için ne söylenebilir?",
+              "answer": "$0$ değeri aralığın içinde olduğundan $p > 0.05$ çıkar ve $H_0$ reddedilemez.",
+              "distractors": [
+                "Üst sınır $+11.2$ pozitif olduğundan $p < 0.05$ çıkar ve $H_0$ reddedilir.",
+                "Alt sınır negatif olduğundan Kampanya A kesinlikle daha iyidir.",
+                "Aralığın genişliği $0$'dan büyük olduğu için $p = 0.05$ tam olarak eşit çıkar."
+              ],
+              "explanation": "Farkın sıfır olması ($0$ TL) %95 güven aralığının makul değerleri içinde yer aldığından $\\alpha=0.05$ düzeyinde anlamlı fark yoktur."
+            },
+            {
+              "type": "type",
+              "question": "$H_0$ doğruyken gözlenen veya daha uç bir sonucu şans eseri elde etme olasılığına ne ad verilir?",
+              "answer": "p-değeri",
+              "accept": [
+                "p değeri",
+                "p-degeri",
+                "p degeri",
+                "p value",
+                "p-value"
+              ],
+              "explanation": "Bu temel olasılık istatistikte $p$-değeri (p-value) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Tip I (α), Tip II (β) Hata, Test Gücü ve Pratik Anlamlılık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karar Matrisi: Tip I ($\\alpha$), Tip II ($\\beta$) ve Güç ($1-\\beta$)",
+              "body": "Hipotez testinde iki tür hata vardır: Gerçekte $H_0$ doğruyken onu reddetmek **Tip I Hata** (yanlış pozitif, olasılığı $\\alpha$); gerçekte $H_1$ doğruyken $H_0$'ı reddedememek **Tip II Hata** (yanlış negatif, olasılığı $\\beta$)'dır. Gerçek bir etki varken onu yakalama olasılığı ise **istatistiksel güç (Power)** olup $1 - \\beta$ ile gösterilir (genellikle $\\ge \\%80$ hedeflenir).",
+              "example": "Masum birini suçlu bulmak Tip I hata, suçlu birini beraat ettirmek ise Tip II hatadır."
+            },
+            {
+              "type": "match",
+              "question": "Karar matrisi olasılıklarını doğru tanımlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$\\alpha$ (Tip I Hata)",
+                  "$H_0$ doğruyken $H_0$'ı yanlışlıkla reddetme olasılığı"
+                ],
+                [
+                  "$\\beta$ (Tip II Hata)",
+                  "$H_1$ doğruyken gerçek etkiyi kaçırma olasılığı"
+                ],
+                [
+                  "$1 - \\beta$ (İstatistiksel Güç)",
+                  "Gerçek bir etki varken $H_0$'ı doğru biçimde reddetme olasılığı"
+                ],
+                [
+                  "$1 - \\alpha$",
+                  "$H_0$ doğruyken onu doğru biçimde reddetmeme olasılığı"
+                ]
+              ],
+              "explanation": "Sabit örneklem büyüklüğünde $\\alpha$'yı çok küçültmek testi aşırı katı hale getirir; bu da $\\beta$'yı artırıp gücü ($1-\\beta$) düşürür."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki gerçek hayat hatalarını Tip I Hata (Yanlış Pozitif) ve Tip II Hata (Yanlış Negatif) olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Tip I Hata (Yanlış Pozitif)",
+                  "items": [
+                    "Etkisiz bir web tasarımını daha iyi sanıp yayına almak",
+                    "Sağlam bir üretim bandını arızalı sanıp durdurmak",
+                    "Masum bir e-postayı spam olarak engellemek"
+                  ]
+                },
+                {
+                  "name": "Tip II Hata (Yanlış Negatif)",
+                  "items": [
+                    "Gerçekten etkili bir ilacı yetersiz örneklemle etkisiz sayıp iptal etmek",
+                    "Hatalı üretilen bir parti ürünü kalite testinden geçirmek",
+                    "Dolandırıcılık işlemini normal işlem sanıp onaylamak"
+                  ]
+                }
+              ],
+              "explanation": "Tip I hata olmayan etkiyi/alarmı varmış gibi görmek; Tip II hata ise var olan gerçek etkiyi veya tehlikeyi gözden kaçırmaktır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte iki örneklem $t$-testi için grup başına örneklem büyüklüğüne ($n$) göre istatistiksel güç eğrileri ($\\alpha = 0.05$) gösterilmektedir. Grafiğe göre grup başına $n = 80$ gözlemle %80 güç hedefine hangi etki büyüklüğünde ulaşılır?",
+              "chart": {
+                "type": "line",
+                "title": "Grup Başına Örneklem (n) ve İstatistiksel Güç (α = 0.05)",
+                "labels": [
+                  "n=20",
+                  "n=40",
+                  "n=80",
+                  "n=120",
+                  "n=200"
+                ],
+                "series": [
+                  {
+                    "name": "Orta Etki (d=0.5)",
+                    "values": [
+                      34,
+                      60,
+                      88,
+                      97,
+                      99
+                    ]
+                  },
+                  {
+                    "name": "Küçük Etki (d=0.2)",
+                    "values": [
+                      9,
+                      14,
+                      24,
+                      34,
+                      51
+                    ]
+                  }
+                ],
+                "x": "Grup Başına Örneklem (n)",
+                "y": "Güç 1-β (%)"
+              },
+              "answer": "Yalnızca orta etkide ($d=0.5$, güç %88); küçük etkide ($d=0.2$) güç yalnızca %24'te kalır.",
+              "distractors": [
+                "Her iki etki büyüklüğünde de %80 güce ulaşılır.",
+                "Yalnızca küçük etkide ($d=0.2$) %80 güce ulaşılır.",
+                "Hiçbirinde ulaşılamaz; orta etki için en az $n=200$ gerekir."
+              ],
+              "explanation": "Grafikten $n=80$ noktasında orta etkinin gücü %88 (>%80), küçük etkinin gücü ise yalnızca %24 olarak okunur."
+            },
+            {
+              "type": "info",
+              "title": "İstatistiksel Anlamlılık vs Pratik Anlamlılık",
+              "body": "Örneklem büyüklüğü $n$ çok büyüdüğünde standart hata $\\sigma/\\sqrt{n}$ sıfıra yaklaşır; bu yüzden iş veya tıp açısından önemsiz minicik bir fark bile $p < 0.001$ ile **istatistiksel olarak anlamlı** çıkabilir. Etkinin gerçek büyüklüğünü ölçekten bağımsız ölçmek için **Cohen's $d$** kullanılır: $$d = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p}$$ (Kabaca $0.2$ küçük, $0.5$ orta, $0.8$ büyük etki.)",
+              "example": "2 milyon kullanıcıda tıklama süresi 0.02 saniye kısalıp $p < 0.0001$ çıksa da mühendislik maliyetine değmeyebilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çok büyük bir örneklemde ($n = 500\\,000$) istatistiksel olarak $p < 0.001$ çıkması, o değişikliğin iş veya klinik açıdan da mutlaka önemli (pratik olarak anlamlı) olduğunu garanti eder.",
+              "answer": false,
+              "explanation": "Devasa $n$ değerlerinde standart hata çok küçüldüğü için önemsiz farklar bile $p < 0.001$ verir; bu yüzden etki büyüklüğü (ör. Cohen's $d$, TL/süre farkı) mutlaka değerlendirilmelidir."
+            },
+            {
+              "type": "multi",
+              "question": "Diğer koşullar sabit tutulduğunda bir hipotez testinin **istatistiksel gücünü ($1 - \\beta$)** artıran etkenler hangileridir?",
+              "answers": [
+                "Örneklem büyüklüğü $n$'yi artırmak",
+                "Gerçek etki büyüklüğünün ($|\\mu_1 - \\mu_0|$) daha büyük olması",
+                "Ölçüm gürültüsünü yani standart sapma $\\sigma$'yı azaltmak"
+              ],
+              "distractors": [
+                "Anlamlılık düzeyini $\\alpha = 0.05$'ten $\\alpha = 0.001$'e düşürmek",
+                "Örneklem büyüklüğünü yarıya indirmek"
+              ],
+              "explanation": "Daha büyük $n$, daha büyük gerçek etki ve daha düşük gürültü $\\sigma$ sinyali netleştirerek gücü artırır; $\\alpha$'yı küçültmek ise sabit $n$'de gücü düşürür."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: Düşük güçlü (ör. %20 güç) bir çalışmada $p = 0.18$ bulunup $H_0$ reddedilemediğinde en makul değerlendirme hangisidir?",
+              "answer": "Çalışma yetersiz örneklem nedeniyle gerçek bir etkiyi kaçırmış (Tip II hata) olabilir; kesin 'etki yok' denemez.",
+              "distractors": [
+                "$H_0$'ın kesin olarak doğru olduğu yüksek güvenle kanıtlanmıştır.",
+                "Bu sonuç mutlaka Tip I hata yapıldığını gösterir.",
+                "Güç düşük olduğu için $p$-değeri $0.05$'ten küçük sayılmalıdır."
+              ],
+              "explanation": "Güç %20 ise $\\beta = 0.80$'dir; gerçek bir etki olsa bile %80 ihtimalle kaçırılacağından $p = 0.18$ sonucu 'etki yok' kanıtı değildir."
+            },
+            {
+              "type": "fill",
+              "text": "Sabit örneklem büyüklüğünde Tip I hata eşiği $\\alpha$'yı çok küçültmek, Tip II hata olasılığı $\\beta$'yı {{artırır}} ve testin istatistiksel gücünü {{düşürür}}; her iki hatayı aynı anda küçültmenin yolu örneklem büyüklüğü $n$'yi artırmaktır.",
+              "distractors": [
+                "azaltır",
+                "yükseltir",
+                "sıfırlar"
+              ],
+              "explanation": "Sabit $n$'de $\\alpha$ ile $\\beta$ arasında ters yönlü bir ödünleşim vardır; hem $\\alpha$'yı hem $\\beta$'yı düşürmek için daha fazla veri ($n$) gerekir."
+            },
+            {
+              "type": "number",
+              "question": "Bir klinik deney tasarımında Tip II hata olasılığı $\\beta = 0.18$ olarak hesaplanmıştır. Bu testin **istatistiksel gücü** yüzde (%) kaçtır?",
+              "answer": 82,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "İstatistiksel güç = 1 - β formülünü kullanıp yüzdeye çevirin.",
+              "solution": "Güç = 1 - β = 1 - 0.18 = 0.82\nYüzde olarak: %82",
+              "explanation": "Testin gerçek bir etkiyi yakalama olasılığı $1 - 0.18 = 0.82$ (%82) olup standart %80 hedefinin üzerindedir."
+            },
+            {
+              "type": "number",
+              "question": "Yeni bir eğitim modülünü alan grubun sınav ortalaması $\\bar{x}_1 = 84$, kontrol grubunun ortalaması $\\bar{x}_2 = 78$ ve birleştirilmiş standart sapma $s_p = 12$ puandır. Etki büyüklüğü **Cohen's $d$** değerini hesaplayın.",
+              "answer": 0.5,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "d = (x̄₁ - x̄₂) / s_p formülünü uygulayın.",
+              "solution": "d = (84 - 78) / 12\nd = 6 / 12 = 0.50 (Orta düzey etki)",
+              "explanation": "İki grup arasındaki fark yarım standart sapmaya eşittir ($d = 0.50$), bu da pratikte orta düzey bir etki anlamına gelir."
+            },
+            {
+              "type": "type",
+              "question": "Gerçekte bir etki varken hipotez testinin sıfır hipotezini doğru biçimde reddedebilme olasılığına ($1 - \\beta$) istatistikte ne ad verilir?",
+              "answer": "istatistiksel güç",
+              "accept": [
+                "güç",
+                "guc",
+                "istatistiksel guc",
+                "test gücü",
+                "test gucu",
+                "power"
+              ],
+              "explanation": "Bir testin gerçek etkiyi saptama duyarlılığı olan $1 - \\beta$ ölçütüne istatistiksel güç (test gücü / power) denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Ki-Kare, ANOVA ve A/B Testi Uygulamaları",
+      "description": "Kategorik veride Ki-Kare testleri, çoklu grup kıyaslamasında tek yönlü ANOVA, A/B testi tasarımı ile erken durdurma ve çoklu test tuzakları.",
+      "emoji": "🧪",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Ki-Kare (χ²) Uyum ve Bağımsızlık Testleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kategorik Veride Ki-Kare ($\\chi^2$) İstatistiği",
+              "body": "Ortalama yerine **kategorik frekans sayımlarıyla** çalışırken **Ki-Kare ($\\chi^2$) testi** kullanılır. Gözlenen frekanslar ($O$) ile sıfır hipotezi altında beklenen frekanslar ($E$) arasındaki sapma şu istatistikle ölçülür: $$\\chi^2 = \\sum \\frac{(O - E)^2}{E}$$ İki temel biçimi vardır: tek değişkenli **uyum iyiliği testi** ($df = k - 1$) ve iki değişkenli **bağımsızlık testi** ($df = (r-1)(c-1)$).",
+              "example": "Bir zarın 6 yüzü adil mi diye bakmak uyum testi; cihaz türü (iOS/Android) ile satın alma ilişkisini sınamak bağımsızlık testidir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir abonelik platformunda kullanıcıların abonelik planı (Temel / Standart / Pro) ile ödeme yönteminin (Kart / Havale / Cüzdan) ilişkili olup olmadığını incelemek için en uygun test hangisidir?",
+              "answer": "Ki-Kare ($\\chi^2$) bağımsızlık testi",
+              "distractors": [
+                "Eşleştirilmiş $t$-testi",
+                "Tek örneklem $z$-testi",
+                "Basit doğrusal regresyon eğim testi"
+              ],
+              "explanation": "İki kategorik değişkenin çapraz tablodaki ilişkisi Ki-Kare bağımsızlık testiyle ($H_0$: iki değişken bağımsızdır) sınanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ki-Kare ($\\chi^2$) istatistiği, ham gözlem sayıları yerine doğrudan yüzdelik oranlar (%) üzerinden hesaplanmalıdır.",
+              "answer": false,
+              "explanation": "Ki-Kare testi mutlaka **ham frekans (adet)** verisiyle hesaplanır; yüzdeler örneklem büyüklüğü bilgisini yok ederek $\\chi^2$ değerini ve $p$-değerini tamamen bozar."
+            },
+            {
+              "type": "match",
+              "question": "Ki-Kare testi türlerini ve kavramlarını doğru özellikleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Uyum İyiliği Testi",
+                  "Tek kategorik dağılımı beklenen oranlarla kıyaslar ($df = k - 1$)"
+                ],
+                [
+                  "Bağımsızlık Testi",
+                  "$r \\times c$ çapraz tabloda ilişki arar ($df = (r-1)(c-1)$)"
+                ],
+                [
+                  "$\\chi^2 = 0$ olması",
+                  "Tüm hücrelerde gözlenen ve beklenen frekanslar bire bir eşittir"
+                ],
+                [
+                  "Sağ Kuyruk Testi",
+                  "Büyük $\\chi^2$ değerleri $H_0$'dan büyük sapma anlamına gelir"
+                ]
+              ],
+              "explanation": "Kareli sapmalar daima negatif olmadığından $\\chi^2 \\ge 0$ olup büyük sapmalar sağ kuyrukta ret bölgesine düşer."
+            },
+            {
+              "type": "info",
+              "title": "Beklenen Hücre Frekansı ve Geçerlilik Koşulları",
+              "body": "Bağımsızlık testinde $H_0$ (bağımsızlık) doğruysa her hücrenin beklenen frekansı şu formülle bulunur: $$E_{ij} = \\frac{\\text{Satır Toplamı} \\times \\text{Sütun Toplamı}}{\\text{Genel Toplam}}$$ $\\chi^2$ yaklaşımının geçerli olması için gözlemler bağımsız olmalı ve beklenen frekansların tamamı $E_{ij} \\ge 5$ kuralını sağlamalıdır (aksi halde kategoriler birleştirilir veya Fisher kesin testi kullanılır).",
+              "example": "Toplam 100 kişilik tabloda bir satırda 40, bir sütunda 25 kişi varsa o hücrenin beklenen sayısı $(40 \\times 25)/100 = 10$'dur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ki-Kare testinde beklenen hücre frekansı için standart geçerlilik kuralı nedir?",
+              "back": "Gözlemler birbirinden bağımsız olmalı ve çapraz tablodaki tüm hücrelerde beklenen frekanslar en az 5 olmalıdır ($E \\ge 5$)."
+            },
+            {
+              "type": "fill",
+              "text": "Ki-Kare testinde formül daima {{ham frekans}} değerleriyle uygulanır ve $H_0$'ın geçerli $\\chi^2$ dağılımına yakınsaması için tüm hücrelerde beklenen sayının en az {{5}} olması istenir.",
+              "distractors": [
+                "yüzdelik oran",
+                "30",
+                "10"
+              ],
+              "explanation": "Ki-Kare sayım tabanlı bir testtir (yüzde kullanılmaz) ve küçük beklenen frekanslarda ($E < 5$) yaklaşım bozulur."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki üniteden hatırlama: Bir Ki-Kare bağımsızlık testinde $p = 0.008$ bulunmuştur ($\\alpha = 0.05$). Doğru istatistiksel sonuç nedir?",
+              "answer": "$H_0$ (bağımsızlık) reddedilir; iki kategorik değişken arasında istatistiksel olarak anlamlı bir ilişki vardır.",
+              "distractors": [
+                "$H_0$ reddedilemez; iki değişken birbirinden bağımsızdır.",
+                "Birinci değişkenin ikinci değişkene doğrudan neden olduğu kanıtlanmıştır.",
+                "İki değişkenin bağımsız olma olasılığı kesinlikle %0.8'dir."
+              ],
+              "explanation": "$p = 0.008 < 0.05$ olduğundan bağımsızlık hipotezi reddedilir; ancak gözlemsel çapraz tablo tek başına nedensellik kanıtlamaz."
+            },
+            {
+              "type": "number",
+              "question": "Müşteri segmenti ($2$ satır: Bireysel, Kurumsal) ile tercih edilen destek kanalı ($3$ sütun: Telefon, E-posta, Canlı Sohbet) için kurulan $2 \\times 3$ çapraz tabloda Ki-Kare bağımsızlık testinin serbestlik derecesi ($df$) kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "df = (r - 1) × (c - 1) formülünü uygulayın.",
+              "solution": "r = 2 satır, c = 3 sütun\ndf = (2 - 1) × (3 - 1) = 1 × 2 = 2",
+              "explanation": "$2 \\times 3$ tablonun serbestlik derecesi $(2-1)(3-1) = 2$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Toplam $N = 200$ kullanıcıyla yapılan bir çapraz tabloda \"Mobil Kullanıcı\" satır toplamı $80$, \"Satın Aldı\" sütun toplamı $50$'dir. İki değişken bağımsız olsaydı \"Mobil ve Satın Aldı\" hücresinin beklenen frekansı ($E$) kaç olurdu?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "kullanıcı",
+              "hint": "E = (Satır Toplamı × Sütun Toplamı) / Genel Toplam.",
+              "solution": "E = (80 × 50) / 200\nE = 4000 / 200 = 20 kullanıcı",
+              "explanation": "Bağımsızlık altında satır ve sütun oranları çarpılır: $(80 \\cdot 50)/200 = 20$ kullanıcı beklenir."
+            },
+            {
+              "type": "build",
+              "question": "Ki-Kare ($\\chi^2$) test istatistiğinin her bir hücre için katkı formülünü doğru sırayla oluşturun.",
+              "answer": [
+                "$\\chi^2$",
+                "$=$",
+                "$\\sum$",
+                "$\\frac{(O - E)^2}{E}$"
+              ],
+              "distractors": [
+                "$\\frac{(O - E)}{O}$",
+                "$\\sqrt{n}$"
+              ],
+              "explanation": "Her hücrede gözlenen ile beklenen farkının karesi beklenen frekansa bölünüp toplanır."
+            },
+            {
+              "type": "number",
+              "question": "Bir ürünün $3$ renk seçeneğinin eşit tercih edildiği iddia ediliyor ($N = 60$ satış, her renk için beklenen $E = 20$). Gözlenen satışlar sırasıyla $26$, $18$ ve $16$ ise Ki-Kare uyum testi istatistiği $\\chi^2$ kaçtır?",
+              "answer": 2.8,
+              "tolerance": 0.02,
+              "unit": "",
+              "hint": "Her renk için (O - 20)^2 / 20 hesaplayıp üçünü toplayın.",
+              "solution": "Renk 1: (26 - 20)^2 / 20 = 36 / 20 = 1.8\nRenk 2: (18 - 20)^2 / 20 = 4 / 20 = 0.2\nRenk 3: (16 - 20)^2 / 20 = 16 / 20 = 0.8\nToplam χ^2 = 1.8 + 0.2 + 0.8 = 2.8",
+              "explanation": "Üç kategorinin katkıları toplamı $1.8 + 0.2 + 0.8 = 2.8$ olarak bulunur ($df = 3 - 1 = 2$)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tek Yönlü ANOVA ve F-Oranı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Üç veya Daha Fazla Grubu Kıyaslamak: Tek Yönlü ANOVA",
+              "body": "$k \\ge 3$ grubun ortalamasını kıyaslarken her çift için ayrı $t$-testi yapmak Tip I hatayı hızla şişirir (ör. $4$ grupta $6$ test yapılırsa hata %5'ten %26.5'e çıkar). **Tek yönlü ANOVA** tüm grupları tek bir testte sınar: $H_0: \\mu_1 = \\mu_2 = \\dots = \\mu_k$, $H_1$: **en az bir grup ortalaması farklıdır**.",
+              "example": "Üç farklı fiyatlandırma sayfasının ortalama gelirini tek bir ANOVA testiyle eşzamanlı kıyaslayabiliriz."
+            },
+            {
+              "type": "choice",
+              "question": "$4$ farklı gübre türünün ortalama verimini kıyaslayan tek yönlü ANOVA testinde alternatif hipotez ($H_1$) nasıl ifade edilir?",
+              "answer": "En az bir gübre türünün gerçek ortalama verimi diğerlerinden farklıdır.",
+              "distractors": [
+                "Dört gübre türünün tamamı birbirinden farklı ortalamaya sahiptir.",
+                "Birinci gübre türü diğer üçünden kesinlikle daha yüksek verim verir.",
+                "Grupların varyansları birbirine tamamen eşittir."
+              ],
+              "explanation": "ANOVA'nın $H_0$ hipotezi tüm ortalamaların eşitliğidir; bunun değili ise hepsinin farklı olması değil, **en az birinin** farklı olmasıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek yönlü ANOVA sonucunda $F$-istatistiğinin istatistiksel olarak anlamlı çıkması ($p < 0.05$), tüm grup çiftlerinin birbirinden anlamlı derecede farklı olduğunu kanıtlar.",
+              "answer": false,
+              "explanation": "Anlamlı bir ANOVA sonucu yalnızca 'en az bir grup farklı' der; hangi spesifik çiftlerin (ör. A-B mi, B-C mi) farklı olduğunu bulmak için **post-hoc** testi gerekir."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte her birinde eşit sayıda ($n = 20$) gün ölçülen $3$ reklam tasarımının ortalama günlük tıklama sayıları verilmiştir. ANOVA hesaplamasında kullanılacak **genel ortalama ($\\bar{x}_{\\text{genel}}$)** kaç tıklamadır?",
+              "chart": {
+                "type": "bar",
+                "title": "3 Reklam Tasarımında Ortalama Günlük Tıklama (Her Grup n = 20)",
+                "labels": [
+                  "Tasarım A",
+                  "Tasarım B",
+                  "Tasarım C"
+                ],
+                "values": [
+                  42,
+                  54,
+                  48
+                ],
+                "x": "Reklam Tasarımı",
+                "y": "Ortalama Tıklama"
+              },
+              "answer": 48,
+              "tolerance": 0,
+              "unit": "tıklama",
+              "hint": "Tüm gruplar eşit büyüklükte (n=20) olduğundan üç grup ortalamasının aritmetik ortalaması genel ortalamayı verir.",
+              "solution": "Grafikten grup ortalamaları: 42, 54 ve 48.\nEşit grup boyutlarında genel ortalama = (42 + 54 + 48) / 3\n= 144 / 3 = 48 tıklama",
+              "explanation": "Grup boyutları eşit olduğundan genel ortalama $(42+54+48)/3 = 48$ tıklamadır; ANOVA bu $48$'den grup sapmalarını grup içi gürültüyle kıyaslar."
+            },
+            {
+              "type": "info",
+              "title": "$F$-Oranı, Serbestlik Dereceleri ve Post-Hoc Testi",
+              "body": "ANOVA toplam değişkenliği ikiye böler: $SS_{\\text{Toplam}} = SS_{\\text{Arası}} + SS_{\\text{İçi}}$. Her kareler toplamı kendi serbestlik derecesine ($df_1 = k - 1$ ve $df_2 = N - k$) bölünerek ortalama kareler ($MS$) elde edilir ve **$F$-oranı** hesaplanır: $$F = \\frac{MS_{\\text{Gruplar Arası}}}{MS_{\\text{Grup İçi}}}$$ Anlamlı $F$ sonrası farkın kaynağını bulmak için **Tukey HSD** gibi post-hoc testler uygulanır.",
+              "example": "Grup ortalamaları arası fark (sinyal) grup içi rastgele dalgalanmadan (gürültü) ne kadar büyükse $F$ o kadar $1$'den büyük çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Tek yönlü ANOVA bileşenlerini doğru açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$MS_{\\text{Gruplar Arası}}$",
+                  "Grup ortalamalarının genel ortalamadan sapması (sinyal)"
+                ],
+                [
+                  "$MS_{\\text{Grup İçi}}$",
+                  "Aynı grup içindeki bireysel rastgele dalgalanma (gürültü)"
+                ],
+                [
+                  "$F$-oranı",
+                  "Gruplar arası varyansın grup içi varyansa oranı ($MS_B / MS_W$)"
+                ],
+                [
+                  "Post-Hoc Testi (Tukey HSD)",
+                  "Anlamlı ANOVA sonrası hangi grup çiftlerinin farklı olduğunu bulur"
+                ]
+              ],
+              "explanation": "ANOVA bir sinyal/gürültü oranı ($F$) kurar; $H_0$ doğruysa $F \\approx 1$ civarında, gruplar gerçekten farklıysa $F \\gg 1$ çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: Ki-Kare bağımsızlık testi ile tek yönlü ANOVA arasındaki temel veri tipi farkı nedir?",
+              "answer": "Ki-Kare iki kategorik değişkeni, tek yönlü ANOVA ise bir kategorik (grup) ile bir sayısal (sonuç) değişkeni inceler.",
+              "distractors": [
+                "Ki-Kare yalnızca $2$ grup için, ANOVA yalnızca $3$ grup için çalışır.",
+                "Ki-Kare sayısal ortalamaları, ANOVA ise yalnızca frekans sayımlarını kıyaslar.",
+                "Her ikisi de iki sürekli sayısal değişkenin korelasyonunu ölçer."
+              ],
+              "explanation": "Kategorik $\\times$ Kategorik için Ki-Kare; Kategorik ($k \\ge 3$ grup) $\\to$ Sayısal ortalama kıyaslaması için tek yönlü ANOVA kullanılır."
+            },
+            {
+              "type": "fill",
+              "text": "ANOVA'da $F$-istatistiği {{gruplar arası}} ortalama karenin {{grup içi}} ortalama kareye bölünmesiyle bulunur; bu oran $1$'den ne kadar büyükse $H_0$'a karşı kanıt o kadar güçlenir.",
+              "distractors": [
+                "toplam",
+                "medyan",
+                "örneklem büyüklüğü"
+              ],
+              "explanation": "$F = MS_{\\text{Gruplar Arası}} / MS_{\\text{Grup İçi}}$ sinyalin gürültüye oranıdır; sinyal baskınsa $F$ büyür ve $p$-değeri küçülür."
+            },
+            {
+              "type": "order",
+              "question": "Üç veya daha fazla grubun ortalamasını kıyaslama iş akışını doğru sıraya dizin.",
+              "items": [
+                "Bağımsızlık, normallik ve gruplar arası eşit varyans varsayımlarını kontrol et",
+                "Tek yönlü ANOVA ile $F$-oranını ve genel $p$-değerini hesapla",
+                "$p < \\alpha$ ise $H_0$'ı reddet; değilse analizi burada sonlandır",
+                "Hangi spesifik grup çiftlerinin farklı olduğunu görmek için Tukey HSD gibi bir post-hoc test uygula"
+              ],
+              "explanation": "Önce varsayımlar ve genel ANOVA $F$-testi yapılır; yalnızca genel test anlamlı çıkarsa çoklu hata kontrollü post-hoc karşılaştırmaya geçilir."
+            },
+            {
+              "type": "number",
+              "question": "$k = 4$ farklı öğretim yönteminin denendiği bir çalışmada toplam $N = 44$ öğrenci yer alıyor. Tek yönlü ANOVA'da **grup içi (payda) serbestlik derecesi** ($df_2 = N - k$) kaçtır?",
+              "answer": 40,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "df_2 = Toplam gözlem sayısı (N) - Grup sayısı (k).",
+              "solution": "N = 44, k = 4\ndf_1 (gruplar arası) = k - 1 = 3\ndf_2 (grup içi) = N - k = 44 - 4 = 40",
+              "explanation": "Pay serbestlik derecesi $df_1 = 3$, payda (grup içi hata) serbestlik derecesi ise $df_2 = 44 - 4 = 40$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Bir ANOVA tablosunda gruplar arası ortalama kare $MS_{\\text{Arası}} = 72$ ve grup içi ortalama kare $MS_{\\text{İçi}} = 18$ olarak raporlanmıştır. **$F$-test istatistiği** kaçtır?",
+              "answer": 4,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "F = MS_Arası / MS_İçi oranını hesaplayın.",
+              "solution": "F = MS_Arası / MS_İçi\nF = 72 / 18 = 4",
+              "explanation": "Gruplar arası varyans grup içi varyansın $4$ katıdır ($F = 4.0$)."
+            },
+            {
+              "type": "type",
+              "question": "Tek yönlü ANOVA anlamlı ($p < \\alpha$) çıktıktan sonra hangi belirli grup çiftlerinin farklı olduğunu saptamak için yapılan takip testlerinin genel adı nedir? (Ör. Tukey HSD)",
+              "answer": "post-hoc",
+              "accept": [
+                "post hoc",
+                "Post-hoc",
+                "Post hoc",
+                "Tukey",
+                "Tukey HSD",
+                "post-hoc testi",
+                "post hoc testi"
+              ],
+              "explanation": "Anlamlı ANOVA sonrası ikili farkları Tip I hata kontrolüyle araştıran testlere post-hoc testler (en yaygın örneği Tukey HSD) denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "A/B Testi Tasarımı: Rastgele Atama ve Metrik Seçimi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "A/B Testi: Kontrollü Deney ve Rastgele Atama",
+              "body": "**A/B testi**, kullanıcıları mevcut deneyim (**Kontrol — A**) ve yeni değişiklik (**Varyant — B**) gruplarına **rastgele atayarak** nedensel etkiyi ölçen kontrollü bir deneydir. Rastgele atama; cihaz, saat, harcama alışkanlığı gibi hem bilinen hem bilinmeyen karıştırıcı değişkenleri iki grupta dengeler ve gözlemsel korelasyon tuzaklarını ortadan kaldırır.",
+              "example": "Hafta içi A tasarımını, hafta sonu B tasarımını göstermek rastgele atama değildir; haftalık davranış farkı sonucu bozar."
+            },
+            {
+              "type": "choice",
+              "question": "Bir A/B testinde kullanıcıları Kontrol (A) ve Varyant (B) gruplarına **rastgele atamanın** en temel bilimsel amacı nedir?",
+              "answer": "Karıştırıcı değişkenleri iki grupta istatistiksel olarak dengeleyip farkın nedensel olarak tasarımdan kaynaklandığını güvenceye almak.",
+              "distractors": [
+                "Örneklem büyüklüğünü yarıya indirerek testi daha hızlı bitirmek.",
+                "Varyant B grubuna yalnızca en aktif müşterilerin düşmesini sağlamak.",
+                "Ölçüm gürültüsünü ($\\sigma$) tamamen sıfıra indirmek."
+              ],
+              "explanation": "Rastgele atama (randomization), seçilim yanlılığını ve dış karıştırıcıları iki grupta dengeleyerek nedensel çıkarımın temelini kurar."
+            },
+            {
+              "type": "categorize",
+              "question": "Bir e-ticaret arama algoritması A/B testi için aşağıdaki unsurları doğru kategoriye yerleştirin.",
+              "categories": [
+                {
+                  "name": "Birincil Başarı Metriği (OEC)",
+                  "items": [
+                    "Arama sonrası satın alma dönüşüm oranı",
+                    "Kullanıcı başına ortalama gelir"
+                  ]
+                },
+                {
+                  "name": "Koruyucu Metrik (Guardrail)",
+                  "items": [
+                    "Arama sayfası yüklenme süresi (ms)",
+                    "Uygulama çökme (crash) ve hata oranı"
+                  ]
+                },
+                {
+                  "name": "Hatalı Tasarım Kararı",
+                  "items": [
+                    "iOS kullanıcılarını A'ya, Android kullanıcılarını B'ye atamak",
+                    "Eski müşterileri A'da tutup yeni üyeleri B'ye yönlendirmek"
+                  ]
+                }
+              ],
+              "explanation": "Birincil metrik iş hedefini, koruyucu metrikler teknik/deneyim zararını izler; segmentlere göre ayırmak rastgele atamayı bozar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Trafiği kolayca bölmek için İstanbul'daki kullanıcılara A tasarımını, Ankara'daki kullanıcılara B tasarımını göstermek geçerli bir rastgele A/B testidir.",
+              "answer": false,
+              "explanation": "Şehirler arası gelir, internet hızı ve tüketim alışkanlığı farklılıkları sonuçla karışır; gerçek A/B testinde atama kullanıcı kimliği bazında rastgele yapılır."
+            },
+            {
+              "type": "info",
+              "title": "MDE, Deney Süresi ve Örneklem Oranı Uyuşmazlığı (SRM)",
+              "body": "Deneye başlamadan önce anlamlı sayılacak en küçük iyileşme (**MDE — Minimum Algılanabilir Etki**), $\\alpha = 0.05$ ve %80 güçle gerekli $n$ hesaplanır. Hafta içi/sonu döngüsünü kapsamak için test genellikle en az $1$–$2$ tam hafta sürer. Beklenen %50/%50 trafik bölünmesinden ciddi sapma varsa buna **SRM** denir ve veri hattı hatasına işaret eder.",
+              "example": "%50/%50 planlanan testte $A=5200$, $B=4800$ kullanıcı birikmişse Ki-Kare uyum testiyle SRM alarmı yakalanır ve sonuçlara güvenilmez."
+            },
+            {
+              "type": "flashcard",
+              "front": "A/B testinde koruyucu metrik (guardrail metric) neden takip edilir?",
+              "back": "Birincil metrik (ör. tıklama) artarken sayfa hızının düşmesi, hata oranının veya abonelik iptallerinin artması gibi gizli zararları yakalamak için takip edilir."
+            },
+            {
+              "type": "multi",
+              "question": "Bilimsel olarak güvenilir bir A/B testinde **veri toplamaya başlamadan önce** (test protokolünde) hangileri kesinleştirilmelidir?",
+              "answers": [
+                "Tek ve net bir birincil başarı metriği (OEC) ile koruyucu metrikler",
+                "Anlamlılık düzeyi ($\\alpha$), hedeflenen güç ($1-\\beta$) ve MDE'ye göre gerekli örneklem $n$",
+                "En az bir tam haftalık döngüyü kapsayan sabit deney süresi"
+              ],
+              "distractors": [
+                "Testin hangi günde $p < 0.05$ olursa o an durdurulacağı kuralı",
+                "Sonuç olumlu çıkmazsa kullanılacak yedek alt segment listesi"
+              ],
+              "explanation": "Metrikler, MDE, örneklem büyüklüğü ve deney süresi önceden sabitlenmelidir; aksi halde seçici raporlama ve yanlış pozitif riski doğar."
+            },
+            {
+              "type": "choice",
+              "question": "Bu ünitenin ilk dersinden hatırlama: %50 / %50 bölünmesi planlanan bir A/B testinde $10\\,000$ kullanıcı sonunda Kontrol'de $5250$, Varyant'ta $4750$ kullanıcı görüldü. Bu **SRM (Örneklem Oranı Uyuşmazlığı)** şüphesi hangi istatistiksel testle denetlenir?",
+              "answer": "Ki-Kare ($\\chi^2$) uyum iyiliği testi",
+              "distractors": [
+                "Tek yönlü ANOVA $F$-testi",
+                "Eşleştirilmiş $t$-testi",
+                "Basit doğrusal regresyon $R^2$ testi"
+              ],
+              "explanation": "Gözlenen ($5250, 4750$) sayımları beklenen ($5000, 5000$) sayımlarla kıyaslayan test Ki-Kare uyum testidir ($\\chi^2 = 25, p < 0.001$: ciddi SRM!)."
+            },
+            {
+              "type": "fill",
+              "text": "A/B testinde iş açısından yakalamaya değer görülen en küçük iyileşmeye {{MDE}} denir; hedeflenen %50/%50 trafik bölünmesinin teknik bir hata nedeniyle bozulmasına ise {{SRM}} adı verilir.",
+              "distractors": [
+                "ANOVA",
+                "CLT",
+                "VIF"
+              ],
+              "explanation": "MDE (Minimum Detectable Effect) örneklem planlamasını belirler; SRM (Sample Ratio Mismatch) ise rastgeleleştirme/loglama arızasını ele verir."
+            },
+            {
+              "type": "order",
+              "question": "Uçtan uca sağlıklı bir A/B testi yürütme adımlarını doğru sıraya dizin.",
+              "items": [
+                "Hipotezi, birincil metriği (OEC) ve koruyucu metrikleri tanımla",
+                "MDE, $\\alpha=0.05$ ve %80 güç ile gerekli örneklem $n$ ve süreyi hesapla",
+                "Kullanıcıları rastgele ata, veri toplarken SRM ve teknik hataları izle",
+                "Planlanan örneklem tamamlanınca hipotez testini çalıştır ve pratik etkiyle karar ver"
+              ],
+              "explanation": "Önce tasarım ve güç hesabı yapılır, sonra rastgele deney koşulur (SRM izlenir) ve en son planlanan $n$ bitince karar verilir."
+            },
+            {
+              "type": "number",
+              "question": "Bir A/B testinde Kontrol (A) grubunun dönüşüm oranı %4.0, Varyant (B) grubunun dönüşüm oranı %4.6 bulunmuştur. Varyant B'nin **göreceli artış (relative lift)** oranı yüzde (%) kaçtır?",
+              "answer": 15,
+              "tolerance": 0.1,
+              "unit": "%",
+              "hint": "Göreceli artış = [(B - A) / A] × 100 formülünü kullanın.",
+              "solution": "Mutlak fark = 4.6 - 4.0 = 0.6 yüzde puan\nGöreceli artış = (0.6 / 4.0) × 100 = 0.15 × 100 = %15",
+              "explanation": "Mutlak fark $0.6$ yüzde puan iken taban %4.0'e kıyasla göreceli artış $0.6 / 4.0 = \\%15$'tir; raporlarda ikisi birlikte verilmelidir."
+            },
+            {
+              "type": "build",
+              "question": "İki grubun dönüşüm oranlarını kıyaslayan bir A/B testinin standart sıfır hipotezini ($H_0$) oluşturun.",
+              "answer": [
+                "$H_0:$",
+                "$p_B$",
+                "$-$",
+                "$p_A$",
+                "$= 0$"
+              ],
+              "distractors": [
+                "$\\hat{p}_B$",
+                "$> 0$"
+              ],
+              "explanation": "Sıfır hipotezi kitle oranları ($p_A, p_B$) arasında fark olmadığını ($p_B - p_A = 0$) ifade eder."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Erken Durdurma (Peeking), Çoklu Test Tuzağı ve A/B Vaka Çalışması",
+          "context": "Bir e-ticaret ekibi, ödeme sayfasındaki yeni \"Tek Tıkla Satın Al\" düğmesini test etmek için $14$ günlük bir A/B testi planladı (hedef grup başına $n = 10\\,000$ kullanıcı, $\\alpha = 0.05$). Ürün yöneticisi sonuç paneline her gün bakıyor; 3. günde $p = 0.038$ görünce \"kazandık, testi bugün bitirip herkese açalım!\" diyor. Ayrıca analiz ekibi aynı deneyde $5$ farklı metrikte (tıklama, sepet ekleme, ödeme, kupon kullanımı, mobil dönüşüm) ayrı ayrı $\\alpha = 0.05$ ile test çalıştırmış durumda.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Erken Durdurma (Peeking) Neden Yanlış Pozitifi Patlatır?",
+              "body": "Klasik $z$/$t$-testleri, veriye **yalnızca bir kez** planlanan örneklem ($n$) tamamlandığında bakılacağını varsayar. Her gün sonuçlara bakıp $p < 0.05$ gördüğünüz ilk anda testi durdurmak (**peeking / erken durdurma**), rastgele dalgalanmalara kazanma şansı tanır ve gerçek Tip I hata oranını %5'ten kolayca **%20–30'lara** fırlatır.",
+              "example": "Bağlamdaki 3. günde $p=0.038$ çıkması geçici bir rastgele sıçrama veya hafta içi etkisi olabilir; 14. günde fark kaybolabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka bağlamında ürün yöneticisinin 3. günde $p = 0.038$ görüp testi hemen sonlandırmasının en kritik istatistiksel riski nedir?",
+              "answer": "Tekrarlı kontrol (peeking) nedeniyle yanlış pozitif (Tip I hata) oranı nominal %5'in çok üzerine çıkar ve sahte bir kazanan seçilebilir.",
+              "distractors": [
+                "Örneklem küçüldüğü için $p$-değeri matematiksel olarak geçersiz (negatif) olur.",
+                "Rastgele atama 3. günden sonra kendiliğinden bozulur.",
+                "Tip I hata oranı %5'ten %0.1'e düşer."
+              ],
+              "explanation": "Her gün bakıp $p<0.05$ görünce durmak, şansa bağlı geçici dalgalanmaları yakalama şansını katlayarak Tip I hatayı dramatik biçimde şişirir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir A/B testinde her gün $p$-değerini kontrol edip herhangi bir gün $p < 0.05$ çıktığında testi durdurursak, toplam yanlış pozitif oranımız hâlâ %5 düzeyinde kalır.",
+              "answer": false,
+              "explanation": "Sabit ufuklu (fixed-horizon) testlerde her ek kontrol yeni bir yanlış alarm şansı doğurur; erken durdurma gerekiyorsa özel ardışık test (sequential testing) yöntemleri kullanılmalıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Vaka bağlamında ekibin aynı deneyde $5$ farklı metrikte düzeltmesiz $\\alpha = 0.05$ ile ayrı ayrı test yapması hakkında hangileri doğrudur?",
+              "answers": [
+                "Hiçbir metrikte gerçek etki olmasa bile en az birinde şans eseri $p < 0.05$ bulma olasılığı %5'ten çok daha yüksektir.",
+                "Bağımsız 5 testte en az bir yanlış pozitif olasılığı $1 - (0.95)^5 \\approx \\%22.6$'ya yükselir.",
+                "Önceden tek bir birincil metrik seçmek veya Bonferroni gibi çoklu test düzeltmesi uygulamak gerekir."
+              ],
+              "distractors": [
+                "Metrik sayısı arttıkça genel yanlış pozitif riski her zaman %5'in altına iner.",
+                "5 testten yalnızca biri $p=0.04$ çıkarsa diğer 4 metriği gizleyip sadece onu raporlamak yeterlidir."
+              ],
+              "explanation": "Çoklu test (multiple testing) aile bazlı hata oranını şişirir; yalnızca anlamlı çıkanı seçip raporlamak ise p-hacking (kiraz toplama) tuzağıdır."
+            },
+            {
+              "type": "info",
+              "title": "Aile Bazlı Hata (FWER), Bonferroni ve Yenilik Etkisi",
+              "body": "$m$ bağımsız testin her biri $\\alpha$ düzeyinde yapıldığında en az bir yanlış pozitif bulma olasılığı **FWER** $= 1 - (1-\\alpha)^m$ olur. Bunu kontrol etmenin en yalın yolu **Bonferroni düzeltmesidir**: her test için yeni eşik $$\\alpha_{\\text{Bonf}} = \\frac{\\alpha}{m}$$ alınır. Ayrıca ilk günlerde kullanıcıların meraktan tıklamasıyla oluşan geçici sıçramaya **yenilik etkisi (novelty effect)** denir.",
+              "example": "Bağlamdaki 5 metrik için $\\alpha = 0.05$ toplam riskini korumak adına Bonferroni her metriğe $0.05 / 5 = 0.01$ eşiği koyar."
+            },
+            {
+              "type": "match",
+              "question": "A/B testi tuzaklarını ve çözüm yöntemlerini açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Peeking (Erken Durdurma)",
+                  "Planlanan $n$ bitmeden $p<0.05$ görünce testi kesip Tip I hatayı şişirmek"
+                ],
+                [
+                  "FWER",
+                  "Çoklu testlerde en az bir yanlış pozitif elde etme olasılığı"
+                ],
+                [
+                  "Bonferroni Düzeltmesi",
+                  "Anlamlılık eşiğini test sayısına bölerek ($\\alpha/m$) sıkılaştırmak"
+                ],
+                [
+                  "Yenilik Etkisi (Novelty)",
+                  "Yeni özelliğe ilk günlerdeki geçici merakın zamanla sönümlenmesi"
+                ]
+              ],
+              "explanation": "Bu dört kavram, gerçek dünya ürün ve veri bilimi deneylerinde yanlış kararları önleyen temel savunma hattıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Ünite 3'ten hatırlama: Bonferroni düzeltmesiyle $m = 10$ test için eşiği $\\alpha = 0.05$'ten $\\alpha_{\\text{Bonf}} = 0.005$'e düşürmenin, sabit örneklem büyüklüğünde yan etkisi nedir?",
+              "answer": "Tip II hata ($\\beta$) artar ve her bir testin istatistiksel gücü ($1-\\beta$) düşer.",
+              "distractors": [
+                "İstatistiksel güç ($1-\\beta$) yükselir ve $\\beta$ sıfırlanır.",
+                "Standart hata $\\text{SE}$ küçülür.",
+                "Örneklem büyüklüğü $n$ otomatik olarak $10$ katına çıkar."
+              ],
+              "explanation": "Sabit $n$'de $\\alpha$'yı çok sıkılaştırmak (Bonferroni muhafazakarlığı) yanlış pozitifleri engeller ama gerçek etkileri kaçırma ($\\beta$) riskini artırır."
+            },
+            {
+              "type": "fill",
+              "text": "Çoklu test sorununda $m$ bağımsız hipotez için Bonferroni düzeltmesi her testin anlamlılık eşiğini {{alfa/m}} olarak belirler; yalnızca $p<0.05$ çıkan metriği seçip diğerlerini saklama yanlılığına ise {{p-hacking}} denir.",
+              "distractors": [
+                "m*alfa",
+                "randomizasyon",
+                "standartlaştırma"
+              ],
+              "explanation": "Bonferroni $\\alpha/m$ ile aile bazlı Tip I hatayı sınırlar; sadece anlamlı sonucu seçmek p-hacking (kiraz toplama) olarak bilinir."
+            },
+            {
+              "type": "number",
+              "question": "Vaka bağlamında aynı anda test edilen $m = 5$ metrik için genel aile bazlı hata oranını $\\alpha = 0.05$ düzeyinde tutmak adına **Bonferroni düzeltilmiş anlamlılık eşiği** ($\\alpha_{\\text{Bonf}}$) kaç olmalıdır?",
+              "answer": 0.01,
+              "tolerance": 0.0005,
+              "unit": "",
+              "hint": "α_Bonf = α / m formülünde α = 0.05 ve m = 5 yerleştirin.",
+              "solution": "α_Bonf = α / m = 0.05 / 5 = 0.01\nHer bir metrik artık p <= 0.01 ise anlamlı sayılır.",
+              "explanation": "Beş ayrı test yapıldığında Bonferroni eşiği $0.05 / 5 = 0.01$ olur; 3. gündeki $p = 0.038$ bu eşiği zaten geçemez."
+            },
+            {
+              "type": "number",
+              "question": "Gerçekte hiçbir etki yokken ($H_0$ doğru) birbirinden bağımsız $m = 2$ farklı metrik ayrı ayrı $\\alpha = 0.05$ düzeyinde test ediliyor. En az birinde yanlış pozitif çıkma olasılığı (FWER) yüzde (%) kaçtır?",
+              "answer": 9.75,
+              "tolerance": 0.05,
+              "unit": "%",
+              "hint": "FWER = 1 - (1 - 0.05)^2 hesabını yapıp yüzdeye çevirin.",
+              "solution": "Her iki testte de hata yapmama olasılığı = 0.95 × 0.95 = 0.9025\nFWER = 1 - 0.9025 = 0.0975\nYüzde olarak: %9.75",
+              "explanation": "Yalnızca $2$ bağımsız testte bile aile bazlı yanlış pozitif olasılığı %5'ten %9.75'e neredeyse iki katına çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka bağlamındaki \"Tek Tıkla Satın Al\" düğmesi ilk $3$ günde tıklamalarda belirgin sıçrama yapıp 10. günden itibaren eski kontrol seviyesine geri döndüyse, bu durum en iyi hangi kavramla açıklanır?",
+              "answer": "Yenilik etkisi (novelty effect)",
+              "distractors": [
+                "Örneklem oranı uyuşmazlığı (SRM)",
+                "Merkezi Limit Teoremi ihlali",
+                "Taban oranı ihmali (base-rate fallacy)"
+              ],
+              "explanation": "Mevcut kullanıcıların yeni görünen düğmeye ilk günlerde meraktan tıklaması ancak alıştıktan sonra eski davranışa dönmesi yenilik etkisidir; 14 günlük süre bunu ortaya çıkarır."
+            },
+            {
+              "type": "type",
+              "question": "Çoklu hipotez testlerinde anlamlılık düzeyi $\\alpha$'yı toplam test sayısı $m$'ye bölerek ($\\alpha / m$) aile bazlı Tip I hatayı kontrol eden klasik düzeltme yönteminin adı nedir?",
+              "answer": "Bonferroni",
+              "accept": [
+                "bonferroni",
+                "Bonferroni düzeltmesi",
+                "bonferroni duzeltmesi",
+                "bonferroni düzeltmesi"
+              ],
+              "explanation": "Anlamlılık düzeyini test sayısına bölen ($\\alpha/m$) bu temel çoklu karşılaştırma yöntemi Bonferroni düzeltmesidir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Doğrusal Regresyon ve Veri Analizi Akışı",
+      "description": "En küçük kareler (OLS) doğrusu, R² ve korelasyon ilişkisi, artık (residual) teşhisi, dış kestirim riski ve çoklu doğrusal regresyonla uçtan uca analiz.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Basit Doğrusal Regresyon (OLS), Eğim ve Kesişim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "En Küçük Kareler (OLS) Doğrusu: $\\hat{y} = b_0 + b_1 x$",
+              "body": "**Basit doğrusal regresyon**, açıklayıcı değişken $x$ ile hedef değişken $y$ arasındaki ortalama doğrusal ilişkiyi $\\hat{y} = b_0 + b_1 x$ doğrusuyla modeller. Her gözlemin tahmin hatasına **artık (residual)** denir: $e_i = y_i - \\hat{y}_i$. **En Küçük Kareler (OLS)** yöntemi, artıkların kareleri toplamını ($\\sum e_i^2$) en küçük yapan tek doğruyu seçer.",
+              "example": "$\\hat{y} = 20 + 3x$ modelinde $b_1 = 3$ eğimi, $x$'teki her $+1$ birimlik artışta $y$'nin ortalama $+3$ birim arttığını gösterir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $6$ şubenin aylık reklam harcaması ($x$, bin TL) ve satış geliri ($y$, bin TL) gösterilmiştir. Bu veriye uyan OLS doğrusu $\\hat{y} = 20 + 3x$'tir. Grafiğe ve modele göre $x$'in $4$ bin TL'den $10$ bin TL'ye çıkması ortalama satışı nasıl etkiler?",
+              "chart": {
+                "type": "scatter",
+                "title": "Aylık Reklam Harcaması (x) ve Satış Geliri (y) (Bin TL)",
+                "x": "Reklam Harcaması (Bin TL)",
+                "y": "Satış Geliri (Bin TL)",
+                "series": [
+                  {
+                    "name": "Şube Gözlemleri",
+                    "points": [
+                      [
+                        2,
+                        26
+                      ],
+                      [
+                        4,
+                        31
+                      ],
+                      [
+                        6,
+                        39
+                      ],
+                      [
+                        8,
+                        45
+                      ],
+                      [
+                        10,
+                        49
+                      ],
+                      [
+                        12,
+                        56
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "answer": "Pozitif doğrusal bir ilişki vardır; ortalama satış yaklaşık $32$ bin TL'den $50$ bin TL'ye ($+18$ bin TL) yükselir.",
+              "distractors": [
+                "Negatif doğrusal bir ilişki vardır; reklam arttıkça satışlar düşer.",
+                "Satışlar her $1$ bin TL reklamda $+20$ bin TL artar.",
+                "Noktalar rastgele dağıldığı için reklam ile satış arasında ilişki yoktur."
+              ],
+              "explanation": "Eğim $b_1 = 3$ olduğundan $6$ bin TL'lik reklam artışı ortalama $6 \\times 3 = 18$ bin TL satış artışı (32'den 50'ye) öngörür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "En Küçük Kareler (OLS) regresyon doğrusu her zaman verinin ortalama noktası olan $(\\bar{x}, \\bar{y})$ koordinatından geçer.",
+              "answer": true,
+              "explanation": "Kesişim formülü $b_0 = \\bar{y} - b_1 \\bar{x}$ olduğundan $x = \\bar{x}$ koyulduğunda $\\hat{y} = \\bar{y}$ elde edilir."
+            },
+            {
+              "type": "match",
+              "question": "Basit doğrusal regresyon sembollerini doğru anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "$b_1$ (Eğim)",
+                  "$x$'teki 1 birimlik artışa karşılık $y$'deki ortalama değişim"
+                ],
+                [
+                  "$b_0$ (Kesişim)",
+                  "$x = 0$ iken modelin öngördüğü ortalama $y$ değeri"
+                ],
+                [
+                  "$\\hat{y}_i$",
+                  "$i$-inci gözlem için regresyon doğrusunun tahmin değeri"
+                ],
+                [
+                  "$e_i = y_i - \\hat{y}_i$",
+                  "Gerçek değer ile model tahmini arasındaki artık (hata)"
+                ]
+              ],
+              "explanation": "Eğim ilişkinin hızını ve yönünü, kesişim $x=0$ başlangıç düzeyini, artık ise her noktadaki dikey sapmayı verir."
+            },
+            {
+              "type": "info",
+              "title": "Eğim, Kesişim Formülleri ve Kesişimin Yorumu",
+              "body": "OLS katsayıları korelasyon $r$ ve standart sapmalarla doğrudan ilişkilidir: $$b_1 = r \\cdot \\frac{s_y}{s_x}, \\qquad b_0 = \\bar{y} - b_1 \\bar{x}$$ Dikkat: $b_0$ kesişimi her zaman fiziksel olarak anlamlı olmayabilir; örneğin bir insanın boyu $x = 0$ cm iken ağırlık tahmini yapmak yalnızca doğrunun matematiksel çıpasıdır.",
+              "example": "Eğim $b_1$ ile korelasyon $r$ her zaman aynı işareti taşır; çünkü $s_y / s_x$ daima pozitiftir."
+            },
+            {
+              "type": "flashcard",
+              "front": "En Küçük Kareler (OLS) yöntemi en iyi doğruyu seçerken tam olarak hangi büyüklüğü minimize eder?",
+              "back": "Her bir gözlemin dikey sapması olan artıkların kareleri toplamını ($\\text{SSE} = \\sum (y_i - \\hat{y}_i)^2$) minimize eder."
+            },
+            {
+              "type": "fill",
+              "text": "Basit doğrusal regresyonda $e_i = y_i - \\hat{y}_i$ artığı pozitifse gerçek değer model tahmininin {{üzerinde}} kalmıştır; OLS yöntemi bu artıkların {{kareleri}} toplamını en küçükler.",
+              "distractors": [
+                "altında",
+                "mutlak değerleri",
+                "küpleri"
+              ],
+              "explanation": "$y_i > \\hat{y}_i$ olduğunda artık pozitiftir (model düşük tahmin etmiştir) ve OLS $\\sum e_i^2$ toplamını en aza indirir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki üniteden hatırlama: Gözlemsel şube verisiyle kurulan $\\hat{y} = 20 + 3x$ regresyon modelinde eğimin istatistiksel olarak anlamlı ($p < 0.001$) çıkması, reklamın satışları doğrudan nedensel olarak artırdığını tek başına kanıtlar mı?",
+              "answer": "Hayır; büyük şubelerin hem daha çok reklam verip hem daha çok satması gibi karıştırıcı değişkenler olabilir.",
+              "distractors": [
+                "Evet; $p < 0.001$ her zaman kesin nedensellik kanıtıdır.",
+                "Evet; OLS artıkların toplamını sıfırladığı için karıştırıcıları yok eder.",
+                "Hayır; çünkü doğrusal regresyon yalnızca negatif ilişkilerde nedensellik kanıtlar."
+              ],
+              "explanation": "Gözlemsel regresyon güçlü bir öngörü ilişkisi kurar ancak rastgele kontrollü deney (A/B testi) veya nedensel strateji olmadan tek başına nedensellik kanıtlamaz."
+            },
+            {
+              "type": "number",
+              "question": "Reklam-satış modeli $\\hat{y} = 20 + 3x$ (bin TL) olarak tahmin edilmiştir. Aylık $x = 7$ bin TL reklam harcayan bir şube için modelin öngördüğü satış geliri $\\hat{y}$ kaç bin TL'dir?",
+              "answer": 41,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Denklemde x yerine 7 yerleştirin.",
+              "solution": "ŷ = 20 + 3 × 7\nŷ = 20 + 21 = 41 bin TL",
+              "explanation": "$x = 7$ için model tahmini $20 + 21 = 41$ bin TL olur."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki modelde $x = 7$ bin TL reklam harcayan bir şubenin gerçek satışı $y = 45$ bin TL, model tahmini ise $\\hat{y} = 41$ bin TL'dir. Bu şubenin **artık (residual)** değeri $e$ kaç bin TL'dir?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Artık e = gerçek (y) - tahmin (ŷ).",
+              "solution": "e = y - ŷ\ne = 45 - 41 = +4 bin TL",
+              "explanation": "Gerçek satış tahminin $4$ bin TL üzerinde olduğundan artık $e = +4$ bin TL'dir."
+            },
+            {
+              "type": "build",
+              "question": "Korelasyon katsayısı $r$ ile standart sapmalardan eğim $b_1$'i veren formülü doğru sırayla oluşturun.",
+              "answer": [
+                "$b_1$",
+                "$=$",
+                "$r$",
+                "$\\cdot$",
+                "$\\frac{s_y}{s_x}$"
+              ],
+              "distractors": [
+                "$\\frac{s_x}{s_y}$",
+                "$r^2$"
+              ],
+              "explanation": "Eğim $b_1 = r \\cdot (s_y / s_x)$ olup korelasyonu $y$'nin $x$'e göre ölçek oranıyla çarpar."
+            },
+            {
+              "type": "number",
+              "question": "İki değişken arasında korelasyon $r = 0.8$, hedef değişkenin standart sapması $s_y = 15$ ve açıklayıcı değişkenin standart sapması $s_x = 5$'tir. Basit doğrusal regresyon eğimi $b_1$ kaçtır?",
+              "answer": 2.4,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "b_1 = r × (s_y / s_x) formülünü uygulayın.",
+              "solution": "b_1 = 0.8 × (15 / 5)\nb_1 = 0.8 × 3 = 2.4",
+              "explanation": "$s_y / s_x = 3$ ve $b_1 = 0.8 \\cdot 3 = 2.4$ bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Belirtme Katsayısı (R²) ve Korelasyon İlişkisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Belirtme Katsayısı ($R^2$) Nedir?",
+              "body": "**Belirtme katsayısı ($R^2$)**, hedef değişken $y$'deki toplam değişkenliğin (varyansın) kaçta kaçının modeldeki $x$ değişkeni tarafından açıklandığını ölçer ($0 \\le R^2 \\le 1$). Basit doğrusal regresyonda $R^2$ doğrudan Pearson korelasyon katsayısının karesine eşittir: $$R^2 = r^2$$ Ancak $R^2$ daima negatif olmadığı için ilişkinin **yönünü** ($+$ veya $-$) tek başına söylemez.",
+              "example": "$R^2 = 0.64$ ise $y$'deki değişkenliğin %64'ü doğrusal modelle açıklanır, kalan %36'sı açıklanamayan artıklardadır."
+            },
+            {
+              "type": "choice",
+              "question": "Çalışma süresi ($x$) ile sınav puanı ($y$) arasındaki basit doğrusal regresyonda $R^2 = 0.64$ bulunmuştur. Bu değerin en doğru yorumu hangisidir?",
+              "answer": "Sınav puanlarındaki toplam değişkenliğin %64'ü çalışma süresiyle kurulan doğrusal ilişki tarafından açıklanmaktadır.",
+              "distractors": [
+                "Öğrencilerin %64'ünün sınav puanı tam olarak doğru tahmin edilmiştir.",
+                "Çalışma süresi $1$ saat arttığında sınav puanı ortalama $64$ puan artar.",
+                "Sınav puanı ile çalışma süresi arasındaki korelasyon katsayısı kesinlikle $r = 0.64$'tür."
+              ],
+              "explanation": "$R^2$ tahmin doğruluğu yüzdesi veya eğim değil, $y$'deki toplam varyansın modelce açıklanan oranıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek değişkenli bir doğrusal regresyonda $R^2 = 0.81$ bulunduğuna göre $x$ ile $y$ arasındaki korelasyon katsayısı kesinlikle $r = +0.90$'dır.",
+              "answer": false,
+              "explanation": "$r^2 = 0.81$ denkleminin iki kökü vardır: $r = +0.90$ veya $r = -0.90$. Yönü bilmek için eğim $b_1$'in işaretine bakmak gerekir."
+            },
+            {
+              "type": "multi",
+              "question": "Belirtme katsayısı $R^2$'nin özellikleri ve sınırları hakkında aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "$R^2$ değeri $0$ ile $1$ arasında yer alır ve birimsizdir.",
+                "Yüksek bir $R^2$ değeri, gerçek ilişkinin mutlaka doğrusal olduğunu tek başına garanti etmez.",
+                "Yüksek $R^2$, $x$'in $y$'ye nedensel olarak yol açtığını kanıtlamaz."
+              ],
+              "distractors": [
+                "Negatif korelasyonlu modellerde $R^2$ eksi ($-$) değer alır.",
+                "$R^2 = 0.90$ olan her modelin artık grafiğini incelemeye gerek yoktur."
+              ],
+              "explanation": "Anscombe Dörtlüsü'nde görüldüğü gibi eğrisel bir ilişkide bile yüksek $R^2$ çıkabilir; artık grafiği her zaman incelenmelidir."
+            },
+            {
+              "type": "info",
+              "title": "Kareler Toplamı Ayrıştırması: $SST = SSR + SSE$",
+              "body": "Tıpkı Ünite 4'teki ANOVA gibi regresyon da $y$'deki toplam değişkenliği ($SST = \\sum (y_i - \\bar{y})^2$) iki parçaya ayırır: modelin açıkladığı **regresyon kareler toplamı** ($SSR = \\sum (\\hat{y}_i - \\bar{y})^2$) ve açıklayamadığı **hata/artık kareler toplamı** ($SSE = \\sum (y_i - \\hat{y}_i)^2$). Buradan $$R^2 = \\frac{SSR}{SST} = 1 - \\frac{SSE}{SST}$$ elde edilir.",
+              "example": "Tüm noktalar tam doğrunun üzerindeyse $SSE = 0$ olur ve $R^2 = 1 - 0 = 1$ (%100 açıklama) çıkar."
+            },
+            {
+              "type": "categorize",
+              "question": "Belirtme katsayısı ($R^2$) hakkındaki aşağıdaki ifadeleri doğru ve yanlış yorumlar olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Doğru Yorum",
+                  "items": [
+                    "$1 - R^2$ oranı modelin açıklayamadığı artık varyans payını verir",
+                    "$R^2 = 0$ ise yatay $\\hat{y} = \\bar{y}$ çizgisinden daha iyi açıklama yoktur",
+                    "Sosyal bilimlerde $R^2 = 0.35$ bile anlamlı bir örüntü olabilir"
+                  ]
+                },
+                {
+                  "name": "Yanlış Yorum",
+                  "items": [
+                    "$R^2 = 0.70$ olması eğimin $0.70$ olduğu anlamına gelir",
+                    "Yüksek $R^2$ her zaman nedenselliği kanıtlar",
+                    "Tek değişkenli regresyonda $R^2$ negatif çıkabilir"
+                  ]
+                }
+              ],
+              "explanation": "İyi bir $R^2$ eşiği alana bağlıdır (fizikte 0.99 beklenirken insan davranışında 0.30–0.40 değerli olabilir); ancak $R^2$ eğim veya nedensellik ölçmez."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: $R^2 = 0.64$ ve regresyon doğrusunun eğimi $b_1 = -2.5$ ise $x$ ile $y$ arasındaki Pearson korelasyon katsayısı $r$ kaçtır?",
+              "answer": "$-0.80$",
+              "distractors": [
+                "$+0.80$",
+                "$-0.64$",
+                "$-0.41$"
+              ],
+              "explanation": "$|r| = \\sqrt{0.64} = 0.80$ olup eğim $b_1$ negatif olduğu için korelasyon da negatiftir: $r = -0.80$."
+            },
+            {
+              "type": "fill",
+              "text": "Kareler toplamı ayrıştırmasında $SST = SSR + SSE$ eşitliği geçerlidir; modelin artık kareler toplamı {{SSE}} küçüldükçe $R^2 = 1 - SSE/SST$ değeri {{1}}'e yaklaşır.",
+              "distractors": [
+                "SSR",
+                "0",
+                "b0"
+              ],
+              "explanation": "Hata kareleri toplamı $SSE$ küçüldükçe $SSE/SST$ sıfıra, dolayısıyla $R^2$ değeri $1$'e yaklaşır."
+            },
+            {
+              "type": "number",
+              "question": "Bir otomobilin yaşı ($x$) ile ikinci el fiyatı ($y$) arasındaki doğrusal korelasyon $r = -0.70$'tir. Bu basit doğrusal regresyon modelinde belirtme katsayısı $R^2$ yüzde (%) kaçtır?",
+              "answer": 49,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Basit doğrusal regresyonda R^2 = r^2 formülünü uygulayıp yüzdeye çevirin.",
+              "solution": "R^2 = r^2 = (-0.70)^2 = 0.49\nYüzde olarak: %49",
+              "explanation": "İkinci el fiyatındaki değişkenliğin %49'u aracın yaşıyla doğrusal olarak açıklanır; kalan %51 kilometre, marka ve hasar gibi diğer etkenlerdedir."
+            },
+            {
+              "type": "number",
+              "question": "Bir regresyon analizinde toplam kareler toplamı $SST = 250$ ve hata (artık) kareler toplamı $SSE = 50$ olarak hesaplanmıştır. Modelin belirtme katsayısı $R^2$ (ondalık olarak) kaçtır?",
+              "answer": 0.8,
+              "tolerance": 0.01,
+              "unit": "",
+              "hint": "R^2 = 1 - (SSE / SST) formülünü kullanın.",
+              "solution": "SSR = SST - SSE = 250 - 50 = 200\nR^2 = 200 / 250 = 1 - (50 / 250) = 0.80",
+              "explanation": "$R^2 = 1 - 50/250 = 0.80$ (%80) olup model $y$'deki toplam varyansın beşte dördünü açıklamaktadır."
+            },
+            {
+              "type": "order",
+              "question": "Ham veriden $R^2$ değerine ulaşıp model uyumunu değerlendirme adımlarını doğru sıraya koyun.",
+              "items": [
+                "Serpilme grafiği çizerek ilişkinin gerçekten doğrusal olduğunu görsel olarak kontrol et",
+                "OLS doğrusuyla tahmin değerlerini ($\\hat{y}_i$) ve artıkları ($e_i$) hesapla",
+                "$SST$ ve $SSE$ değerlerinden $R^2 = 1 - SSE/SST$ oranını bul",
+                "$R^2$ değerini alan bağlamı ve artık grafiği teşhisiyle birlikte yorumla"
+              ],
+              "explanation": "$R^2$ tek başına körü körüne okunmaz; önce serpilme grafiğiyle doğrusallık görülür, sonra OLS ve $R^2$ hesaplanıp artık teşhisiyle tamamlanır."
+            },
+            {
+              "type": "type",
+              "question": "Hedef değişkendeki toplam varyansın regresyon modeli tarafından açıklanan oranını gösteren $R^2$ ölçütünün Türkçe adı nedir?",
+              "answer": "belirtme katsayısı",
+              "accept": [
+                "Belirtme katsayısı",
+                "belirtme katsayisi",
+                "açıklama katsayısı",
+                "aciklama katsayisi",
+                "determinasyon katsayısı",
+                "determinasyon katsayisi"
+              ],
+              "explanation": "$R^2$, istatistikte belirtme katsayısı (veya determinasyon / açıklama katsayısı) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Artık (Residual) Analizi, Varsayımlar ve Dış Kestirim Riski",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Regresyon Varsayımları ve Artık Grafiği Teşhisi",
+              "body": "Doğrusal regresyondan yapılan çıkarımların güvenilir olması için dört temel varsayım (**LINE**) aranır: **Doğrusallık** (Linearity), artıkların **Bağımsızlığı** (Independence), **Normalliği** (Normality) ve **Eşit Varyans** (Equal variance / homoskedastisite). Tahmin $\\hat{y}$'ye karşı artık $e_i$ grafiği idealde $0$ çizgisi etrafında rastgele bir bulut gibi dağılmalıdır.",
+              "example": "Artık grafiğinde belirgin bir U veya yay şekli doğrusallık ihlalini; sağa doğru açılan huni şekli ise değişen varyansı (heteroskedastisite) gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Artık grafiğinde ($\\hat{y}$'ye karşı $e_i$) görülen örüntüleri ilgili teşhis sonucuyla eşleştirin.",
+              "pairs": [
+                [
+                  "0 etrafında rastgele eşit şerit",
+                  "Doğrusallık ve eşit varyans varsayımları sağlanıyor"
+                ],
+                [
+                  "Belirgin U veya ters-U (yay) şekli",
+                  "Doğrusallık ihlali; ilişki aslında eğrisel olabilir"
+                ],
+                [
+                  "Sağa doğru genişleyen huni (koni) şekli",
+                  "Değişen varyans (heteroskedastisite) sorunu"
+                ],
+                [
+                  "Aşırı uç $x$ değerinde tek başına uzak nokta",
+                  "Eğimi kendine çekebilen yüksek kaldıraçlı etkin gözlem"
+                ]
+              ],
+              "explanation": "Artık grafiği, özet istatistiklerin ($R^2$, $p$-değeri) gizleyebildiği model bozukluklarını ortaya çıkaran temel röntgen aracıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kesişim ($b_0$) içeren bir En Küçük Kareler (OLS) regresyon modelinde tüm artıkların toplamı ($\\sum e_i$) her zaman tam olarak $0$'a eşittir.",
+              "answer": true,
+              "explanation": "OLS birinci türev optimizasyon koşulu $\\sum (y_i - b_0 - b_1 x_i) = 0$ olduğundan pozitif ve negatif artıklar birbirini tam dengeler."
+            },
+            {
+              "type": "choice",
+              "question": "Bir e-ticaret ekibi $100$ TL ile $500$ TL arasındaki indirim kuponlarıyla oluşturduğu doğrusal satış modelini kullanarak, hiç gözlemlemediği $5\\,000$ TL'lik kupon için satış tahmini yapıyor. Bu uygulamanın adı ve temel tehlikesi nedir?",
+              "answer": "Dış kestirim (extrapolation); veri aralığı dışında ilişkinin doğrusal kalacağının hiçbir garantisi yoktur.",
+              "distractors": [
+                "İç kestirim (interpolation); daima %100 kesin sonuç verir.",
+                "Homoskedastisite; standart hatayı sıfıra indirir.",
+                "Standartlaştırma; eğimi $1$'e sabitler."
+              ],
+              "explanation": "Gözlenen $x$ aralığının ötesine yapılan tahmin (**dış kestirim / extrapolation**), gerçek dünyadaki doygunluk veya kırılma noktalarını göz ardı ettiği için çok risklidir."
+            },
+            {
+              "type": "info",
+              "title": "Kaldıraçlı Gözlemler, Aykırı Değerler ve Dış Kestirim",
+              "body": "Diğer gözlemlerden çok uzak bir $x$ değerine sahip noktalara **yüksek kaldıraçlı (high-leverage)** gözlem denir; böyle bir nokta aynı zamanda dikeyde de sapıyorsa regresyon eğimini ciddi biçimde eğip büken **etkin (influential) gözlem** olur. Ayrıca model yalnızca veri aralığı içinde güvenilirdir; aralık dışı tahmin (**dış kestirim**) tehlikelidir.",
+              "example": "Bir çocuğun 2–10 yaş arası boy verisiyle kurulan doğruyu 40 yaşına uzatmak 3 metre boy gibi absürt bir dış kestirim üretir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Artık grafiğinde sağa doğru genişleyen huni (koni) şekli hangi varsayım ihlalini gösterir?",
+              "back": "Eşit varyans (homoskedastisite) varsayımının ihlal edildiğini, yani **değişen varyans (heteroskedastisite)** bulunduğunu gösterir; bu durumda klasik standart hatalar ve $p$-değerleri güvenilmezleşir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki regresyon teşhis bulgularını varsayımın sağlanması veya ihlal edilmesi olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Sağlıklı Model Göstergesi",
+                  "items": [
+                    "Artıklar $0$ çizgisi etrafında rastgele ve sabit genişlikte dağılıyor",
+                    "Artıkların histogramı yaklaşık simetrik ve çan eğrisi biçiminde",
+                    "Tahminler yalnızca gözlenen $x$ aralığı içinde yapılıyor"
+                  ]
+                },
+                {
+                  "name": "Varsayım İhlali / Uyarı Sinyali",
+                  "items": [
+                    "Artıklar zaman içinde dalga dalga pozitif-negatif kümeleniyor (otokorelasyon)",
+                    "Büyük $\\hat{y}$ değerlerinde artıkların yayılımı hızla büyüyor (huni)",
+                    "Tek bir aşırı şube çıkarıldığında eğim $b_1$ işaret değiştiriyor"
+                  ]
+                }
+              ],
+              "explanation": "Otokorelasyon bağımsızlığı, huni eşit varyansı, tek noktanın eğimi ters çevirmesi ise model kararlılığını ihlal eder."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlama: Bir modelde $R^2 = 0.86$ gibi yüksek bir değer elde edildi ancak artık grafiği net bir U-şekli (parabolik eğri) gösteriyor. Veri bilimci ne yapmalıdır?",
+              "answer": "Doğrusallık varsayımı ihlal edildiği için $x^2$ gibi doğrusal olmayan bir terim veya uygun dönüşüm (ör. $\\log$) denemelidir.",
+              "distractors": [
+                "$R^2 = 0.86$ yüksek olduğu için artık grafiğini yok sayıp doğrusal modeli onaylamalıdır.",
+                "U-şeklini yok etmek için ortadaki gözlemlerin yarısını veri setinden silmelidir.",
+                "Yalnızca anlamlılık düzeyini $\\alpha = 0.10$'a çıkararak sorunu çözmelidir."
+              ],
+              "explanation": "Eğrisel bir veriye düz çizgi uydurulduğunda yüksek $R^2$ gelse bile sistematik tahmin hatası oluşur; polinomsal terim veya dönüşümle model düzeltilmelidir."
+            },
+            {
+              "type": "fill",
+              "text": "Gözlenen $x$ veri aralığının dışına çıkarak tahmin yapmaya {{dış kestirim}} denir; artıkların varyansının $\\hat{y}$ değiştikçe sabit kalmaması durumuna ise {{heteroskedastisite}} adı verilir.",
+              "distractors": [
+                "iç kestirim",
+                "homoskedastisite",
+                "rastgele atama"
+              ],
+              "explanation": "Aralık dışı tahmin dış kestirim (extrapolation), artık varyansının sabit kalmaması ise heteroskedastisite (değişen varyans) olarak bilinir."
+            },
+            {
+              "type": "multi",
+              "question": "Doğrusal regresyonda **dış kestirim (extrapolation)** yapmanın riskli olmasının temel nedenleri hangileridir?",
+              "answers": [
+                "İlişki gözlenen aralık dışında doğrusal olmaktan çıkıp doygunluğa veya azalan getiriye ulaşabilir.",
+                "Tahmin belirsizliği (güven/tahmin aralığı) veri ortalaması $\\bar{x}$'ten uzaklaştıkça hızla genişler.",
+                "Fiziksel veya ekonomik olarak imkansız (ör. negatif fiyat veya sonsuz büyüme) değerler üretebilir."
+              ],
+              "distractors": [
+                "Dış kestirimde artıkların toplamı sıfırdan farklı hale gelir.",
+                "OLS formülü gözlenen aralık dışındaki $x$ değerlerinde matematiksel olarak tanımsızdır."
+              ],
+              "explanation": "Formül her $x$ için bir sayı hesaplar ancak veri dışındaki gerçek davranış bilinmediği için tahminler ciddi şekilde yanılabilir."
+            },
+            {
+              "type": "number",
+              "question": "Kesişim içeren bir OLS regresyon modelinde $n = 5$ gözlem vardır. İlk $4$ gözlemin artıkları sırasıyla $+3$, $-2$, $+4$ ve $-1$ olduğuna göre, 5. gözlemin artığı ($e_5$) kaç olmalıdır?",
+              "answer": -4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "OLS'de tüm artıkların toplamı daima 0 olmalıdır: e₁ + e₂ + e₃ + e₄ + e₅ = 0.",
+              "solution": "İlk 4 artığın toplamı = 3 + (-2) + 4 + (-1) = +4\n∑e_i = 0 olması için: 4 + e_5 = 0\ne_5 = -4",
+              "explanation": "Kesişimli OLS modelinde $\\sum e_i = 0$ zorunlu olduğundan 5. artık kesinlikle $-4$'tür."
+            },
+            {
+              "type": "type",
+              "question": "Regresyon modelini, modelin eğitildiği gözlenen $x$ aralığının dışındaki değerler için tahmin üretmekte kullanmaya ne ad verilir?",
+              "answer": "dış kestirim",
+              "accept": [
+                "Dış kestirim",
+                "dis kestirim",
+                "ekstrapolasyon",
+                "extrapolation"
+              ],
+              "explanation": "Gözlenen veri aralığı dışına taşan tahmin işlemine dış kestirim (ekstrapolasyon / extrapolation) denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Çoklu Doğrusal Regresyon ve Kapsamlı Veri Analizi Vaka Çalışması",
+          "context": "Bir konut analitiği ekibi, $n = 200$ dairelik veriyle satış fiyatını (bin TL) öngören çoklu doğrusal regresyon modeli kurdu: $\\widehat{\\text{Fiyat}} = 450 + 32\\,\\text{Alan} - 18\\,\\text{Yaş} + 210\\,\\text{Metro}$. Burada Alan ($\\text{m}^2$), Yaş (yıl) ve Metro (daire metroya 500 m içindeyse $1$, değilse $0$ alan kukla değişken) olarak tanımlandı. Modelde $R^2 = 0.78$, Düzeltilmiş $R^2 = 0.77$ ve üç katsayı için $p < 0.001$ bulundu. Başlangıçta eklenen \"Oda Sayısı\" değişkeni Alan ile aşırı korelasyonlu olup $\\text{VIF} = 11$ verdiği için modelden çıkarıldı.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çoklu Doğrusal Regresyon ve *Ceteris Paribus* Yorumu",
+              "body": "**Çoklu doğrusal regresyon** $\\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + \\dots + b_p x_p$ birden fazla açıklayıcı değişkenin ortak etkisini aynı anda modeller. Her $b_j$ katsayısı **diğer tüm değişkenler sabit tutulduğunda (*ceteris paribus*)** $x_j$'deki $1$ birimlik artışın $y$'deki ortalama değişimini verir. İki kategorili özellikler $0/1$ **kukla (dummy) değişkenle** modele eklenir.",
+              "example": "Bağlamda $+32\\,\\text{Alan}$, aynı yaşta ve aynı metro konumundaki dairelerde $+1\\,\\text{m}^2$ artışın fiyatı ortalama $32$ bin TL artırdığını söyler."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka bağlamındaki modelde $-18\\,\\text{Yaş}$ katsayısının istatistiksel olarak **en doğru** yorumu hangisidir?",
+              "answer": "Alan ve metro yakınlığı sabit tutulduğunda, bina yaşının $1$ yıl artması ortalama daire fiyatını $18$ bin TL azaltmaktadır.",
+              "distractors": [
+                "Yaş arttıkça dairelerin metrekare alanı her yıl $18\\,\\text{m}^2$ küçülmektedir.",
+                "Diğer özelliklerden bağımsız olarak her eski bina yeni binalardan tam $18$ bin TL ucuzdur.",
+                "Bina yaşı fiyat değişkenliğinin %18'ini tek başına açıklamaktadır."
+              ],
+              "explanation": "Çoklu regresyonda her katsayı kısmi etkidir; mutlaka modeldeki diğer açıklayıcı değişkenler (Alan ve Metro) sabit tutularak yorumlanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çoklu doğrusal regresyon modeline hedefle tamamen ilgisiz yeni bir rastgele değişken eklendiğinde standart $R^2$ değeri mutlaka düşer.",
+              "answer": false,
+              "explanation": "Standart $R^2$ yeni değişken eklendikçe asla düşmez (en kötü ihtimalle sabit kalır, genelde şans eseri hafifçe artar). Bu yüzden değişken sayısı için ceza uygulayan **Düzeltilmiş $R^2$** kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka bağlamında \"Oda Sayısı\" değişkeninin Alan ile birlikte modelde yer aldığında $\\text{VIF} = 11$ vermesi ve modelden çıkarılması hangi istatistiksel sorunla ilgilidir?",
+              "answer": "Çoklu doğrusal bağlantı (multicollinearity): İki açıklayıcı değişken aşırı korelasyonlu olduğundan katsayı standart hataları şişer ve tekil etkiler ayrışamaz.",
+              "distractors": [
+                "Dış kestirim (extrapolation): Oda sayısı negatif değerler almıştır.",
+                "Tip I hata sıfırlanması: Değişken sayısı arttığı için $p$-değeri tanımsızlaşmıştır.",
+                "Örneklem oranı uyuşmazlığı (SRM): Daireler rastgele atanmamıştır."
+              ],
+              "explanation": "Alan ve Oda Sayısı neredeyse aynı bilgiyi taşır; $\\text{VIF} > 5$–$10$ ciddi çoklu doğrusal bağlantı (multicollinearity) uyarısıdır ve katsayı yorumunu kararsızlaştırır."
+            },
+            {
+              "type": "info",
+              "title": "Düzeltilmiş $R^2$, VIF ve Uçtan Uca Veri Analizi Akışı",
+              "body": "**Düzeltilmiş $R^2$ (Adjusted $R^2$)**, modele eklenen her gereksiz değişkeni cezalandırarak farklı büyüklükteki modelleri adil kıyaslar. **VIF (Varyans Şişirme Faktörü)** çoklu doğrusal bağlantıyı ölçer ($\\text{VIF} > 5$ uyarı, $>10$ ciddi sorun). Sağlam bir veri bilimi akışı; iş problemi, keşifsel analiz, doğru test/model, varsayım teşhisi ve pratik karar aşamalarından oluşur.",
+              "example": "Bağlamda $R^2=0.78$ ile Düzeltilmiş $R^2=0.77$'nin çok yakın olması modelde gereksiz şişkinlik olmadığını gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Çoklu regresyon ve model teşhisi kavramlarını doğru görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Ceteris Paribus",
+                  "Bir katsayıyı modeldeki diğer değişkenler sabitken yorumlama ilkesi"
+                ],
+                [
+                  "Kukla (Dummy) Değişken",
+                  "Kategorik bir özelliği $0$ ve $1$ değerleriyle modele kodlamak"
+                ],
+                [
+                  "Düzeltilmiş $R^2$",
+                  "Eklenen gereksiz değişkenleri cezalandırarak model karmaşıklığını dengelemek"
+                ],
+                [
+                  "VIF (Varyans Şişirme Faktörü)",
+                  "Açıklayıcı değişkenler arasındaki çoklu doğrusal bağlantıyı ölçmek"
+                ]
+              ],
+              "explanation": "Bu dört araç, çoklu doğrusal regresyonu güvenilir biçimde kurup yorumlamanın temel taşlarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Ünite 3'ten hatırlama: Vaka bağlamında Metro katsayısı için $+210$ bin TL ve $p < 0.001$ bulunmuştur. Bu iki bulgunun birlikte verdiği mesaj nedir?",
+              "answer": "Metro yakınlığının fiyatla ilişkisi hem istatistiksel olarak anlamlıdır ($p<0.001$) hem de $210$ bin TL ile ekonomik açıdan pratik önem taşır.",
+              "distractors": [
+                "$p < 0.001$ olduğu için Metro değişkeninin gerçek katsayısı kesinlikle tam $210$ bin TL'dir.",
+                "$210$ bin TL sadece rastgele gürültüdür, istatistiksel kanıt yoktur.",
+                "Metro hattı açmanın ev fiyatlarını her şehirde kesin olarak $210$ bin TL artıracağı nedensel olarak kanıtlanmıştır."
+              ],
+              "explanation": "Küçük $p$-değeri istatistiksel kanıtı, $+210$ bin TL büyüklüğü ise pratik önemi gösterir; ancak kesitsel gözlemsel veri nedensel müdahale garantisi vermez."
+            },
+            {
+              "type": "fill",
+              "text": "Çoklu regresyonda iki açıklayıcı değişkenin aşırı korelasyonlu olması {{çoklu doğrusal bağlantı}} sorununa yol açar; farklı sayıda değişken içeren modelleri adil kıyaslamak için ise standart $R^2$ yerine {{Düzeltilmiş R-kare}} kullanılır.",
+              "distractors": [
+                "erken durdurma",
+                "standart hata",
+                "Bonferroni"
+              ],
+              "explanation": "Aşırı korelasyonlu açıklayıcılar çoklu doğrusal bağlantı yaratır (VIF ile ölçülür); Düzeltilmiş $R^2$ gereksiz parametre eklenmesini cezalandırır."
+            },
+            {
+              "type": "order",
+              "question": "Uçtan uca bir veri bilimi ve istatistiksel analiz projesinin mantıksal iş akışını doğru sıraya dizin.",
+              "items": [
+                "İş problemini netleştir ve ölçülebilir hipotez/hedef değişkeni tanımla",
+                "Veri kalitesini denetle ve keşifsel veri analizi (dağılımlar, grafikler, aykırı değerler) yap",
+                "Uygun istatistiksel testi veya regresyon modelini kur ve parametreleri tahmin et",
+                "Varsayımları teşhis et (artıklar, VIF, SRM/örneklem kontrolü) ve etki büyüklüğüyle iş kararı sun"
+              ],
+              "explanation": "Doğru analiz akışı problemden keşfe, oradan modelleme ve varsayım teşhisine, en son da pratik iş kararına ilerler."
+            },
+            {
+              "type": "number",
+              "question": "Vaka bağlamındaki modelle ($\\widehat{\\text{Fiyat}} = 450 + 32\\,\\text{Alan} - 18\\,\\text{Yaş} + 210\\,\\text{Metro}$), alanı $100\\,\\text{m}^2$, yaşı $5$ yıl olan ve metroya $500$ m içinde yer alan ($\\text{Metro} = 1$) bir dairenin tahmini fiyatı kaç bin TL'dir?",
+              "answer": 3770,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Alan = 100, Yaş = 5 ve Metro = 1 değerlerini denklemde yerine koyun.",
+              "solution": "Fiyat = 450 + 32(100) - 18(5) + 210(1)\n= 450 + 3200 - 90 + 210\n= 3770 bin TL",
+              "explanation": "Üç değişkenin katkısı eklendiğinde tahmin $450 + 3200 - 90 + 210 = 3770$ bin TL ($3.77$ milyon TL) bulunur."
+            },
+            {
+              "type": "number",
+              "question": "Aynı modelde aynı metrekare alana ve aynı bina yaşına sahip iki daireden metroya 500 m içinde olanı ($\\text{Metro}=1$), metroya uzak olana ($\\text{Metro}=0$) göre ortalama kaç bin TL daha yüksek fiyatla tahmin edilir?",
+              "answer": 210,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Alan ve Yaş sabitken Metro=1 ile Metro=0 tahminlerinin farkı kukla değişken katsayısıdır.",
+              "solution": "Fark = [450 + 32(Alan) - 18(Yaş) + 210(1)] - [450 + 32(Alan) - 18(Yaş) + 210(0)]\nFark = 210 bin TL",
+              "explanation": "Kukla değişkenin katsayısı ($+210$), diğer değişkenler sabitken iki kategori arasındaki ortalama fiyat farkını verir."
+            },
+            {
+              "type": "multi",
+              "question": "Vaka bağlamındaki analiz raporunu yönetime sunarken veri bilimcinin mutlaka eklemesi gereken **doğru** istatistiksel uyarı ve değerlendirmeler hangileridir?",
+              "answers": [
+                "Model konut fiyatlarındaki değişkenliğin %78'ini (düzeltilmiş %77) açıklamakta, kalan %22 ise kat, manzara, iç tadilat gibi ölçülmemiş etkenlerdedir.",
+                "Veri setindeki alan aralığının (ör. $60$–$180\\,\\text{m}^2$) çok dışındaki $900\\,\\text{m}^2$ lüks villalar için bu modeli kullanmak dış kestirim riski taşır.",
+                "Gözlemsel piyasa verisine dayandığından katsayılar fiyatlama tahmini için değerlidir ancak doğrudan nedensel deney kanıtı sayılmaz."
+              ],
+              "distractors": [
+                "Her üç katsayı $p < 0.001$ çıktığı için modelin artık grafiğini kontrol etmeye hiç gerek yoktur.",
+                "Oda Sayısı çıkarıldığı için modelde çoklu doğrusal bağlantı sorunu artık %100 sıfırlanmıştır ve hiçbir varsayım kontrol edilmemelidir."
+              ],
+              "explanation": "Profesyonel veri bilimi raporlaması açıklama gücünü, ölçülmemiş faktörleri, dış kestirim sınırlarını ve gözlemsel-nedensel ayrımını şeffafça paylaşır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

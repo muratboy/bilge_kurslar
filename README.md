@@ -7,8 +7,8 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 ## Dizin Yapısı
 
 - [`en/beginner/`](en/beginner/) — İngilizce başlangıç kursları (3 kurs)
-- [`tr/temel/`](tr/temel/) — Türkçe temel seviye kurslar ve paketler (11 kurs + 1 paket)
-- [`tr/orta/`](tr/orta/) — Türkçe orta seviye kurslar (5 kurs)
+- [`tr/temel/`](tr/temel/) — Türkçe temel seviye kurslar ve paketler (16 kurs + 1 paket)
+- [`tr/orta/`](tr/orta/) — Türkçe orta seviye kurslar (10 kurs)
 - [`tr/ileri/`](tr/ileri/) — Türkçe ileri seviye 3 kısımlık yoğun paketler (5 paket)
 
 ## Kurslar
@@ -40,12 +40,22 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 | 🍳 | **Mutfak Bilimi: Pişirmenin Kimyası** | [`tr/temel/mutfak-kimyasi.bilge.json`](tr/temel/mutfak-kimyasi.bilge.json) | 5 ünite · 15 ders · 120 adım | Kaynama noktasından Maillard tepkimesine, mayalanmadan emülsiyonlara: mutfaktaki lezzetlerin arkasındaki bilimi çöz. |
 | 🧭 | **Eleştirel Düşünme ve Mantık** | [`tr/temel/mantik-ve-safsatalar.bilge.json`](tr/temel/mantik-ve-safsatalar.bilge.json) | 5 ünite · 15 ders · 120 adım | Argüman kurmadan mantık hatalarını yakalamaya, korelasyondan kanıt değerlendirmeye: sağlam akıl yürütme sanatı. |
 | 🎲 | **Olasılık: Şansın Matematiği** | [`tr/temel/olasilik-sansin-matematigi.bilge.json`](tr/temel/olasilik-sansin-matematigi.bilge.json) | 5 ünite · 20 ders · 224 adım | Zardan piyangoya, hava durumundan test sonuçlarına: şansı sayıya dökmeyi öğren. |
+| 🧩 | **Algoritmalar ve Veri Yapıları: Temel Seviye** | [`tr/temel/algoritmalar-ve-veri-yapilari-temel.bilge.json`](tr/temel/algoritmalar-ve-veri-yapilari-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Günlük hayat benzetmeleriyle algoritma düşüncesinden dizilere, yığın-kuyruğa, özyinelemeye, ağaçlara ve harita graflarına sıfırdan giriş. |
+| 📏 | **Lineer Cebir ve Kalkülüs: Temel Seviye** | [`tr/temel/lineer-cebir-ve-kalkulus-temel.bilge.json`](tr/temel/lineer-cebir-ve-kalkulus-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Vektör oklarından matris tablolarına, limit ve eğimden türevle en iyiyi bulmaya ve integralle alan hesabına sıfırdan sezgisel giriş. |
+| 📈 | **İstatistik ve Veri Bilimi: Temel Seviye** | [`tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json`](tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Grafik okuma ve ortalama-medyan seçiminden yayılım ölçülerine, çan eğrisine, korelasyona ve yanıltıcı veri tuzaklarına başlangıç. |
+| 💡 | **Makine Öğrenmesi ve Yapay Zekâ: Temel Seviye** | [`tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json`](tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Kural tabanlı koddan veriden öğrenmeye, sınıflandırma ve karar ağaçlarından ezberleme tuzağına, sinir ağlarına ve sorumlu yapay zekâya giriş. |
+| 🔭 | **Modern Fizik, Görelilik ve Kuantum: Temel Seviye** | [`tr/temel/kuantum-ve-modern-fizik-temel.bilge.json`](tr/temel/kuantum-ve-modern-fizik-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Isı ve entropiden ışık hızına, zamanın yavaşlamasından kara deliklere, fotonlardan çift yarık deneyine ve kuantum teknolojilerine giriş. |
 | 🦴 | **İnsan Vücudu** *(3 kursluk paket)* | [`tr/temel/insan-vucudu.bilge-paket.json`](tr/temel/insan-vucudu.bilge-paket.json) | 3 kurs · 12 ünite · 36 ders · 288 adım | Hücreden bağışıklığa insan vücudu: *Hareket ve Dolaşım*, *Enerji ve Denge*, *Kontrol ve Savunma*. |
 
 #### Orta Seviye Kurslar ([`tr/orta/`](tr/orta/))
 
 | Emoji | Kurs Adı | Dosya | Boyut | Özet |
 | :---: | :--- | :--- | :--- | :--- |
+| ⚙️ | **Algoritmalar ve Veri Yapıları: Orta Seviye** | [`tr/orta/algoritmalar-ve-veri-yapilari-orta.bilge.json`](tr/orta/algoritmalar-ve-veri-yapilari-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | Böl-ve-yönet sıralamalarından iki işaretçi ve kayan pencereye, BST ve öncelik kuyruğundan Dijkstra graf aramasına ve temel dinamik programlamaya. |
+| 📐 | **Lineer Cebir ve Kalkülüs: Orta Seviye** | [`tr/orta/lineer-cebir-ve-kalkulus-orta.bilge.json`](tr/orta/lineer-cebir-ve-kalkulus-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | Gauss eleme, determinant ve özdeğerlerden zincir kuralına, integral tekniklerine, Taylor yaklaşımlarına ve kısmi türev-gradyan sezgisine. |
+| 📊 | **İstatistik ve Veri Bilimi: Orta Seviye** | [`tr/orta/istatistik-ve-veri-bilimi-orta.bilge.json`](tr/orta/istatistik-ve-veri-bilimi-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | Binom-Poisson-Normal dağılımlarından Merkezi Limit Teoremine, güven aralıkları ve hipotez testlerinden ki-kare, ANOVA, A/B testi ve regresyona. |
+| 🤖 | **Makine Öğrenmesi ve Yapay Zekâ: Orta Seviye** | [`tr/orta/makine-ogrenmesi-ve-yapay-zeka-orta.bilge.json`](tr/orta/makine-ogrenmesi-ve-yapay-zeka-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | Veri ön işleme ve özellik mühendisliğinden regresyon, gradyan inişi, F1/ROC-AUC, ağaç toplulukları, K-Means/PCA ve sinir ağlarına. |
+| ⚛️ | **Termodinamik, Görelilik ve Kuantum Fiziği: Orta Seviye** | [`tr/orta/kuantum-ve-modern-fizik-orta.bilge.json`](tr/orta/kuantum-ve-modern-fizik-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | Termodinamik yasaları ve Carnot veriminden Lorentz faktörüne, fotoelektrik ve Compton saçılmasına, 1B kuantum kuyusuna ve radyoaktif bozunmaya. |
 | 🧬 | **Moleküler Biyoloji ve Genetik** | [`tr/orta/molekuler-biyoloji-ve-genetik.bilge.json`](tr/orta/molekuler-biyoloji-ve-genetik.bilge.json) | 5 ünite · 20 ders · 240 adım | DNA replikasyonu ve epigenetikten mRNA işlemeye, protein sentezinden qPCR ve CRISPR-Cas9 gen düzenlemeye uzanan moleküler genetik kursu. |
 | 🏛️ | **Makroekonomi, Para Politikası ve Yatırım Analizi** | [`tr/orta/makroekonomi-ve-yatirim-analizi.bilge.json`](tr/orta/makroekonomi-ve-yatirim-analizi.bilge.json) | 5 ünite · 20 ders · 240 adım | Milli gelir ve IS-LM’den merkez bankası politikalarına, tahvil-hisse değerlemesine, CAPM’e ve portföy yönetimine sayısal bakış. |
 | ⚗️ | **Organik Kimya ve Metabolik Biyokimya** | [`tr/orta/organik-kimya-ve-biyokimya.bilge.json`](tr/orta/organik-kimya-ve-biyokimya.bilge.json) | 5 ünite · 20 ders · 240 adım | Hibritleşme, stereokimya ve `SN1/SN2` mekanizmalarından karbonil-enolat tepkimelerine, enzim kinetiğine ve merkezi metabolizmaya yolculuk. |

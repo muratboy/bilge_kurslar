@@ -1,0 +1,3135 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "makine-ogrenmesi-ve-yapay-zeka-orta",
+  "title": "Makine Öğrenmesi ve Yapay Zekâ: Orta Seviye",
+  "description": "Veri ön işleme ve özellik mühendisliğinden regresyon, gradyan inişi, F1/ROC-AUC, ağaç toplulukları, K-Means/PCA ve sinir ağlarına orta seviye makine öğrenmesi kursu.",
+  "emoji": "🤖",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Veri Ön İşleme, Özellik Mühendisliği ve Veri Sızıntısı",
+    "Doğrusal/Lojistik Regresyon, Kayıp ve Gradyan İnişi",
+    "Model Değerlendirme, Çapraz Doğrulama ve Yanlılık-Varyans",
+    "Ağaçlar, Topluluk Yöntemleri, Kümeleme ve PCA",
+    "Sinir Ağları ve Derin Öğrenmeye Köprü"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Veri Ön İşleme, Özellik Mühendisliği ve Veri Sızıntısı",
+      "description": "Eksik veri tamamlama stratejileri, özellik ölçekleme (Min-Max ve Z-skoru), kategorik kodlama, veri sızıntısı ve doğru ön işleme boru hatlarını uygular.",
+      "emoji": "🧹",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Eksik Veri Stratejileri ve Aykırı Değerler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Eksik Veriyle Neden Bilinçli Başa Çıkarız?",
+              "body": "Gerçek veri kümelerinde sensör kesintileri veya boş anket alanları nedeniyle **eksik değerler (NaN)** sık görülür. Eksik satırları körlemesine silmek veri kaybına ve yanlılığa yol açar. Sayısal sütunlarda dağılım simetrikse **ortalama**, aykırı değerler varsa **medyan** ile doldurma (imputation) tercih edilir; kategorik sütunlarda ise **mod** veya ayrı bir `Bilinmiyor` sınıfı kullanılır.",
+              "example": "Aylık gelir sütununda çoğu değer 25.000-45.000 TL arasındayken tek bir 900.000 TL kayıt ortalamayı yukarı çeker; bu nedenle eksik gelirleri medyanla doldurmak çok daha sağlıklıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aşırı yüksek aykırı değerler içeren çarpık bir sayısal sütundaki eksik gözlemleri doldurmak için ortalama, medyandan daha dayanıklı bir tercihtir.",
+              "answer": false,
+              "explanation": "Ortalama aykırı değerlerden şiddetle etkilenir ve çarpık dağılımlarda tipik gözlemi temsil etmez. Medyan sıralı verinin ortasındaki değer olduğu için aykırı değerlere karşı çok daha dayanıklıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir e-ticaret veri kümesinde `meslek` (kategorik) sütununun %18'i boştur. Bilgi kaybetmeden ve modele yapay bir sayısal sıralama sokmadan uygulanacak en pratik doldurma yaklaşımı hangisidir?",
+              "answer": "Boş hücreleri ayrı bir 'Bilinmiyor' kategorisine atamak veya mod ile doldurmak",
+              "distractors": [
+                "Meslek adlarını alfabetik sıraya göre 1'den 50'ye numaralayıp ortalamasını almak",
+                "Eksik meslek kaydı olan tüm müşterileri eğitim ve test kümesinden tamamen silmek",
+                "Boş meslek hücrelerine 0 yazıp sütunu sürekli sayısal değişken gibi işlemek"
+              ],
+              "explanation": "Kategorik değişkenlerde ortalama alınamaz ve %18 satır silmek ciddi veri kaybı yaratır. `Bilinmiyor` sınıfı oluşturmak, eksikliğin kendisi davranışsal bir ipucu taşıyorsa bunu modele koruyarak aktarır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki senaryoları en uygun eksik veri stratejisine göre gruplandır.",
+              "categories": [
+                {
+                  "name": "Medyan ile Doldurma",
+                  "items": [
+                    "Birkaç çok yüksek tutarlı lüks satış içeren konut fiyatı sütunu",
+                    "Sağa çarpık dağılımlı ve uç değer barındıran hane geliri sütunu"
+                  ]
+                },
+                {
+                  "name": "Ortalama ile Doldurma",
+                  "items": [
+                    "Çan eğrisine yakın, aykırı değersiz yetişkin boy uzunluğu ölçümleri",
+                    "Simetrik dağılımlı ve dar aralıklı laboratuvar sıcaklık kayıtları"
+                  ]
+                },
+                {
+                  "name": "Ayrı Kategori / Sütun Silme",
+                  "items": [
+                    "Değerlerin %96'sı boş olan ve ek bilgi taşımayan eski anket notu sütunu",
+                    "Kullanıcıların bilinçli boş bıraktığı 'ek telefon türü' kategorik alanı"
+                  ]
+                }
+              ],
+              "explanation": "Simetrik sayısal sütunlarda ortalama, aykırı değerli çarpık sütunlarda medyan kullanılır. Neredeyse tamamen boş sütunlar atılabilir; anlamlı eksikliği olan kategorik alanlara ise ayrı bir etiket atanır."
+            },
+            {
+              "type": "info",
+              "title": "Eksiklik Göstergesi ve Eğitim Kümesi Kuralı",
+              "body": "Bazen bir değerin **eksik olması** başlı başına güçlü bir sinyaldir; örneğin kredi başvurusunda gelir alanını boş bırakmak riskle ilişkili olabilir. Bu durumu korumak için sayısal sütun doldurulurken yanına `gelir_eksik` ($1$: eksik, $0$: dolu) biçiminde ikili bir **eksiklik göstergesi (missing indicator)** eklenir. Ayrıca doldurma istatistikleri yalnızca **eğitim kümesinden** hesaplanır.",
+              "example": "Eğitim kümesinin gelir medyanı 38.000 TL ise hem eğitimdeki hem testteki eksik gelirler 38.000 TL ile doldurulur; testin kendi medyanı ayrıca hesaplanmaz."
+            },
+            {
+              "type": "match",
+              "question": "Eksik veri kavramlarını pratik rolleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Eksiklik göstergesi (Missing indicator)",
+                  "Bir hücrenin başlangıçta boş olup olmadığını 0/1 bayrağıyla modele bildiren ek sütun"
+                ],
+                [
+                  "Medyan doldurma",
+                  "Çarpık sayısal dağılımlarda uç değerlerin bozamadığı merkez değerle boşluk tamamlama"
+                ],
+                [
+                  "Satır silme (Listwise deletion)",
+                  "Eksik oran çok küçükse ve rastgele dağılmışsa eksik kayıtları veri kümesinden çıkarma"
+                ],
+                [
+                  "Aykırı değer (Outlier)",
+                  "Genel dağılımdan aşırı uzaklaşarak ortalama ve varyansı saptıran uç gözlem"
+                ]
+              ],
+              "explanation": "Her tekniğin kullanım koşulu farklıdır: rastgele ve çok az eksikte satır silme kabul edilebilirken, anlamlı eksikliklerde gösterge sütunu eklemek modelin sinyal kaybını önler."
+            },
+            {
+              "type": "multi",
+              "question": "Bir kredi skorlama veri kümesinde eksik değerleri işlerken hangi uygulamalar doğrudur?",
+              "answers": [
+                "Doldurma için kullanılacak medyanı yalnızca eğitim kümesinden hesaplayıp test kümesine aynı değeri uygulamak",
+                "Eksikliği risk sinyali taşıyan sütunlar için ikili bir eksiklik göstergesi sütunu eklemek",
+                "Aşırı sağa çarpık kredi tutarı sütununda ortalama yerine medyan kullanmak"
+              ],
+              "distractors": [
+                "Test kümesinin eksiklerini test kümesinin kendi ortalamasıyla ayrı olarak doldurmak",
+                "Tüm eksik sayısal hücrelere dağılıma bakmadan sabit -999999 yazıp doğrusal regresyona vermek"
+              ],
+              "explanation": "Test kümesinden istatistik hesaplamak veri sızıntısına yol açar. Doğrusal modellerde -999999 gibi yapay uç sayılar katsayıları bozar; medyan doldurma ve 0/1 gösterge sütunu çok daha temizdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir sayısal sütunu doldururken neden yanına ikili bir eksiklik göstergesi sütunu eklemek yararlı olabilir?",
+              "back": "Çünkü doldurma işlemi eksik hücreyi ortalamaya ya da medyana yaklaştırarak **eksik olma bilgisini gizler**. Eklenen $0/1$ **eksiklik göstergesi**, bir kaydın başlangıçta boş bırakıldığı sinyalini modele açıkça taşır."
+            },
+            {
+              "type": "fill",
+              "text": "Aykırı değerler barındıran çarpık bir sayısal sütundaki eksikleri tamamlarken {{medyan}} tercih edilir; eksikliğin kendisi tahmin gücü taşıyorsa yanına ikili bir {{eksiklik göstergesi}} sütunu eklenir.",
+              "distractors": [
+                "standart sapma",
+                "rastgele gürültü",
+                "varyans"
+              ],
+              "explanation": "Medyan uç değerlerden etkilenmez; eksiklik göstergesi ise hangi gözlemlerin sonradan doldurulduğunu modele 0/1 olarak bildirir."
+            },
+            {
+              "type": "number",
+              "question": "Bir eğitim kümesindeki 5 müşterinin aylık gelir değerleri (bin TL) şöyledir: $24, 30, 28, 32, 240$. Altıncı müşterinin geliri eksiktir. Aykırı değere dayanıklı **medyan doldurma** stratejisiyle bu eksik hücreye hangi değer (bin TL) yazılmalıdır?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "Önce 5 değeri küçükten büyüğe sırala ve tam ortadaki 3. değeri bul.",
+              "solution": "1. Değerleri küçükten büyüğe sırala: $24, 28, 30, 32, 240$\n2. Gözlem sayısı $n = 5$ (tek) olduğundan ortadaki 3. eleman medyandır.\n3. Medyan $= 30$ bin TL bulunur (ortalama ise $70.8$ bin TL ile yanıltıcı olurdu).",
+              "explanation": "Sıralı dizinin ortasındaki değer 30'dur. 240 bin TL'lik tek uç değer ortalamayı 70.8'e fırlatırken medyana dokunmaz."
+            },
+            {
+              "type": "order",
+              "question": "Eksik değer içeren ham bir veri kümesini modellemeye hazırlama adımlarını doğru sıraya koy.",
+              "items": [
+                "Her sütundaki eksik oranını ve dağılım çarpıklığını incele",
+                "Veri kümesini eğitim ve test parçalarına ayır",
+                "Doldurma istatistiklerini (medyan/mod) yalnızca eğitim kümesinde hesapla",
+                "Aynı doldurma değerlerini eğitim ve test kümelerine uygula"
+              ],
+              "explanation": "Önce veri tanınır, ardından test kümesi ayrılır ve doldurma parametreleri sadece eğitim kümesinden öğrenilerek her iki kümeye tutarlı biçimde uygulanır."
+            },
+            {
+              "type": "type",
+              "question": "Eksik verileri istatistiksel bir değerle (ortalama, medyan veya mod) doldurma işlemine İngilizce literatürde yaygın olarak ne ad verilir?",
+              "answer": "imputation",
+              "accept": [
+                "imputasyon",
+                "veri doldurma",
+                "doldurma"
+              ],
+              "explanation": "Eksik hücreleri silmek yerine uygun istatistiklerle tamamlama sürecine imputation (veri doldurma) denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Özellik Ölçekleme: Min-Max ve Standardizasyon (Z-Skoru)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden Özellikleri Aynı Ölçeğe Getiririz?",
+              "body": "Bir veri kümesinde `yaş` $20$–$60$, `yıllık gelir` ise $200.000$–$1.500.000$ TL aralığında olabilir. **k-NN** ve **K-Means** gibi Öklid uzaklığı kullanan algoritmalarda büyük ölçekli sütun mesafeyi tekeline alır; **gradyan inişi** ise dar vadilerde zikzak çizerek yavaşlar. **Karar ağaçları** ise tekil sütun eşiklerine baktığından ölçeklemeden etkilenmez.",
+              "example": "İki müşteri arasında 10 yaş farkın karesi 100 iken, 100.000 TL gelir farkının karesi 10 milyardır; ölçekleme yapılmazsa yaş sütunu mesafede fiilen yok sayılır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki grafikte iki müşteri arasındaki kareli Öklid uzaklığına `Yaş` ve `Aylık Gelir` özelliklerinin yüzdelik katkısı gösterilmektedir. Grafiğe göre Z-skoru ölçeklemesi neden kritiktir?",
+              "chart": {
+                "type": "bar",
+                "title": "k-NN Öklid Uzaklığı Karesine Özellik Katkısı (%)",
+                "labels": [
+                  "Yaş Katkısı",
+                  "Aylık Gelir Katkısı"
+                ],
+                "series": [
+                  {
+                    "name": "Ham Veri (Ölçeksiz)",
+                    "values": [
+                      1,
+                      99
+                    ]
+                  },
+                  {
+                    "name": "Z-Skoru Sonrası",
+                    "values": [
+                      46,
+                      54
+                    ]
+                  }
+                ],
+                "y": "Mesafe Katkısı (%)"
+              },
+              "answer": "Ham veride gelir birimi çok büyük olduğu için uzaklığın %99'unu tek başına belirlerken, Z-skoru iki özelliğe dengeli katkı sağlar",
+              "distractors": [
+                "Z-skoru ölçeklemesi yaş sütununu tamamen silerek modeli yalnızca gelire dayandırır",
+                "Ham veride yaş özelliği çok baskın olduğu için gelir bilgisini %99 oranında bastırmıştır",
+                "Ölçekleme yalnızca karar ağaçlarının daha hızlı bölünmesi için gereklidir"
+              ],
+              "explanation": "Grafik açıkça gösteriyor: ölçeksiz veride Gelir mesafenin %99'unu domine eder; Z-skoru sonrasında Yaş (%46) ve Gelir (%54) komşuluk kararına dengeli biçimde katılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir karar ağacı sınıflandırıcısında tüm sayısal sütunları 1000 ile çarpmak, ağacın seçtiği bölünme sırasını ve tahminlerini kökten değiştirir.",
+              "answer": false,
+              "explanation": "Karar ağaçları her özellikte sıralamaya dayalı eşik karşılaştırması ($x_j \\le t$) yapar. Pozitif sabitlerle ölçekleme sıralamayı bozmadığı için ağacın bölünme yapısı değişmez."
+            },
+            {
+              "type": "categorize",
+              "question": "Algoritmaları özellik ölçeklemesine duydukları hassasiyete göre ayır.",
+              "categories": [
+                {
+                  "name": "Ölçeklemeye Yüksek Duyarlılık",
+                  "items": [
+                    "En Yakın Komşular (k-NN)",
+                    "K-Means Kümeleme",
+                    "L2 Düzenlileştirmeli Lojistik Regresyon",
+                    "Gradyan İnişiyle Eğitilen Sinir Ağları"
+                  ]
+                },
+                {
+                  "name": "Ölçeklemeden Bağımsız",
+                  "items": [
+                    "Karar Ağacı (CART)",
+                    "Rastgele Orman (Random Forest)"
+                  ]
+                }
+              ],
+              "explanation": "Mesafe, iç çarpım, gradyan adımı veya ağırlık cezası kullanan modeller ölçeklemeye duyarlıdır; ağaç tabanlı modeller ise yalnızca özellik sıralamasına bakar."
+            },
+            {
+              "type": "info",
+              "title": "Min-Max Ölçekleme ve Standardizasyon (Z-Skoru)",
+              "body": "**Min-Max ölçekleme** değerleri $[0, 1]$ aralığına sıkıştırır: $x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$. Ancak tek bir aşırı aykırı değer diğer tüm gözlemleri dar bir banda ezer. **Standardizasyon (Z-skoru)** ise veriyi ortalama $0$, standart sapma $1$ olacak biçimde dönüştürür: $z = \\frac{x - \\mu}{\\sigma}$ ve aykırı değerlere karşı Min-Max'tan daha dengelidir.",
+              "example": "Ortalama $\\mu = 50$, standart sapma $\\sigma = 10$ olan bir sınavda $x = 65$ alan öğrencinin Z-skoru $z = (65 - 50)/10 = +1.5$'tir."
+            },
+            {
+              "type": "match",
+              "question": "Ölçekleme kavramlarını ve formüllerini doğru tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Min-Max Ölçekleme",
+                  "Değerleri sabit [0, 1] aralığına doğrusal olarak sıkıştırır"
+                ],
+                [
+                  "Standardizasyon (Z-skoru)",
+                  "Özelliğin ortalamasını 0, standart sapmasını 1 yapar"
+                ],
+                [
+                  "Aykırı değer sıkışması",
+                  "Min-Max'ta aşırı büyük tek bir değerin normal gözlemleri 0 yakınına ezmesi"
+                ],
+                [
+                  "Önceki dersten: Medyan",
+                  "Çarpık veride eksik doldururken aykırı değerden etkilenmeyen merkez ölçüsü"
+                ]
+              ],
+              "explanation": "Min-Max sabit aralık verir ama uç değerlere kırılgandır; Z-skoru ortalama ve standart sapma cinsinden göreli konumu ifade eder."
+            },
+            {
+              "type": "number",
+              "question": "Eğitim kümesindeki bir özelliğin ortalaması $\\mu = 70$, standart sapması $\\sigma = 10$'dur. Test kümesinden gelen $x = 85$ değerinin standartlaştırılmış **Z-skoru** kaçtır?",
+              "answer": 1.5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Z-skoru formülü: $z = (x - \\mu) / \\sigma$.",
+              "solution": "1. Standardizasyon formülü: $z = \\frac{x - \\mu}{\\sigma}$\n2. Değerleri yerleştir: $z = \\frac{85 - 70}{10} = \\frac{15}{10}$\n3. Sonuç: $z = 1.5$ bulunur.",
+              "explanation": "85 değeri eğitim ortalamasının 1.5 standart sapma üzerindedir; test verisi de eğitimden öğrenilen $\\mu$ ve $\\sigma$ ile dönüştürülür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aykırı değerlerin bulunduğu bir sütunda neden genellikle Min-Max yerine Standardizasyon (Z-skoru) tercih edilir?",
+              "back": "Min-Max tüm değerleri $x_{\\max} - x_{\\min}$ aralığına böler; tek bir dev aykırı değer tüm normal gözlemleri $0$'a yakın çok dar bir aralığa sıkıştırır. **Z-skoru** sabit üst-alt sınır zorlamadığı için normal gözlemlerin yayılımını daha iyi korur."
+            },
+            {
+              "type": "fill",
+              "text": "Min-Max ölçekleme tüm eğitim değerlerini {{0 ile 1}} aralığına taşırken, standardizasyon özelliğin ortalamasını {{0}} ve standart sapmasını {{1}} yapar.",
+              "distractors": [
+                "-1 ile 1",
+                "100",
+                "medyan"
+              ],
+              "explanation": "Min-Max en küçük değeri 0'a, en büyük değeri 1'e eşler; Z-skoru ise veriyi sıfır merkezli ve birim standart sapmalı hale getirir."
+            },
+            {
+              "type": "number",
+              "question": "Eğitim kümesinde `deneyim` özelliğinin en küçük değeri $x_{\\min} = 2$, en büyük değeri $x_{\\max} = 22$ yıldır. $x = 7$ yıllık deneyimin **Min-Max ölçeklenmiş** değeri kaçtır?",
+              "answer": 0.25,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Min-Max formülü: $x' = (x - x_{\\min}) / (x_{\\max} - x_{\\min})$.",
+              "solution": "1. Formül: $x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$\n2. Pay ve paydayı hesapla: $\\frac{7 - 2}{22 - 2} = \\frac{5}{20}$\n3. Sonuç: $x' = 0.25$ bulunur.",
+              "explanation": "7 değeri, 2 ile 22 arasındaki 20 birimlik açıklığın ilk çeyreğinde (5 birim ileride) olduğundan Min-Max ölçeğinde 0.25'e karşılık gelir."
+            },
+            {
+              "type": "build",
+              "question": "Z-skoru (standardizasyon) dönüşümünün doğru sözel ifadesini kur.",
+              "answer": [
+                "Her gözlemden",
+                "eğitim ortalaması çıkarılır",
+                "ve",
+                "eğitim standart sapmasına bölünür"
+              ],
+              "distractors": [
+                "test medyanı eklenir",
+                "kare kökü alınır"
+              ],
+              "explanation": "Z-skoru $z = (x - \\mu)/\\sigma$ kuralıyla her gözlemden eğitim ortalamasını çıkarır ve eğitim standart sapmasına böler."
+            },
+            {
+              "type": "type",
+              "question": "Bir sayısal özelliği ortalama 0 ve standart sapma 1 olacak biçimde dönüştürme işlemine ne ad verilir?",
+              "answer": "standardizasyon",
+              "accept": [
+                "z-skoru",
+                "z skoru",
+                "standartlaştırma",
+                "standartlastirma"
+              ],
+              "explanation": "Ortalaması 0, standart sapması 1 olan Z-skoru ölçeklemesine standardizasyon (standartlaştırma) denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kategorik Kodlama ve Özellik Mühendisliği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Nominal vs Ordinal Kategorik Değişkenler",
+              "body": "Makine öğrenmesi modelleri metin etiketlerini doğrudan işleyemez; onları sayılara çevirmemiz gerekir. **Ordinal** (sıralı) değişkenlerde (`Düşük < Orta < Yüksek`) tamsayı sırası anlamlıdır ve **Ordinal Encoding** uygundur. **Nominal** (sırasız) değişkenlerde (`Ankara, İzmir, Bursa`) tamsayı atamak yapay bir büyüklük ilişkisi yaratır; bu yüzden her kategori için ikili ($0/1$) sütun açan **One-Hot Encoding** kullanılır.",
+              "example": "Ankara=1, Bursa=2, İzmir=3 diye kodlanırsa doğrusal bir model İzmir'i Ankara'nın 3 katı sanar; One-Hot Encoding bu yanılgıyı önler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ödeme yöntemi (`Kredi Kartı`, `Havale`, `Kapıda Ödeme`) gibi doğal sıralaması olmayan bir sütunu 1, 2, 3 şeklinde tek sütunda kodlamak doğrusal regresyon için en doğru yöntemdir.",
+              "answer": false,
+              "explanation": "Sırasız (nominal) kategorilere 1, 2, 3 atamak modele 'Kapıda Ödeme = 3 x Kredi Kartı' gibi anlamsız bir sayısal ilişki dayatır. Nominal sütunlarda One-Hot Encoding kullanılmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir araç sigortası modelinde `hasar_derecesi` (`Yok`, `Hafif`, `Orta`, `Ağır`) ve `arac_rengi` (`Beyaz`, `Siyah`, `Kırmızı`, `Mavi`) sütunları vardır. En uygun kodlama çifti hangisidir?",
+              "answer": "hasar_derecesi için Ordinal Encoding, arac_rengi için One-Hot Encoding",
+              "distractors": [
+                "hasar_derecesi için One-Hot Encoding, arac_rengi için Ordinal Encoding",
+                "Her iki sütun için de alfabetik sıraya göre Ordinal Encoding",
+                "Her iki sütunu da Z-skoru ile standartlaştırıp doğrudan modele vermek"
+              ],
+              "explanation": "Hasar derecesinde açık bir doğal sıralama vardır (`0, 1, 2, 3`), oysa araç renkleri sırasız (nominal) sınıflardır ve One-Hot ile ikili sütunlara ayrılmalıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri One-Hot Encoding mi yoksa Ordinal Encoding mi gerektirdiğine göre grupla.",
+              "categories": [
+                {
+                  "name": "One-Hot Encoding (Nominal)",
+                  "items": [
+                    "Müşterinin kullandığı internet tarayıcısı (Chrome, Firefox, Safari)",
+                    "Kargonun gönderildiği şehir adı (İstanbul, Adana, Trabzon)",
+                    "Kan grubu etiketi (A, B, AB, 0)"
+                  ]
+                },
+                {
+                  "name": "Ordinal Encoding (Sıralı)",
+                  "items": [
+                    "Eğitim düzeyi (İlkokul, Lise, Lisans, Yüksek Lisans)",
+                    "Otel yıldız derecesi (3 Yıldız, 4 Yıldız, 5 Yıldız)",
+                    "Müşteri memnuniyet derecesi (Kötü, Orta, İyi, Mükemmel)"
+                  ]
+                }
+              ],
+              "explanation": "İçsel bir büyüklük/derece sırası bulunan değişkenler ordinal, yalnızca grup kimliği bildiren değişkenler nominaldir."
+            },
+            {
+              "type": "info",
+              "title": "Kukla Değişken Tuzağı ve Özellik Mühendisliği",
+              "body": "Doğrusal modellerde $k$ kategorili bir sütundan $k$ yerine $k-1$ ikili sütun üretmek çoklu doğrusallığı (**kukla değişken tuzağı**) önler. Yüksek kardinaliteli sütunlarda (örn. 5000 posta kodu) One-Hot boyut patlaması yaratır. **Özellik mühendisliği** ise ham veriden yeni anlamlı sinyaller üretir: `borç/gelir` oranı, tarihten `hafta_sonu` bayrağı veya sağa çarpık tutarlara $\\ln(1+x)$ dönüşümü.",
+              "example": "Tek başına 'toplam borç' ve 'aylık gelir' yerine ikisinin oranı olan `borç/gelir` özelliğini eklemek kredi temerrüt tahminini belirgin biçimde iyileştirir."
+            },
+            {
+              "type": "match",
+              "question": "Özellik mühendisliği ve kodlama tekniklerini amaçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Log dönüşümü ln(1 + x)",
+                  "Aşırı sağa çarpık pozitif gelir/fiyat dağılımlarını sıkıştırıp normale yaklaştırma"
+                ],
+                [
+                  "Oran özelliği (Borç / Gelir)",
+                  "İki ham sütunun alan bilgisine dayalı etkileşimini tek güçlü değişkende toplama"
+                ],
+                [
+                  "k - 1 One-Hot (drop-first)",
+                  "Doğrusal regresyonda tam doğrusal bağımlılık (kukla tuzağı) oluşmasını engelleme"
+                ],
+                [
+                  "Önceki dersten: Z-skoru",
+                  "Farklı birimlerdeki sayısal özellikleri aynı ölçeğe getirerek k-NN'i dengeleme"
+                ]
+              ],
+              "explanation": "İyi özellik mühendisliği, alan bilgisini modele anlaşılır sayısal temsillere çevirir; drop-first ise doğrusal modellerde gereksiz sütun bağımlılığını kaldırır."
+            },
+            {
+              "type": "multi",
+              "question": "Bir perakende satış tahmini modelinde ham `satis_tarihi`, `fiyat` ve `magaza_turu` (4 sınıf) sütunlarından hangileri etkili özellik mühendisliği örnekleridir?",
+              "answers": [
+                "`satis_tarihi` sütunundan `hafta_sonu_mu` (0/1) ve `ay` bileşenlerini türetmek",
+                "Aşırı sağa çarpık `fiyat` sütununa $\\ln(1 + \\text{fiyat})$ dönüşümü uygulamak",
+                "`magaza_turu` sütununu One-Hot Encoding ile ikili göstergelere ayırmak"
+              ],
+              "distractors": [
+                "50.000 farklı fatura numarasını One-Hot Encoding ile 50.000 ayrı sütuna çevirmek",
+                "Tarih metnini olduğu gibi tamsayıya zorlayıp hiçbir ön işleme yapmadan k-NN'e vermek"
+              ],
+              "explanation": "Fatura numarası gibi benzersiz kimliklere One-Hot uygulamak ezberlemeye ve boyut patlamasına yol açar; tarih bileşenleri, log dönüşümü ve düşük kardinaliteli One-Hot ise değerli sinyaller üretir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yüksek kardinaliteli bir kategorik sütuna (örneğin 3000 farklı mahalle adına) doğrudan One-Hot Encoding uygulamanın sakıncası nedir?",
+              "back": "Veri matrisine binlerce seyrek ($0$ ağırlıklı) sütun eklenir (**boyut patlaması**); bellek ve eğitim süresi katlanır, ayrıca az örneği olan nadir kategorilerde aşırı uyum riski yükselir."
+            },
+            {
+              "type": "fill",
+              "text": "Sırasız kategorik sütunlar için {{One-Hot Encoding}} kullanılırken, doğal sırası olan sütunlarda {{Ordinal Encoding}} tercih edilir; sağa çarpık pozitif tutarları dengelemek için ise {{log dönüşümü}} uygulanabilir.",
+              "distractors": [
+                "satır silme",
+                "rastgele atama",
+                "medyan bölme"
+              ],
+              "explanation": "Nominal değişkenler One-Hot, sıralı değişkenler Ordinal ile kodlanır; log dönüşümü ise çok geniş sağ kuyruklu dağılımları sıkıştırır."
+            },
+            {
+              "type": "number",
+              "question": "Bir veri kümesinde **3 sayısal sütun**, **4 farklı şehir** içeren `sehir` sütunu ve **3 farklı abonelik** içeren `paket` sütunu bulunmaktadır. Her iki kategorik sütuna da kategori düşürmeden (`drop=None`) tam **One-Hot Encoding** uygulandığında toplam özellik (sütun) sayısı kaç olur?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "sütun",
+              "hint": "Sayısal sütun sayısı + şehir sütunları + paket sütunları toplamını hesapla.",
+              "solution": "1. Mevcut sayısal sütunlar: $3$\n2. `sehir` (4 kategori) One-Hot sonrası: $4$ sütun\n3. `paket` (3 kategori) One-Hot sonrası: $3$ sütun\n4. Toplam özellik sayısı: $3 + 4 + 3 = 10$ sütun.",
+              "explanation": "Tam One-Hot Encoding her benzersiz kategori için 1 ikili sütun üretir; orijinal kategorik sütunların yerini bu 4 + 3 = 7 sütun alır ve 3 sayısal sütunla toplam 10 sütun oluşur."
+            },
+            {
+              "type": "build",
+              "question": "Nominal bir kategorik değişken için doğru kodlama kuralını kur.",
+              "answer": [
+                "Doğal sıralaması olmayan",
+                "kategorik sütunlar",
+                "One-Hot Encoding ile",
+                "ikili sütunlara dönüştürülür"
+              ],
+              "distractors": [
+                "ortalama ile çarpılır",
+                "rastgele silinir"
+              ],
+              "explanation": "Sırasız kategorik değişkenler yapay sıralama yaratmamak için One-Hot Encoding ile 0/1 ikili sütunlara dönüştürülür."
+            },
+            {
+              "type": "type",
+              "question": "Sırasız kategorik bir değişkenin her sınıfını ayrı bir 0/1 sütunu olarak temsil eden kodlama tekniğinin yaygın İngilizce adı nedir?",
+              "answer": "one-hot encoding",
+              "accept": [
+                "one hot encoding",
+                "one-hot",
+                "one hot",
+                "kukla kodlama"
+              ],
+              "explanation": "Her kategori için yalnızca ilgili sınıfın 1, diğerlerinin 0 olduğu vektör üreten yönteme One-Hot Encoding denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Veri Sızıntısı (Data Leakage) ve Doğru Boru Hattı (Pipeline)",
+          "context": "Vaka — FinKredi Skorlama Ekibi: Bir banka ekibi 10.000 kredi başvurusunda önce tüm veri kümesi üzerinden eksik gelirleri ortalama ile doldurup tüm sütunları Z-skoru ile standartlaştırdı; ardından veriyi %80 eğitim ve %20 test olarak ayırdı. Ayrıca veri tabanında yer alan 'tahsilat_avukat_atama_tarihi' sütununu da modele özellik olarak ekledi. Test başarısı %96 çıktı ancak model canlıya alındığında gerçek performans %74'e çakıldı.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Veri Sızıntısı (Data Leakage) Nedir?",
+              "body": "**Veri sızıntısı**, modelin eğitim aşamasında normalde erişememesi gereken bilginin (test kümesinden veya gelecekten) eğitim sürecine karışmasıdır. İki ana türü vardır: (1) **Ön işleme sızıntısı** (tüm veride ortalama/ölçekleyici hesaplayıp sonra bölmek), (2) **Hedef sızıntısı (target leakage)** (tahmin anında mevcut olmayacak, hedefin sonucu olan bir sütunu özellik yapmak).",
+              "example": "Kredi onayı verilirken 'icra takibi başlatıldı mı?' sütununu özellik olarak kullanmak hedef sızıntısıdır; çünkü bu bilgi ancak kredi battıktan sonra oluşur."
+            },
+            {
+              "type": "choice",
+              "question": "FinKredi vakasında canlı ortamdaki %96'dan %74'e keskin düşüşün en büyük iki nedeni hangisidir?",
+              "answer": "Bölme öncesi tüm veriye ön işleme uygulanması (ön işleme sızıntısı) ve gelecekten bilgi taşıyan avukat atama tarihinin özellik yapılması (hedef sızıntısı)",
+              "distractors": [
+                "Veri kümesinin %80 eğitim ve %20 test yerine %99 eğitim olarak bölünmemiş olması",
+                "Sayısal verilerin Z-skoru yerine Min-Max ile ölçeklenmemiş olması",
+                "10.000 satırlık veri kümesinin kredi tahmini için matematiksel olarak yetersiz kalması"
+              ],
+              "explanation": "Avukat atama tarihi yalnızca kredi temerrüde düştükten sonra oluşur (hedef sızıntısı); bölme öncesi ölçekleme ve doldurma ise test dağılımını eğitime sızdırır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önce tüm veri kümesine Z-skoru uygulayıp ardından eğitim ve test kümelerini ayırmak, test kümesinin ortalaması ve standart sapması eğitime karıştığı için veri sızıntısına yol açar.",
+              "answer": true,
+              "explanation": "Tüm veri üzerinden hesaplanan $\\mu$ ve $\\sigma$ değerleri test örneklerinin bilgisini içerir. Test kümesi kesinlikle eğitimden önce ayrılmalı ve ön işleme parametreleri yalnızca eğitimden öğrenilmelidir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki özelliklerden hangileri **hedef sızıntısı (target leakage)** örneğidir?",
+              "answers": [
+                "Hastanın taburcu olurken aldığı 'yoğun bakım fatura tutarı' ile acil servise girişte ölüm riski tahmini yapmak",
+                "Aboneliğini iptal eden müşterilere gönderilen 'ayrılma anketi yanıtı' ile abonelik iptalini önceden tahmin etmek",
+                "Bir işlemin sahte olup olmadığını banka dolandırıcılık ekibinin 'kart iptal kodu' sütunuyla tahmin etmek"
+              ],
+              "distractors": [
+                "Müşterinin son 6 aydaki ortalama aylık harcamasıyla gelecek ayki abonelik iptalini tahmin etmek",
+                "Başvuru anında beyan edilen borç/gelir oranıyla kredi riskini tahmin etmek"
+              ],
+              "explanation": "Hedef sızıntısı, yalnızca hedef olay gerçekleştikten sonra oluşan bilgileri tahmin anında mevcutmuş gibi modele vermektir. Geçmişe ait harcama ve başvuru anındaki borç/gelir oranı ise geçerli özelliklerdir."
+            },
+            {
+              "type": "info",
+              "title": "Doğru Boru Hattı (Pipeline): fit_transform ve transform",
+              "body": "Sızıntıyı sistematik olarak önlemenin yolu **boru hattı (Pipeline)** kullanmaktır. Kural basittir: Veriyi **önce böl**; doldurucu, ölçekleyici ve kodlayıcıyı yalnızca **eğitim kümesinde** öğrenip dönüştür (`fit_transform`), test ve yeni canlı verilerde ise eğitimden öğrenilen parametrelerle **yalnızca dönüştür** (`transform`).",
+              "example": "Eğitimde öğrenilen `medyan=30`, `μ=40`, `σ=12` parametreleri boru hattında saklanır; test verisi geldiğinde `fit` çağrılmadan doğrudan `transform` uygulanır."
+            },
+            {
+              "type": "categorize",
+              "question": "İşlemleri **Güvenli Boru Hattı** mı yoksa **Veri Sızıntısı Riski** mi olduğuna göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Güvenli Boru Hattı",
+                  "items": [
+                    "Veriyi böldükten sonra eğitim kümesinde fit_transform, testte transform çağırmak",
+                    "Yeni canlı müşterinin bilinmeyen kategorisini eğitim kodlayıcısında güvenli biçimde sıfır vektöre çevirmek",
+                    "Yalnızca tahmin anından önceki zaman damgalı işlemleri özellik yapmak"
+                  ]
+                },
+                {
+                  "name": "Veri Sızıntısı Riski",
+                  "items": [
+                    "Bölme yapmadan önce tüm veride eksik değerleri doldurup ölçeklemek",
+                    "Test kümesinin kendi ortalama ve standart sapmasıyla test verisini ayrıca standartlaştırmak",
+                    "Hedef olay gerçekleştikten sonra veri tabanına yazılan kapanış kodunu özellik seçmek"
+                  ]
+                }
+              ],
+              "explanation": "Güvenli bir boru hattı test ve gelecek bilgisini eğitimden kesin biçimde izole eder; tüm istatistiksel parametreler yalnızca eğitim verisinden öğrenilir."
+            },
+            {
+              "type": "match",
+              "question": "Boru hattı (Pipeline) adımlarını ve metotlarını doğru işlevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "fit(X_train)",
+                  "Yalnızca eğitim verisinden medyan, ortalama, standart sapma veya kategori listesi öğrenir"
+                ],
+                [
+                  "transform(X_test)",
+                  "Eğitimden öğrenilmiş sabit parametreleri yeni/test verisine uygular"
+                ],
+                [
+                  "fit_transform(X_train)",
+                  "Eğitim verisinde hem parametre öğrenme hem dönüştürme adımını birlikte yapar"
+                ],
+                [
+                  "Hedef sızıntısı",
+                  "Tahmin anında henüz bilinmeyen gelecek bilgisinin özellik olarak modele girmesi"
+                ]
+              ],
+              "explanation": "`fit` yalnızca eğitim kümesinde çalışmalıdır. Test ve üretim verileri için daima yalnızca `transform` çağrılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Test kümesine neden kesinlikle fit_transform değil, yalnızca transform uygulanır?",
+              "back": "`fit_transform` test verisinin kendi ortalama, standart sapma veya medyanını yeniden hesaplar; bu da hem eğitimle ölçek tutarsızlığı yaratır hem de **test kümesi bilgisini** sürece sızdırır. Gerçek dünyada tek bir yeni müşteri geldiğinde zaten yalnızca eğitim parametreleriyle `transform` yapılabilir."
+            },
+            {
+              "type": "fill",
+              "text": "Sızıntısız bir boru hattında veri önce eğitim ve test olarak {{bölünür}}; ön işleme adımları eğitim kümesinde {{fit_transform}} ile öğrenilip uygulanır, test kümesinde ise yalnızca {{transform}} çağrılır.",
+              "distractors": [
+                "birleştirilir",
+                "karıştırılır",
+                "silinir"
+              ],
+              "explanation": "Önce bölme, sonra eğitimde fit_transform ve testte yalnızca transform kuralı ön işleme sızıntısını tamamen ortadan kaldırır."
+            },
+            {
+              "type": "order",
+              "question": "Sızıntısız bir uçtan uca ön işleme ve modelleme akışını doğru kronolojik sıraya diz.",
+              "items": [
+                "Hedef sızıntısı taşıyan gelecek kaynaklı sütunları veri kümesinden çıkar",
+                "Veri kümesini eğitim (%80) ve test (%20) olarak ayır",
+                "Doldurma, One-Hot kodlama ve Z-skoru boru hattını eğitim kümesinde fit_transform et",
+                "Modeli dönüştürülmüş eğitim kümesinde eğit",
+                "Aynı boru hattıyla test kümesine yalnızca transform uygulayıp modeli değerlendir"
+              ],
+              "explanation": "Bu sıra hem hedef sızıntısını hem ön işleme sızıntısını önler; test kümesi modelin gerçek genelleme performansını dürüstçe yansıtır."
+            },
+            {
+              "type": "build",
+              "question": "Ünite 1'in altın ön işleme kuralını doğru sırayla oluştur.",
+              "answer": [
+                "Ön işleme parametreleri",
+                "yalnızca eğitim kümesinden",
+                "öğrenilir ve",
+                "test kümesine aynen uygulanır"
+              ],
+              "distractors": [
+                "test kümesinden yeniden hesaplanır",
+                "tüm veride birleştirilir"
+              ],
+              "explanation": "Doldurma medyanı, ölçekleyici $\\mu/\\sigma$ değerleri ve kategorik kodlayıcı sözlüğü her zaman yalnızca eğitim kümesinden öğrenilir."
+            },
+            {
+              "type": "type",
+              "question": "Test verisinden veya gelecekten gelen bilginin eğitim sürecine karışarak modeli yapay biçimde başarılı göstermesi sorununa Türkçe ne ad verilir?",
+              "answer": "veri sızıntısı",
+              "accept": [
+                "veri sizintisi",
+                "data leakage",
+                "sızıntı"
+              ],
+              "explanation": "Eğitim dışından bilgi sızması sonucu test skorunun gerçeği yansıtmamasına veri sızıntısı (data leakage) denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Doğrusal/Lojistik Regresyon, Kayıp ve Gradyan İnişi",
+      "description": "MSE, RMSE ve MAE kayıp fonksiyonlarını, gradyan inişi güncelleme adımını, lojistik regresyon ile sigmoid eşiğini ve L1/L2 düzenlileştirmeyi inceler.",
+      "emoji": "📉",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Doğrusal Regresyon ve Kayıp Fonksiyonları (MSE, RMSE, MAE)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğrusal Model ve Artık (Hata) Kavramı",
+              "body": "**Doğrusal regresyon**, sürekli bir hedefi özelliklerin ağırlıklı toplamıyla tahmin eder: $\\hat{y} = w_0 + w_1 x_1 + \\dots + w_p x_p$. Her gözlem için gerçek değerle tahmin arasındaki farka **artık (residual)** denir: $e_i = y_i - \\hat{y}_i$. Eğitim sürecinin amacı, tüm örnekler üzerindeki toplam hatayı ölçen **kayıp fonksiyonunu** en aza indiren $w$ ağırlıklarını bulmaktır.",
+              "example": "Ev fiyatı modeli $\\hat{y} = 500 + 25 x$ ise $x = 100$ metrekare ev için tahmin $3000$ bin TL olur; gerçek satış $3200$ bin TL ise artık $e = +200$ bin TL'dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Doğrusal regresyonda pozitif ve negatif artıklar birbirini götürmemesi için kayıp fonksiyonlarında hataların karesi ya da mutlak değeri alınır.",
+              "answer": true,
+              "explanation": "Sadece $y_i - \\hat{y}_i$ değerlerini toplarsak $+10$ ve $-10$ birbirini sıfırlayıp modeli hatasız gibi gösterir. Bu yüzden kare (MSE) veya mutlak değer (MAE) kullanılır."
+            },
+            {
+              "type": "choice",
+              "question": "Aynı regresyon modelinin eğitim verisindeki hataları 100 TL birimindeyken, **RMSE** ölçütünün **MSE** yerine paydaşlara raporlanmasının temel avantajı nedir?",
+              "answer": "RMSE karekök aldığı için hedef değişkenle aynı birimde (TL) doğrudan yorumlanabilir",
+              "distractors": [
+                "RMSE aykırı değerleri tamamen yok saydığı için her zaman MAE'den küçüktür",
+                "RMSE negatif değer alabildiği için modelin eksik mi fazla mı tahmin yaptığını gösterir",
+                "MSE yalnızca sınıflandırma problemlerinde, RMSE ise yalnızca regresyonda kullanılır"
+              ],
+              "explanation": "MSE hataların karesini aldığı için birimi $\\text{TL}^2$'dir; $\\text{RMSE} = \\sqrt{\\text{MSE}}$ tekrar TL birimine dönerek ortalama sapma büyüklüğünü okunabilir kılar."
+            },
+            {
+              "type": "match",
+              "question": "Regresyon kayıp ve hata ölçütlerini temel özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "MSE (Ortalama Kare Hata)",
+                  "Hataların karelerinin ortalaması; büyük sapmaları karesel olarak ağır cezalandırır"
+                ],
+                [
+                  "RMSE (Kök Ortalama Kare Hata)",
+                  "MSE'nin karekökü; hedef değişkenle aynı birimde yorumlanır"
+                ],
+                [
+                  "MAE (Ortalama Mutlak Hata)",
+                  "Hataların mutlak değerlerinin ortalaması; aykırı değerlere karşı daha dayanıklıdır"
+                ],
+                [
+                  "Artık (Residual)",
+                  "Tek bir gözlemdeki gerçek değer ile model tahmini arasındaki fark (y - y_hat)"
+                ]
+              ],
+              "explanation": "MSE/RMSE büyük hatalara çok hassastır; MAE ise tüm hatalara büyüklüğüyle orantılı doğrusal ceza uygular."
+            },
+            {
+              "type": "info",
+              "title": "MSE, RMSE ve MAE Formülleri ile Aykırı Değer Hassasiyeti",
+              "body": "Üç temel regresyon metriği şöyledir: $\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2$, $\\text{RMSE} = \\sqrt{\\text{MSE}}$ ve $\\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n}|y_i - \\hat{y}_i|$. Hata $10$ katına çıktığında MAE katkısı $10$ kat, MSE katkısı ise $100$ kat artar. Bu yüzden aykırı değerlerin bol olduğu problemlerde **MAE**, büyük sapmaların felaket sayıldığı durumlarda **MSE/RMSE** öne çıkar.",
+              "example": "Bir teslimat süresinde tek bir 50 dakikalık gecikme MSE'ye $2500$ eklerken MAE'ye yalnızca $50$ ekler."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki modelleme gereksinimlerini **MSE / RMSE** mi yoksa **MAE** mi daha uygun olduğuna göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "MSE / RMSE Tercih Edilir",
+                  "items": [
+                    "Büyük tahmin hatalarının küçük hatalardan orantısız biçimde çok daha maliyetli olduğu enerji yük tahmini",
+                    "Türevlenebilirliği her noktada pürüzsüz olan standart en küçük kareler optimizasyonu"
+                  ]
+                },
+                {
+                  "name": "MAE Tercih Edilir",
+                  "items": [
+                    "Veri kümesinde temizlenemeyen birkaç aşırı pahalı lüks malikane bulunan konut fiyat tahmini",
+                    "Her 1 TL'lik sapmanın hata büyüklüğünden bağımsız olarak aynı doğrusal maliyeti taşıdığı stok planlama"
+                  ]
+                }
+              ],
+              "explanation": "Karesel ceza büyük hataları önlemenin kritik olduğu yerlerde etkilidir; aykırı değerlerin modeli çekmesini istemediğimizde (Ünite 1'deki medyan mantığı gibi) MAE daha dayanıklıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir regresyon modelinin 4 gözlemdeki gerçek değerleri $y = [11, 19, 25, 17]$ ve tahminleri $\\hat{y} = [10, 20, 20, 20]$'dir. Bu 4 gözlem için **MSE (Ortalama Kare Hata)** kaçtır?",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce her gözlem için $e_i = y_i - \\hat{y}_i$ artıklarını bul, karelerini al ve 4'e böl.",
+              "solution": "1. Artıkları hesapla: $e = [11-10,\\; 19-20,\\; 25-20,\\; 17-20] = [1, -1, 5, -3]$\n2. Karelerini al: $[1^2, (-1)^2, 5^2, (-3)^2] = [1, 1, 25, 9]$\n3. Topla ve $n = 4$'e böl: $\\text{MSE} = \\frac{1 + 1 + 25 + 9}{4} = \\frac{36}{4} = 9$.",
+              "explanation": "Kareli hataların toplamı 36, ortalaması 9'dur (ayrıca bu modelin RMSE değeri $\\sqrt{9} = 3$ olur)."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aynı veri kümesinde bir modelin RMSE değeri ile MAE değeri arasında neden çok büyük bir fark oluşabilir?",
+              "back": "RMSE büyük hataları karesiyle ağırlıklandırdığı için, veri kümesinde birkaç gözlemde **çok büyük tahmin hatası (aykırı sapma)** varsa RMSE hızla fırlar; MAE ise daha düşük kalır. Dolayısıyla $\\text{RMSE} \\gg \\text{MAE}$ olması modelin bazı noktalarda ciddi uç hatalar yaptığını gösterir."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki aynı 4 gözlemde artıklar $e = [1, -1, 5, -3]$ olarak bulunmuştur. Bu modelin **MAE (Ortalama Mutlak Hata)** değeri kaçtır?",
+              "answer": 2.5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Her artığın mutlak değerini toplayıp 4'e böl.",
+              "solution": "1. Mutlak hatalar: $|1| = 1,\\; |-1| = 1,\\; |5| = 5,\\; |-3| = 3$\n2. Toplam: $1 + 1 + 5 + 3 = 10$\n3. Ortalama: $\\text{MAE} = \\frac{10}{4} = 2.5$ bulunur.",
+              "explanation": "MAE 2.5 iken aynı hatalar için RMSE 3.0'dır; $5$'lik büyük sapma RMSE'yi MAE'nin üzerine çekmiştir."
+            },
+            {
+              "type": "fill",
+              "text": "Hataların karesini aldığı için aykırı değerlere yüksek duyarlılık gösteren ölçüt {{MSE}} iken, hedef değişkenle aynı birimde yorumlanabilen karekök biçimi {{RMSE}}, aykırı değerlere daha dayanıklı mutlak ölçüt ise {{MAE}} olarak adlandırılır.",
+              "distractors": [
+                "Z-skoru",
+                "R-kare",
+                "Medyan"
+              ],
+              "explanation": "MSE karesel birimdedir, RMSE hedef birimine geri döner, MAE ise mutlak değer kullandığı için uç hatalardan daha az sarsılır."
+            },
+            {
+              "type": "build",
+              "question": "Regresyonda aykırı değerler varken kayıp seçimi kuralını oluştur.",
+              "answer": [
+                "Veride aşırı uç değerler",
+                "bulunuyorsa",
+                "karesel ceza veren MSE yerine",
+                "MAE daha dayanıklı sonuç verir"
+              ],
+              "distractors": [
+                "her zaman karekök silinir",
+                "artıklar işaretsiz toplanır"
+              ],
+              "explanation": "MAE doğrusal ceza uyguladığı için aykırı değerlerin regresyon doğrusunu kendisine doğru çekmesini sınırlar."
+            },
+            {
+              "type": "type",
+              "question": "Ortalama Kare Hatanın (MSE) karekökü alınarak hedef değişkenle aynı birimde ifade edilen regresyon metriğinin 4 harfli kısaltması nedir?",
+              "answer": "RMSE",
+              "accept": [
+                "rmse"
+              ],
+              "explanation": "Root Mean Squared Error (Kök Ortalama Kare Hata) kısaca RMSE olarak gösterilir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Gradyan İnişi (Gradient Descent) ve Öğrenme Oranı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kayıp Vadisinde İnmek: Gradyan İnişi Kuralı",
+              "body": "**Gradyan inişi**, bir kayıp fonksiyonunu $J(w)$ en aza indirmek için ağırlıkları yinelemeli olarak güncelleyen temel optimizasyon algoritmasıdır. Mevcut noktadaki türev (gradyan) $g = \\frac{\\partial J}{\\partial w}$ yokuş yukarı yönü gösterir; bu yüzden **ters yönde** adım atılır: $w_{\\text{yeni}} \\leftarrow w - \\eta \\cdot g$. Burada $\\eta > 0$ **öğrenme oranı** (adım büyüklüğü) hiperparametresidir.",
+              "example": "Mevcut konumda eğim pozitifse ($g > 0$) minimum soldadır ve $w$ azaltılır; eğim negatifse ($g < 0$) minimum sağdadır ve $w$ artırılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Gradyan inişinde mevcut ağırlık noktasındaki türev $g < 0$ (negatif) ise güncelleme kuralı $w \\leftarrow w - \\eta \\cdot g$ ağırlığı artırır.",
+              "answer": true,
+              "explanation": "$\\eta > 0$ ve $g < 0$ olduğunda $-\\eta \\cdot g > 0$ olur; yani ağırlık sağa doğru artarak kaybın azaldığı minimum yöne ilerler."
+            },
+            {
+              "type": "choice",
+              "question": "Bir eğitim koşusunda her iterasyonda kayıp $J(w)$ azalmak yerine hızla büyüyerek sonsuza fırlamaktadır (ıraksama / divergence). İlk olarak hangi hiperparametreyi değiştirmek en mantıklıdır?",
+              "answer": "Öğrenme oranını ($\\eta$) küçültmek",
+              "distractors": [
+                "Öğrenme oranını ($\\eta$) 10 kat artırmak",
+                "Test kümesindeki örnek sayısını iki katına çıkarmak",
+                "Tüm ağırlıkları eğitim ortalamasıyla değiştirmek"
+              ],
+              "explanation": "Aşırı büyük öğrenme oranı vadinin tabanını her adımda aşarak karşı yamaca daha yüksekten sıçramaya ve kaybın patlamasına neden olur; $\\eta$'yı küçültmek yakınsamayı geri getirir."
+            },
+            {
+              "type": "multi",
+              "question": "Gradyan inişinin sağlıklı ve hızlı yakınsaması için aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "Çok küçük bir $\\eta$ seçmek yakınsamayı son derece yavaşlatır ve çok fazla iterasyon gerektirir",
+                "Özellikleri Z-skoru ile ölçeklemek kayıp konturlarını daireselleştirerek zikzak salınımını azaltır",
+                "Minimum noktasına ulaşıldığında gradyan sıfıra ($g \\approx 0$) yaklaşır ve güncellemeler durulur"
+              ],
+              "distractors": [
+                "Gradyan yönüyle aynı yönde ($w + \\eta \\cdot g$) adım atmak kaybı en hızlı şekilde küçültür",
+                "Özellik ölçekleme gradyan inişinin hızını hiçbir zaman etkilemez"
+              ],
+              "explanation": "Gradyan artış yönünü verir, bu nedenle eksisi alınır. Ünite 1'de gördüğümüz gibi ölçeklenmemiş özellikler ince uzun vadiler yaratıp gradyan inişini yavaşlatır."
+            },
+            {
+              "type": "info",
+              "title": "Öğrenme Oranı ($\\eta$) Rejimleri ve Ölçekleme Bağlantısı",
+              "body": "Öğrenme oranı $\\eta$ dengeli seçilmelidir: **Çok küçük $\\eta$** kaplumbağa hızında ilerler; **çok büyük $\\eta$** minimumun etrafında zıplar veya ıraksar. Ayrıca farklı ölçekli özellikler (örn. yaş ve gelir) kayıp yüzeyini dar bir oluğa çevirir; tek bir $\\eta$ bir eksende çok büyük, diğerinde çok küçük kalır. **Standardizasyon** bu sorunu çözer.",
+              "example": "Bir çanağın ortasına inerken iki eksen eşit ölçekliyse doğrudan merkeze yürürsün; biri 1000 kat genişse duvarlar arasında zikzak çizmek zorunda kalırsın."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki eğitim belirtilerini öğrenme oranı ($\\eta$) durumuna göre eşleştir.",
+              "categories": [
+                {
+                  "name": "Çok Küçük Öğrenme Oranı",
+                  "items": [
+                    "500 iterasyon sonunda kayıp hâlâ çok yavaş ve doğrusal biçimde azalıyor",
+                    "Eğitim bütçesi bittiğinde ağırlıklar başlangıç noktasına yakın kalmış"
+                  ]
+                },
+                {
+                  "name": "Dengeli Öğrenme Oranı",
+                  "items": [
+                    "Kayıp ilk adımlarda hızlı düşüp ardından minimum çevresinde kararlı biçimde düzleşiyor",
+                    "Gradyan büyüklüğü adım adım sıfıra yaklaşıyor"
+                  ]
+                },
+                {
+                  "name": "Çok Büyük Öğrenme Oranı",
+                  "items": [
+                    "Kayıp her adımda bir aşağı bir yukarı sert biçimde salınıyor",
+                    "Birkaç adım içinde kayıp değerleri taşarak tanımsız (NaN) hale geliyor"
+                  ]
+                }
+              ],
+              "explanation": "Kayıp eğrisinin şekli öğrenme oranını teşhis etmenin en hızlı yoludur: yavaş iniş düşük $\\eta$, pürüzsüz çöküş dengeli $\\eta$, salınım veya patlama yüksek $\\eta$ işaretidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir model parametresinin mevcut değeri $w = 4$, bu noktadaki kayıp gradyanı $g = 2.5$ ve öğrenme oranı $\\eta = 0.2$'dir. Bir gradyan inişi adımı sonrasında yeni ağırlık $w_{\\text{yeni}}$ kaç olur?",
+              "answer": 3.5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Güncelleme kuralını uygula: $w_{\\text{yeni}} = w - \\eta \\cdot g$.",
+              "solution": "1. Formül: $w_{\\text{yeni}} = w - \\eta \\cdot g$\n2. Değerleri yerleştir: $w_{\\text{yeni}} = 4 - 0.2 \\cdot 2.5$\n3. Çarpım: $0.2 \\cdot 2.5 = 0.5$\n4. Sonuç: $w_{\\text{yeni}} = 4 - 0.5 = 3.5$ bulunur.",
+              "explanation": "Pozitif gradyan kaybın sağa doğru arttığını gösterir; $0.2 \\cdot 2.5 = 0.5$ birim sola kayarak $w = 3.5$ elde edilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Özellik ölçekleme yapılmadığında gradyan inişi neden yavaşlar?",
+              "back": "Farklı ölçekli özellikler kayıp yüzeyinde **dar ve uzun eliptik vadiler** oluşturur. Gradyan vektörü dik yamaçlara doğru yöneldiği için algoritma minimuma doğrudan gitmek yerine vadinin iki duvarı arasında **zikzak** çizerek ilerler."
+            },
+            {
+              "type": "fill",
+              "text": "Gradyan inişinde parametre güncellemesi $w \\leftarrow w - \\eta \\cdot g$ ile yapılır; burada $g$ kayıp fonksiyonunun {{türevini}}, $\\eta$ ise adım büyüklüğünü belirleyen {{öğrenme oranını}} ifade eder.",
+              "distractors": [
+                "medyanını",
+                "kesinliğini",
+                "varyansını"
+              ],
+              "explanation": "Türev (gradyan) yön ve dikliği, öğrenme oranı ($\\eta$) ise bu ters yönde atılacak adımın ölçeğini belirler."
+            },
+            {
+              "type": "number",
+              "question": "Tek parametreli bir kayıp fonksiyonu $J(w) = (w - 3)^2$ ve türevi $g(w) = 2(w - 3)$ olarak verilmiştir. Başlangıç değeri $w_0 = 5$ ve öğrenme oranı $\\eta = 0.25$ ile **1 adım** gradyan inişi uygulandığında $w_1$ kaç olur?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $w_0 = 5$ noktasındaki gradyanı $g(5) = 2(5 - 3)$ ile bul, sonra $w_1 = w_0 - \\eta \\cdot g(5)$ hesapla.",
+              "solution": "1. $w_0 = 5$ noktasında gradyan: $g(5) = 2(5 - 3) = 4$\n2. Güncelleme adımı: $w_1 = 5 - 0.25 \\cdot 4$\n3. $w_1 = 5 - 1 = 4$ bulunur (minimum $w^* = 3$ yönüne yaklaşıldı).",
+              "explanation": "Eğim 4 iken 0.25 adım oranıyla ağırlık 5'ten 4'e indi ve gerçek minimum olan $w^* = 3$'e yarı mesafe kadar yaklaştı."
+            },
+            {
+              "type": "order",
+              "question": "Tek bir gradyan inişi döngüsündeki (iterasyonundaki) adımları doğru sıraya diz.",
+              "items": [
+                "Mevcut ağırlıklarla eğitim örnekleri için tahminleri ($\\hat{y}$) hesapla",
+                "Tahminler ile gerçek etiketler arasındaki kaybı ($J$) ölç",
+                "Kaybın her bir ağırlığa göre kısmi türevini (gradyan $g$) hesapla",
+                "Ağırlıkları $w \\leftarrow w - \\eta \\cdot g$ kuralıyla güncelle"
+              ],
+              "explanation": "Her adımda önce ileri tahmin ve kayıp hesaplanır, sonra gradyan çıkarılır ve son olarak parametreler ters yönde güncellenir."
+            },
+            {
+              "type": "type",
+              "question": "Gradyan inişinde her iterasyonda ağırlıkların ne kadar değiştirileceğini belirleyen $\\eta$ hiperparametresinin Türkçe adı nedir?",
+              "answer": "öğrenme oranı",
+              "accept": [
+                "ogrenme orani",
+                "learning rate",
+                "adım büyüklüğü",
+                "adim buyuklugu"
+              ],
+              "explanation": "$\\eta$ simgesiyle gösterilen bu hiperparametre öğrenme oranı (learning rate) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Lojistik Regresyon, Sigmoid Fonksiyonu ve Karar Eşiği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden Doğrusal Değil Lojistik Regresyon?",
+              "body": "İkili sınıflandırmada ($y \\in \\{0, 1\\}$) doğrusal regresyon $0$'dan küçük veya $1$'den büyük anlamsız skorlar üretebilir. **Lojistik regresyon**, önce doğrusal skoru hesaplar: $z = w_0 + \\mathbf{w}^T\\mathbf{x}$, ardından bunu **sigmoid** fonksiyonundan geçirerek $(0, 1)$ aralığında bir olasılığa dönüştürür: $\\hat{p} = \\sigma(z) = \\frac{1}{1 + e^{-z}}$.",
+              "example": "E-posta spam filtresinde $z = 0$ ise $\\sigma(0) = 0.50$; $z = +3$ ise $\\sigma(3) \\approx 0.95$ (%95 spam olasılığı) elde edilir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki sigmoid fonksiyonu $\\sigma(z) = \\frac{1}{1 + e^{-z}}$ grafiğine göre aşağıdaki yorumlardan hangisi doğrudur?",
+              "chart": {
+                "type": "function",
+                "title": "Sigmoid Fonksiyonu: σ(z) = 1 / (1 + e^(-z))",
+                "fn": "1/(1+exp(-x))",
+                "from": -6,
+                "to": 6,
+                "x": "Doğrusal skor (z)",
+                "y": "Olasılık σ(z)"
+              },
+              "answer": "$z = 0$ noktasında olasılık tam $0.5$'tir; $z$ çok büyüdükçe eğri $1$'e, çok küçüldükçe $0$'a yaklaşır",
+              "distractors": [
+                "$z = 0$ noktasında olasılık $0$'dır ve negatif $z$ değerleri için fonksiyon negatif olasılık üretir",
+                "Sigmoid fonksiyonu tüm $z$ değerleri boyunca sabit eğimli düz bir doğrudur",
+                "$z > 4$ olduğunda fonksiyon $1$'i aşarak sınırsız biçimde büyümeye devam eder"
+              ],
+              "explanation": "Grafikteki S biçimli eğri $z = 0$'da tam $(0, 0.5)$ noktasından geçer ve tüm reel sayıları kesin olarak $(0, 1)$ olasılık aralığına sıkıştırır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Lojistik regresyonda varsayılan karar eşiği 0.5 olsa da, tıbbi tarama gibi yanlış negatifin çok maliyetli olduğu durumlarda eşik daha düşük bir değere (örneğin 0.25) çekilebilir.",
+              "answer": true,
+              "explanation": "Karar eşiği bir iş/risk politikasıdır. Eşiği düşürmek daha fazla şüpheli vakayı pozitif işaretleyerek gözden kaçan hasta sayısını azaltır."
+            },
+            {
+              "type": "match",
+              "question": "Lojistik regresyon bileşenlerini görevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Doğrusal skor (logit, z)",
+                  "Özelliklerin ağırlıklı toplamı ile sabit terimin (w0 + w^T x) birleşimi"
+                ],
+                [
+                  "Sigmoid fonksiyonu",
+                  "Reel sayı olan z skorunu (0, 1) aralığında sınıf olasılığına dönüştüren S-eğrisi"
+                ],
+                [
+                  "Karar eşiği (Threshold)",
+                  "Tahmin edilen olasılığın hangi sınırda sınıf 1'e atanacağını belirleyen kesme noktası"
+                ],
+                [
+                  "İkili çapraz entropi (Log-Loss)",
+                  "Doğru sınıfa düşük olasılık veren aşırı özgüvenli yanlış tahminleri ağır cezalandıran kayıp"
+                ]
+              ],
+              "explanation": "Lojistik regresyon doğrusal skor + sigmoid + karar eşiği üçlüsüyle çalışır ve eğitimde MSE yerine dışbükey olan ikili çapraz entropi (log-loss) kaybını minimize eder."
+            },
+            {
+              "type": "info",
+              "title": "İkili Çapraz Entropi (Log-Loss) ve Karar Eşiği",
+              "body": "Lojistik regresyon eğitiminde MSE yerine **ikili çapraz entropi (log-loss)** kullanılır: $L = -\\left[y \\ln(\\hat{p}) + (1 - y)\\ln(1 - \\hat{p})\\right]$. Gerçek sınıf $y = 1$ iken model $\\hat{p} = 0.01$ derse $-\\ln(0.01) \\approx 4.61$ gibi çok sert bir ceza alır; $\\hat{p} = 0.99$ derse ceza neredeyse sıfırdır ($0.01$). Ayrıca bu kayıp ağırlıklara göre dışbükeydir (tek global minimum!).",
+              "example": "Önceki dersten gradyan inişi, dışbükey olan log-loss yüzeyinde yerel çukurlara takılmadan en iyi ağırlıklara yakınsar."
+            },
+            {
+              "type": "multi",
+              "question": "İkili sınıflandırmada gerçek etiketi $y = 1$ olan bir örnek için lojistik regresyonun **log-loss** davranışı hakkında hangileri doğrudur?",
+              "answers": [
+                "$\\hat{p} \\to 1$ yaklaştıkça kayıp $0$'a yaklaşır",
+                "$\\hat{p} \\to 0$ yaklaştıkça kayıp hızla büyüyerek sonsuza doğru gider",
+                "Modelin yanlış tarafta yüksek özgüvenle ($\\hat{p} = 0.01$) hata yapması, kararsız kalmasından ($\\hat{p} = 0.50$) çok daha ağır cezalandırılır"
+              ],
+              "distractors": [
+                "$\\hat{p} = 0.50$ noktasında kayıp sıfıra eşit olur",
+                "Log-loss, MSE ile aynı olduğu için olasılık yerine doğrudan 0/1 sınıf farkının karesini alır"
+              ],
+              "explanation": "$y = 1$ iken $L = -\\ln(\\hat{p})$ olur: $\\hat{p} = 1 \\implies 0$, $\\hat{p} = 0.5 \\implies 0.69$, $\\hat{p} = 0.01 \\implies 4.61$. Kendinden emin yanlış tahmin çok pahalıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir lojistik regresyon modelinin parametreleri $w_0 = -2$, $w_1 = 0.5$ ve $w_2 = 1.5$'tir. Özellik değerleri $x_1 = 4$ ve $x_2 = 2$ olan bir gözlem için doğrusal skor (logit) $z = w_0 + w_1 x_1 + w_2 x_2$ kaçtır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$w_0 + w_1 \\cdot x_1 + w_2 \\cdot x_2$ işlemini sırasıyla hesapla.",
+              "solution": "1. Formül: $z = w_0 + w_1 x_1 + w_2 x_2$\n2. Değerleri yerleştir: $z = -2 + 0.5 \\cdot 4 + 1.5 \\cdot 2$\n3. Çarpımları yap: $z = -2 + 2 + 3$\n4. Sonuç: $z = 3$ (pozitif olduğu için $\\sigma(3) > 0.5$, yani sınıf 1 tahmin edilir).",
+              "explanation": "$z = 3 > 0$ olduğundan sigmoid çıktısı $\\sigma(3) \\approx 0.953$ olur ve 0.5 eşiğiyle gözlem pozitif (1) sınıfına atanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Lojistik regresyonda doğrusal skor tam olarak z = 0 olduğunda tahmin edilen olasılık kaçtır ve bunun geometrik anlamı nedir?",
+              "back": "$\\sigma(0) = \\frac{1}{1 + e^{0}} = \\frac{1}{2} = 0.5$ olur. Geometrik olarak $w_0 + \\mathbf{w}^T\\mathbf{x} = 0$ denklemi, $0.5$ eşiğinde iki sınıfı ayıran doğrusal **karar sınırını (decision boundary)** tanımlar."
+            },
+            {
+              "type": "fill",
+              "text": "Lojistik regresyon doğrusal skoru {{sigmoid}} fonksiyonuyla $(0, 1)$ olasılığına çevirir ve eğitimde MSE yerine dışbükey olan {{ikili çapraz entropi}} kaybını en aza indirir.",
+              "distractors": [
+                "medyan",
+                "Min-Max",
+                "MAE"
+              ],
+              "explanation": "Sigmoid çıktıyı geçerli olasılığa sıkıştırır; ikili çapraz entropi (log-loss) ise gradyan inişiyle güvenilir optimizasyon sağlar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki model davranışlarını $0.5$ karar eşiğine göre hangi sınıfı tahmin ettiğine (veya sınırda kaldığına) göre grupla.",
+              "categories": [
+                {
+                  "name": "Sınıf 1 Tahmini (Olasılık > 0.5)",
+                  "items": [
+                    "Doğrusal skor z = +2.4",
+                    "Sigmoid çıktısı p_hat = 0.78"
+                  ]
+                },
+                {
+                  "name": "Sınıf 0 Tahmini (Olasılık < 0.5)",
+                  "items": [
+                    "Doğrusal skor z = -1.8",
+                    "Sigmoid çıktısı p_hat = 0.14"
+                  ]
+                },
+                {
+                  "name": "Tam Karar Sınırı (Olasılık = 0.5)",
+                  "items": [
+                    "Doğrusal skor z = 0",
+                    "Pozitif ve negatif sınıf olasılıklarının eşit olduğu eşik çizgisi"
+                  ]
+                }
+              ],
+              "explanation": "$z > 0 \\iff \\sigma(z) > 0.5$ (Sınıf 1), $z < 0 \\iff \\sigma(z) < 0.5$ (Sınıf 0), $z = 0 \\iff \\sigma(0) = 0.5$ (tam sınır)."
+            },
+            {
+              "type": "build",
+              "question": "Lojistik regresyonun bir girdi vektöründen sınıf tahmini üretme akışını kur.",
+              "answer": [
+                "Doğrusal skor z hesaplanır",
+                "sigmoid ile olasılığa çevrilir",
+                "ve",
+                "karar eşiğiyle sınıfa atanır"
+              ],
+              "distractors": [
+                "karekökü alınarak MSE eklenir",
+                "kategoriler alfabetik sıralanır"
+              ],
+              "explanation": "Lojistik regresyon sırasıyla doğrusal bileşim ($z$), sigmoid dönüşümü ($\\hat{p}$) ve eşik karşılaştırması ($\\hat{p} \\ge t$) adımlarını uygular."
+            },
+            {
+              "type": "type",
+              "question": "Lojistik regresyonda herhangi bir reel sayı z'yi (0, 1) aralığında bir olasılığa dönüştüren S biçimli fonksiyonun adı nedir?",
+              "answer": "sigmoid",
+              "accept": [
+                "sigmoid fonksiyonu",
+                "lojistik fonksiyon",
+                "lojistik"
+              ],
+              "explanation": "$\\sigma(z) = \\frac{1}{1+e^{-z}}$ formülüyle tanımlanan bu fonksiyona sigmoid (lojistik) fonksiyon denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Düzenlileştirme (Regularization): L2 (Ridge) ve L1 (Lasso)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aşırı Uyumu Frenlemek: Ağırlıklara Ceza Eklemek",
+              "body": "Çok sayıda özellik veya yüksek dereceli polinom terimleri kullanıldığında doğrusal ve lojistik modeller eğitim verisindeki gürültüyü ezberlemek için **çok büyük ağırlıklar** ($w_j$) öğrenir. **Düzenlileştirme (regularization)**, kayıp fonksiyonuna ağırlık büyüklüğünü cezalandıran bir terim ekler: $J_{\\text{reg}} = J_{\\text{kayıp}} + \\lambda \\cdot \\text{Ceza}(\\mathbf{w})$. Burada $\\lambda \\ge 0$ cezanın şiddetini ayarlar.",
+              "example": "Eğitim verisine tam oturmak için $w_1 = +4500$ ve $w_2 = -4490$ seçen bir model yeni veride savrulur; ceza terimi ağırlıkları küçük ve dengeli tutar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Düzenlileştirme katsayısı $\\lambda = 0$ seçildiğinde ceza terimi ortadan kalkar ve standart (düzenlileştirilmemiş) regresyon modeline dönülür.",
+              "answer": true,
+              "explanation": "$\\lambda = 0$ iken $\\lambda \\cdot \\text{Ceza}(\\mathbf{w}) = 0$ olur; kayıp fonksiyonu yalnızca veri uyum hatasını (MSE veya log-loss) içerir."
+            },
+            {
+              "type": "choice",
+              "question": "200 özelliğe sahip bir veri kümesinde özelliklerin çoğunun gereksiz olduğu düşünülüyor ve bazı ağırlıkları tam **sıfır** yaparak otomatik özellik seçimi sağlayan bir doğrusal model isteniyor. Hangisi en uygundur?",
+              "answer": "L1 düzenlileştirme (Lasso)",
+              "distractors": [
+                "L2 düzenlileştirme (Ridge)",
+                "Düzenlileştirme katsayısını $\\lambda = 0$ yapmak",
+                "Kayıp fonksiyonu olarak yalnızca RMSE kullanmak"
+              ],
+              "explanation": "L1 (Lasso) cezası $\\lambda \\sum |w_j|$ geometrik köşeli yapısı sayesinde önemsiz özelliklerin ağırlıklarını tam sıfıra indirerek seyrek (sparse) bir model üretir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri **L2 (Ridge)** ve **L1 (Lasso)** düzenlileştirme arasında doğru grupla.",
+              "categories": [
+                {
+                  "name": "L2 Düzenlileştirme (Ridge)",
+                  "items": [
+                    "Ceza terimi olarak ağırlıkların kareleri toplamını kullanır",
+                    "Birbiriyle ilişkili özellikler arasında ağırlığı dengeli biçimde paylaştırır",
+                    "Ağırlıkları sıfıra yaklaştırır ancak çoğunlukla tam sıfır yapmaz"
+                  ]
+                },
+                {
+                  "name": "L1 Düzenlileştirme (Lasso)",
+                  "items": [
+                    "Ceza terimi olarak ağırlıkların mutlak değerleri toplamını kullanır",
+                    "Birçok ağırlığı tam sıfıra çekerek seyrek (sparse) model üretir",
+                    "Doğrudan yerleşik özellik seçimi (feature selection) işlevi görür"
+                  ]
+                }
+              ],
+              "explanation": "L2 kareler toplamıyla tüm ağırlıkları yumuşak biçimde küçültür; L1 mutlak değer toplamıyla önemsiz katsayıları tam sıfıra düşürerek özellik eler."
+            },
+            {
+              "type": "info",
+              "title": "Pratik Kurallar: $\\lambda$ Dengesi, Ölçekleme ve Sabit Terim",
+              "body": "**L2 (Ridge)** $\\lambda \\sum_{j=1}^{p} w_j^2$, **L1 (Lasso)** ise $\\lambda \\sum_{j=1}^{p} |w_j|$ cezasını ekler. Çok büyük $\\lambda$ ağırlıkları fazla ezerek **eksik uyuma (underfitting)** yol açar. İki altın kural: (1) Özellikler önceden **standartlaştırılmalıdır** (yoksa küçük ölçekli sütunun büyük ağırlığı haksız yere daha çok cezalandırılır), (2) Sabit terim (**bias $w_0$**) cezalandırılmaz.",
+              "example": "Gelir TL yerine milyon TL yazıldığında katsayısı 1.000.000 kat büyür; Z-skoru ölçekleme yapılmadan L1/L2 uygulamak tüm özellikleri eşit adaletle cezalandıramaz."
+            },
+            {
+              "type": "match",
+              "question": "Düzenlileştirme kavramlarını doğru etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "Çok büyük lambda",
+                  "Ağırlıkları aşırı bastırarak modelin basit kalmasına (eksik uyum) neden olur"
+                ],
+                [
+                  "Çok küçük lambda (sıfıra yakın)",
+                  "Ceza zayıf kalır; çok özellikli veride aşırı uyum riski devam eder"
+                ],
+                [
+                  "Sabit terim (w0 / bias)",
+                  "Modelin ortalama seviyesini kaydırdığı için düzenlileştirme cezasına dâhil edilmez"
+                ],
+                [
+                  "Ünite 1 bağlantısı: Z-skoru",
+                  "L1 ve L2 cezalarının tüm özelliklere adil uygulanması için gereken ön adım"
+                ]
+              ],
+              "explanation": "Doğru $\\lambda$ değeri doğrulama kümesiyle seçilir; öncesinde tüm özellikler aynı ölçeğe getirilir ve $w_0$ ceza dışında bırakılır."
+            },
+            {
+              "type": "number",
+              "question": "Bir Ridge (L2) regresyon modelinde sabit terim hariç ağırlık vektörü $\\mathbf{w} = [2, -1, 3]$, eğitim MSE değeri $10$ ve düzenlileştirme katsayısı $\\lambda = 0.5$'tir. Toplam düzenlileştirilmiş maliyet $J_{\\text{L2}} = \\text{MSE} + \\lambda \\sum w_j^2$ kaçtır?",
+              "answer": 17,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce ağırlıkların kareleri toplamını ($2^2 + (-1)^2 + 3^2$) bul, $\\lambda = 0.5$ ile çarp ve MSE = 10'a ekle.",
+              "solution": "1. Ağırlık kareleri toplamı: $2^2 + (-1)^2 + 3^2 = 4 + 1 + 9 = 14$\n2. L2 ceza terimi: $\\lambda \\sum w_j^2 = 0.5 \\cdot 14 = 7$\n3. Toplam maliyet: $J_{\\text{L2}} = 10 + 7 = 17$ bulunur.",
+              "explanation": "L2 ceza ağırlıkların kareleri toplamını $\\lambda$ ile çarparak MSE'ye ekler; böylece büyük ağırlıkların maliyeti karesel olarak artar."
+            },
+            {
+              "type": "flashcard",
+              "front": "L1 veya L2 düzenlileştirme uygulamadan önce sayısal özellikleri neden mutlaka standartlaştırmak gerekir?",
+              "back": "Bir özelliğin birimi değiştirildiğinde (örneğin metre yerine kilometre) tahminin aynı kalması için ağırlığı ters oranda büyür. Ceza terimi doğrudan $|w_j|$ veya $w_j^2$ değerine baktığından, ölçekleme yapılmazsa birim seçimi hangi özelliğin daha sert cezalandırılacağını yapay olarak değiştirir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşırı uyum (overfitting) yapan bir lojistik regresyon modelinde L1/L2 düzenlileştirme kullanırken hangileri geçerlidir?",
+              "answers": [
+                "Düzenlileştirme boru hattında Z-skoru ölçeklemesinden sonra uygulanmalıdır",
+                "Sabit terim ($w_0$) ceza toplamına dâhil edilmemelidir",
+                "L1 ve L2 cezalarını birleştiren yaklaşıma Elastic Net denir ve hem ağırlık küçültme hem seyreltme sunar"
+              ],
+              "distractors": [
+                "L2 düzenlileştirme tüm gereksiz ağırlıkları garanti olarak tam sıfıra indirir",
+                "$\\lambda$ artırıldıkça modelin eğitim hatası her zaman sıfıra doğru düşer"
+              ],
+              "explanation": "$\\lambda$ arttıkça model kısıtlanır ve eğitim hatası genellikle yükselir (amaç test/genelleme hatasını düşürmektir). L2 ağırlıkları küçültür fakat L1 gibi kesin sıfırlama yapmaz."
+            },
+            {
+              "type": "fill",
+              "text": "Ağırlıkların kareleri toplamını cezalandıran yönteme {{Ridge (L2)}}, mutlak değerleri toplamını cezalandırıp bazı katsayıları tam sıfır yaparak özellik seçen yönteme ise {{Lasso (L1)}} denir.",
+              "distractors": [
+                "Log-Loss",
+                "Min-Max",
+                "Sigmoid"
+              ],
+              "explanation": "Ridge (L2) karesel ceza ile ağırlıkları dengeli küçültür; Lasso (L1) mutlak değer cezasıyla seyrek model ve özellik seçimi sağlar."
+            },
+            {
+              "type": "build",
+              "question": "Ridge (L2) toplam kayıp fonksiyonunun mantığını sırayla kur.",
+              "answer": [
+                "Toplam maliyet",
+                "veri kaybı ile",
+                "lambda çarpı",
+                "ağırlık kareleri toplamından oluşur"
+              ],
+              "distractors": [
+                "test ortalaması eklenerek",
+                "sabit terimin karesi çıkarılarak"
+              ],
+              "explanation": "$J_{\\text{L2}} = J_{\\text{kayıp}} + \\lambda \\sum_{j=1}^{p} w_j^2$ formülü veri uyum hatasıyla ağırlık büyüklüğü cezasını dengeler."
+            },
+            {
+              "type": "type",
+              "question": "Ağırlıkların mutlak değerleri toplamına ceza ekleyerek önemsiz özelliklerin katsayılarını sıfırlayan L1 düzenlileştirmeli regresyonun yaygın adı nedir?",
+              "answer": "Lasso",
+              "accept": [
+                "lasso",
+                "lasso regresyon",
+                "l1"
+              ],
+              "explanation": "L1 cezalı doğrusal regresyon modeli literatürde Lasso olarak adlandırılır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Model Değerlendirme, Çapraz Doğrulama ve Yanlılık-Varyans",
+      "description": "Karışıklık matrisinden kesinlik, duyarlılık ve F1 hesabı, eşik seçimi ve ROC-AUC yorumu, tabakalı çapraz doğrulama ve yanlılık-varyans eğrilerini öğretir.",
+      "emoji": "🎯",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Karışıklık Matrisi: Kesinlik (Precision), Duyarlılık (Recall) ve F1 Skoru",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dengesiz Sınıflarda Doğruluk Tuzağı ve Kesinlik-Duyarlılık",
+              "body": "İşlemlerin yalnızca %1'inin dolandırıcılık olduğu bir veri kümesinde herkese 'normal' diyen saf bir model %99 doğruluk (accuracy) alır ama tek bir dolandırıcı bile yakalayamaz. Bu yüzden karışıklık matrisinden iki temel metrik türetilir: **Kesinlik (Precision)** $= \\frac{TP}{TP + FP}$ ve **Duyarlılık (Recall)** $= \\frac{TP}{TP + FN}$.",
+              "example": "Pozitif tahmin edilen 40 alarmın 30'u gerçekse Kesinlik $30/40 = 0.75$; gerçekte 50 vaka varken 30'u yakalandıysa Duyarlılık $30/50 = 0.60$'tır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Veri kümesinin %98'i negatif sınıftan oluşuyorsa, %98 doğruluk (accuracy) oranına ulaşan bir sınıflandırıcının pozitif sınıfı çok iyi ayırt ettiği kesin olarak söylenebilir.",
+              "answer": false,
+              "explanation": "Tüm örneklere körlemesine negatif tahmini yapan sabit bir model bile %98 doğruluk elde eder ancak Duyarlılık (Recall) değeri $0$'dır. Dengesiz sınıflarda Kesinlik, Duyarlılık ve $F_1$ incelenmelidir."
+            },
+            {
+              "type": "choice",
+              "question": "Erken evre kanser taraması yapan bir yapay zekâ modelinde hasta bir kişiyi gözden kaçırmanın (Yanlış Negatif, $FN$) maliyeti, sağlıklı bir kişiyi ek teste çağırmaktan (Yanlış Pozitif, $FP$) çok daha yüksektir. Hangi metrik birincil öncelik olmalıdır?",
+              "answer": "Duyarlılık (Recall)",
+              "distractors": [
+                "Yalnızca genel doğruluk (Accuracy)",
+                "Ortalama Mutlak Hata (MAE)",
+                "Gerçek Negatif sayısı (TN)"
+              ],
+              "explanation": "$\\text{Duyarlılık} = \\frac{TP}{TP + FN}$ formülünde paydada $FN$ yer alır; hasta vakaları kaçırmamak için $FN$'i en aza indirip Duyarlılığı maksimize etmek gerekir."
+            },
+            {
+              "type": "match",
+              "question": "Karışıklık matrisi terimlerini ve metriklerini doğru tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Kesinlik (Precision)",
+                  "Pozitif tahmin edilen örneklerin gerçekten pozitif çıkma oranı: TP / (TP + FP)"
+                ],
+                [
+                  "Duyarlılık (Recall)",
+                  "Gerçekte pozitif olan örneklerin model tarafından yakalanma oranı: TP / (TP + FN)"
+                ],
+                [
+                  "Yanlış Pozitif (FP)",
+                  "Gerçekte negatif olan bir örneğe modelin hatalı biçimde pozitif alarm vermesi"
+                ],
+                [
+                  "Yanlış Negatif (FN)",
+                  "Gerçekte pozitif olan bir örneği modelin gözden kaçırıp negatif etiketlemesi"
+                ]
+              ],
+              "explanation": "Kesinlik yanlış alarmları ($FP$) kontrol eder; Duyarlılık ise kaçırılan gerçek vakaları ($FN$) ölçer."
+            },
+            {
+              "type": "info",
+              "title": "$F_1$ Skoru: Harmonik Ortalama Neden Kullanılır?",
+              "body": "**$F_1$ skoru**, Kesinlik ($P$) ile Duyarlılığın ($R$) **harmonik ortalamasıdır**: $F_1 = 2 \\cdot \\frac{P \\cdot R}{P + R}$. Aritmetik ortalamanın aksine harmonik ortalama küçük olana çok duyarlıdır; yani $P$ veya $R$'den biri sıfıra yakınsa diğeri $1.0$ olsa bile $F_1$ düşük kalır. Bu sayede her iki metriğin birlikte yüksek olmasını zorunlu kılar.",
+              "example": "$P = 1.0$ ve $R = 0.02$ olan bir modelin aritmetik ortalaması $0.51$ gibi aldatıcıdır; $F_1$ skoru ise yalnızca $0.039$'dur."
+            },
+            {
+              "type": "categorize",
+              "question": "İş senaryolarını **Kesinlik (Precision)** öncelikli mi yoksa **Duyarlılık (Recall)** öncelikli mi olduğuna göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Kesinlik (Precision) Öncelikli",
+                  "items": [
+                    "Önemli fatura ve iş e-postalarının yanlışlıkla spam klasörüne düşmesini engellemek",
+                    "Çocuklara özel içerik filtresinde onaylanan videoların kesinlikle güvenli olmasını sağlamak"
+                  ]
+                },
+                {
+                  "name": "Duyarlılık (Recall) Öncelikli",
+                  "items": [
+                    "Havaalanı X-ray taramasında tehlikeli nesnelerin hiçbirini gözden kaçırmamak",
+                    "Bulaşıcı bir hastalığın erken tarama testinde tüm pozitif vakaları yakalamak"
+                  ]
+                }
+              ],
+              "explanation": "Yanlış alarm ($FP$) çok rahatsız edici/maliyetliyse Kesinlik; gerçek vakayı kaçırmak ($FN$) çok tehlikeliyse Duyarlılık öne çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Bir dolandırıcılık modelinin test karışıklık matrisinde $TP = 30$, $FP = 10$, $FN = 20$ ve $TN = 140$ elde edilmiştir. Bu modelin **Kesinlik (Precision)** değeri kaçtır?",
+              "answer": 0.75,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Kesinlik formülü: $\\text{Precision} = TP / (TP + FP)$.",
+              "solution": "1. Formül: $\\text{Precision} = \\frac{TP}{TP + FP}$\n2. Değerleri yerleştir: $\\frac{30}{30 + 10} = \\frac{30}{40}$\n3. Sonuç: $0.75$ (yani %75) bulunur.",
+              "explanation": "Modelin pozitif alarm verdiği toplam 40 işlemden 30'u gerçekten dolandırıcılıktır; bu nedenle Kesinlik $0.75$'tir."
+            },
+            {
+              "type": "flashcard",
+              "front": "F1 skoru hesaplanırken Kesinlik ve Duyarlılığın neden aritmetik değil harmonik ortalaması alınır?",
+              "back": "Harmonik ortalama, iki sayıdan **daha küçük olana** daha fazla ağırlık verir. Böylece yalnızca tek metriği şişirerek (örneğin herkese pozitif deyip $R=1, P=0.05$ alarak) yüksek bir $F_1$ skoru elde etmek imkânsızlaşır."
+            },
+            {
+              "type": "number",
+              "question": "Bir lojistik regresyon sınıflandırıcısının test kümesinde **Kesinlik** ($P$) $= 0.75$ ve **Duyarlılık** ($R$) $= 0.50$ ölçülmüştür. Bu modelin **$F_1$ skoru** kaçtır?",
+              "answer": 0.6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Harmonik ortalama formülünü kullan: $F_1 = 2 \\cdot (P \\cdot R) / (P + R)$.",
+              "solution": "1. Formül: $F_1 = 2 \\cdot \\frac{P \\cdot R}{P + R}$\n2. Pay: $2 \\cdot (0.75 \\cdot 0.50) = 2 \\cdot 0.375 = 0.75$\n3. Payda: $0.75 + 0.50 = 1.25$\n4. Sonuç: $F_1 = \\frac{0.75}{1.25} = 0.6$ bulunur.",
+              "explanation": "Aritmetik ortalama $0.625$ iken harmonik ortalama olan $F_1 = 0.60$ daha düşük olan Duyarlılığa ($0.50$) doğru çekilmiştir."
+            },
+            {
+              "type": "fill",
+              "text": "Yanlış alarmları (FP) azaltmaya odaklanan ölçüt {{Kesinlik}}, kaçırılan gerçek pozitifleri (FN) azaltmaya odaklanan ölçüt {{Duyarlılık}}, ikisinin harmonik ortalaması ise {{F1 skoru}} olarak adlandırılır.",
+              "distractors": [
+                "RMSE",
+                "Doğruluk",
+                "Z-skoru"
+              ],
+              "explanation": "Kesinlik paydasında $FP$, Duyarlılık paydasında $FN$ taşır; $F_1$ skoru ikisi arasındaki dengeyi tek sayıda özetler."
+            },
+            {
+              "type": "build",
+              "question": "Dengesiz bir sınıflandırma probleminde doğru değerlendirme ilkesini kur.",
+              "answer": [
+                "Sınıf dağılımı dengesizse",
+                "tek başına doğruluk yerine",
+                "Kesinlik, Duyarlılık ve",
+                "F1 skoru incelenmelidir"
+              ],
+              "distractors": [
+                "yalnızca MSE hesaplanmalıdır",
+                "azınlık sınıf silinmelidir"
+              ],
+              "explanation": "Dengesiz veri kümelerinde çoğunluk sınıfı doğruluğu yapay biçimde şişirir; $P$, $R$ ve $F_1$ gerçek ayrıştırma gücünü gösterir."
+            },
+            {
+              "type": "type",
+              "question": "Gerçekte pozitif olan örneklerin ne kadarının model tarafından doğru yakalandığını ölçen TP / (TP + FN) metriğinin Türkçe adı nedir?",
+              "answer": "duyarlılık",
+              "accept": [
+                "duyarlilik",
+                "recall",
+                "hassasiyet",
+                "geri çağırma",
+                "geri cagirma"
+              ],
+              "explanation": "$\\frac{TP}{TP + FN}$ oranı Türkçede duyarlılık (İngilizce: recall / sensitivity) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Karar Eşiği, Precision-Recall Ödünleşimi ve ROC-AUC",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karar Eşiği Değişince Ne Olur?",
+              "body": "Ünite 2'de gördüğümüz lojistik regresyon gibi olasılık üreten modellerde sınıf kararı bir **eşik ($t$)** ile verilir ($\\hat{p} \\ge t \\implies 1$). Eşiği **yükseltmek** (örn. $0.5 \\to 0.8$) modeli daha seçici kılar: $FP$ azalır (**Kesinlik artar**), ama daha çok gerçek pozitif kaçar (**Duyarlılık düşer**). Eşiği **düşürmek** ($0.5 \\to 0.2$) ise tam tersini yapar.",
+              "example": "Kredi reddi eşiğini $0.8$'e çıkarırsan reddettiğin kişilerin neredeyse tamamı gerçekten risklidir (yüksek Kesinlik), fakat orta riskli birçok temerrüt kaçar (düşük Duyarlılık)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir sınıflandırıcının pozitif sınıf karar eşiğini 0.50'den 0.85'e yükseltmek, genellikle Duyarlılığı (Recall) artırıp Kesinliği (Precision) düşürür.",
+              "answer": false,
+              "explanation": "Tam tersi olur: daha yüksek eşik daha az pozitif tahmin demektir. Bu durum $FN$'yi artırıp Duyarlılığı düşürürken, yalnızca çok emin olunan vakalar seçildiği için Kesinliği genellikle yükseltir."
+            },
+            {
+              "type": "choice",
+              "question": "Eğitilmiş bir lojistik regresyon modelinin olasılık çıktıları sabitken, tüm olası eşik değerleri ($t \\in [0, 1]$) boyunca **TPR (Duyarlılık)** ve **FPR (Yanlış Pozitif Oranı)** ilişkisini gösteren eğri hangisidir?",
+              "answer": "ROC eğrisi",
+              "distractors": [
+                "Gradyan inişi maliyet eğrisi",
+                "Min-Max ölçekleme doğrusu",
+                "Kayıp artık histogramı"
+              ],
+              "explanation": "ROC (Receiver Operating Characteristic) eğrisi yatay eksende $\\text{FPR} = \\frac{FP}{FP+TN}$, dikey eksende $\\text{TPR} = \\frac{TP}{TP+FN}$ değerlerini tüm eşikler boyunca çizer."
+            },
+            {
+              "type": "multi",
+              "question": "ROC eğrisi ve **AUC (Eğri Altındaki Alan)** yorumu için aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "$\\text{AUC} = 0.5$ değeri, rastgele yazı-tura atan ve hiçbir ayırt ediciliği olmayan bir modele karşılık gelir",
+                "$\\text{AUC} = 1.0$ değeri, tüm pozitif örnekleri tüm negatif örneklerden daha yüksek olasılıkla sıralayan kusursuz bir modeli gösterir",
+                "AUC, rastgele seçilen bir pozitif örneğe rastgele bir negatif örnekten daha yüksek skor verilme olasılığı olarak yorumlanabilir"
+              ],
+              "distractors": [
+                "ROC eğrisi yalnızca tek bir sabit eşik ($t = 0.5$) için hesaplanır",
+                "AUC değeri her zaman modelin %100 doğru sınıflandırdığı örnek sayısına eşittir"
+              ],
+              "explanation": "ROC-AUC eşikten bağımsız bir sıralama (ranking) kalitesi ölçütüdür: $0.5$ rastgele çizgidir, sol üst köşeye ($(0, 1)$) yaklaştıkça AUC $1.0$'a ulaşır."
+            },
+            {
+              "type": "info",
+              "title": "ROC-AUC vs Precision-Recall (PR) Eğrisi",
+              "body": "ROC eksenlerindeki **Yanlış Pozitif Oranı** $\\text{FPR} = \\frac{FP}{FP + TN}$ paydasında çok büyük $TN$ sayısını barındırır. Pozitif sınıfın %0.5 gibi **aşırı nadir** olduğu verilerde $FP$ iki katına çıksa bile $TN$ dev olduğu için FPR kıpırdamaz ve ROC-AUC yanıltıcı biçimde iyimser ($0.98$) görünebilir. Bu durumlarda **PR (Precision-Recall) eğrisi** yanlış alarmları çok daha dürüst yansıtır.",
+              "example": "100.000 normal işlemde 500 yanlış alarm vermek FPR'yi yalnızca $0.005$ yapar ama gerçekte 50 dolandırıcılık varsa Kesinlik %9'a çöker!"
+            },
+            {
+              "type": "match",
+              "question": "ROC ve eşik kavramlarını doğru anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "TPR (Doğru Pozitif Oranı)",
+                  "Duyarlılık ile aynıdır: TP / (TP + FN)"
+                ],
+                [
+                  "FPR (Yanlış Pozitif Oranı)",
+                  "Gerçek negatiflerin yanlışlıkla pozitif işaretlenme oranı: FP / (FP + TN)"
+                ],
+                [
+                  "AUC = 0.50",
+                  "Rastgele tahmin çizgisi; model sınıfları ayıramıyor"
+                ],
+                [
+                  "PR-AUC (Precision-Recall Alanı)",
+                  "Aşırı dengesiz (%1 altı pozitif) veri kümelerinde yanlış alarmlara daha duyarlı değerlendirme"
+                ]
+              ],
+              "explanation": "ROC eğrisi TPR-FPR dengesini tüm eşiklerde özetler; ancak aşırı dengesiz veride büyük $TN$ nedeniyle PR eğrisi daha net teşhis sunar."
+            },
+            {
+              "type": "number",
+              "question": "Bir saldırı tespit sisteminin belirli bir karar eşiğindeki karışıklık matrisinde $TP = 40$, $FN = 10$, $FP = 15$ ve $TN = 85$ ölçülmüştür. ROC eğrisinin yatay eksenindeki **Yanlış Pozitif Oranı (FPR)** kaçtır?",
+              "answer": 0.15,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "FPR formülü: $\\text{FPR} = FP / (FP + TN)$.",
+              "solution": "1. Formül: $\\text{FPR} = \\frac{FP}{FP + TN}$\n2. Değerleri yerleştir: $\\frac{15}{15 + 85} = \\frac{15}{100}$\n3. Sonuç: $\\text{FPR} = 0.15$ (yani %15) bulunur.",
+              "explanation": "Gerçekte negatif olan 100 örnekten 15'i yanlışlıkla pozitif işaretlendiği için $\\text{FPR} = 0.15$'tir (aynı eşikte $\\text{TPR} = 40/50 = 0.80$ olur)."
+            },
+            {
+              "type": "flashcard",
+              "front": "Pozitif sınıf oranı binde bir olan nadir dolandırıcılık tespitinde neden ROC-AUC tek başına iyimser kalabilir?",
+              "back": "$\\text{FPR} = \\frac{FP}{FP + TN}$ paydasındaki $TN$ çok büyük olduğu için yüzlerce yanlış alarm ($FP$) bile FPR'yi neredeyse sıfırda tutar. Oysa **Precision** paydasında $TN$ yer almadığından **Precision-Recall (PR) eğrisi** yanlış alarmların etkisini gizlemez."
+            },
+            {
+              "type": "fill",
+              "text": "ROC eğrisinin dikey ekseninde {{TPR (Duyarlılık)}}, yatay ekseninde ise {{FPR (Yanlış Pozitif Oranı)}} yer alır; rastgele bir sınıflandırıcının eğri altındaki alanı (AUC) {{0.5}} değerine eşittir.",
+              "distractors": [
+                "MSE",
+                "1.0",
+                "F1 skoru"
+              ],
+              "explanation": "ROC eğrisi tüm eşikler boyunca TPR'ye karşı FPR'yi çizer; köşegen boyunca giden rastgele tahminin alanı tam 0.5'tir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki model profillerini **AUC performans düzeyine** göre doğru kategoriye yerleştir.",
+              "categories": [
+                {
+                  "name": "Güçlü Ayrıştırma (AUC ≈ 0.90 - 1.00)",
+                  "items": [
+                    "ROC eğrisi sol üst köşeye (FPR≈0, TPR≈1) hızla yaklaşan model",
+                    "Pozitif örneklerin neredeyse tamamına negatiflerden yüksek olasılık veren model"
+                  ]
+                },
+                {
+                  "name": "Rastgele / Zayıf (AUC ≈ 0.50)",
+                  "items": [
+                    "ROC eğrisi (0,0) ile (1,1) arasındaki köşegen üzerinde seyreden model",
+                    "Pozitif ve negatif örneklere ortalama aynı olasılık dağılımını üreten model"
+                  ]
+                }
+              ],
+              "explanation": "Sol üst köşeye ne kadar yakın çıkılırsa AUC o kadar 1'e yaklaşır; köşegen civarı ise modelin rastgele tahminden farksız olduğunu gösterir."
+            },
+            {
+              "type": "order",
+              "question": "Bir olasılık sınıflandırıcısında iş hedefine uygun karar eşiğini ($t$) belirleme adımlarını doğru sıraya koy.",
+              "items": [
+                "Modeli eğitim kümesinde eğit ve doğrulama kümesinde sınıf olasılıklarını ($\\hat{p}$) üret",
+                "Farklı eşik değerleri ($t$) için Kesinlik, Duyarlılık ve FPR değerlerini hesapla",
+                "Yanlış pozitif ve yanlış negatifin iş maliyetine göre en uygun eşik $t^*$'yi doğrulama kümesinde seç",
+                "Seçilen sabit eşik $t^*$'yi hiç dokunulmamış test kümesinde son kez değerlendir"
+              ],
+              "explanation": "Eşik seçimi de bir karar parametresi olduğundan doğrulama kümesinde yapılmalı, test kümesi yalnızca nihai raporlama için saklanmalıdır."
+            },
+            {
+              "type": "type",
+              "question": "ROC eğrisinin altında kalan alanı ifade eden ve 0.5 ile 1.0 arasında sıralama başarısını özetleyen 3 harfli metrik kısaltması nedir?",
+              "answer": "AUC",
+              "accept": [
+                "auc",
+                "roc-auc",
+                "roc auc"
+              ],
+              "explanation": "Area Under the Curve (Eğri Altındaki Alan) kısaca AUC (veya ROC-AUC) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "k-Katlı, Tabakalı ve Zaman Serisi Çapraz Doğrulama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tek Ayrımın Şans Payı ve $k$-Katlı Çapraz Doğrulama",
+              "body": "Tek bir %80/%20 ayrımında test kümesine rastgele kolay veya zor örneklerin düşmesi değerlendirme skorunu şansa bağlı oynatır. **$k$-Katlı Çapraz Doğrulama ($k$-Fold CV)**, eğitim verisini $k$ eşit parçaya böler; her turda $k-1$ parça eğitim, $1$ parça doğrulama olur. Sonunda $k$ skorun **ortalaması** ve **standart sapması** hesaplanır; nihai test kümesi ise en sona saklanır.",
+              "example": "5-katlı çapraz doğrulamada her veri noktası tam 4 kez eğitimde, tam 1 kez doğrulamada yer alır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hiperparametreleri (örneğin Ridge'deki $\\lambda$ değerini) seçerken tüm modelleri doğrudan nihai test kümesi üzerinde deneyip en yüksek test skorunu vereni seçmek doğru bir değerlendirme pratiğidir.",
+              "answer": false,
+              "explanation": "Test kümesini hiperparametre seçimi için defalarca kullanmak test kümesine aşırı uyum (bilgi sızıntısı) yaratır. Model seçimi ayrı bir doğrulama kümesinde veya çapraz doğrulama ile yapılmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Pozitif sınıfın yalnızca %3 olduğu bir dolandırıcılık veri kümesinde standart rastgele 5-katlı çapraz doğrulama yerine neden **Tabakalı (Stratified) 5-Katlı Çapraz Doğrulama** tercih edilir?",
+              "answer": "Her katmanda %3 pozitif / %97 negatif sınıf oranını koruyarak bazı katmanların neredeyse hiç pozitif örnek içermemesini önlemek için",
+              "distractors": [
+                "Modelin yalnızca çoğunluk sınıfı üzerinde eğitilmesini sağlayıp süreyi kısaltmak için",
+                "Tüm özelliklerin ortalamasını sıfıra eşitleyip Z-skoru ihtiyacını ortadan kaldırmak için",
+                "Eğitim verisini her katmanda 5 kat çoğaltarak yeni yapay gözlemler üretmek için"
+              ],
+              "explanation": "Dengesiz veride rastgele bölme bazı katmanlara çok az pozitif düşürerek $F_1$ ve Recall skorlarını aşırı oynak yapar; Stratified CV her katmanda sınıf dengesini sabit tutar."
+            },
+            {
+              "type": "categorize",
+              "question": "Problemleri en uygun doğrulama (validation) stratejisine göre gruplandır.",
+              "categories": [
+                {
+                  "name": "Tabakalı (Stratified) k-Katlı CV",
+                  "items": [
+                    "Sadece %4 nadir arıza içeren bağımsız makine sensör kayıtları sınıflandırması",
+                    "Üç sınıfın %70 / %20 / %10 dağıldığı müşteri segmenti sınıflandırması"
+                  ]
+                },
+                {
+                  "name": "Zaman Serisi (Kronolojik) Ayrım",
+                  "items": [
+                    "Son 5 yılın günlük elektrik tüketiminden gelecek haftayı tahmin etme",
+                    "Aylık kredi kartı harcamalarıyla gelecek çeyrek satış hacmini öngörme"
+                  ]
+                },
+                {
+                  "name": "Standart k-Katlı CV",
+                  "items": [
+                    "Tarih bağımlılığı olmayan bağımsız konut özelliklerinden ev fiyatı regresyonu",
+                    "Sınıfları %50 / %50 dengeli bağımsız anket kayıtları sınıflandırması"
+                  ]
+                }
+              ],
+              "explanation": "Dengesiz sınıflandırmada Stratified CV, zamana bağlı veride gelecekten sızıntıyı önleyen kronolojik ayrım, bağımsız dengeli veride ise standart $k$-katlı CV kullanılır."
+            },
+            {
+              "type": "info",
+              "title": "Zaman Serisi Kuralı ve Çapraz Doğrulamada Boru Hattı",
+              "body": "Zaman serilerinde veriyi rastgele karıştırıp $k$-katlı CV yapmak **gelecekteki bilgiyle geçmişi tahmin etmeye** (zaman sızıntısı) yol açar; bunun yerine kronolojik genişleyen pencere kullanılır. Ünite 1'deki altın kural burada da geçerlidir: doldurma ve Z-skoru ölçekleme tüm veri üzerinde değil, **her katmanın kendi eğitim bölümünde** yeniden `fit` edilmelidir.",
+              "example": "2024 verisiyle eğitilip 2022 satışlarını doğrulayan bir model gerçekte asla yaşanamayacak bir senaryoda aşırı yüksek skor üretir."
+            },
+            {
+              "type": "match",
+              "question": "Doğrulama kavramlarını doğru görevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Eğitim kümesi",
+                  "Model ağırlıklarının ve ön işleme parametrelerinin öğrenildiği veri parçası"
+                ],
+                [
+                  "Doğrulama kümesi / CV katmanı",
+                  "Hiperparametreleri (lambda, k, eşik) karşılaştırıp en iyi modeli seçme alanı"
+                ],
+                [
+                  "Nihai test kümesi",
+                  "Tüm kararlar kesinleştikten sonra genelleme performansını tek kez raporlama alanı"
+                ],
+                [
+                  "Katman içi Pipeline",
+                  "Ön işlemenin her CV turunda yalnızca o turun eğitim parçasına fit edilmesi"
+                ]
+              ],
+              "explanation": "Eğitim-doğrulama-test üçlüsünün sınırlarını korumak ve ön işlemeyi her CV katmanının içine koymak tarafsız değerlendirmenin temelidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir model için yapılan **5-katlı tabakalı çapraz doğrulamada** katmanların doğrulama $F_1$ skorları sırasıyla $0.80, 0.84, 0.78, 0.82, 0.86$ çıkmıştır. Bu modelin ortalama çapraz doğrulama $F_1$ skoru kaçtır?",
+              "answer": 0.82,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "5 katmanın $F_1$ skorlarını toplayıp $k = 5$'e böl.",
+              "solution": "1. 5 skorun toplamı: $0.80 + 0.84 + 0.78 + 0.82 + 0.86 = 4.10$\n2. Katman sayısına böl: $\\text{Ortalama } F_1 = \\frac{4.10}{5}$\n3. Sonuç: $0.82$ bulunur.",
+              "explanation": "5 katmanın ortalaması $0.82$'dir; ayrıca değerlerin $0.78$–$0.86$ gibi dar bir aralıkta toplanması modelin kararlı olduğunu gösterir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çapraz doğrulama (CV) başlamadan önce tüm eğitim verisi üzerinde Z-skoru ölçekleme yapmak neden hâlâ veri sızıntısı oluşturur?",
+              "back": "Çünkü her CV turundaki **doğrulama katmanının** ortalaması ve standart sapması, tüm eğitim verisinin ölçekleyicisine zaten karışmıştır. Bu yüzden ölçekleyici bir **Pipeline** içine konularak her katmanda yalnızca o turun $k-1$ eğitim parçasıyla yeniden `fit` edilmelidir."
+            },
+            {
+              "type": "fill",
+              "text": "Dengesiz sınıflandırmada her katmanda sınıf oranlarını koruyan yönteme {{tabakalı (stratified)}} çapraz doğrulama, zaman bağımlı verilerde geleceğin geçmişe sızmasını önleyen yönteme ise {{kronolojik}} ayrım denir.",
+              "distractors": [
+                "rastgele silme",
+                "Min-Max",
+                "L1"
+              ],
+              "explanation": "Stratified CV sınıf dağılımını, kronolojik (zaman serisi) ayrım ise zaman okunu korur."
+            },
+            {
+              "type": "multi",
+              "question": "$k$-katlı çapraz doğrulama hakkında aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "Genellikle $k = 5$ veya $k = 10$ değerleri hesaplama maliyeti ile güvenilir tahmin arasında iyi bir denge kurar",
+                "Hem ortalama skor hem katmanlar arası standart sapma raporlanarak modelin kararlılığı ölçülür",
+                "Ön işleme boru hattı (doldurma, kodlama, ölçekleme) her katmanın eğitim bölümünde ayrı ayrı `fit` edilmelidir"
+              ],
+              "distractors": [
+                "$k$ büyüdükçe modelin toplam eğitim süresi kısalır",
+                "Zaman serisi tahminlerinde veriyi mutlaka rastgele karıştırıp 10-katlı CV uygulamak gerekir"
+              ],
+              "explanation": "$k$ arttıkça model $k$ kez yeniden eğitildiği için süre uzar. Zaman serilerinde rastgele karıştırma geleceği geçmişe sızdırdığı için yasaktır."
+            },
+            {
+              "type": "order",
+              "question": "Ridge regresyonunda en iyi $\\lambda$ değerini seçmek için sızıntısız çapraz doğrulama iş akışını sıraya koy.",
+              "items": [
+                "Veri kümesini geliştirme (eğitim+doğrulama) ve nihai test kümesi olarak ikiye ayır",
+                "Doldurma, Z-skoru ölçekleme ve Ridge modelini tek bir boru hattında (Pipeline) birleştir",
+                "Her aday $\\lambda$ için geliştirme kümesinde 5-katlı çapraz doğrulama ortalama hatasını ölç",
+                "En düşük ortalama CV hatasını veren $\\lambda^*$ ile modeli tüm geliştirme kümesinde yeniden eğit",
+                "Eğitilen nihai modeli saklanan test kümesinde yalnızca bir kez değerlendir"
+              ],
+              "explanation": "Bu disiplinli akış hem ön işleme sızıntısını hem de test kümesine aşırı uyumu sıfıra indirir."
+            },
+            {
+              "type": "type",
+              "question": "Dengesiz sınıflandırma verisinde çapraz doğrulama yapılırken her katmanda sınıf oranlarının aynı kalmasını sağlayan yönteme ne ad verilir?",
+              "answer": "tabakalı çapraz doğrulama",
+              "accept": [
+                "tabakali capraz dogrulama",
+                "stratified",
+                "stratified k-fold",
+                "stratified cv",
+                "tabakalı"
+              ],
+              "explanation": "Sınıf oranlarını her katmanda koruyan doğrulama tekniği tabakalı (stratified) çapraz doğrulamadır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Yanlılık-Varyans (Bias-Variance) Ödünleşimi ve Öğrenme Eğrileri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yanlılık (Bias) ve Varyans (Variance) Nedir?",
+              "body": "Bir modelin genelleme hatası iki rakip kaynaktan beslenir: **Yüksek yanlılık (bias / eksik uyum)**, modelin gerçek ilişkiyi yakalayamayacak kadar basit olmasıdır; hem eğitim hem doğrulama hatası yüksektir. **Yüksek varyans (variance / aşırı uyum)** ise modelin eğitim verisindeki gürültüyü ezberlemesidir; eğitim hatası çok düşük, doğrulama hatası yüksek ve arada geniş bir **genelleme boşluğu** vardır.",
+              "example": "Eğrisel bir veriye düz çizgi (1. derece) uydurmak yüksek yanlılık, 15. derece zikzaklı polinom uydurmak ise yüksek varyans üretir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki grafik, polinom regresyon derecesine ($d$) göre eğitim ve doğrulama hatasını göstermektedir. Grafiğe göre en iyi genelleme noktası ve $d = 15$ bölgesindeki sorun hangisidir?",
+              "chart": {
+                "type": "line",
+                "title": "Polinom Derecesine Göre Eğitim ve Doğrulama Hatası (%)",
+                "labels": [
+                  "d=1",
+                  "d=2",
+                  "d=4",
+                  "d=6",
+                  "d=10",
+                  "d=15"
+                ],
+                "series": [
+                  {
+                    "name": "Eğitim Hatası (%)",
+                    "values": [
+                      28,
+                      18,
+                      9,
+                      6,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "name": "Doğrulama Hatası (%)",
+                    "values": [
+                      30,
+                      20,
+                      11,
+                      13,
+                      22,
+                      34
+                    ]
+                  }
+                ],
+                "y": "Hata Oranı (%)"
+              },
+              "answer": "En iyi denge $d = 4$'tedir (doğrulama %11); $d = 15$ noktasında yüksek varyans (aşırı uyum) vardır",
+              "distractors": [
+                "En iyi denge $d = 15$'tedir çünkü eğitim hatası %1 ile en düşüktür",
+                "En iyi denge $d = 1$'dedir çünkü eğitim ve doğrulama hatası birbirine en yakındır",
+                "$d = 15$ noktasında model fazla basit kaldığı için yüksek yanlılık (eksik uyum) oluşmuştur"
+              ],
+              "explanation": "Doğrulama hatası $d = 4$'te minimuma (%11) iner. $d = 1$ yüksek yanlılık (ikisi de yüksek: %28 ve %30), $d = 15$ ise eğitim %1 iken doğrulama %34'e fırladığı için klasik yüksek varyans (aşırı uyum) bölgesidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yüksek yanlılık (eksik uyum) sorunu yaşayan çok basit bir modele yalnızca daha fazla eğitim satırı eklemek, modelin mimarisi ve özellikleri aynı kaldıkça hatayı tek başına dramatik biçimde düşürmez.",
+              "answer": true,
+              "explanation": "Örneğin parabolik bir veriye düz doğru uyduruyorsan 1.000 yerine 1.000.000 nokta toplasan da doğru hâlâ eğriyi temsil edemez. Yüksek yanlılıkta daha esnek model, yeni özellikler veya daha düşük $\\lambda$ gerekir."
+            },
+            {
+              "type": "categorize",
+              "question": "İyileştirme hamlelerini **Yüksek Yanlılığı (Eksik Uyum) Giderir** ve **Yüksek Varyansı (Aşırı Uyum) Giderir** şeklinde ayır.",
+              "categories": [
+                {
+                  "name": "Yüksek Yanlılığı (Eksik Uyum) Giderir",
+                  "items": [
+                    "Daha esnek model veya anlamlı yeni etkileşim özellikleri eklemek",
+                    "Aşırı baskıcı düzenlileştirme katsayısını ($\\lambda$) azaltmak",
+                    "Çok sığ kalmış model karmaşıklığını makul düzeyde artırmak"
+                  ]
+                },
+                {
+                  "name": "Yüksek Varyansı (Aşırı Uyum) Giderir",
+                  "items": [
+                    "Daha fazla ve çeşitli eğitim verisi toplamak",
+                    "L2 (Ridge) veya L1 (Lasso) düzenlileştirme şiddetini ($\\lambda$) artırmak",
+                    "Gürültülü ve gereksiz özellikleri modelden elemek"
+                  ]
+                }
+              ],
+              "explanation": "Önce sorunun yanlılık mı varyans mı olduğunu teşhis etmek zaman kazandırır: yanlılık kapasite ister, varyans ise kısıtlama (düzenlileştirme) veya daha fazla veri ister."
+            },
+            {
+              "type": "info",
+              "title": "Öğrenme Eğrileri (Learning Curves) Nasıl Okunur?",
+              "body": "**Öğrenme eğrisi**, eğitim kümesi boyutu ($n$) arttıkça eğitim ve doğrulama hatalarının nasıl değiştiğini çizer. İki eğri yüksek bir hata düzeyinde erkenden birbirine kavuşuyorsa **yüksek yanlılık** vardır (yeni veri kurtarmaz). Doğrulama eğrisi hâlâ düşüşte ve eğitim eğrisinin çok üzerindeyse **yüksek varyans** vardır; daha fazla veri toplamak boşluğu daraltır.",
+              "example": "Eğitim hatası %2, doğrulama hatası %18 iken örnek sayısını 2 katına çıkardığında doğrulama %13'e iniyorsa veri toplamak işe yarıyordur."
+            },
+            {
+              "type": "match",
+              "question": "Teşhis senaryolarını doğru yanlılık-varyans durumuyla eşleştir.",
+              "pairs": [
+                [
+                  "Eğitim %29, Doğrulama %31",
+                  "Yüksek yanlılık (eksik uyum): model verideki örüntüyü yakalayamıyor"
+                ],
+                [
+                  "Eğitim %1, Doğrulama %26",
+                  "Yüksek varyans (aşırı uyum): model eğitim verisini ezberlemiş"
+                ],
+                [
+                  "Eğitim %7, Doğrulama %9",
+                  "İyi yanlılık-varyans dengesi: düşük hata ve dar genelleme boşluğu"
+                ],
+                [
+                  "Ünite 2 bağlantısı: lambda artışı",
+                  "Model ağırlıklarını kısıtlayarak varyansı düşürür, fazla artarsa yanlılığı büyütür"
+                ]
+              ],
+              "explanation": "Eğitim hatası ile doğrulama hatasına birlikte bakmak sorunun yetersiz kapasite mi yoksa ezberleme mi olduğunu net biçimde ayırır."
+            },
+            {
+              "type": "multi",
+              "question": "Bir ekibin eğittiği modelde eğitim $F_1$ skoru $0.99$, 5-katlı doğrulama $F_1$ skoru ise $0.68$ çıkmıştır. Bu tabloyu düzeltmek için hangi adımlar mantıklıdır?",
+              "answers": [
+                "Düzenlileştirme katsayısını ($\\lambda$) artırarak model karmaşıklığını frenlemek",
+                "Daha fazla etiketli eğitim örneği toplamak",
+                "Gürültülü gereksiz özellikleri elemek veya L1 ile özellik seçimi uygulamak"
+              ],
+              "distractors": [
+                "Modele çok daha yüksek dereceli polinom özellikleri ekleyip düzenlileştirmeyi kaldırmak",
+                "Yalnızca eğitim kümesindeki veriyi kopyalayarak eğitim hatasını %0.0'a indirmeye çalışmak"
+              ],
+              "explanation": "$0.99$ vs $0.68$ klasik yüksek varyans (aşırı uyum) göstergesidir. Karmaşıklığı daha da artırmak boşluğu büyütür; düzenlileştirme, özellik eleme ve daha fazla gerçek veri gerekir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Öğrenme eğrilerine bakarak daha fazla veri toplamanın faydalı olup olmayacağını nasıl anlarsın?",
+              "back": "Eğitim ve doğrulama hataları **yüksek bir platoda birleşmişse** (yüksek yanlılık) daha fazla veri pek katkı sağlamaz. Arada **geniş bir boşluk** varsa ve doğrulama hatası örnek sayısı arttıkça aşağı inmeye devam ediyorsa (yüksek varyans) daha fazla veri toplamak faydalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Hem eğitim hem doğrulama hatasının birlikte yüksek kalması {{yüksek yanlılık}} göstergesidir; eğitim hatasının çok düşük, doğrulama hatasının ise çok yüksek olması {{yüksek varyans}} göstergesidir.",
+              "distractors": [
+                "veri sızıntısı",
+                "tabakalı ayrım",
+                "normalizasyon"
+              ],
+              "explanation": "Yüksek yanlılık eksik uyuma, yüksek varyans ise aşırı uyuma karşılık gelir."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki karmaşıklık grafiğinde $d = 10$ noktasında eğitim hatası %3, doğrulama hatası ise %22 olarak okunmaktadır. Bu noktadaki **genelleme boşluğu** (Doğrulama Hatası $-$ Eğitim Hatası) kaç yüzde puandır?",
+              "answer": 19,
+              "tolerance": 0,
+              "unit": "yüzde puan",
+              "hint": "Doğrulama hatasından eğitim hatasını çıkar: $22 - 3$.",
+              "solution": "1. $d = 10$ için doğrulama hatası: $22\\%$\n2. $d = 10$ için eğitim hatası: $3\\%$\n3. Genelleme boşluğu: $22 - 3 = 19$ yüzde puan bulunur.",
+              "explanation": "19 yüzde puanlık geniş genelleme boşluğu, $d = 10$ modelinin eğitim verisindeki gürültüyü ciddi biçimde ezberlediğini gösterir (en iyi nokta $d = 4$'te boşluk yalnızca $11 - 9 = 2$ yüzde puandır)."
+            },
+            {
+              "type": "build",
+              "question": "Yanlılık-varyans ödünleşiminin temel gerilimini doğru sırayla kur.",
+              "answer": [
+                "Model karmaşıklığı arttıkça",
+                "yanlılık azalır",
+                "ancak belirli bir noktadan sonra",
+                "varyans hızla büyür"
+              ],
+              "distractors": [
+                "doğrulama hatası daima sıfırlanır",
+                "eğitim verisi otomatik temizlenir"
+              ],
+              "explanation": "Karmaşıklık artışı önce yanlılığı düşürüp doğrulama hatasını iyileştirir; ancak optimum eşik aşıldığında varyans artışı baskın gelip doğrulama hatasını tekrar yükseltir."
+            },
+            {
+              "type": "type",
+              "question": "Modelin eğitim verisindeki rastgele gürültüye aşırı duyarlı hale gelip yeni veride yüksek hata vermesine yol açan hata bileşeni nedir?",
+              "answer": "varyans",
+              "accept": [
+                "yüksek varyans",
+                "yuksek varyans",
+                "variance"
+              ],
+              "explanation": "Aşırı uyuma neden olan ve farklı eğitim örneklemlerinde tahminlerin aşırı dalgalanmasını ifade eden hata bileşeni varyanstır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Ağaçlar, Topluluk Yöntemleri, Kümeleme ve PCA",
+      "description": "Karar ağaçlarında Gini safsızlığı ve budama, Bagging/Rastgele Orman ile Boosting farkı, K-Means kümeleme ve PCA boyut indirgemeyi kapsar.",
+      "emoji": "🌳",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Karar Ağaçları: Gini Safsızlığı ve Budama (Pruning)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karar Ağacı En İyi Bölünmeyi Nasıl Seçer?",
+              "body": "Bir **karar ağacı**, her düğümde veriyi olabildiğince tek sınıftan oluşan **saf** alt düğümlere ayıracak özelliği ve eşiği arar. Safsızlık yaygın olarak **Gini safsızlığı** ile ölçülür: $G = 1 - \\sum_{c=1}^{K} p_c^2$. Tüm örnekler aynı sınıftaysa $G = 0$ (tam saf); iki sınıf %50-%50 eşitse $G = 0.5$ (ikili sınıfta en yüksek karışıklık).",
+              "example": "Bir düğümde 100 örnekten 100'ü pozitifse $G = 1 - 1^2 = 0$; 50'si pozitif, 50'si negatifse $G = 1 - (0.5^2 + 0.5^2) = 0.5$'tir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İkili sınıflandırmada bir düğümdeki tüm gözlemler yalnızca tek bir sınıfa aitse o düğümün Gini safsızlığı $G = 0.5$ olur.",
+              "answer": false,
+              "explanation": "Tüm gözlemler tek sınıftaysa $p_1 = 1, p_2 = 0$ olur ve $G = 1 - (1^2 + 0^2) = 0$ elde edilir. $G = 0.5$, iki sınıfın yarı yarıya karıştığı en safsız durumdur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir düğümü iki çocuk düğüme bölerken karar ağacı (CART) algoritması aday eşikler arasından hangisini seçer?",
+              "answer": "Çocuk düğümlerin örnek sayısıyla ağırlıklandırılmış Gini safsızlığını en küçük yapan (safsızlık azalmasını en çok artıran) bölünmeyi",
+              "distractors": [
+                "Çocuk düğümlerin Gini safsızlığını en büyük ($0.5$'e en yakın) yapan bölünmeyi",
+                "Özelliklerin Z-skoru ortalaması en yüksek olan sütunu sabit olarak ilk sıraya koyan bölünmeyi",
+                "Her zaman iki tarafa eşit sayıda örnek düşüren ancak sınıf oranlarına bakmayan bölünmeyi"
+              ],
+              "explanation": "Ağaç, üst düğümün safsızlığı ile çocukların ağırlıklı ortalama Gini safsızlığı arasındaki düşüşü (bilgi/Gini kazancını) maksimize eden eşiği seçer."
+            },
+            {
+              "type": "match",
+              "question": "Karar ağacı kavramlarını doğru işlevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Gini safsızlığı (G = 0)",
+                  "Düğümdeki tüm gözlemlerin tek bir sınıfa ait olduğu tam saf durum"
+                ],
+                [
+                  "max_depth (Maksimum derinlik)",
+                  "Ağacın kaç kat aşağı inebileceğini kısıtlayarak aşırı uyumu önleyen ön-budama sınırı"
+                ],
+                [
+                  "min_samples_leaf",
+                  "Bir yaprak düğümde bulunması gereken en az gözlem sayısını belirleyen parametre"
+                ],
+                [
+                  "Önceki ünitelerden: Ölçek bağımsızlığı",
+                  "Eşik karşılaştırması yaptığı için ağaçların Z-skoru veya Min-Max gerektirmemesi"
+                ]
+              ],
+              "explanation": "Derinlik ve yaprak boyutu sınırları ağacın gürültüyü ezberlemesini (yüksek varyans) engeller."
+            },
+            {
+              "type": "info",
+              "title": "Derinlik Kontrolü ve Budama (Pruning)",
+              "body": "Kısıtlanmayan bir karar ağacı her yaprakta tek bir eğitim örneği kalana kadar bölünmeye devam eder; eğitim hatası $0$ olur ama **yüksek varyans (aşırı uyum)** oluşur. Bunu frenlemek için **ön-budama** (`max_depth`, `min_samples_leaf`, `min_samples_split`) veya ağacı büyüttükten sonra yararsız dalları kesen **son-budama (cost-complexity pruning)** kullanılır.",
+              "example": "Derinliği sınırsız bir ağaç eğitimde %100, doğrulamada %71 başarı verirken `max_depth = 5` ile doğrulama başarısı %84'e çıkabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki karar ağacı ayarlarını üretecekleri baskın eğilime göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Yüksek Varyans (Aşırı Uyum) Riski",
+                  "items": [
+                    "max_depth sınırsız bırakılmış ve min_samples_leaf = 1 seçilmiş ağaç",
+                    "Eğitim verisindeki her aykırı örneğe özel tek gözlemli yaprak oluşturan derin ağaç"
+                  ]
+                },
+                {
+                  "name": "Yüksek Yanlılık (Eksik Uyum) Riski",
+                  "items": [
+                    "Karmaşık çok özellikli bir veride max_depth = 1 (tek bölünmeli kök) kullanmak",
+                    "Toplam 500 satırlık veride min_samples_leaf = 240 belirlemek"
+                  ]
+                }
+              ],
+              "explanation": "Çok derin ve küçük yapraklı ağaçlar gürültüyü ezberler (yüksek varyans); aşırı budanmış sığ ağaçlar ise gerçek örüntüyü yakalayamaz (yüksek yanlılık)."
+            },
+            {
+              "type": "number",
+              "question": "Bir karar ağacı düğümünde toplam 100 örnek vardır; bunların **60'ı pozitif** ($p_1 = 0.6$), **40'ı negatif** ($p_2 = 0.4$) sınıftadır. Bu düğümün **Gini safsızlığı** ($G = 1 - p_1^2 - p_2^2$) kaçtır?",
+              "answer": 0.48,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$p_1 = 0.6$ ve $p_2 = 0.4$ değerlerinin karelerini toplayıp $1$'den çıkar.",
+              "solution": "1. Formül: $G = 1 - (p_1^2 + p_2^2)$\n2. Kareleri al: $0.6^2 = 0.36$ ve $0.4^2 = 0.16$\n3. Topla: $0.36 + 0.16 = 0.52$\n4. Sonuç: $G = 1 - 0.52 = 0.48$ bulunur.",
+              "explanation": "60/40 dağılımı 50/50'ye oldukça yakın olduğundan Gini safsızlığı $0.48$ ile maksimum $0.50$'ye yakındır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tek bir derin karar ağacı neden genellikle yüksek varyanslı (kararsız) bir model olarak kabul edilir?",
+              "back": "Eğitim verisindeki birkaç gözlem değiştiğinde kök düğümdeki en iyi bölünme eşiği değişebilir; bu da tüm alt dalların tamamen farklı bir ağaca dönüşmesine yol açar. Bu yüksek varyans sorunu sonraki derste göreceğimiz **topluluk (ensemble)** yöntemleriyle çözülür."
+            },
+            {
+              "type": "number",
+              "question": "100 örneklik bir düğüm, 40 örneklik sol çocuğa ($G_{\\text{sol}} = 0.20$) ve 60 örneklik sağ çocuğa ($G_{\\text{sağ}} = 0.30$) bölünmektedir. Bu bölünmenin **ağırlıklı Gini safsızlığı** kaçtır?",
+              "answer": 0.26,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Ağırlıklı Gini: $\\frac{40}{100} \\cdot G_{\\text{sol}} + \\frac{60}{100} \\cdot G_{\\text{sağ}}$.",
+              "solution": "1. Formül: $G_{\\text{böl}} = \\frac{n_{\\text{sol}}}{n} G_{\\text{sol}} + \\frac{n_{\\text{sağ}}}{n} G_{\\text{sağ}}$\n2. Değerleri koy: $0.4 \\cdot 0.20 + 0.6 \\cdot 0.30$\n3. Çarp ve topla: $0.08 + 0.18 = 0.26$ bulunur.",
+              "explanation": "Üst düğümün safsızlığı $0.48$ iken ağırlıklı çocuk safsızlığı $0.26$'ya düştüğü için bu bölünme $0.48 - 0.26 = 0.22$ Gini kazancı sağlamıştır."
+            },
+            {
+              "type": "fill",
+              "text": "Bir düğümdeki sınıf karışıklığını ölçen {{Gini safsızlığı}} tüm örnekler aynı sınıftaysa {{0}} değerini alır; aşırı derin ağaçların ezberlemesini önlemek için uygulanan dal kısıtlama sürecine ise {{budama}} denir.",
+              "distractors": [
+                "0.5",
+                "standardizasyon",
+                "gradyan inişi"
+              ],
+              "explanation": "Tam saf düğümde $G = 0$'dır; budama (pruning) gereksiz derinliği keserek genelleme performansını iyileştirir."
+            },
+            {
+              "type": "build",
+              "question": "Karar ağacının bölünme seçimi mantığını doğru sırayla oluştur.",
+              "answer": [
+                "Her düğümde",
+                "ağırlıklı Gini safsızlığını",
+                "en çok azaltan",
+                "özellik ve eşik seçilir"
+              ],
+              "distractors": [
+                "gradyan inişiyle öğrenme oranı seçilir",
+                "sınıf sayısı ikiye katlanır"
+              ],
+              "explanation": "CART karar ağaçları açgözlü (greedy) biçimde her adımda ağırlıklı Gini safsızlığını en aza indiren özellik-eşik çiftini seçer."
+            },
+            {
+              "type": "type",
+              "question": "Karar ağaçlarında $G = 1 - \\sum p_c^2$ formülüyle bir düğümdeki sınıf karışıklığını ölçen metriğin adı nedir?",
+              "answer": "Gini",
+              "accept": [
+                "gini",
+                "gini safsızlığı",
+                "gini safsizligi",
+                "gini indeksi"
+              ],
+              "explanation": "$1 - \\sum p_c^2$ formülü Gini safsızlığı (Gini impurity) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Topluluk Yöntemleri: Bagging, Rastgele Orman ve Boosting",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bagging ve Rastgele Orman: Varyansı Nasıl Azaltır?",
+              "body": "Tek bir derin karar ağacı düşük yanlılık ama **yüksek varyans** taşır. **Bagging (Bootstrap Aggregating)**, eğitim verisinden yerine koyarak (bootstrap) çok sayıda alt örneklem çeker, her birinde **paralel** derin ağaçlar eğitir ve tahminlerin ortalamasını/oylamasını alır. **Rastgele Orman (Random Forest)** buna ek olarak her bölünmede özelliklerin yalnızca rastgele bir alt kümesine bakar; böylece ağaçların birbirine benzemesini (korelasyonu) azaltır.",
+              "example": "Çok baskın tek bir özellik varsa normal Bagging'de tüm ağaçlar aynı kökle başlar; Rastgele Orman rastgele özellik seçimiyle çeşitli ağaçlar üretir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Rastgele Orman (Random Forest), standart Bagging'den farklı olarak her düğüm bölünmesinde tüm özellikler yerine özelliklerin rastgele bir alt kümesini değerlendirir.",
+              "answer": true,
+              "explanation": "Özellik alt kümesi rastgeleliği ağaçlar arasındaki korelasyonu düşürür; bağımsızlaşan ağaçların oylaması varyansı tekil ağaca ve düz Bagging'e göre çok daha fazla azaltır."
+            },
+            {
+              "type": "choice",
+              "question": "Ünite 3'ten hatırladığımız yanlılık-varyans çerçevesinde, **Bagging / Rastgele Orman** ile **Boosting** yöntemlerinin birincil hedefleri arasındaki fark en doğru nasıl özetlenir?",
+              "answer": "Bagging/Rastgele Orman derin ağaçları paralel birleştirerek öncelikle varyansı azaltır; Boosting ise sığ ağaçları sıralı eğitip hataları düzelterek öncelikle yanlılığı azaltır",
+              "distractors": [
+                "Bagging yalnızca regresyonda, Boosting ise yalnızca denetimsiz kümelemede kullanılır",
+                "Bagging ağaçları sıralı eğitir ve her adımda hatalı örneklere yüksek ağırlık verir; Boosting tüm ağaçları birbirinden bağımsız paralel eğitir",
+                "Rastgele Orman tüm ağaçların derinliğini 1 ile sınırlar; Boosting ise yalnızca tek bir derin ağaç kullanır"
+              ],
+              "explanation": "Paralel derin ağaçların ortalaması varyansı kırpar (Bagging/RF); sıralı zayıf/sığ ağaçların birbirinin artık hatalarını kapatması ise yanlılığı düşürür (Boosting)."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki nitelikleri **Bagging / Rastgele Orman** mı yoksa **Boosting (Gradient Boosting / AdaBoost)** mı tanımladığına göre grupla.",
+              "categories": [
+                {
+                  "name": "Bagging / Rastgele Orman",
+                  "items": [
+                    "Ağaçlar birbirinden bağımsız olarak paralel eğitilebilir",
+                    "Ana hedefi yüksek varyanslı derin ağaçların varyansını düşürmektir",
+                    "Bootstrap alt örneklemleri ve rastgele özellik alt kümeleri kullanır"
+                  ]
+                },
+                {
+                  "name": "Boosting (Sıralı Topluluk)",
+                  "items": [
+                    "Her yeni sığ ağaç önceki ağaçların yaptığı hatalara (artıklara) odaklanır",
+                    "Ağaçlar birbirine bağımlı olduğu için sıralı olarak eğitilir",
+                    "Ana hedefi zayıf öğrenicilerin yanlılığını adım adım azaltmaktır"
+                  ]
+                }
+              ],
+              "explanation": "Bagging paralellik + varyans azaltma, Boosting ise sıralı hata düzeltme + yanlılık azaltma felsefesine dayanır."
+            },
+            {
+              "type": "info",
+              "title": "Boosting (Gradient Boosting) ve Aşırı Uyum Dengesi",
+              "body": "**Boosting**, genellikle sığ (zayıf) ağaçları ($\\text{derinlik } 1$–$5$) **sıralı** biçimde zincirler. **Gradient Boosting**, her yeni ağacı önceki topluluğun **artık hatalarını (negatif gradyanları)** tahmin edecek biçimde eğitir ve küçük bir **öğrenme oranı ($\\eta$)** ile toplama ekler. Rastgele Orman'a göre çok yüksek doğruluk sunabilir ancak ağaç sayısı veya $\\eta$ fazla büyütülürse **aşırı uyum** yapabilir.",
+              "example": "İlk ağaç ev fiyatını 200 bin TL eksik tahmin ettiyse ikinci ağaç o +200 bin TL'lik açığı kapatmayı öğrenir; $\\eta = 0.1$ ile kademeli katkı eklenir."
+            },
+            {
+              "type": "match",
+              "question": "Topluluk öğrenmesi terimlerini doğru açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Bootstrap örnekleme",
+                  "Eğitim kümesinden yerine koyarak aynı boyutta rastgele alt kümeler çekme"
+                ],
+                [
+                  "Rastgele özellik alt kümesi",
+                  "Rastgele Orman'da ağaçlar arası korelasyonu azaltmak için her bölünmede bazı sütunları seçme"
+                ],
+                [
+                  "Sıralı artık düzeltme",
+                  "Gradient Boosting'de her yeni ağacın önceki tahmin hatalarını öğrenmesi"
+                ],
+                [
+                  "Boosting öğrenme oranı (shrinkage)",
+                  "Her yeni ağacın toplam tahmine katkısını küçülterek aşırı uyumu frenleyen katsayı"
+                ]
+              ],
+              "explanation": "Bootstrap ve özellik rastgeleliği RF'nin, artık öğrenme ve shrinkage (küçültme) ise Gradient Boosting'in temel yapı taşlarıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Tablolu (yapısal) bir veri kümesinde **Gradient Boosting** modeli aşırı uyum (eğitim $F_1 = 0.99$, doğrulama $F_1 = 0.76$) gösteriyorsa hangi ayarlamalar varyansı azaltmaya yardımcı olur?",
+              "answers": [
+                "Ağaç derinliğini (`max_depth`) küçültmek",
+                "Öğrenme oranını (`learning_rate`) azaltıp erken durdurma (early stopping) ile ağaç sayısını sınırlamak",
+                "Her ağaç için satır ve sütun alt örnekleme oranlarını ($< 1.0$) düşürmek"
+              ],
+              "distractors": [
+                "Ağaç derinliğini 20'ye çıkarıp öğrenme oranını $1.0$ yapmak",
+                "Doğrulama kümesini de eğitim kümesine katarak ağaç sayısını 5000'e yükseltmek"
+              ],
+              "explanation": "Sığ ağaçlar, küçük öğrenme oranı, alt örnekleme ve erken durdurma Gradient Boosting'de aşırı uyumu kontrol eden başlıca düzenlileştirme araçlarıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Rastgele Orman'da ağaç sayısını artırmak genellikle aşırı uyuma yol açmazken Gradient Boosting'de çok fazla ağaç eklemek neden aşırı uyuma yol açabilir?",
+              "back": "Rastgele Orman bağımsız ağaçların **ortalamasını** aldığı için ağaç sayısı arttıkça varyans düzleşir. Gradient Boosting ise her yeni ağaçla **kalan eğitim hatalarının peşinden koştuğu** için gereğinden fazla iterasyon sonunda eğitimdeki gürültüyü de ezberlemeye başlar."
+            },
+            {
+              "type": "fill",
+              "text": "Rastgele Orman yüksek varyanslı ağaçları {{paralel}} eğitip birleştirerek {{varyansı}} azaltır; Gradient Boosting ise sığ ağaçları {{sıralı}} eğitip önceki hataları düzelterek yanlılığı azaltır.",
+              "distractors": [
+                "rastgele",
+                "veriyi",
+                "ölçeği"
+              ],
+              "explanation": "Paralel ortalama varyansı düşürür; sıralı hata düzeltme ise modelin ifade gücünü artırarak yanlılığı düşürür."
+            },
+            {
+              "type": "order",
+              "question": "Gradient Boosting regresyon algoritmasının iteratif eğitim adımlarını doğru sıraya diz.",
+              "items": [
+                "Sabit bir başlangıç tahminiyle (örneğin eğitim hedeflerinin ortalaması) başla",
+                "Mevcut topluluğun eğitim örneklerindeki artık hatalarını (gerçek − tahmin) hesapla",
+                "Bu artık hataları tahmin etmek üzere yeni bir sığ karar ağacı eğit",
+                "Yeni ağacın tahminini küçük bir öğrenme oranıyla çarpıp mevcut topluluğa ekle",
+                "Doğrulama hatası iyileşmeyi bırakana veya hedef ağaç sayısına ulaşana kadar tekrarla"
+              ],
+              "explanation": "Gradient Boosting, her turda mevcut hataları hedef alan yeni bir sığ ağaç ekleyerek tahmini kademeli olarak iyileştirir."
+            },
+            {
+              "type": "build",
+              "question": "Rastgele Orman'ın standart Bagging'e göre ekstra gücünü ifade eden cümleyi kur.",
+              "answer": [
+                "Rastgele Orman",
+                "her düğüm bölünmesinde",
+                "rastgele özellik alt kümesi seçerek",
+                "ağaçlar arası korelasyonu azaltır"
+              ],
+              "distractors": [
+                "tüm etiketleri ters çevirerek",
+                "yalnızca tek özellik kullanarak"
+              ],
+              "explanation": "Özellik alt kümesi seçimi ağaçların farklı bakış açıları kazanmasını sağlayarak topluluk varyansını daha etkin düşürür."
+            },
+            {
+              "type": "type",
+              "question": "Zayıf karar ağaçlarını birbirinin hatalarını düzeltecek şekilde sıralı olarak eğiten topluluk öğrenmesi ailesinin İngilizce adı nedir?",
+              "answer": "boosting",
+              "accept": [
+                "gradient boosting",
+                "adaboost",
+                "güçlendirme",
+                "guclendirme"
+              ],
+              "explanation": "Önceki modellerin hatalarına odaklanarak sıralı öğrenme yapan yöntem ailesine Boosting denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "K-Means Kümeleme ve Dirsek (Elbow) Yöntemi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Etiketsiz Veride Yapı Keşfi: K-Means Algoritması",
+              "body": "**K-Means**, etiket olmadan veriyi önceden belirlenen $K$ kümeye ayıran denetimsiz algoritmadır. Her küme kendi **merkezi (centroid)** ile temsil edilir. Algoritma iki adımı yineler: (1) Her noktayı **Öklid uzaklığı** en yakın merkeze ata, (2) Her kümenin merkezini atanan noktaların ortalaması olarak güncelle. Merkezler değişmeyince durur. Mesafe temelli olduğundan **özellik ölçekleme şarttır**.",
+              "example": "E-ticaret müşterilerini aylık harcama ve ziyaret sıklığına göre (standartlaştırdıktan sonra) $K = 3$ segmente ayırmak klasik bir K-Means uygulamasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki standartlaştırılmış müşteri dağılım grafiğinde K-Means ile bulunan iki küme görülmektedir. Yeni bir müşteri $P = (8, 7)$ konumundaysa hangi kümeye atanır ve K-Means'in mesafe ölçütü nedir?",
+              "chart": {
+                "type": "scatter",
+                "title": "K-Means Müşteri Segmentasyonu (Standartlaştırılmış Eksenler)",
+                "x": "Ziyaret Sıklığı Skoru",
+                "y": "Sepet Tutarı Skoru",
+                "series": [
+                  {
+                    "name": "Küme 1 (Düşük Etkileşim)",
+                    "points": [
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        2
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "Küme 2 (Yüksek Değerli)",
+                    "points": [
+                      [
+                        7,
+                        6
+                      ],
+                      [
+                        8,
+                        8
+                      ],
+                      [
+                        9,
+                        7
+                      ],
+                      [
+                        8,
+                        6
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "answer": "Küme 2'ye atanır; çünkü Öklid uzaklığı Küme 2 merkezine ($\\approx (8, 6.75)$) çok daha yakındır",
+              "distractors": [
+                "Küme 1'e atanır; çünkü K-Means her zaman en küçük koordinatlı merkeze atama yapar",
+                "Küme 1'e atanır; çünkü K-Means yalnızca karar ağacı Gini safsızlığını kullanır",
+                "Atama yapılamaz; çünkü K-Means yeni noktaları etiket olmadan değerlendiremez"
+              ],
+              "explanation": "Grafikte Küme 1 $(2, 2)$ civarında, Küme 2 ise $(8, 6.75)$ civarında yoğunlaşmıştır. $P = (8, 7)$ doğrudan Küme 2'nin kalbinde yer alır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "K-Means kümeleme sonuçları başlangıç merkezlerinin (centroid) nasıl seçildiğinden hiç etkilenmez ve her zaman tek bir kesin global minimuma ulaşır.",
+              "answer": false,
+              "explanation": "K-Means başlangıç merkezlerine duyarlıdır ve kötü bir rastgele başlangıç yerel minimumda takılabilir. Bu nedenle merkezleri birbirinden uzağa akıllıca yayan `k-means++` başlatması ve birden fazla deneme kullanılır."
+            },
+            {
+              "type": "order",
+              "question": "K-Means kümeleme algoritmasının çalışma döngüsünü doğru sıraya koy.",
+              "items": [
+                "Sayısal özellikleri Z-skoru ile aynı ölçeğe getir",
+                "K adet başlangıç küme merkezini (örneğin k-means++ ile) yerleştir",
+                "Her gözlemi Öklid uzaklığı en kısa olan küme merkezine ata",
+                "Her kümenin yeni merkezini o kümeye atanan noktaların ortalaması olarak güncelle",
+                "Atamalar ve merkezler sabitlenene kadar atama ve güncelleme adımlarını tekrarla"
+              ],
+              "explanation": "Ölçekleme -> Başlatma -> Atama -> Merkez güncelleme -> Yakınsayana kadar tekrar döngüsü K-Means'in temel işleyişidir."
+            },
+            {
+              "type": "info",
+              "title": "Uygun $K$ Seçimi: Dirsek (Elbow) Yöntemi ve Silüet Skoru",
+              "body": "K-Means'te küme sayısı $K$ bir hiperparametredir. **WCSS (Küme İçi Kareler Toplamı / Inertia)** her noktanın kendi merkezine kareli uzaklıkları toplamıdır; $K$ arttıkça WCSS daima düşer ($K = n$ iken $0$ olur). **Dirsek (Elbow) yöntemi**, WCSS düşüş hızının sertçe yavaşlayıp kırıldığı noktayı seçer. **Silüet (Silhouette) skoru** ($-1$ ile $+1$) ise hem küme içi sıkılığı hem kümeler arası ayrımı ölçer.",
+              "example": "WCSS değerleri $K=1..5$ için $420, 210, 95, 80, 72$ ise $K=3$'ten sonra düşüş düzleşir; dirsek noktası $K=3$'tür."
+            },
+            {
+              "type": "match",
+              "question": "K-Means kavramlarını doğru görevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Centroid (Küme merkezi)",
+                  "Bir kümeye atanan tüm noktaların koordinat ortalaması"
+                ],
+                [
+                  "WCSS / Inertia",
+                  "Her noktanın atandığı küme merkezine olan kareli uzaklıklarının toplamı"
+                ],
+                [
+                  "Dirsek (Elbow) yöntemi",
+                  "WCSS eğrisinde marjinal iyileşmenin kırıldığı dengeli K değerini belirleme"
+                ],
+                [
+                  "k-means++",
+                  "Yerel minimum riskini azaltmak için başlangıç merkezlerini birbirinden uzak seçme yöntemi"
+                ]
+              ],
+              "explanation": "K-Means'in başarısı ölçekleme, iyi başlatma (`k-means++`) ve mantıklı $K$ seçimi (Dirsek + Silüet + alan bilgisi) üçlüsüne bağlıdır."
+            },
+            {
+              "type": "number",
+              "question": "K-Means atama adımında iki küme merkezi $C_1 = (2, 2)$ ve $C_2 = (8, 6)$ olarak hesaplanmıştır. $P = (5, 6)$ gözleminin **$C_1 = (2, 2)$ merkezine olan Öklid uzaklığı** kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Öklid uzaklığı formülü: $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$.",
+              "solution": "1. Farkları hesapla: $\\Delta x = 5 - 2 = 3$ ve $\\Delta y = 6 - 2 = 4$\n2. Karelerini topla: $3^2 + 4^2 = 9 + 16 = 25$\n3. Karekökünü al: $d(P, C_1) = \\sqrt{25} = 5$ bulunur.",
+              "explanation": "$P$'nin $C_1$'e uzaklığı $5$, $C_2 = (8, 6)$'ya uzaklığı ise $\\sqrt{(5-8)^2 + (6-6)^2} = 3$'tür; bu nedenle $P$ gözlemi $C_2$ kümesine atanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "K-Means algoritmasında neden en küçük WCSS (Inertia) değerini veren K değerini doğrudan seçmeyiz?",
+              "back": "$K$ büyüdükçe her nokta kendi merkezine daha çok yaklaşır ve $K = n$ (her nokta kendi kümesi) olduğunda $\\text{WCSS} = 0$ olur. Amaç WCSS'yi sıfırlamak değil, **Dirsek (Elbow)** noktasında küme sayısını gereksiz büyütmeden anlamlı grupları yakalamaktır."
+            },
+            {
+              "type": "multi",
+              "question": "K-Means algoritmasının bilinen sınırlılıkları ve pratik önlemleri hakkında hangileri doğrudur?",
+              "answers": [
+                "Öklid uzaklığı kullandığı için küresel ve benzer boyutlu kümelerde başarılıdır; iç içe halkalar gibi karmaşık şekillerde zorlanır",
+                "Aykırı değerler ortalama (centroid) hesabını kendine doğru çekerek küme merkezlerini bozabilir",
+                "Ünite 1'de gördüğümüz gibi farklı ölçekli sütunlar standartlaştırılmadan K-Means çalıştırılmamalıdır"
+              ],
+              "distractors": [
+                "K-Means, veri kümesinde kaç küme olduğunu hiçbir insan girdisi veya $K$ parametresi olmadan tek başına kesin belirler",
+                "K-Means denetimli bir algoritma olduğu için mutlaka hedef etiket sütunu ($y$) gerektirir"
+              ],
+              "explanation": "K-Means denetimsizdir, $K$ parametresi ister, aykırı değerlere ve ölçek farklarına duyarlıdır ve dışbükey/küresel kümeleri varsayar."
+            },
+            {
+              "type": "fill",
+              "text": "K-Means her gözlemi {{Öklid uzaklığı}} en yakın merkeze atar; uygun küme sayısını belirlerken WCSS eğrisinin kırıldığı noktaya bakan yönteme {{dirsek (elbow)}} yöntemi denir.",
+              "distractors": [
+                "Gini safsızlığı",
+                "log-loss",
+                "sigmoid"
+              ],
+              "explanation": "K-Means Öklid uzaklığıyla küme içi kareler toplamını (WCSS) küçültür; $K$ seçiminde dirsek ve silüet ölçütleri rehberlik eder."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki görevleri **Denetimsiz Kümeleme (K-Means)** mi yoksa **Denetimli Sınıflandırma** mı gerektirdiğine göre ayır.",
+              "categories": [
+                {
+                  "name": "K-Means Kümeleme (Etiketsiz)",
+                  "items": [
+                    "Önceden tanımlı sınıf etiketi olmadan müşterileri harcama alışkanlıklarına göre doğal segmentlere ayırmak",
+                    "Etiketsiz haber arşivindeki makaleleri benzer konu grupları halinde keşfetmek"
+                  ]
+                },
+                {
+                  "name": "Denetimli Sınıflandırma (Etiketli)",
+                  "items": [
+                    "Geçmiş 'dolandırıcılık / normal' etiketleriyle yeni işlemleri sınıflandırmak",
+                    "Doktor onaylı röntgen etiketleriyle hastalık tanısı tahmin etmek"
+                  ]
+                }
+              ],
+              "explanation": "Etiket olmadan gizli grupları keşfetmek kümeleme; bilinen etiketlerden yeni örneklerin sınıfını tahmin etmek denetimli sınıflandırmadır."
+            },
+            {
+              "type": "type",
+              "question": "K-Means kümelemede bir kümedeki noktaların koordinat ortalamasıyla hesaplanan küme merkezine İngilizce literatürde ne ad verilir?",
+              "answer": "centroid",
+              "accept": [
+                "sentroid",
+                "küme merkezi",
+                "kume merkezi"
+              ],
+              "explanation": "Kümedeki gözlemlerin ortalama konumunu temsil eden merkez noktasına centroid (küme merkezi) denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Temel Bileşen Analizi (PCA) ve Boyut İndirgeme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "PCA (Temel Bileşen Analizi) Ne Yapar?",
+              "body": "Yüzlerce birbiriyle ilişkili özellik eğitim süresini uzatır ve aşırı uyumu körükler. **PCA (Principal Component Analysis)**, veriyi orijinal sütunların doğrusal bileşimlerinden oluşan, birbirine **dik (korelasyonsuz)** yeni eksenlere (**temel bileşenler**: $PC_1, PC_2, \\dots$) dönüştürür. İlk bileşen $PC_1$ verideki **en yüksek varyansı** yakalar; her sonraki bileşen kalan varyansı maksimize eder.",
+              "example": "Birbirine yüksek korelasyonlu 20 sensör sütunundaki bilginin %90'ı çoğu zaman yalnızca 3–4 temel bileşende toplanabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki grafik 5 özellikli bir veri kümesine uygulanan PCA sonucunda her temel bileşenin açıkladığı varyans yüzdesini göstermektedir. Toplam varyansın **en az %85'ini** korumak için ilk kaç bileşen tutulmalıdır?",
+              "chart": {
+                "type": "bar",
+                "title": "PCA Temel Bileşenlerinin Açıklanan Varyans Oranları (%)",
+                "labels": [
+                  "PC1",
+                  "PC2",
+                  "PC3",
+                  "PC4",
+                  "PC5"
+                ],
+                "values": [
+                  48,
+                  27,
+                  13,
+                  8,
+                  4
+                ],
+                "y": "Açıklanan Varyans (%)"
+              },
+              "answer": "İlk 3 bileşen ($PC_1 + PC_2 + PC_3 = 88\\%$)",
+              "distractors": [
+                "İlk 2 bileşen ($PC_1 + PC_2 = 75\\%$)",
+                "Yalnızca $PC_1$ (%48)",
+                "Yalnızca $PC_4$ ve $PC_5$ (%12)"
+              ],
+              "explanation": "Kümülatif varyans: 1 bileşen = %48, 2 bileşen = $48 + 27 = 75\\%$ (yetmez), 3 bileşen = $75 + 13 = 88\\% \\ge 85\\%$. Dolayısıyla 5 boyutu 3 boyuta indirgemek yeterlidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "PCA uygulamadan önce farklı birimlerdeki sayısal sütunları standartlaştırmak (Z-skoru) gereksizdir; çünkü PCA eksenleri ölçek farkından etkilenmez.",
+              "answer": false,
+              "explanation": "PCA tam olarak **varyansı** maksimize eder. Gelir (milyonlarca varyans) ile yaş (yüzlerce varyans) ölçeklenmeden PCA'ya verilirse $PC_1$ neredeyse tamamen gelir sütununa hizalanır; bu nedenle öncesinde **Standardizasyon şarttır**."
+            },
+            {
+              "type": "match",
+              "question": "PCA kavramlarını doğru özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "PC1 (Birinci Temel Bileşen)",
+                  "Verideki en büyük varyans (yayılım) yönünü yakalayan eksen"
+                ],
+                [
+                  "Dik (Ortogonal) bileşenler",
+                  "Temel bileşenler arasındaki doğrusal korelasyonun sıfır olması"
+                ],
+                [
+                  "Kümülatif açıklanan varyans",
+                  "Seçilen ilk k bileşenin toplam veri bilgisinin yüzde kaçını koruduğu"
+                ],
+                [
+                  "Ünite 1 bağlantısı: Pipeline içi PCA",
+                  "Veri sızıntısını önlemek için PCA'nın yalnızca eğitim kümesinde fit edilmesi"
+                ]
+              ],
+              "explanation": "PCA hem Z-skoru ölçeklemesi hem de yalnızca eğitim kümesinde `fit` (testte `transform`) disiplinini zorunlu kılar."
+            },
+            {
+              "type": "info",
+              "title": "PCA'nın Sınırları: Denetimsiz Olması ve Yorumlanabilirlik",
+              "body": "PCA tamamen **denetimsizdir**; hedef etikete ($y$) hiç bakmaz, yalnızca özelliklerdeki varyansa odaklanır. Bazen küçük varyanslı bir yön sınıflandırma için çok ayırt edici olabilir ve PCA bunu atabilir. Ayrıca her temel bileşen tüm orijinal özelliklerin karışımı olduğu için (`0.42*gelir - 0.31*yaş + ...`), L1 (Lasso) ile özellik seçimine kıyasla **iş yorumlanabilirliği düşer**.",
+              "example": "Banka düzenleyicisi 'kredi neden reddedildi?' diye sorduğunda `borç/gelir` oranı anlaşılırdır ama `PC2 = -1.4` değerini açıklamak zordur."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri **PCA (Boyut İndirgeme)** ve **Lasso / L1 (Özellik Seçimi)** arasında doğru sınıflandır.",
+              "categories": [
+                {
+                  "name": "PCA (Özellik Çıkarımı)",
+                  "items": [
+                    "Hedef etiket ($y$) kullanmadan en yüksek varyanslı yeni dik eksenler üretir",
+                    "Orijinal özellikleri doğrusal olarak harmanladığı için yorumlanabilirliği azaltır",
+                    "Yüksek boyutlu veriyi 2D/3D görselleştirmek ve çoklu doğrusallığı gidermek için idealdir"
+                  ]
+                },
+                {
+                  "name": "Lasso / L1 (Özellik Seçimi)",
+                  "items": [
+                    "Hedef etiketi ($y$) kullanarak önemsiz orijinal sütunların ağırlığını sıfırlar",
+                    "Kalan sütunlar orijinal adlarını ve birim anlamlarını koruduğu için kolay yorumlanır"
+                  ]
+                }
+              ],
+              "explanation": "PCA yeni bileşik eksenler (feature extraction) üretir ve denetimsizdir; Lasso ise orijinal özelliklerden alt küme seçer (feature selection) ve denetimlidir."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki PCA grafiğinde 5 bileşenin açıklanan varyans oranları sırasıyla %48, %27, %13, %8 ve %4'tür. İlk 3 bileşeni ($PC_1, PC_2, PC_3$) tutup son 2 bileşeni ($PC_4, PC_5$) attığımızda **kaybedilen (açıklanamayan) varyans oranı** yüzde kaçtır?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Atılan $PC_4$ ve $PC_5$ değerlerini topla veya $100 - (48 + 27 + 13)$ hesapla.",
+              "solution": "1. Korunan ilk 3 bileşen toplamı: $48 + 27 + 13 = 88\\%$\n2. Atılan bileşenler ($PC_4 + PC_5$): $8 + 4 = 12\\%$\n3. Kontrol: $100\\% - 88\\% = 12\\%$ varyans kaybı bulunur.",
+              "explanation": "Boyut sayısını 5'ten 3'e (%40 azaltma) indirirken toplam varyansın yalnızca %12'sinden feragat etmiş oluruz."
+            },
+            {
+              "type": "flashcard",
+              "front": "PCA neden bazen denetimli sınıflandırma performansını artırmak yerine düşürebilir?",
+              "back": "PCA **denetimsizdir**; sadece özelliklerin toplam varyansına bakar, hedef sınıfı ($y$) görmez. İki sınıfı ayıran kritik sinyal düşük varyanslı bir eksendeyse, son bileşenleri atmak o ayırt edici bilgiyi silebilir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir makine öğrenmesi boru hattında **PCA** kullanırken hangileri doğru mühendislik uygulamalarıdır?",
+              "answers": [
+                "PCA adımından hemen önce sayısal özelliklere Z-skoru (Standardizasyon) uygulamak",
+                "PCA dönüşümünü yalnızca eğitim kümesinde `fit_transform`, doğrulama/test kümesinde ise `transform` ile çağırmak",
+                "Bileşen sayısını kümülatif açıklanan varyans ve çapraz doğrulama performansına göre belirlemek"
+              ],
+              "distractors": [
+                "Eğitim ve test verisini birleştirip tüm veri üzerinde tek seferde PCA `fit` etmek",
+                "Yüksek iş yorumlanabilirliği zorunlu olan bir kredi kararında orijinal sütunlar yerine mutlaka PCA bileşenlerini sunmak"
+              ],
+              "explanation": "Ölçekleme + sızıntısız Pipeline + CV ile bileşen seçimi PCA'nın temel kurallarıdır; tüm veride fit etmek veri sızıntısına yol açar."
+            },
+            {
+              "type": "fill",
+              "text": "PCA, ilişkili özellikleri birbirine dik (korelasyonsuz) eksenlere dönüştürür; birinci bileşen ($PC_1$) verideki en büyük {{varyansı}} yakalar ve öncesinde mutlaka {{standardizasyon}} uygulanmalıdır.",
+              "distractors": [
+                "medyanı",
+                "Gini safsızlığını",
+                "One-Hot"
+              ],
+              "explanation": "PCA varyans eksenlerini aradığı için Z-skoru (standardizasyon) olmadan büyük birimli sütunlar sonucu bozar."
+            },
+            {
+              "type": "build",
+              "question": "Sızıntısız PCA boyut indirgeme boru hattı sırasını doğru kur.",
+              "answer": [
+                "Eğitim verisini ayır",
+                "Z-skoru ile standartlaştır",
+                "PCA ile ana bileşenleri çıkar",
+                "ve modeli eğit"
+              ],
+              "distractors": [
+                "önce test kümesinde fit et",
+                "hedef etiketle çarp"
+              ],
+              "explanation": "Doğru sıra: Bölme -> Z-skoru -> PCA (tümü eğitimde fit, testte transform) -> Modelleme."
+            },
+            {
+              "type": "type",
+              "question": "Birbiriyle ilişkili çok sayıda sayısal özelliği daha az sayıda korelasyonsuz temel bileşene indirgeyen denetimsiz yöntemin 3 harfli kısaltması nedir?",
+              "answer": "PCA",
+              "accept": [
+                "pca",
+                "temel bileşen analizi",
+                "temel bilesen analizi"
+              ],
+              "explanation": "Principal Component Analysis (Temel Bileşen Analizi) kısaca PCA olarak adlandırılır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Sinir Ağları ve Derin Öğrenmeye Köprü",
+      "description": "Çok katmanlı algılayıcıda ileri yayılım, ReLU/Sigmoid/Softmax aktivasyonları, geri yayılım ile mini-batch SGD, CNN/gömme sezgisi ve uçtan uca ML proje vakasını sunar.",
+      "emoji": "🧠",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Çok Katmanlı Algılayıcı (MLP) ve İleri Yayılım",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yapay Nörondan Çok Katmanlı Algılayıcıya (MLP)",
+              "body": "Tek bir yapay nöron, Ünite 2'deki lojistik regresyon gibidir: girdilerin ağırlıklı toplamına sapma (**bias**, $b$) ekler: $z = \\mathbf{w}^T\\mathbf{x} + b = \\sum_{i=1}^{n} w_i x_i + b$, ardından bunu bir **aktivasyon fonksiyonundan** geçirir: $a = f(z)$. **Çok Katmanlı Algılayıcı (MLP)** ise bu nöronları girdi, bir veya daha fazla **gizli katman** ve çıktı katmanı olarak ardışık bağlar.",
+              "example": "Bir gizli katmandaki her nöron, ham özelliklerden daha üst düzey ara temsiller (örneğin kenarlar veya risk bileşenleri) öğrenir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sigmoid aktivasyonlu tek bir yapay nöron (gizli katmansız), matematiksel olarak bir ikili lojistik regresyon modeline denktir.",
+              "answer": true,
+              "explanation": "Tek nöron $z = \\mathbf{w}^T\\mathbf{x} + b$ hesaplayıp $a = \\sigma(z)$ üretir; bu tam olarak lojistik regresyonun ileri yayılım denklemidir."
+            },
+            {
+              "type": "choice",
+              "question": "Sinir ağlarında **ileri yayılım (forward propagation)** süreci tam olarak neyi ifade eder?",
+              "answer": "Girdi vektörünün katman katman ağırlıklarla çarpılıp bias eklenerek ve aktivasyondan geçirilerek nihai tahmini ($\\hat{y}$) üretmesini",
+              "distractors": [
+                "Eğitim sonunda test kümesindeki hataların ağırlıklara göre türevlerinin geriye doğru hesaplanmasını",
+                "Veri kümesindeki eksik hücrelerin medyan ile doldurulup Z-skoruyla ölçeklenmesini",
+                "Karar ağacında her düğüm için Gini safsızlığının en aza indirilmesini"
+              ],
+              "explanation": "İleri yayılım girdiden çıktıya doğru tahmin üretme adımıdır; hataların türevini geriye aktarmak ise geri yayılım (backpropagation) aşamasıdır."
+            },
+            {
+              "type": "match",
+              "question": "Çok katmanlı algılayıcı (MLP) bileşenlerini doğru rolleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Ağırlık (w)",
+                  "Bir girdinin veya önceki nöronun ilgili nöron üzerindeki etki şiddeti ve yönü"
+                ],
+                [
+                  "Sapma (Bias, b)",
+                  "Girdiler sıfır olsa bile aktivasyon eşiğini sağa/sola kaydıran ek parametre"
+                ],
+                [
+                  "Gizli katman (Hidden layer)",
+                  "Girdi ile çıktı arasında doğrusal olmayan ara özellik temsilleri öğrenen katman"
+                ],
+                [
+                  "Tam bağlı (Dense) katman",
+                  "Önceki katmandaki her nöronun sonraki katmandaki her nörona bağlandığı yapı"
+                ]
+              ],
+              "explanation": "Ağırlıklar eğimi, bias eşiği kaydırır; gizli katmanlar ise karmaşık karar sınırları için ara temsiller üretir."
+            },
+            {
+              "type": "info",
+              "title": "Tam Bağlı Katmanda Parametre Sayısı Hesabı",
+              "body": "Önceki katmanda $n_{\\text{giriş}}$ nöron ve sonraki tam bağlı (dense) katmanda $n_{\\text{çıkış}}$ nöron varsa, her bağlantı bir ağırlık taşır ($n_{\\text{giriş}} \\cdot n_{\\text{çıkış}}$ adet) ve her çıkış nöronunun kendi **bias** terimi vardır ($n_{\\text{çıkış}}$ adet). Dolayısıyla katmandaki toplam eğitilebilir parametre sayısı: $\\text{Parametre} = n_{\\text{giriş}} \\cdot n_{\\text{çıkış}} + n_{\\text{çıkış}}$.",
+              "example": "10 girdiden 8 gizli nörona geçen tam bağlı bir katmanda $10 \\cdot 8 + 8 = 88$ eğitilebilir parametre vardır."
+            },
+            {
+              "type": "number",
+              "question": "Bir yapay nöronun girdi vektörü $\\mathbf{x} = [2, -1, 3]$, ağırlık vektörü $\\mathbf{w} = [0.5, 2, 1]$ ve sapma (bias) değeri $b = -1$'dir. Aktivasyondan hemen önceki doğrusal skor $z = \\mathbf{w}^T\\mathbf{x} + b$ kaçtır?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Karşılıklı bileşenleri çarpıp topla, ardından $b = -1$ ekle.",
+              "solution": "1. Formül: $z = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$\n2. Çarpımlar: $0.5 \\cdot 2 = 1$, $2 \\cdot (-1) = -2$, $1 \\cdot 3 = 3$\n3. Toplam + bias: $z = 1 + (-2) + 3 + (-1) = 1$ bulunur.",
+              "explanation": "Nöron önce $z = 1$ doğrusal bileşimini hesaplar; ardından bunu seçili aktivasyon fonksiyonuna ($f(1)$) gönderir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki öğeleri **Eğitimde Öğrenilen Parametre** mi yoksa **İnsan Tarafından Seçilen Hiperparametre** mi olduğuna göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Eğitimde Öğrenilen Parametre",
+                  "items": [
+                    "Gizli katman bağlantı ağırlıkları (w)",
+                    "Her nörondaki sapma (bias, b) değerleri"
+                  ]
+                },
+                {
+                  "name": "Hiperparametre (Mimari / Eğitim Ayarı)",
+                  "items": [
+                    "Gizli katman sayısı ve katman başına nöron sayısı",
+                    "Öğrenme oranı ($\\eta$) ve L2 düzenlileştirme şiddeti ($\\lambda$)",
+                    "Aktivasyon fonksiyonu türü seçimi"
+                  ]
+                }
+              ],
+              "explanation": "Ağırlıklar ve bias değerleri veriden gradyan inişiyle öğrenilir; katman sayısı, nöron sayısı, $\\eta$ ve aktivasyon türü ise eğitim öncesi seçilen hiperparametrelerdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tam bağlı bir katmanda toplam eğitilebilir parametre sayısı neden yalnızca giriş çarpı çıkış ağırlık sayısına eşit değildir?",
+              "back": "Çünkü çıkış katmanındaki her nöronun kendi **sapma (bias, $b$)** parametresi de vardır. Bu yüzden toplam parametre sayısı $(n_{\\text{giriş}} \\cdot n_{\\text{çıkış}}) + n_{\\text{çıkış}}$ olarak hesaplanır."
+            },
+            {
+              "type": "number",
+              "question": "4 özelliğe sahip bir girdi katmanından 5 nöronlu tam bağlı (dense) bir gizli katmana geçilmektedir. Bu katmanda ağırlıklar ve bias terimleri dâhil toplam kaç **eğitilebilir parametre** vardır?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "parametre",
+              "hint": "Formül: $n_{\\text{giriş}} \\cdot n_{\\text{çıkış}} + n_{\\text{çıkış}}$.",
+              "solution": "1. Bağlantı ağırlıkları: $4 \\cdot 5 = 20$\n2. Gizli nöron bias terimleri: $5$\n3. Toplam parametre: $20 + 5 = 25$ bulunur.",
+              "explanation": "4 girdinin her biri 5 nörona bağlanır (20 ağırlık) ve 5 gizli nöronun her biri 1 bias içerir (toplam 25 parametre)."
+            },
+            {
+              "type": "fill",
+              "text": "Bir yapay nöron önce $z = \\mathbf{w}^T\\mathbf{x} + b$ ile {{doğrusal}} bileşimi hesaplar, ardından bunu bir {{aktivasyon}} fonksiyonundan geçirir; girdiden çıktıya doğru yapılan bu hesaplama akışına {{ileri yayılım}} denir.",
+              "distractors": [
+                "geri yayılım",
+                "budama",
+                "kümeleme"
+              ],
+              "explanation": "İleri yayılım her katmanda doğrusal dönüşüm ($\\mathbf{w}^T\\mathbf{x} + b$) ile doğrusal olmayan aktivasyonun ardışık uygulanmasıdır."
+            },
+            {
+              "type": "build",
+              "question": "Tek bir yapay nöronun ileri yayılım hesabını sırayla kur.",
+              "answer": [
+                "Girdiler ağırlıklarla çarpılır",
+                "bias eklenir",
+                "ve sonuç",
+                "aktivasyon fonksiyonundan geçirilir"
+              ],
+              "distractors": [
+                "kök Gini ile bölünür",
+                "test ortalamasından çıkarılır"
+              ],
+              "explanation": "Her nöron $a = f(\\mathbf{w}^T\\mathbf{x} + b)$ adımını uygular: ağırlıklı toplam + bias + aktivasyon."
+            },
+            {
+              "type": "type",
+              "question": "Girdi, en az bir gizli katman ve çıktı katmanından oluşan temel tam bağlı yapay sinir ağı mimarisinin 3 harfli İngilizce kısaltması nedir?",
+              "answer": "MLP",
+              "accept": [
+                "mlp",
+                "çok katmanlı algılayıcı",
+                "cok katmanli algilayici"
+              ],
+              "explanation": "Multi-Layer Perceptron (Çok Katmanlı Algılayıcı) kısaca MLP olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Aktivasyon Fonksiyonları: ReLU, Sigmoid ve Softmax",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Neden Doğrusal Olmayan Aktivasyon Şarttır?",
+              "body": "Eğer gizli katmanlarda hiçbir doğrusal olmayan aktivasyon kullanmazsak, 10 gizli katman üst üste koysak bile doğrusal dönüşümlerin bileşimi matematiksel olarak **tek bir doğrusal modele** indirgenir ve karmaşık (örneğin XOR veya eğrisel) sınırlar öğrenilemez. Gizli katmanların modern standardı **ReLU**'dur: $\\text{ReLU}(z) = \\max(0, z)$ — basit, hızlı ve pozitif bölgede gradyanı sönümlemez.",
+              "example": "$z = -2.5$ için $\\text{ReLU}(-2.5) = 0$; $z = +4.2$ için $\\text{ReLU}(4.2) = 4.2$ olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hiç doğrusal olmayan aktivasyon kullanmadan yalnızca 5 doğrusal gizli katmanı arka arkaya eklemek, modelin eğrisel ve karmaşık karar sınırları öğrenmesini sağlar.",
+              "answer": false,
+              "explanation": "Doğrusal fonksiyonların bileşimi her zaman yine doğrusal bir fonksiyondur ($W_2(W_1 x) = (W_2 W_1)x$). Eğrisel örüntüleri öğrenebilmek için gizli katmanlarda ReLU gibi doğrusal olmayan aktivasyonlar şarttır."
+            },
+            {
+              "type": "choice",
+              "question": "Derin ağların **gizli katmanlarında** Sigmoid yerine çoğunlukla **ReLU** tercih edilmesinin temel nedeni nedir?",
+              "answer": "ReLU pozitif bölgede sabit $1$ türevine sahip olduğu için gradyan sönümlemesini (vanishing gradient) azaltır ve hesaplaması çok hızlıdır",
+              "distractors": [
+                "ReLU tüm çıktıları $(0, 1)$ arasında ve toplamı $1$ olan olasılıklara dönüştürür",
+                "ReLU negatif girdileri karesini alarak pozitif büyük sayılara çevirir",
+                "ReLU kullanıldığında sinir ağının artık geri yayılıma ihtiyacı kalmaz"
+              ],
+              "explanation": "Sigmoid uçlarda ($|z|$ büyükken) neredeyse yataylaşır ve türevi sıfıra yaklaşır (gradyan sönümlemesi). ReLU $z > 0$ için eğimi $1$ koruyarak derin katmanlara gradyan akışını kolaylaştırır."
+            },
+            {
+              "type": "categorize",
+              "question": "Görev türlerini **çıktı katmanında** kullanılması gereken en uygun aktivasyon fonksiyonuyla eşleştir.",
+              "categories": [
+                {
+                  "name": "Doğrusal (Aktivasyonsuz)",
+                  "items": [
+                    "Konut satış fiyatı tahmini (sürekli regresyon)",
+                    "Gelecek haftanın sıcaklık derecesi tahmini (regresyon)"
+                  ]
+                },
+                {
+                  "name": "Sigmoid Çıktı",
+                  "items": [
+                    "E-postanın spam olup olmadığını tahmin etme (ikili sınıflandırma)",
+                    "Kredi başvurusunun temerrüde düşme olasılığı (ikili sınıflandırma)"
+                  ]
+                },
+                {
+                  "name": "Softmax Çıktı",
+                  "items": [
+                    "El yazısı rakamları 0'dan 9'a 10 sınıfa ayırma (çok sınıflı)",
+                    "Haber metnini Ekonomi, Spor, Sağlık, Kültür olarak 4 sınıfa ayırma"
+                  ]
+                }
+              ],
+              "explanation": "Regresyonda sınırsız doğrusal çıktı, ikili sınıflandırmada Sigmoid, birbirini dışlayan $K \\ge 3$ sınıfta ise toplamı 1 olan olasılık dağılımı üreten Softmax seçilir."
+            },
+            {
+              "type": "info",
+              "title": "Çok Sınıflı Olasılıklar: Softmax ve Ölen ReLU Notu",
+              "body": "$K$ birbirini dışlayan sınıf varken çıktı katmanında **Softmax** kullanılır: $p_i = \\frac{e^{z_i}}{\\sum_{j=1}^{K} e^{z_j}}$. Her $p_i \\in (0, 1)$ ve $\\sum_{i=1}^{K} p_i = 1$'dir; en yüksek olasılıklı sınıf seçilir. ReLU'nun ise küçük bir zayıf noktası vardır: sürekli $z < 0$ bölgesinde kalan bir nöronun çıktısı ve türevi hep $0$ olur (**ölen ReLU**; bunu azaltmak için Leaky ReLU kullanılabilir).",
+              "example": "3 sınıflı Softmax çıktısı $[0.15, 0.75, 0.10]$ ise toplam $1.00$'dır ve model %75 güvenle 2. sınıfı tahmin eder."
+            },
+            {
+              "type": "match",
+              "question": "Aktivasyon fonksiyonlarını ve kavramlarını doğru tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "ReLU: max(0, z)",
+                  "Gizli katmanlarda yaygın, negatifleri sıfırlayıp pozitifleri aynen geçiren aktivasyon"
+                ],
+                [
+                  "Sigmoid",
+                  "İkili sınıflandırma çıktısında tek bir (0, 1) olasılığı üreten fonksiyon"
+                ],
+                [
+                  "Softmax",
+                  "Çok sınıflı çıktıda tüm sınıf olasılıklarını pozitif ve toplamı 1 yapan dönüşüm"
+                ],
+                [
+                  "Gradyan sönümlemesi",
+                  "Sigmoid gibi doyuma ulaşan fonksiyonlarda derin katmanlara doğru türevlerin sıfıra erimesi"
+                ]
+              ],
+              "explanation": "Gizli katmanlarda ReLU ailesi, çıktı katmanında ise göreve göre Doğrusal, Sigmoid veya Softmax tercih edilir."
+            },
+            {
+              "type": "number",
+              "question": "Bir gizli katmandaki iki nöronun aktivasyon öncesi doğrusal skorları sırasıyla $z_1 = -3.4$ ve $z_2 = 2.6$'dır. İki nöronda da **ReLU** kullanıldığına göre aktivasyon çıktılarının toplamı $\\text{ReLU}(z_1) + \\text{ReLU}(z_2)$ kaçtır?",
+              "answer": 2.6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$\\text{ReLU}(z) = \\max(0, z)$ kuralını her iki değere ayrı ayrı uygula.",
+              "solution": "1. İlk nöron: $\\text{ReLU}(-3.4) = \\max(0, -3.4) = 0$\n2. İkinci nöron: $\\text{ReLU}(2.6) = \\max(0, 2.6) = 2.6$\n3. Toplam: $0 + 2.6 = 2.6$ bulunur.",
+              "explanation": "ReLU negatif skoru sıfıra kırpar, pozitif skoru değiştirmeden aktarır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Birbirini dışlayan 5 sınıflı bir sınıflandırma probleminde çıktı katmanında neden 5 ayrı Sigmoid yerine Softmax kullanılır?",
+              "back": "5 ayrı Sigmoid her sınıf için bağımsız olasılık üretir ve toplamları $1$ olmak zorunda değildir (örneğin toplam $2.4$ çıkabilir). **Softmax** ise üstel değerleri toplamına bölerek sınıfları yarıştırır ve **toplamı tam $1$** olan tutarlı bir olasılık dağılımı garanti eder."
+            },
+            {
+              "type": "number",
+              "question": "3 sınıflı bir sinir ağının **Softmax** çıktı katmanında üstel değerler $e^{z_1} = 2$, $e^{z_2} = 6$ ve $e^{z_3} = 2$ olarak hesaplanmıştır. **2. sınıfın** Softmax olasılığı $p_2$ kaçtır?",
+              "answer": 0.6,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Softmax formülü: $p_2 = e^{z_2} / (e^{z_1} + e^{z_2} + e^{z_3})$.",
+              "solution": "1. Payda (tüm üstellerin toplamı): $2 + 6 + 2 = 10$\n2. 2. sınıf olasılığı: $p_2 = \\frac{6}{10} = 0.6$\n3. Kontrol: $p_1 = 0.2, p_2 = 0.6, p_3 = 0.2$ ve toplamları $1.0$'dır.",
+              "explanation": "Softmax her üstel skoru tüm üstellerin toplamına böldüğünden 2. sınıf %60 olasılıkla en olası sınıf seçilir."
+            },
+            {
+              "type": "fill",
+              "text": "Gizli katmanlarda doğrusal olmayan ilişkileri öğrenmek için en sık {{ReLU}} kullanılır; birbirini dışlayan 4 sınıfın toplamı 1 olan olasılıklarını üretmek için çıktı katmanında {{Softmax}} seçilir.",
+              "distractors": [
+                "MAE",
+                "PCA",
+                "Z-skoru"
+              ],
+              "explanation": "ReLU gizli katmanların verimli standardı, Softmax ise çok sınıflı olasılık çıktısının standardıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Aktivasyon fonksiyonları hakkında aşağıdaki ifadelerden hangileri doğrudur?",
+              "answers": [
+                "Softmax çıktılarının tamamı $0$ ile $1$ arasındadır ve toplamları daima $1$'e eşittir",
+                "ReLU fonksiyonu $z < 0$ için $0$, $z \\ge 0$ için $z$ değerini döndürür",
+                "Sürekli regresyon tahmini yapan bir MLP'nin çıktı nöronunda genellikle doğrusal (aktivasyonsuz) çıkış kullanılır"
+              ],
+              "distractors": [
+                "Gizli katmanlardaki tüm aktivasyonları kaldırmak ağı daha karmaşık ve güçlü yapar",
+                "Sigmoid fonksiyonu yalnızca 10 veya daha fazla sınıf içeren çok sınıflı problemlerde kullanılır"
+              ],
+              "explanation": "Doğrusal olmayan aktivasyonlar olmadan çok katmanlı ağ tek bir doğrusal modele çöker; Sigmoid ikili (veya çok etiketli bağımsız) çıktılarda kullanılır."
+            },
+            {
+              "type": "type",
+              "question": "Gizli katmanlarda $\\max(0, z)$ formülüyle tanımlanan ve derin sinir ağlarında en yaygın kullanılan aktivasyon fonksiyonunun kısaltması nedir?",
+              "answer": "ReLU",
+              "accept": [
+                "relu"
+              ],
+              "explanation": "Rectified Linear Unit kısaca ReLU olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Geri Yayılım (Backpropagation), Mini-Batch SGD ve Eğitim Döngüsü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Geri Yayılım (Backpropagation) ve Mini-Batch SGD",
+              "body": "Sinir ağı bir tahmin yaptığında oluşan kaybın her ağırlığa etkisini hesaplamak için **geri yayılım (backpropagation)** algoritması **zincir kuralını (chain rule)** kullanarak gradyanları çıktıdan girdiye doğru geriye taşır. Tüm veriyle tek adım atmak (**Batch GD**) yavaştır; tek örnekle (**SGD**) çok gürültülüdür. **Mini-Batch SGD** (örn. $32$–$128$ örnek) donanım paralelliği ile kararlı yakınsamayı dengeler.",
+              "example": "1 epok (epoch) tüm eğitim verisinin 1 tam geçişidir; 1000 örnek ve batch_size = 50 ile 1 epokta $1000/50 = 20$ ağırlık güncellemesi yapılır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki grafikte aynı sinir ağı üç farklı öğrenme oranıyla ($\\eta$) 6 epok eğitilmiştir. Grafiğe göre **$\\eta = 1.0$** ve **$\\eta = 0.0001$** eğrilerinin teşhisi hangisidir?",
+              "chart": {
+                "type": "line",
+                "title": "Farklı Öğrenme Oranlarında Epoklara Göre Eğitim Kaybı",
+                "labels": [
+                  "Epok 1",
+                  "Epok 2",
+                  "Epok 3",
+                  "Epok 4",
+                  "Epok 5",
+                  "Epok 6"
+                ],
+                "series": [
+                  {
+                    "name": "Dengeli (η=0.01)",
+                    "values": [
+                      1.4,
+                      0.85,
+                      0.52,
+                      0.35,
+                      0.28,
+                      0.25
+                    ]
+                  },
+                  {
+                    "name": "Çok Düşük (η=0.0001)",
+                    "values": [
+                      1.4,
+                      1.35,
+                      1.3,
+                      1.25,
+                      1.21,
+                      1.17
+                    ]
+                  },
+                  {
+                    "name": "Çok Yüksek (η=1.0)",
+                    "values": [
+                      1.4,
+                      2.1,
+                      1.85,
+                      3.4,
+                      4.9,
+                      7.2
+                    ]
+                  }
+                ],
+                "y": "Eğitim Kaybı"
+              },
+              "answer": "$\\eta = 1.0$ aşırı büyük olduğu için kayıp salınıp ıraksamaktadır (patlamıştır); $\\eta = 0.0001$ ise çok küçük olduğu için aşırı yavaş inmektedir",
+              "distractors": [
+                "$\\eta = 1.0$ en iyi modeldir çünkü en yüksek kayıp değerine ulaşmıştır",
+                "$\\eta = 0.0001$ en hızlı yakınsayan ayardır çünkü 6. epokta $0.25$ kayba inmiştir",
+                "Üç öğrenme oranı da aynı hızda yakınsamış ve kaybı sıfırlamıştır"
+              ],
+              "explanation": "Grafikte $\\eta = 0.01$ kaybı $1.40$'tan $0.25$'e kararlıca düşürürken, $\\eta = 1.0$ $7.20$'ye fırlamış (ıraksama), $\\eta = 0.0001$ ise 6 epokta ancak $1.17$'ye inebilmiştir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Geri yayılım (backpropagation) tek başına ağırlıkları rastgele değiştirmez; kalkülüsün zincir kuralıyla kaybın her ağırlığa göre gradyanını hesaplayarak optimize ediciye (SGD/Adam) verir.",
+              "answer": true,
+              "explanation": "Geri yayılım, ileri yayılımdaki ara değerleri kullanarak zincir kuralıyla gradyanları verimli biçimde hesaplar; ağırlık güncellemesini ise SGD veya Adam gibi optimize edici uygular."
+            },
+            {
+              "type": "order",
+              "question": "Bir mini-batch eğitim adımındaki (iterasyondaki) 4 temel aşamayı doğru sıraya diz.",
+              "items": [
+                "Mini-batch örneklerini ağdan geçirerek ileri yayılımla tahminleri üret",
+                "Tahminler ile gerçek etiketler arasındaki mini-batch kaybını hesapla",
+                "Geri yayılım (zincir kuralı) ile kaybın tüm ağırlıklara göre gradyanlarını hesapla",
+                "Optimize ediciyle (örneğin SGD veya Adam) ağırlıkları gradyanın tersi yönde güncelle"
+              ],
+              "explanation": "İleri yayılım -> Kayıp -> Geri yayılım (gradyanlar) -> Ağırlık güncelleme döngüsü her mini-batch için tekrarlanır."
+            },
+            {
+              "type": "info",
+              "title": "Sinir Ağlarında Aşırı Uyumu Frenleme: Dropout ve Erken Durdurma",
+              "body": "Sinir ağları binlerce parametreye sahip olduğundan aşırı uyuma (yüksek varyans) yatkındır. Üç güçlü savunma kullanılır: (1) **Erken Durdurma (Early Stopping)**: doğrulama kaybı artmaya başlayınca eğitimi durdurur; (2) **Dropout**: eğitim adımlarında gizli nöronların belirli bir oranını (örn. %20–%50) rastgele kapatarak tekil nöronlara bağımlılığı kırar; (3) **L2 ağırlık sönümü (weight decay)**.",
+              "example": "Dropout yalnızca eğitim sırasında aktiftir; test ve canlı tahmin anında tüm nöronlar açık (ölçeklenmiş) çalışır."
+            },
+            {
+              "type": "match",
+              "question": "Sinir ağı eğitim kavramlarını doğru açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Epok (Epoch)",
+                  "Tüm eğitim veri kümesinin modelden tam bir kez geçmesi"
+                ],
+                [
+                  "Mini-batch",
+                  "Her ağırlık güncellemesinde birlikte işlenen küçük eğitim alt kümesi (örn. 64 örnek)"
+                ],
+                [
+                  "Dropout",
+                  "Eğitim sırasında rastgele nöronları devre dışı bırakarak aşırı uyumu azaltma tekniği"
+                ],
+                [
+                  "Erken durdurma (Early Stopping)",
+                  "Doğrulama kaybı yükselmeye başladığında eğitimi durdurup en iyi ağırlıkları koruma"
+                ]
+              ],
+              "explanation": "Epok ve mini-batch optimizasyon ritmini, Dropout ve erken durdurma ise genelleme kalitesini yönetir."
+            },
+            {
+              "type": "number",
+              "question": "Eğitim kümesinde $N = 6400$ örnek vardır ve mini-batch boyutu `batch_size = 64` seçilmiştir. Model tam **3 epok** eğitildiğinde toplam kaç ağırlık güncelleme adımı (iterasyon) gerçekleştirilir?",
+              "answer": 300,
+              "tolerance": 0,
+              "unit": "adım",
+              "hint": "Önce 1 epoktaki adım sayısını ($N / \\text{batch\\_size}$) bul, sonra $3$ epok ile çarp.",
+              "solution": "1. 1 epoktaki mini-batch sayısı: $\\frac{6400}{64} = 100$ adım\n2. 3 epok boyunca toplam adım: $100 \\cdot 3 = 300$ adım bulunur.",
+              "explanation": "Her mini-batch bir ağırlık güncellemesi üretir; epok başına 100 adımdan 3 epokta toplam 300 güncelleme yapılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dropout neden yalnızca eğitim sırasında uygulanır ve test aşamasında kapatılır?",
+              "back": "Dropout eğitimde rastgele nöronları kapatarak ağın yedekli ve dayanıklı temsiller öğrenmesini zorlar (bir tür örtük topluluk etkisi). Test ve üretim anında ise elimizdeki **en doğru ve kararlı tahmini** almak için tüm nöronlar (ölçeklenmiş biçimde) birlikte kullanılır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki yöntemleri **Optimizasyon / Gradyan Hesabı** mı yoksa **Aşırı Uyumu Önleme (Düzenlileştirme)** mi olduğuna göre grupla.",
+              "categories": [
+                {
+                  "name": "Optimizasyon ve Gradyan Hesabı",
+                  "items": [
+                    "Geri yayılım (Backpropagation) ile zincir kuralı gradyan hesabı",
+                    "Mini-Batch SGD veya Adam ile ağırlık güncellemesi",
+                    "Uygun öğrenme oranı ($\\eta$) çizelgesi seçimi"
+                  ]
+                },
+                {
+                  "name": "Aşırı Uyumu Önleme (Düzenlileştirme)",
+                  "items": [
+                    "Eğitimde gizli nöronları rastgele kapatan Dropout",
+                    "Doğrulama kaybı dönünce durduran Erken Durdurma (Early Stopping)",
+                    "Büyük ağırlıkları cezalandıran L2 ağırlık sönümü (weight decay)"
+                  ]
+                }
+              ],
+              "explanation": "Optimizasyon araçları kaybı hızlı ve kararlı düşürmeyi; düzenlileştirme araçları ise doğrulama/test genellemesini korumayı hedefler."
+            },
+            {
+              "type": "fill",
+              "text": "Sinir ağında kaybın her ağırlığa göre türevini zincir kuralıyla geriye aktaran algoritmaya {{geri yayılım}}, tüm eğitim verisinin ağdan bir tam geçişine ise {{epok}} denir.",
+              "distractors": [
+                "dirsek yöntemi",
+                "kodlama",
+                "budama"
+              ],
+              "explanation": "Geri yayılım (backpropagation) gradyanları hesaplar; bir epok (epoch) eğitim verisinin tamamının mini-batch'ler halinde bir tur işlenmesidir."
+            },
+            {
+              "type": "multi",
+              "question": "Tam yığın (Batch GD) yerine **Mini-Batch SGD** kullanmanın başlıca avantajları nelerdir?",
+              "answers": [
+                "Milyonlarca örneği tek seferde belleğe yüklemek zorunda kalmadan verimli eğitim sağlar",
+                "GPU gibi paralel donanımlarda matris çarpımlarını yüksek hızda değerlendirir",
+                "Epok bitmeden çok sayıda ağırlık güncellemesi yaparak yakınsamayı hızlandırır"
+              ],
+              "distractors": [
+                "Öğrenme oranı ($\\eta$) seçimi ihtiyacını tamamen ortadan kaldırır",
+                "Her adımda doğrulama kümesini de ağırlık güncellemesine doğrudan dâhil eder"
+              ],
+              "explanation": "Mini-batch SGD bellek dostudur, GPU paralelliğinden faydalanır ve sık güncelleme yapar; yine de öğrenme oranı gerekir ve doğrulama kümesi asla ağırlık güncellemede kullanılmaz."
+            },
+            {
+              "type": "type",
+              "question": "Sinir ağlarında aşırı uyumu önlemek için eğitim sırasında nöronların belirli bir yüzdesini rastgele sıfırlayan düzenlileştirme tekniğinin adı nedir?",
+              "answer": "dropout",
+              "accept": [
+                "drop-out",
+                "seyreltme"
+              ],
+              "explanation": "Eğitimde nöronları rastgele kapatarak eş-uyarlanmayı (co-adaptation) kıran tekniğe Dropout denir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Görüntü/Metin Sezgisi ve Uçtan Uca ML Proje Vakası",
+          "context": "Vaka — KargoNet Akıllı Operasyon Platformu: Bir lojistik şirketi üç ayrı görev için orta seviye bir makine öğrenmesi ekibiyle çalışmaktadır: (1) Depo bant kamerasından gelen paket fotoğraflarında ezik/hasarlı kolileri saptama, (2) Müşteri destek metinlerini 5 konu etiketine ayırma, (3) 120.000 satırlık tablolu kargo kayıtlarından nadir teslimat gecikmesini (%4 pozitif sınıf) tahmin etme. Tablolu veride eksik ağırlık ölçümleri, farklı ölçekli mesafe/tutar sütunları, şehir adları ve teslimat sonrası kaydedilen 'gecikme_tazminat_kodu' sütunu bulunmaktadır.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Görüntüde Evrişim (CNN), Metinde Gömme ve Dikkat Sezgisi",
+              "body": "Ham pikselleri düzleştirip MLP'ye vermek uzamsal komşuluğu bozar ve parametre sayısını patlatır. **Evrişimli Sinir Ağları (CNN)**, küçük filtreleri görüntü üzerinde kaydırarak kenar, doku ve şekilleri **parametre paylaşımıyla** öğrenir. Metinlerde ise kelimeler seyrek One-Hot yerine anlam yakınlığını koruyan yoğun vektörlere (**gömme / embedding**) çevrilir; **dikkat (attention)** mekanizması ise her kelimenin cümledeki diğer ilgili kelimelere dinamik ağırlık vermesini sağlar.",
+              "example": "CNN bir kargo fotoğrafındaki ezik köşeyi kolinin nerede durduğundan bağımsız tanır; embedding ise 'gecikti' ile 'ulaşmadı' sözcüklerini vektör uzayında yakın yerleştirir."
+            },
+            {
+              "type": "choice",
+              "question": "KargoNet vakasında üç farklı veri türü (paket fotoğrafları, müşteri destek metinleri ve 120.000 satırlık tablolu kargo kayıtları) için en mantıklı mimari eşleştirmesi hangisidir?",
+              "answer": "Fotoğraflarda CNN, destek metinlerinde gömme + dikkat tabanlı ağ, tablolu gecikme verisinde ise iyi özellik mühendisliği + Gradient Boosting / Rastgele Orman",
+              "distractors": [
+                "Üç görevde de yalnızca K-Means kümeleme uygulayıp etiketleri silmek",
+                "Tablolu veride mutlaka dev bir CNN, paket fotoğraflarında ise yalnızca doğrusal regresyon kullanmak",
+                "Metinleri doğrudan Z-skoru ile ölçekleyip tek bir karar ağacına vermek"
+              ],
+              "explanation": "Doğru araç seçimi veri tipine bağlıdır: görüntüde uzamsal filtreler (CNN), metinde yoğun anlam temsili (embedding + attention), tablolu veride ise ağaç toplulukları güçlü ve pratik başlangıçlardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "KargoNet'in tablolu gecikme tahmin modeline 'gecikme_tazminat_kodu' sütununu özellik olarak eklemek modelin canlı ortam başarısını gerçek anlamda artırır.",
+              "answer": false,
+              "explanation": "Ünite 1'deki **hedef sızıntısı (target leakage)** tuzağı! Tazminat kodu yalnızca kargo zaten geciktikten sonra oluşur; gönderim anında bu bilgi yoktur ve canlıda modeli çökertir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki temel mekanizmaları ait oldukları veri/model alanına göre grupla.",
+              "categories": [
+                {
+                  "name": "Görüntü / CNN Sezgisi",
+                  "items": [
+                    "Küçük evrişim filtrelerinin görüntü üzerinde kayarak kenar ve şekil çıkarması",
+                    "Parametre paylaşımı sayesinde nesneyi görüntünün farklı konumlarında tanıyabilme"
+                  ]
+                },
+                {
+                  "name": "Metin / Gömme ve Dikkat",
+                  "items": [
+                    "Sözcükleri anlam benzerliğini koruyan düşük boyutlu yoğun vektörlere (embedding) eşleme",
+                    "Cümlede zamirlerin veya anahtar sözcüklerin hangi kelimelerle ilişkili olduğunu dinamik ağırlıklandırma"
+                  ]
+                },
+                {
+                  "name": "Tablolu Veri / Klasik ML",
+                  "items": [
+                    "Eksik doldurma, One-Hot kodlama ve Gradient Boosting boru hattı kurma",
+                    "Borç/gelir veya mesafe/ağırlık gibi alan bilgisine dayalı oran özellikleri türetme"
+                  ]
+                }
+              ],
+              "explanation": "Her veri modalitesinin yapısal doğası farklıdır: görüntülerde 2B uzamsal yerellik, metinlerde sıralı bağlam, tablolarda ise heterojen sütun etkileşimleri belirleyicidir."
+            },
+            {
+              "type": "info",
+              "title": "Uçtan Uca ML Mühendisliği: Modelden Fazlası",
+              "body": "Başarılı bir ML projesinde algoritma seçimi kadar **veri hijyeni ve değerlendirme disiplini** belirleyicidir: (1) Hedef sızıntısını temizle, (2) Problemin sınıf dengesine uygun **doğrulama ayrımı** (Tabakalı CV veya zaman ayrımı) ve **iş metriği** ($F_1$, PR-AUC, RMSE) seç, (3) Tüm ön işlemeyi **boru hattına (Pipeline)** kilitle, (4) Basit bir **referans (baseline)** modelden karmaşığa doğru ilerle.",
+              "example": "Önce basit bir L2 lojistik regresyon referansı kurup $F_1 = 0.61$ ölçmek, ardından Gradient Boosting'in gerçekten $+0.11$ puan kattığını kanıtlamayı sağlar."
+            },
+            {
+              "type": "match",
+              "question": "KargoNet vakasındaki her teknik sorunu tüm kursta öğrendiğimiz doğru çözümle eşleştir.",
+              "pairs": [
+                [
+                  "%4 nadir gecikme sınıfı",
+                  "Doğruluk yerine Kesinlik, Duyarlılık, F1 / PR-AUC ve Tabakalı CV kullanmak"
+                ],
+                [
+                  "Teslimat sonrası 'tazminat_kodu'",
+                  "Hedef sızıntısı yarattığı için eğitimden önce sütunu tamamen çıkarmak"
+                ],
+                [
+                  "5 sınıflı destek metni etiketi",
+                  "Sinir ağı çıktı katmanında Softmax aktivasyonu kullanmak"
+                ],
+                [
+                  "Kargo ağırlığında uç değerli eksikler",
+                  "Eğitim kümesinden hesaplanan medyan + eksiklik göstergesi ile doldurmak"
+                ]
+              ],
+              "explanation": "Gerçek bir ML projesi, Ünite 1'den Ünite 5'e tüm yapı taşlarının (sızıntı önleme, ön işleme, metrik seçimi, CV, mimari seçimi) uyumlu birleşimidir."
+            },
+            {
+              "type": "multi",
+              "question": "KargoNet'in **%4 nadir gecikme** tahmin görevini tasarlarken hangi kararlar profesyonel ML mühendisliğine uygundur?",
+              "answers": [
+                "Veri zamana bağlıysa kronolojik ayrım, dönem bağımsız kesit verisiyse Tabakalı (Stratified) $k$-katlı CV kullanmak",
+                "Lojistik regresyon gibi bir referans (baseline) model kurup ardından Gradient Boosting ile doğrulama $F_1$ / PR-AUC skorlarını kıyaslamak",
+                "Gecikme kaçırmanın maliyetine göre doğrulama kümesinde karar eşiğini ($t$) kalibre etmek",
+                "Eksik doldurma ve kodlama adımlarını katman içi bir boru hattında (Pipeline) çalıştırmak"
+              ],
+              "distractors": [
+                "Her kargoya 'zamanında' diyerek %96 doğruluk elde edip projeyi başarıyla kapatmak",
+                "Test kümesi üzerinde 40 farklı hiperparametre deneyip en yüksek test skorunu raporlamak"
+              ],
+              "explanation": "%96 doğruluk %4 nadir gecikmede hiç gecikme yakalamayan işe yaramaz bir modeldir; test kümesi üzerinde ayar yapmak ise genelleme raporunu geçersiz kılar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Metin verisinde kelimeleri One-Hot Encoding yerine yoğun gömme (embedding) vektörleriyle temsil etmenin temel üstünlüğü nedir?",
+              "back": "50.000 kelimelik sözlükte One-Hot vektörleri 50.000 boyutlu, neredeyse tamamen sıfırdan oluşur ve tüm kelimeler birbirine eşit uzaklıktadır ('gecikme' ile 'rötar' arasında yakınlık yoktur). **Embedding** ise kelimeleri düşük boyutlu yoğun vektörlere taşıyarak **anlamsal benzerliği** geometrik yakınlık olarak kodlar."
+            },
+            {
+              "type": "number",
+              "question": "KargoNet gecikme modelinin 500 kargoluk test örneğinde 20 gerçek gecikme vardır. Model $TP = 18$ gecikmeyi yakalamış, $FP = 12$ zamanında kargoya yanlış alarm vermiş ve $FN = 2$ gecikmeyi kaçırmıştır. Bu modelin **$F_1$ skoru** kaçtır?",
+              "answer": 0.72,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce $P = TP/(TP+FP)$ ve $R = TP/(TP+FN)$ değerlerini bul, sonra $F_1 = 2PR/(P+R)$ uygula.",
+              "solution": "1. Kesinlik: $P = \\frac{18}{18 + 12} = \\frac{18}{30} = 0.60$\n2. Duyarlılık: $R = \\frac{18}{18 + 2} = \\frac{18}{20} = 0.90$\n3. Harmonik ortalama: $F_1 = 2 \\cdot \\frac{0.60 \\cdot 0.90}{0.60 + 0.90} = \\frac{1.08}{1.50} = 0.72$ bulunur.",
+              "explanation": "Model gecikmelerin %90'ını yakalarken (%60 kesinlikle) dengeli $F_1 = 0.72$ skoruna ulaşmıştır."
+            },
+            {
+              "type": "fill",
+              "text": "Görüntülerde uzamsal örüntüleri parametre paylaşımıyla yakalayan mimariye {{CNN}}, kelimeleri anlam yakınlığını koruyan yoğun vektörlere çeviren temsile {{embedding}}, bağlam içi ilişki ağırlıklandırmasına ise {{dikkat (attention)}} denir.",
+              "distractors": [
+                "K-Means",
+                "Gini",
+                "Min-Max"
+              ],
+              "explanation": "CNN görsel yerelliği, embedding anlamsal vektör uzayını, attention ise bağlamsal kelime etkileşimlerini yakalar."
+            },
+            {
+              "type": "order",
+              "question": "KargoNet gibi gerçek bir makine öğrenmesi projesinin uçtan uca geliştirme yaşam döngüsünü doğru sıraya diz.",
+              "items": [
+                "İş hedefini, uygun başarı metriğini (örn. F1/PR-AUC) ve veri sızıntısı risklerini tanımla",
+                "Veriyi eğitim/doğrulama/test olarak böl ve sızıntısız ön işleme boru hattını kur",
+                "Hızlı ve basit bir referans (baseline) model eğiterek taban skoru ölç",
+                "Özellik mühendisliği ve farklı modellerle (ağaç toplulukları/sinir ağları) çapraz doğrulamada iyileştirme yap",
+                "En iyi boru hattı ve karar eşiğini saklanan test kümesinde tek kez doğrulayıp canlı izlemeye al"
+              ],
+              "explanation": "Problemi ve metriği tanımlama -> Sızıntısız bölme/Pipeline -> Baseline -> İteratif iyileştirme -> Nihai test ve canlı izleme akışı sürdürülebilir ML mühendisliğinin omurgasıdır."
+            },
+            {
+              "type": "type",
+              "question": "Doğal dil işlemede kelimeleri seyrek ikili vektörler yerine anlamsal yakınlığı koruyan düşük boyutlu yoğun sayısal vektörlere dönüştüren temsile İngilizce ne ad verilir?",
+              "answer": "embedding",
+              "accept": [
+                "word embedding",
+                "gömme",
+                "gomme",
+                "kelime gömme",
+                "kelime gomme"
+              ],
+              "explanation": "Sözcüklerin anlam ilişkilerini vektör uzayında yoğun olarak temsil eden yapıya embedding (gömme) denir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2608 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "lineer-cebir-ve-kalkulus-temel",
+  "title": "Lineer Cebir ve Kalkülüs: Temel Seviye",
+  "description": "Vektör oklarından matris tablolarına, limit ve eğimden türevle en iyiyi bulmaya ve integralle alan hesabına sıfırdan sezgisel matematik girişi.",
+  "emoji": "📏",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Vektörler: Yön, Büyüklük ve Koordinatlar",
+    "Matrisler ve Doğrusal Sistemlere Giriş",
+    "Fonksiyonlar, Eğim ve Limit Sezgisi",
+    "Türev: Anlık Değişim Hızı ve Ekstremum",
+    "İntegral: Alan ve Toplam Birikim"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Vektörler: Yön, Büyüklük ve Koordinatlar",
+      "description": "Sadece sayı yetmediğinde yönü de ekleriz: 2B oklar olarak vektörleri tanıyacak, uç uca ekleyecek, ölçekleyecek, uzunluk ve nokta çarpım sezgisini kavrayacaksın.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Oklar ve Koordinatlar: Vektör Nedir?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sayıdan Fazlası: Büyüklük ve Yön",
+              "body": "Hava sıcaklığı $22$ derece dediğimizde tek bir sayı yeterlidir; buna skaler denir. Ama rüzgârı anlatmak için hem hızını hem de hangi yöne estiğini söylemeliyiz. Hem büyüklüğü hem yönü olan büyüklüklere vektör denir ve onları düzlemde birer ok gibi çizeriz.",
+              "example": "Kütle ($5$ kg) skalerdir; doğuya $5$ km yürümek ise bir vektördür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yalnızca büyüklüğü olan, yön bilgisi taşımayan sıcaklığa skaler büyüklük denir.",
+              "answer": true,
+              "explanation": "Sıcaklık, kütle ve zaman gibi yön gerektirmeyen ölçüler skalerdir. Vektör olabilmek için büyüklüğün yanında yön bilgisi de gerekir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki günlük örnekleri skaler veya vektör olarak ayır.",
+              "categories": [
+                {
+                  "name": "Skaler (Sadece Büyüklük)",
+                  "items": [
+                    "Odanın sıcaklığı (24 derece)",
+                    "Çantanın kütlesi (3 kg)",
+                    "Ders süresi (40 dakika)"
+                  ]
+                },
+                {
+                  "name": "Vektör (Büyüklük + Yön)",
+                  "items": [
+                    "Kuzeye 20 km/sa rüzgâr",
+                    "3 birim sağa, 4 birim yukarı adım",
+                    "Kapıyı içeri doğru 15 N itme"
+                  ]
+                }
+              ],
+              "explanation": "Sıcaklık, kütle ve süre tek bir sayıyla eksiksiz tanımlanır. Rüzgâr, yer değiştirme ve kuvvet ise yön belirtmeden tam anlaşılmaz."
+            },
+            {
+              "type": "info",
+              "title": "Okları Sayıya Çevirmek: 2B Koordinatlar",
+              "body": "Düzlemdeki bir oku $(x, y)$ sayı çiftiyle yazarız. İlk sayı $x$ yatay hareketi (sağa artı, sola eksi), ikinci sayı $y$ dikey hareketi (yukarı artı, aşağı eksi) gösterir. Başlangıç noktası değişse bile aynı uzunluk ve yöndeki oklar aynı vektördür.",
+              "example": "$\\vec{v} = (3, 4)$ oku, başlangıcından $3$ birim sağa ve $4$ birim yukarı gider."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte orijinden $(0, 0)$ çıkıp $3$ birim sağa ve $4$ birim yukarı giden vektörün uç noktası hangisidir?",
+              "answer": "$(3, 4)$",
+              "distractors": [
+                "$(4, 3)$",
+                "$(-2, 3)$",
+                "$(4, 1)$"
+              ],
+              "explanation": "İlk bileşen yatay ($x = 3$, sağa), ikinci bileşen dikey ($y = 4$, yukarı) hareketi gösterir. Bu nedenle uç nokta $(3, 4)$ olur.",
+              "chart": {
+                "type": "scatter",
+                "title": "Orijinden (0,0) Çıkan Vektörlerin Uç Noktaları",
+                "series": [
+                  {
+                    "name": "Vektör uçları",
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        1
+                      ],
+                      [
+                        -2,
+                        3
+                      ]
+                    ]
+                  }
+                ],
+                "x": "Yatay bileşen (x)",
+                "y": "Dikey bileşen (y)"
+              }
+            },
+            {
+              "type": "choice",
+              "question": "Bir robot önce $2$ birim sola, sonra $5$ birim yukarı gidiyor. Bu yer değiştirmeyi temsil eden vektör hangisidir?",
+              "answer": "$(-2, 5)$",
+              "distractors": [
+                "$(2, 5)$",
+                "$(5, -2)$",
+                "$(2, -5)$"
+              ],
+              "explanation": "Sola hareket $x$ ekseninde negatif ($-2$), yukarı hareket $y$ ekseninde pozitiftir ($+5$). Koordinat sırası her zaman $(x, y)$ olduğundan cevap $(-2, 5)$ olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sıfır vektörü (0, 0) geometrik olarak neyi ifade eder?",
+              "back": "Hiç yer değiştirmemeyi temsil eder: uzunluğu $0$'dır ve belirgin bir yönü yoktur. Toplama işleminde etkisiz eleman rolü oynar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$(1, 1)$ noktasından $(4, 3)$ noktasına çizilen ok ile $(0, 0)$ noktasından $(3, 2)$ noktasına çizilen ok aynı vektörü temsil eder.",
+              "answer": true,
+              "explanation": "Her iki ok da $3$ birim sağa ($4-1=3$) ve $2$ birim yukarı ($3-1=2$) gider. Vektör başlangıç konumuna değil, yalnızca yön ve büyüklüğe bağlıdır."
+            },
+            {
+              "type": "fill",
+              "text": "2B bir vektörde ilk sayı {{yatay}} eksendeki, ikinci sayı ise {{dikey}} eksendeki değişimi gösterir.",
+              "distractors": [
+                "dairesel",
+                "çapraz"
+              ],
+              "explanation": "$(x, y)$ gösteriminde $x$ yatay (sağ-sol), $y$ ise dikey (yukarı-aşağı) bileşendir."
+            },
+            {
+              "type": "build",
+              "question": "$A(2, 1)$ noktasından $B(6, 4)$ noktasına giden vektörün bileşenlerini hesaplamak için doğru ifadeyi kur.",
+              "answer": [
+                "(6 - 2,",
+                "4 - 1)",
+                "= (4, 3)"
+              ],
+              "distractors": [
+                "(2 - 6,",
+                "= (8, 5)"
+              ],
+              "explanation": "Bitiş noktasından başlangıç noktasını çıkarırız: $(6-2, 4-1) = (4, 3)$. Yani $4$ birim sağa, $3$ birim yukarı gidilmiştir."
+            },
+            {
+              "type": "number",
+              "question": "Bir drone $(1, 2)$ noktasından kalkıp $(5, 9)$ noktasına uçuyor. Bu uçuş vektörünün dikey ($y$) bileşeni kaçtır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "birim",
+              "hint": "Bitiş noktasının y koordinatından başlangıç noktasının y koordinatını çıkar.",
+              "solution": "Başlangıç y = 2, bitiş y = 9\nDikey bileşen = 9 - 2 = 7",
+              "explanation": "Uçuş vektörü $(5-1, 9-2) = (4, 7)$ olur; dikey bileşeni $7$ birimdir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Vektör Toplama, Çıkarma ve Skaler Çarpım",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Uç Uca Yürüyüş: Vektör Toplama ve Çıkarma",
+              "body": "İki vektörü toplamak, birinin bittiği yerden diğerine yürümek gibidir. Sayılarla bunu çok kolay yaparız: yatayları kendi arasında, dikeyleri kendi arasında toplarız. Çıkarma işleminde ise ikinci vektörün yönünü tersine çevirip ekleriz.",
+              "example": "$(2, 3) + (4, -1) = (2+4, 3+(-1)) = (6, 2)$."
+            },
+            {
+              "type": "choice",
+              "question": "$\\vec{u} = (3, 1)$ ve $\\vec{v} = (2, 5)$ vektörlerinin toplamı $\\vec{u} + \\vec{v}$ aşağıdakilerden hangisidir?",
+              "answer": "$(5, 6)$",
+              "distractors": [
+                "$(1, -4)$",
+                "$(6, 5)$",
+                "$(5, 5)$"
+              ],
+              "explanation": "Aynı konumdaki bileşenleri toplarız: $x$ için $3 + 2 = 5$, $y$ için $1 + 5 = 6$. Sonuç $(5, 6)$ olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önce $(1, 4)$ sonra $(3, -2)$ yürümekle, önce $(3, -2)$ sonra $(1, 4)$ yürümek aynı noktaya ulaştırır.",
+              "answer": true,
+              "explanation": "Vektör toplama değişme özelliğine sahiptir: $(1+3, 4-2) = (4, 2)$ ve $(3+1, -2+4) = (4, 2)$ aynı sonucu verir."
+            },
+            {
+              "type": "info",
+              "title": "Oku Uzat, Kısalt veya Çevir: Skaler Çarpım",
+              "body": "Bir vektörü $k$ gibi bir sayıyla (skalerle) çarpmak, her iki bileşenini $k$ ile çarpmaktır: $k(x, y) = (kx, ky)$. Sayı $1$'den büyükse ok uzar, $0$ ile $1$ arasındaysa kısalır, negatifse okun yönü tamamen tersine döner.",
+              "example": "$3 \\cdot (2, -1) = (6, -3)$ oku $3$ kat uzatır; $-1 \\cdot (2, -1) = (-2, 1)$ yönü ters çevirir."
+            },
+            {
+              "type": "match",
+              "question": "Skaler çarpan $k$ değerlerini $\\vec{v} = (2, 4)$ vektörüne etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "$k = 2$",
+                  "Yön aynı kalır, uzunluk 2 katına çıkar"
+                ],
+                [
+                  "$k = 0{,}5$",
+                  "Yön aynı kalır, uzunluk yarıya iner"
+                ],
+                [
+                  "$k = -1$",
+                  "Uzunluk aynı kalır, yön tam tersine döner"
+                ],
+                [
+                  "$k = 0$",
+                  "Sıfır vektörü (0, 0) elde edilir"
+                ]
+              ],
+              "explanation": "Pozitif skaler yönü koruyup uzunluğu ölçekler; negatif skaler yönü ters çevirir; $0$ ise vektörü sıfır vektörüne indirger."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Aşağıdakilerden hangisi hem büyüklük hem yön içerdiği için bir vektördür?",
+              "answer": "Güneye $10$ m yer değiştirme",
+              "distractors": [
+                "Şişedeki $2$ litre su",
+                "Hava basıncı ölçümü",
+                "Bir filmin $95$ dakika sürmesi"
+              ],
+              "explanation": "İlk dersten hatırlayalım: hacim ve süre yalnızca sayısal büyüklüktür (skaler). Güneye $10$ m yer değiştirme yön içerdiği için vektördür."
+            },
+            {
+              "type": "multi",
+              "question": "$\\vec{a} = (4, -2)$ vektörü için aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "$2\\vec{a} = (8, -4)$",
+                "$-\\vec{a} = (-4, 2)$",
+                "$\\vec{a} + (-\\vec{a}) = (0, 0)$"
+              ],
+              "distractors": [
+                "$2\\vec{a} = (6, 0)$",
+                "$-\\vec{a} = (4, 2)$"
+              ],
+              "explanation": "Skaler çarpım her iki bileşene dağılır: $2(4, -2) = (8, -4)$ ve $-1(4, -2) = (-4, 2)$. Bir vektörü tersiyle toplamak $(0, 0)$ verir."
+            },
+            {
+              "type": "fill",
+              "text": "$\\vec{u} = (7, 5)$ ve $\\vec{v} = (2, 8)$ ise $\\vec{u} - \\vec{v}$ farkının yatay bileşeni {{5}}, dikey bileşeni {{-3}} olur.",
+              "distractors": [
+                "9",
+                "3"
+              ],
+              "explanation": "Bileşen bileşen çıkarırız: $(7 - 2, 5 - 8) = (5, -3)$."
+            },
+            {
+              "type": "order",
+              "question": "Bir vektörün $2\\vec{u} + \\vec{v}$ bileşimini hesaplama adımlarını doğru sıraya diz.",
+              "items": [
+                "$\\vec{u}$ vektörünün her iki bileşenini $2$ ile çarp",
+                "Elde edilen $2\\vec{u}$ ile $\\vec{v}$ vektörünün $x$ bileşenlerini topla",
+                "$2\\vec{u}$ ile $\\vec{v}$ vektörünün $y$ bileşenlerini topla",
+                "Sonucu yeni bir $(x, y)$ vektörü olarak yaz"
+              ],
+              "explanation": "İşlem önceliği gereği önce skaler çarpım ($2\\vec{u}$) yapılır, ardından bileşen bileşen toplama ile sonuç vektörü oluşturulur."
+            },
+            {
+              "type": "number",
+              "question": "$\\vec{u} = (2, 3)$ ve $\\vec{v} = (1, -2)$ ise $3\\vec{u} + \\vec{v}$ vektörünün yatay ($x$) bileşeni kaçtır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce u vektörünün x bileşenini 3 ile çarp, sonra v vektörünün x bileşenini ekle.",
+              "solution": "3u = (3*2, 3*3) = (6, 9)\n3u + v = (6 + 1, 9 - 2) = (7, 7)\nYatay bileşen = 7",
+              "explanation": "$3\\vec{u} = (6, 9)$ olur. Buna $\\vec{v} = (1, -2)$ eklenince $(7, 7)$ elde edilir; yatay bileşen $7$'dir."
+            },
+            {
+              "type": "number",
+              "question": "Bir tekne durgun suda $(5, 2)$ hızıyla giderken akıntı $(-1, 3)$ hızıyla etki ediyor. Bileşke hız vektörünün dikey ($y$) bileşeni kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İki vektörün dikey (y) bileşenlerini topla.",
+              "solution": "Bileşke = (5 + (-1), 2 + 3) = (4, 5)\nDikey bileşen = 5",
+              "explanation": "Teknenin hızı ile akıntı hızını toplarız: $(5-1, 2+3) = (4, 5)$. Dikey bileşen $5$ olur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Pisagor ile Vektör Uzunluğu ve Birim Vektör",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Okun Boyu Ne Kadar? Pisagor Bağlantısı",
+              "body": "Bir $(x, y)$ vektörünün yatay ve dikey adımları bir dik üçgenin dik kenarlarını oluşturur; vektörün kendisi ise hipotenüstür. Bu yüzden vektörün uzunluğu (normu) Pisagor teoremiyle bulunur: $\\|\\vec{v}\\| = \\sqrt{x^2 + y^2}$. Uzunluk asla negatif olmaz.",
+              "example": "$\\vec{v} = (3, 4)$ için $\\|\\vec{v}\\| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."
+            },
+            {
+              "type": "choice",
+              "question": "$\\vec{v} = (6, 8)$ vektörünün uzunluğu $\\|\\vec{v}\\|$ kaçtır?",
+              "answer": "$10$",
+              "distractors": [
+                "$14$",
+                "$48$",
+                "$\\sqrt{14}$"
+              ],
+              "explanation": "$\\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$. Klasik $3$-$4$-$5$ üçgeninin $2$ katı olduğunu da hemen görebilirsin!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "$(-3, -4)$ vektörünün uzunluğu, $(3, 4)$ vektörünün uzunluğuna eşittir.",
+              "answer": true,
+              "explanation": "Negatif sayıların karesi pozitiftir: $(-3)^2 + (-4)^2 = 9 + 16 = 25$. İki vektör zıt yönlüdür ama ikisinin de uzunluğu $5$'tir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Uzunluğu $5$ olan bir $\\vec{v}$ vektörünü $-3$ skaleriyle çarparsak yeni vektörün uzunluğu kaç olur?",
+              "answer": "$15$",
+              "distractors": [
+                "$-15$",
+                "$2$",
+                "$8$"
+              ],
+              "explanation": "Önceki dersten: $-3$ çarpanı yönü ters çevirir ve uzunluğu $|-3| = 3$ katına çıkarır. Uzunluk negatif olamayacağından yeni uzunluk $3 \\cdot 5 = 15$ olur."
+            },
+            {
+              "type": "info",
+              "title": "Saf Yön Oku: Birim Vektör",
+              "body": "Bazen bir vektörün ne kadar uzun olduğunu değil, yalnızca hangi yöne baktığını bilmek isteriz. Uzunluğu tam $1$ olan vektöre birim vektör denir. Sıfır olmayan herhangi bir $\\vec{v}$ vektörünü kendi uzunluğuna bölerek birim vektör elde ederiz: $\\hat{u} = \\frac{1}{\\|\\vec{v}\\|}\\vec{v}$.",
+              "example": "$(3, 4)$ vektörünün uzunluğu $5$'tir; birim vektörü $\\left(\\frac{3}{5}, \\frac{4}{5}\\right) = (0{,}6,\\; 0{,}8)$ olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir vektörü normalize etmek ne anlama gelir?",
+              "back": "Vektörün yönünü değiştirmeden kendi uzunluğuna bölerek boyunu tam $1$ yapmaktır. Ortaya çıkan yeni vektöre birim vektör denir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki vektörlerden hangisi bir birim vektördür?",
+              "answer": "$(0, -1)$",
+              "distractors": [
+                "$(1, 1)$",
+                "$(2, 0)$",
+                "$(3, 4)$"
+              ],
+              "explanation": "$\\|(0, -1)\\| = \\sqrt{0^2 + (-1)^2} = 1$. Oysa $(1, 1)$ vektörünün uzunluğu $\\sqrt{2} \\approx 1{,}41$, yani $1$'den büyüktür."
+            },
+            {
+              "type": "fill",
+              "text": "$(5, 12)$ vektörünün uzunluk karesi $5^2 + 12^2 =$ {{169}} ve uzunluğu $\\sqrt{169} =$ {{13}} olur.",
+              "distractors": [
+                "17",
+                "144"
+              ],
+              "explanation": "$5^2 + 12^2 = 25 + 144 = 169$ ve $\\sqrt{169} = 13$'tür. Birim vektör oluşturmak için her bileşeni $13$'e böleriz."
+            },
+            {
+              "type": "build",
+              "question": "$\\vec{w} = (0, 4)$ vektörünü birim vektöre dönüştürme işlemini kur.",
+              "answer": [
+                "1 / 4",
+                "· (0, 4)",
+                "= (0, 1)"
+              ],
+              "distractors": [
+                "4",
+                "= (1, 0)"
+              ],
+              "explanation": "$\\|(0, 4)\\| = 4$ olduğundan vektörü $\\frac{1}{4}$ ile çarparız: $(0, 4/4) = (0, 1)$."
+            },
+            {
+              "type": "type",
+              "question": "Uzunluğu tam olarak $1$ olan ve yalnızca yön bilgisini taşıyan vektöre ne ad verilir?",
+              "answer": "birim vektör",
+              "accept": [
+                "birim vektor",
+                "birim vektör",
+                "Birim vektör",
+                "Birim vektor"
+              ],
+              "explanation": "Boyu $1$ olan vektörlere birim vektör denir; oyun programlamadan fiziğe kadar saf yön göstermek için kullanılırlar."
+            },
+            {
+              "type": "number",
+              "question": "Bir yürüyüşçü $8$ metre doğuya, ardından $15$ metre kuzeye gidiyor. Başlangıç noktasına kuş uçuşu uzaklığı (vektör uzunluğu) kaç metredir?",
+              "answer": 17,
+              "tolerance": 0,
+              "unit": "m",
+              "hint": "8 ve 15'in karelerini toplayıp karekökünü al.",
+              "solution": "Yer değiştirme vektörü = (8, 15)\nUzunluk = sqrt(8^2 + 15^2) = sqrt(64 + 225)\n= sqrt(289) = 17 m",
+              "explanation": "$8^2 + 15^2 = 64 + 225 = 289$ ve $\\sqrt{289} = 17$ metredir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Nokta Çarpım: Diklik ve Benzerlik Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Vektörden Tek Bir Sayı: Nokta Çarpım",
+              "body": "İki vektörün nokta çarpımı, karşılıklı bileşenleri çarpıp toplayarak elde edilen tek bir sayıdır (skalerdir): $(a, b) \\cdot (c, d) = a\\cdot c + b\\cdot d$. Bu çarpım yeni bir ok üretmez; iki okun birbiriyle ne kadar uyumlu yönlere baktığını ölçer.",
+              "example": "$(2, 3) \\cdot (4, 1) = 2\\cdot 4 + 3\\cdot 1 = 8 + 3 = 11$."
+            },
+            {
+              "type": "choice",
+              "question": "$(1, 4) \\cdot (3, 2)$ nokta çarpımının sonucu nedir?",
+              "answer": "$11$",
+              "distractors": [
+                "$(3, 8)$",
+                "$10$",
+                "$14$"
+              ],
+              "explanation": "Karşılıklı bileşenleri çarpıp toplarız: $1\\cdot 3 + 4\\cdot 2 = 3 + 8 = 11$. Dikkat: nokta çarpım vektör değil, tek bir sayı verir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki 2B vektörün nokta çarpımı her zaman yine bir 2B vektör verir.",
+              "answer": false,
+              "explanation": "Nokta çarpımın sonucu bir ok (vektör) değil, skaler bir sayıdır. Bu yüzden bazı kaynaklarda skaler çarpım olarak da anılır."
+            },
+            {
+              "type": "info",
+              "title": "İşaret Ne Anlatır? Diklik ve Benzerlik",
+              "body": "Nokta çarpımın işareti iki ok arasındaki açıyı ele verir: sonuç pozitifse oklar benzer (dar açılı) yöne bakar, negatifse zıt (geniş açılı) yöne bakar. Sonuç tam $0$ ise iki sıfır olmayan vektör birbirine diktir ($90^\\circ$). Öneri sistemleri zevk benzerliğini bu mantıkla ölçer.",
+              "example": "$(1, 0) \\cdot (0, 5) = 1\\cdot 0 + 0\\cdot 5 = 0 \\Rightarrow$ iki vektör diktir."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen vektör çiftlerini nokta çarpım işaretine göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Pozitif (Aynı Yöne Yakın)",
+                  "items": [
+                    "(2, 1) ve (3, 2)",
+                    "(1, 4) ve (1, 1)"
+                  ]
+                },
+                {
+                  "name": "Sıfır (Tam Dik)",
+                  "items": [
+                    "(2, 1) ve (-1, 2)",
+                    "(3, 0) ve (0, -4)"
+                  ]
+                },
+                {
+                  "name": "Negatif (Zıt Yöne Yakın)",
+                  "items": [
+                    "(2, 1) ve (-3, -1)",
+                    "(0, 5) ve (1, -2)"
+                  ]
+                }
+              ],
+              "explanation": "Her çiftte $ac + bd$ hesaplanır: $(2,1)\\cdot(-1,2) = -2+2 = 0$ (dik), $(2,1)\\cdot(3,2) = 8 > 0$ (benzer yön), $(0,5)\\cdot(1,-2) = -10 < 0$ (zıt yön)."
+            },
+            {
+              "type": "match",
+              "question": "Nokta çarpım durumlarını geometrik anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "$\\vec{u} \\cdot \\vec{v} > 0$",
+                  "İki ok arasındaki açı $90^\\circ$'den küçük"
+                ],
+                [
+                  "$\\vec{u} \\cdot \\vec{v} = 0$",
+                  "İki ok birbirine tam dik"
+                ],
+                [
+                  "$\\vec{u} \\cdot \\vec{v} < 0$",
+                  "İki ok arasındaki açı $90^\\circ$'den büyük"
+                ],
+                [
+                  "$\\vec{v} \\cdot \\vec{v}$",
+                  "Vektörün uzunluğunun karesi ($\\|\\vec{v}\\|^2$)"
+                ]
+              ],
+              "explanation": "Pozitif dar açı, sıfır dik açı, negatif geniş açı gösterir. Bir vektörün kendisiyle nokta çarpımı $x^2 + y^2 = \\|\\vec{v}\\|^2$ verir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $\\vec{v} = (3, 4)$ vektörünün kendisiyle nokta çarpımı $\\vec{v} \\cdot \\vec{v}$ kaçtır ve bu uzunluğuyla nasıl ilişkilidir?",
+              "answer": "$25$, yani uzunluğunun karesi",
+              "distractors": [
+                "$5$, yani uzunluğunun kendisi",
+                "$7$, yani bileşenlerinin toplamı",
+                "$12$, yani bileşenlerinin çarpımı"
+              ],
+              "explanation": "$(3,4)\\cdot(3,4) = 3^2 + 4^2 = 25$. Önceki derste uzunluğunu $5$ bulmuştuk; $5^2 = 25$ olduğundan $\\vec{v}\\cdot\\vec{v} = \\|\\vec{v}\\|^2$ bağıntısı her zaman geçerlidir."
+            },
+            {
+              "type": "multi",
+              "question": "$\\vec{a} = (2, 3)$ vektörüne dik olan vektörleri seç.",
+              "answers": [
+                "$(-3, 2)$",
+                "$(3, -2)$",
+                "$(-6, 4)$"
+              ],
+              "distractors": [
+                "$(3, 2)$",
+                "$(2, -3)$"
+              ],
+              "explanation": "Diklik için nokta çarpım $0$ olmalıdır: $2(-3)+3(2)=0$, $2(3)+3(-2)=0$ ve $2(-6)+3(4)=0$. Oysa $2(3)+3(2)=12 \\neq 0$ ve $2(2)+3(-3)=-5 \\neq 0$."
+            },
+            {
+              "type": "type",
+              "question": "Sıfır olmayan iki vektörün nokta çarpımı $0$ ise bu iki vektör birbirine geometrik olarak nasıldır? (Tek kelime)",
+              "answer": "dik",
+              "accept": [
+                "dik",
+                "Dik",
+                "diktir",
+                "Diktir",
+                "ortogonal"
+              ],
+              "explanation": "Nokta çarpımın $0$ olması, iki vektör arasında $90^\\circ$'lik dik açı bulunduğunu gösterir."
+            },
+            {
+              "type": "number",
+              "question": "Bir film uygulamasında iki kullanıcının (komedi, bilimkurgu) puan vektörleri $\\vec{u} = (5, 2)$ ve $\\vec{v} = (4, 3)$ olsun. Benzerlik göstergesi olan $\\vec{u} \\cdot \\vec{v}$ değeri kaçtır?",
+              "answer": 26,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Komedi puanlarını kendi arasında, bilimkurgu puanlarını kendi arasında çarpıp topla.",
+              "solution": "u · v = 5 * 4 + 2 * 3\n= 20 + 6 = 26",
+              "explanation": "$5\\cdot 4 + 2\\cdot 3 = 20 + 6 = 26$. Yüksek ve pozitif değer iki kullanıcının benzer türleri sevdiğine işaret eder."
+            },
+            {
+              "type": "number",
+              "question": "$(4, k)$ vektörünün $(3, -6)$ vektörüne dik olması için $k$ sayısı kaç olmalıdır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Nokta çarpımı sıfıra eşitle: 4*3 + k*(-6) = 0.",
+              "solution": "4 * 3 + k * (-6) = 0\n12 - 6k = 0\n6k = 12 => k = 2",
+              "explanation": "Diklik koşulu $4\\cdot 3 + k\\cdot (-6) = 0$ denklemini verir. $12 - 6k = 0$ olduğundan $k = 2$ bulunur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Matrisler ve Doğrusal Sistemlere Giriş",
+      "description": "Sayıları düzenli satır ve sütun tablolarında toplamayı, matrislerle işlem yapmayı, vektörleri dönüştürmeyi ve iki doğrunun kesişimini çözmeyi öğreneceksin.",
+      "emoji": "🔢",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sayı Tablosu Olarak Matris",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Satır ve Sütunların Düzeni: Matris Nedir?",
+              "body": "Matris, sayıların yatay satırlar ve dikey sütunlar halinde dikdörtgen biçiminde dizildiği bir tablodur. Bir matrisin boyutu her zaman önce satır, sonra sütun sayısıyla $m \\times n$ olarak yazılır. Örneğin $2$ şubenin $3$ ürün stoğu $2 \\times 3$ boyutlu bir matrisle tek seferde gösterilebilir.",
+              "example": "$A = \\begin{bmatrix} 4 & 7 & 2 \\\\ 1 & 5 & 9 \\end{bmatrix}$ matrisi $2$ satır, $3$ sütun içerir ($2 \\times 3$)."
+            },
+            {
+              "type": "choice",
+              "question": "$B = \\begin{bmatrix} 3 & 1 \\\\ 0 & 4 \\\\ 5 & 2 \\end{bmatrix}$ matrisinin boyutu (satır $\\times$ sütun) nedir?",
+              "answer": "$3 \\times 2$",
+              "distractors": [
+                "$2 \\times 3$",
+                "$3 \\times 3$",
+                "$6 \\times 1$"
+              ],
+              "explanation": "Matriste $3$ yatay satır ve $2$ dikey sütun vardır. Boyut daima önce satır, sonra sütun sırasıyla $3 \\times 2$ yazılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$2 \\times 3$ boyutlu bir matris ile $3 \\times 2$ boyutlu bir matris aynı boyuttadır.",
+              "answer": false,
+              "explanation": "İkisinin de toplam $6$ elemanı vardır ama biçimleri farklıdır: ilki $2$ satır $3$ sütun, ikincisi $3$ satır $2$ sütundur."
+            },
+            {
+              "type": "info",
+              "title": "Adresleme, Kare Matris ve Birim Matris",
+              "body": "Bir matriste $i$. satır ve $j$. sütundaki eleman $a_{ij}$ ile gösterilir. Satır ve sütun sayısı eşit olan ($n \\times n$) matrislere kare matris denir. Ana köşegeni $1$, diğer tüm elemanları $0$ olan kare matris ise birim matris ($I$) adını alır ve çarpma işleminde $1$ sayısı gibi davranır.",
+              "example": "$2 \\times 2$ birim matris: $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$."
+            },
+            {
+              "type": "match",
+              "question": "Matris kavramlarını doğru açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Satır",
+                  "Soldan sağa uzanan yatay sayı dizisi"
+                ],
+                [
+                  "Sütun",
+                  "Yukarıdan aşağıya uzanan dikey sayı dizisi"
+                ],
+                [
+                  "Kare matris",
+                  "Satır sayısı sütun sayısına eşit olan matris"
+                ],
+                [
+                  "Birim matris ($I$)",
+                  "Köşegeni 1, diğer yerleri 0 olan kare matris"
+                ]
+              ],
+              "explanation": "Satırlar yatay, sütunlar dikeydir. $n \\times n$ tablolar kare matristir; birim matris ise köşegeninde $1$'ler taşır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Matriste a23 elemanı hangi konumdadır?",
+              "back": "İlk indis satırı, ikinci indis sütunu gösterir. Bu yüzden $a_{23}$ matrisin $2$. satırındaki $3$. sütun elemanıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki matrisleri kare matris olup olmamasına göre ayır.",
+              "categories": [
+                {
+                  "name": "Kare Matris",
+                  "items": [
+                    "2 x 2 boyutlu tablo",
+                    "3 x 3 birim matris",
+                    "1 x 1 tek elemanlı matris"
+                  ]
+                },
+                {
+                  "name": "Kare Olmayan Matris",
+                  "items": [
+                    "2 x 3 stok tablosu",
+                    "3 x 1 sütun vektörü",
+                    "1 x 4 satır matrisi"
+                  ]
+                }
+              ],
+              "explanation": "Satır ve sütun sayısı eşit olanlar ($1\\times 1, 2\\times 2, 3\\times 3$) kare matristir; diğerleri dikdörtgen (kare olmayan) matristir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Birinci ünitedeki $\\vec{v} = (3, 4)$ vektörünü tek sütunlu bir matris $\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}$ olarak yazarsak boyutu ne olur?",
+              "answer": "$2 \\times 1$",
+              "distractors": [
+                "$1 \\times 2$",
+                "$2 \\times 2$",
+                "$3 \\times 4$"
+              ],
+              "explanation": "$\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}$ sütun vektöründe $2$ satır ve $1$ sütun vardır; yani boyutu $2 \\times 1$'dir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir matrisin boyutunu yazarken önce {{satır}}, sonra {{sütun}} sayısı yazılır.",
+              "distractors": [
+                "köşegen",
+                "eleman"
+              ],
+              "explanation": "Matris boyutunda uluslararası standart 'satır $\\times$ sütun' sırasıdır."
+            },
+            {
+              "type": "type",
+              "question": "Ana köşegeninde $1$'ler, diğer tüm konumlarda $0$'lar bulunan özel kare matrise ne ad verilir?",
+              "answer": "birim matris",
+              "accept": [
+                "birim matris",
+                "Birim matris",
+                "özdeşlik matrisi"
+              ],
+              "explanation": "Birim matris ($I$), matris çarpımında tıpkı sayılardaki $1$ gibi etkisiz eleman görevi görür."
+            },
+            {
+              "type": "number",
+              "question": "$A = \\begin{bmatrix} 2 & 8 & 5 \\\\ 7 & 3 & 9 \\end{bmatrix}$ matrisinde $a_{21}$ (2. satır, 1. sütun) elemanı kaçtır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İkinci yatay satıra in ve ilk dikey sütundaki sayıya bak.",
+              "solution": "2. satır = [7, 3, 9]\n1. sütundaki eleman = 7",
+              "explanation": "$2$. satır $[7, 3, 9]$ olup bu satırın $1$. sütunundaki sayı $7$'dir. Dikkat: $a_{12}$ ise $8$ olurdu; sıra önemlidir!"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Matris Toplama ve Skaler Çarpım",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tabloları Üst Üste Toplamak",
+              "body": "İki matrisi toplamak veya çıkarmak için boyutlarının birebir aynı olması şarttır. Koşul sağlanıyorsa aynı konumdaki elemanları birbiriyle toplar veya çıkarırız. Örneğin bir kafenin sabah ve öğleden sonra satış tablolarını toplamak tam olarak matris toplamadır.",
+              "example": "$\\begin{bmatrix} 2 & 5 \\\\ 1 & 3 \\end{bmatrix} + \\begin{bmatrix} 4 & 1 \\\\ 6 & 2 \\end{bmatrix} = \\begin{bmatrix} 6 & 6 \\\\ 7 & 5 \\end{bmatrix}$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "$2 \\times 2$ boyutlu bir matris ile $2 \\times 3$ boyutlu bir matris birbirleriyle toplanabilir.",
+              "answer": false,
+              "explanation": "Matris toplama ve çıkarma yalnızca aynı boyuttaki matrisler arasında tanımlıdır; aksi halde bazı elemanların karşılığı boş kalır."
+            },
+            {
+              "type": "choice",
+              "question": "$\\begin{bmatrix} 5 & 2 \\\\ 3 & 8 \\end{bmatrix} - \\begin{bmatrix} 1 & 4 \\\\ 3 & 2 \\end{bmatrix}$ işleminin sonucu hangisidir?",
+              "answer": "$\\begin{bmatrix} 4 & -2 \\\\ 0 & 6 \\end{bmatrix}$",
+              "distractors": [
+                "$\\begin{bmatrix} 6 & 6 \\\\ 6 & 10 \\end{bmatrix}$",
+                "$\\begin{bmatrix} 4 & 2 \\\\ 0 & 6 \\end{bmatrix}$",
+                "$\\begin{bmatrix} 4 & -2 \\\\ 6 & 6 \\end{bmatrix}$"
+              ],
+              "explanation": "Karşılıklı elemanları çıkarırız: $5-1=4$, $2-4=-2$, $3-3=0$ ve $8-2=6$."
+            },
+            {
+              "type": "info",
+              "title": "Tüm Tabloyu Ölçeklemek: Skaler Çarpım",
+              "body": "Bir matrisi $k$ gibi bir sayıyla (skalerle) çarpmak, tıpkı vektörlerde olduğu gibi matrisin içindeki her bir elemanı $k$ ile çarpmak demektir. Bir fiyat listesine her üründe $2$ kat artış yapmak, o fiyat matrisini $2$ skaleriyle çarpmakla aynıdır.",
+              "example": "$3 \\cdot \\begin{bmatrix} 1 & -2 \\\\ 4 & 0 \\end{bmatrix} = \\begin{bmatrix} 3 & -6 \\\\ 12 & 0 \\end{bmatrix}$."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Birinci ünitedeki vektör skaler çarpımı ile matris skaler çarpımı arasındaki ortak kural hangisidir?",
+              "answer": "İçindeki tüm bileşenler (elemanlar) aynı skaler sayıyla çarpılır",
+              "distractors": [
+                "Yalnızca ilk satır veya ilk bileşen çarpılır",
+                "Yalnızca ana köşegen üzerindeki sayılar çarpılır",
+                "Sonuç daima tek bir sayıya dönüşür"
+              ],
+              "explanation": "Hem vektörlerde hem matrislerde skaler çarpım, yapının içindeki her sayıyı aynı katsayıyla ölçekler ve boyutu değiştirmez."
+            },
+            {
+              "type": "multi",
+              "question": "$A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ ve $B = \\begin{bmatrix} 2 & 0 \\\\ 1 & -1 \\end{bmatrix}$ için hangileri doğrudur?",
+              "answers": [
+                "$A + B = B + A$",
+                "$2A = \\begin{bmatrix} 2 & 4 \\\\ 6 & 8 \\end{bmatrix}$",
+                "$A + B$ matrisinin boyutu $2 \\times 2$'dir"
+              ],
+              "distractors": [
+                "$A - B = B - A$",
+                "$0 \\cdot A = A$"
+              ],
+              "explanation": "Matris toplama değişmelidir ve boyutu korur; $2A$ her elemanı $2$ ile çarpar. Çıkarma değişmeli değildir ve $0 \\cdot A$ sıfır matrisini verir."
+            },
+            {
+              "type": "fill",
+              "text": "$2 \\cdot \\begin{bmatrix} 3 & 1 \\\\ 0 & 4 \\end{bmatrix}$ matrisinin $1$. satır $1$. sütun elemanı {{6}}, $2$. satır $2$. sütun elemanı ise {{8}} olur.",
+              "distractors": [
+                "5",
+                "2"
+              ],
+              "explanation": "Her elemanı $2$ ile çarptığımızda $\\begin{bmatrix} 6 & 2 \\\\ 0 & 8 \\end{bmatrix}$ elde edilir."
+            },
+            {
+              "type": "order",
+              "question": "$2A + B$ matris işlemini doğru hesaplama sırasına koy.",
+              "items": [
+                "$A$ ve $B$ matrislerinin aynı boyutta olduğunu kontrol et",
+                "$A$ matrisinin tüm elemanlarını $2$ ile çarparak $2A$'yı bul",
+                "$2A$ ile $B$ matrislerinin aynı konumdaki elemanlarını topla",
+                "Elde edilen yeni sayıları aynı boyutlu matris olarak yaz"
+              ],
+              "explanation": "Önce boyut uyumu kontrol edilir, sonra skaler çarpım uygulanır ve en son karşılıklı toplama yapılır."
+            },
+            {
+              "type": "build",
+              "question": "$A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 0 \\end{bmatrix}$ ve $B = \\begin{bmatrix} 4 & 1 \\\\ -1 & 5 \\end{bmatrix}$ için $A + B$ matrisinin ilk satır hesabını kur.",
+              "answer": [
+                "[ 1 + 4 ,",
+                "3 + 1 ]",
+                "= [ 5 , 4 ]"
+              ],
+              "distractors": [
+                "[ 1 + 2 ,",
+                "= [ 5 , 3 ]"
+              ],
+              "explanation": "İlk satır elemanları karşılıklı toplanır: $1 + 4 = 5$ ve $3 + 1 = 4$."
+            },
+            {
+              "type": "number",
+              "question": "$A = \\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix}$ ve $B = \\begin{bmatrix} 1 & 5 \\\\ 0 & 2 \\end{bmatrix}$ ise $3A + B$ matrisinin sağ alt ($2$. satır $2$. sütun) elemanı kaçtır?",
+              "answer": 11,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Yalnızca sağ alt elemanlara odaklan: 3 * a22 + b22.",
+              "solution": "a22 = 3, b22 = 2\n3 * a22 + b22 = 3 * 3 + 2\n= 9 + 2 = 11",
+              "explanation": "Karşılıklı elemanlar birbirinden bağımsız işlenir: $3 \\cdot 3 + 2 = 11$."
+            },
+            {
+              "type": "number",
+              "question": "Bir fırının hafta içi ve hafta sonu (ekmek, simit) satış matrisi sırasıyla $\\begin{bmatrix} 50 & 30 \\end{bmatrix}$ ve $\\begin{bmatrix} 70 & 45 \\end{bmatrix}$ olsun. Toplam simit satışı kaç adettir?",
+              "answer": 75,
+              "tolerance": 0,
+              "unit": "adet",
+              "hint": "İkinci sütundaki (simit) değerleri topla.",
+              "solution": "Toplam matris = [50 + 70, 30 + 45] = [120, 75]\nToplam simit = 75 adet",
+              "explanation": "İki matrisi topladığımızda $[120, 75]$ bulunur; yani toplam $75$ simit satılmıştır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "2×2 Matris ile Vektör Çarpımı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Satırlarla Nokta Çarpım Kuralı",
+              "body": "Bir $2 \\times 2$ matrisi bir $2 \\times 1$ vektörle çarpmak aslında tanıdığın bir işlemdir: matrisin her bir satırıyla vektörün nokta çarpımını alırsın! İlk satır yeni vektörün üst bileşenini, ikinci satır ise alt bileşenini üretir.",
+              "example": "$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} ax + by \\\\ cx + dy \\end{bmatrix}$."
+            },
+            {
+              "type": "choice",
+              "question": "$\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix} \\begin{bmatrix} 4 \\\\ 5 \\end{bmatrix}$ çarpımının sonucu aşağıdakilerden hangisidir?",
+              "answer": "$\\begin{bmatrix} 13 \\\\ 15 \\end{bmatrix}$",
+              "distractors": [
+                "$\\begin{bmatrix} 8 \\\\ 15 \\end{bmatrix}$",
+                "$\\begin{bmatrix} 13 \\\\ 12 \\end{bmatrix}$",
+                "$\\begin{bmatrix} 14 \\\\ 15 \\end{bmatrix}$"
+              ],
+              "explanation": "Üst bileşen: $2\\cdot 4 + 1\\cdot 5 = 8 + 5 = 13$. Alt bileşen: $0\\cdot 4 + 3\\cdot 5 = 0 + 15 = 15$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Birim matris $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ herhangi bir $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ vektörüyle çarpıldığında vektörü değiştirmeden geri verir.",
+              "answer": true,
+              "explanation": "$\\begin{bmatrix} 1\\cdot x + 0\\cdot y \\\\ 0\\cdot x + 1\\cdot y \\end{bmatrix} = \\begin{bmatrix} x \\\\ y \\end{bmatrix}$. Birim matris hiçbir yönü ve uzunluğu değiştirmez."
+            },
+            {
+              "type": "info",
+              "title": "Dönüşüm Makinesi Olarak Matris",
+              "body": "Matris-vektör çarpımını geometrik olarak düşünebilirsin: matris, içine bir ok (vektör) verdiğinde onu uzatan, döndüren veya aynada yansıtan bir dönüşüm makinesidir. Bilgisayar oyunlarında karakterleri döndürmek ve büyütmek bu $2\\times 2$ (ve $3\\times 3$) matris çarpımlarıyla yapılır.",
+              "example": "$\\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 2x \\\\ 2y \\end{bmatrix}$ her oku $2$ kat büyütür."
+            },
+            {
+              "type": "match",
+              "question": "Özel $2 \\times 2$ matrisleri $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ vektörüne etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+                  "Vektörü olduğu gibi bırakır: $(x, y)$"
+                ],
+                [
+                  "$\\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix}$",
+                  "Her iki bileşeni 3 katına çıkarır: $(3x, 3y)$"
+                ],
+                [
+                  "$\\begin{bmatrix} -1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+                  "Yatay eksende yansıtır: $(-x, y)$"
+                ],
+                [
+                  "$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
+                  "x ile y bileşenlerinin yerini değiştirir: $(y, x)$"
+                ]
+              ],
+              "explanation": "Her matrisi $(x, y)$ ile satır-sütun çarparak etkisini hemen doğrulayabilirsin."
+            },
+            {
+              "type": "flashcard",
+              "front": "2x2 matris ile 2x1 vektörün çarpımı neden nokta çarpıma benzer?",
+              "back": "Çünkü sonuç vektörünün ilk sayısı $1$. satır ile vektörün nokta çarpımı, ikinci sayısı ise $2$. satır ile vektörün nokta çarpımıdır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $\\begin{bmatrix} 1 & 2 \\\\ -2 & 1 \\end{bmatrix} \\begin{bmatrix} -2 \\\\ 1 \\end{bmatrix}$ çarpımında üst bileşen neden $0$ çıkar?",
+              "answer": "İlk satır $(1, 2)$ ile vektör $(-2, 1)$ birbirine dik olduğu için nokta çarpımları $0$'dır",
+              "distractors": [
+                "Matrisin içinde $0$ elemanı bulunduğu için",
+                "Vektörün uzunluğu $0$ olduğu için",
+                "Matris bir birim matris olduğu için"
+              ],
+              "explanation": "Birinci üniteden hatırlayalım: $(1, 2) \\cdot (-2, 1) = -2 + 2 = 0$. Satır ve vektör dik olduğunda o satırdan çıkan bileşen sıfır olur."
+            },
+            {
+              "type": "fill",
+              "text": "$\\begin{bmatrix} 1 & 3 \\\\ 2 & -1 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$ çarpımının üst bileşeni {{5}}, alt bileşeni ise {{3}} olur.",
+              "distractors": [
+                "7",
+                "1"
+              ],
+              "explanation": "Üst: $1\\cdot 2 + 3\\cdot 1 = 5$. Alt: $2\\cdot 2 + (-1)\\cdot 1 = 4 - 1 = 3$."
+            },
+            {
+              "type": "build",
+              "question": "$\\begin{bmatrix} 4 & 2 \\\\ 1 & 5 \\end{bmatrix} \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}$ çarpımının üst bileşenini hesaplayan ifadeyi kur.",
+              "answer": [
+                "4 · 3",
+                "+ 2 · 2",
+                "= 16"
+              ],
+              "distractors": [
+                "4 · 2",
+                "= 14"
+              ],
+              "explanation": "İlk satır $[4, 2]$ ile vektör $[3, 2]$ eşleştirilip çarpılır ve toplanır: $4\\cdot 3 + 2\\cdot 2 = 12 + 4 = 16$."
+            },
+            {
+              "type": "number",
+              "question": "$\\begin{bmatrix} 3 & -1 \\\\ 2 & 4 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}$ çarpımında sonuç vektörünün üst bileşeni kaçtır?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İlk satır (3, -1) ile vektör (2, 5)'in nokta çarpımını al.",
+              "solution": "Üst bileşen = 3 * 2 + (-1) * 5\n= 6 - 5 = 1",
+              "explanation": "$3\\cdot 2 + (-1)\\cdot 5 = 6 - 5 = 1$."
+            },
+            {
+              "type": "number",
+              "question": "Aynı çarpımda $\\begin{bmatrix} 3 & -1 \\\\ 2 & 4 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}$ sonuç vektörünün alt bileşeni kaçtır?",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İkinci satır (2, 4) ile vektör (2, 5)'in nokta çarpımını al.",
+              "solution": "Alt bileşen = 2 * 2 + 4 * 5\n= 4 + 20 = 24",
+              "explanation": "$2\\cdot 2 + 4\\cdot 5 = 4 + 20 = 24$. Böylece tüm sonuç $\\begin{bmatrix} 1 \\\\ 24 \\end{bmatrix}$ olur."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Doğrusal Denklem Sistemleri ve Doğruların Kesişimi",
+          "context": "Bir kafe gün boyu sattığı filtre kahve ($x$) ve bitki çayı ($y$) sayısını iki basit kural üzerinden planlıyor. İlk kural: satılan çay sayısı kahve sayısından $1$ fazla olsun ($y = x + 1$). İkinci kural: toplam fincan sayısı $7$ olsun ($x + y = 7$, yani $y = 7 - x$). Bu iki doğrusal koşulun aynı anda sağlandığı $(x, y)$ çiftini hem grafikte doğruların kesişimiyle hem de cebirsel olarak inceleyeceğiz.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Denklem, İki Doğru: Kesişim Noktası",
+              "body": "İki bilinmeyenli bir doğrusal denklem düzlemde bir doğru çizer. İki denklemi aynı anda çözmek, geometrik olarak bu iki doğrunun kesiştiği ortak noktayı bulmaktır. Üstelik bir sistemi $A\\vec{x} = \\vec{b}$ biçiminde kompakt bir matris-vektör eşitliği olarak da yazabiliriz.",
+              "example": "$y = x + 1$ ve $y = 7 - x$ doğrularının kesiştiği $(3, 4)$ noktası iki denklemi de sağlar."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $y = x + 1$ ve $y = 7 - x$ doğrularının kesiştiği ortak çözüm noktası $(x, y)$ hangisidir?",
+              "answer": "$(3, 4)$",
+              "distractors": [
+                "$(4, 3)$",
+                "$(2, 5)$",
+                "$(0, 7)$"
+              ],
+              "explanation": "Grafikte $x = 3$ hizasında iki doğrunun da yüksekliği $y = 4$ olur. Kontrol: $4 = 3 + 1$ ve $4 = 7 - 3$.",
+              "chart": {
+                "type": "line",
+                "title": "İki Doğrunun Kesişimi: y = x + 1 ve y = 7 - x",
+                "labels": [
+                  "x=0",
+                  "x=1",
+                  "x=2",
+                  "x=3",
+                  "x=4",
+                  "x=5"
+                ],
+                "series": [
+                  {
+                    "name": "y = x + 1",
+                    "values": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  },
+                  {
+                    "name": "y = 7 - x",
+                    "values": [
+                      7,
+                      6,
+                      5,
+                      4,
+                      3,
+                      2
+                    ]
+                  }
+                ],
+                "x": "x değeri",
+                "y": "y değeri"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Düzlemde birbirine paralel (hiç kesişmeyen) iki doğrunun oluşturduğu doğrusal denklem sisteminin hiçbir çözümü yoktur.",
+              "answer": true,
+              "explanation": "Çözüm, iki doğrunun ortak noktası demektir. Paralel doğrular hiç buluşmadığı için ortak nokta (çözüm) yoktur."
+            },
+            {
+              "type": "info",
+              "title": "Üç Geometrik Olasılık ve Cebirsel Çözüm",
+              "body": "Düzlemdeki iki doğru için yalnızca üç durum vardır: tek noktada kesişirler (tek çözüm), paraleldirler (çözüm yok) veya üst üste çakışıktırlar (sonsuz çözüm). Cebirsel olarak bir denklemden bilinmeyeni çekip diğerinde yerine koyarak veya taraf tarafa toplayıp yok ederek çözümü kolayca buluruz.",
+              "example": "$x + y = 7$ ve $x - y = -1$ taraf tarafa toplanınca $2x = 6 \\Rightarrow x = 3$ ve $y = 4$ çıkar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki doğrusal sistemleri çözüm sayılarına göre grupla.",
+              "categories": [
+                {
+                  "name": "Tek Çözüm (Kesişen)",
+                  "items": [
+                    "y = x + 1 ve y = 7 - x",
+                    "x + y = 5 ve x - y = 1"
+                  ]
+                },
+                {
+                  "name": "Çözüm Yok (Paralel)",
+                  "items": [
+                    "y = 2x + 1 ve y = 2x + 5",
+                    "x + y = 4 ve x + y = 9"
+                  ]
+                },
+                {
+                  "name": "Sonsuz Çözüm (Çakışık)",
+                  "items": [
+                    "x + y = 3 ve 2x + 2y = 6",
+                    "y = x - 2 ve 3y = 3x - 6"
+                  ]
+                }
+              ],
+              "explanation": "Eğimleri farklı doğrular tek noktada kesişir. Aynı eğimli ama farklı sabitli doğrular paraleldir. Biri diğerinin tam katı olan denklemler aynı doğruyu çizer ve sonsuz çözüme sahiptir."
+            },
+            {
+              "type": "multi",
+              "question": "$x + y = 7$ ve $-x + y = 1$ sisteminin $A\\vec{x} = \\vec{b}$ matris biçimi hakkında hangileri doğrudur?",
+              "answers": [
+                "Katsayı matrisi $A = \\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix}$ olur",
+                "Bilinmeyen vektörü $\\vec{x} = \\begin{bmatrix} x \\\\ y \\end{bmatrix}$ olur",
+                "Sağ taraf vektörü $\\vec{b} = \\begin{bmatrix} 7 \\\\ 1 \\end{bmatrix}$ olur"
+              ],
+              "distractors": [
+                "Katsayı matrisi $2 \\times 3$ boyutundadır",
+                "Sağ taraf vektörü $\\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}$ olur"
+              ],
+              "explanation": "Denklemlerin $x, y$ katsayıları $A$ matrisini, bilinmeyenler $\\vec{x}$'i ve eşitliğin sağındaki sabitler $\\vec{b}$ vektörünü oluşturur."
+            },
+            {
+              "type": "order",
+              "question": "$x + y = 10$ ve $x - y = 2$ sistemini yok etme yöntemiyle çözme adımlarını sırala.",
+              "items": [
+                "İki denklemi alt alta yaz: $x + y = 10$ ve $x - y = 2$",
+                "Denklemleri taraf tarafa toplayarak $+y$ ile $-y$'yi yok et: $2x = 12$",
+                "Her iki tarafı $2$'ye bölerek $x = 6$ değerini bul",
+                "$x = 6$'yı ilk denklemde yerine koyarak $y = 4$ sonucuna ulaş"
+              ],
+              "explanation": "Ters işaretli terimleri taraf tarafa toplayıp yok etmek tek bilinmeyenli bir denklem bırakır; bulunan değer yerine yazılarak diğeri bulunur."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $\\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix} \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}$ matris-vektör çarpımı sonucu $\\begin{bmatrix} 7 \\\\ 1 \\end{bmatrix}$ verdiğine göre bu neyi kanıtlar?",
+              "answer": "$(3, 4)$ çiftinin $x + y = 7$ ve $-x + y = 1$ sisteminin çözümü olduğunu",
+              "distractors": [
+                "İki doğrunun birbirine paralel olduğunu",
+                "Matrisin birim matris olduğunu",
+                "Sistemin sonsuz çözümü olduğunu"
+              ],
+              "explanation": "Önceki dersteki matris-vektör çarpımını uyguladık: $1(3)+1(4)=7$ ve $-1(3)+1(4)=1$. Her iki denklem de sağlandığı için $(3, 4)$ çözümdür."
+            },
+            {
+              "type": "type",
+              "question": "Hiç kesişmedikleri için ortak çözümü olmayan iki doğrunun birbirine göre konumu tek kelimeyle nedir?",
+              "answer": "paralel",
+              "accept": [
+                "paralel",
+                "Paralel",
+                "paraleldir"
+              ],
+              "explanation": "Paralel doğrular aynı eğime sahip olup düzlemde hiçbir noktada kesişmezler."
+            },
+            {
+              "type": "number",
+              "question": "Kafe kuralına göre $x = 1$ fincan filtre kahve satıldığında $y = 7 - x$ denklemine göre kaç fincan bitki çayı gerekir?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "fincan",
+              "hint": "y = 7 - x denkleminde x yerine 1 yaz.",
+              "solution": "y = 7 - x\nx = 1 için y = 7 - 1 = 6 fincan",
+              "explanation": "$x = 1$ değerini $y = 7 - x$ kuralında yerine koyduğumuzda $y = 6$ fincan bitki çayı bulunur."
+            },
+            {
+              "type": "number",
+              "question": "$x + y = 12$ ve $x - y = 4$ doğrusal sisteminin çözümünde $x$ değeri kaçtır?",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "İki denklemi taraf tarafa toplayıp y terimini yok et.",
+              "solution": "(x + y) + (x - y) = 12 + 4\n2x = 16\nx = 8 (ve y = 4)",
+              "explanation": "Taraf tarafa topladığımızda $2x = 16$, buradan $x = 8$ bulunur ($y = 4$ olup $8 + 4 = 12$ ve $8 - 4 = 4$ sağlanır)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Fonksiyonlar, Eğim ve Limit Sezgisi",
+      "description": "Girdi-çıktı makinelerinden grafik okumaya, ortalama değişim hızından bir noktaya yaklaşma olarak limite ve sürekliliğe adım adım geçeceksin.",
+      "emoji": "📈",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Fonksiyonlar ve Grafik Okuma",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Her Girdiye Tek Çıktı: Fonksiyon Makinesi",
+              "body": "Fonksiyonu içine bir $x$ sayısı attığında sana tam olarak tek bir $f(x)$ çıktısı veren kural makinesi gibi düşünebilirsin. Aynı $x$ girdisi iki farklı sonuç veremez. Bu yüzden grafik üzerinde dikey bir çizgi çizdiğinde, bir fonksiyon grafiğini en fazla tek noktada keser (dikey doğru testi).",
+              "example": "$f(x) = 2x + 3$ makinesine $x = 4$ girerse çıktı $f(4) = 2\\cdot 4 + 3 = 11$ olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir kuralın fonksiyon olabilmesi için her $x$ girdisine karşılık yalnızca bir tek çıktı üretmesi gerekir.",
+              "answer": true,
+              "explanation": "Fonksiyonun temel tanımı budur: bir girdi birden fazla farklı çıktıya gidemez (ancak farklı girdiler aynı çıktıya gidebilir)."
+            },
+            {
+              "type": "choice",
+              "question": "$f(x) = 3x - 2$ fonksiyonu için $f(5)$ değeri kaçtır?",
+              "answer": "$13$",
+              "distractors": [
+                "$15$",
+                "$17$",
+                "$9$"
+              ],
+              "explanation": "$x$ gördüğümüz yere $5$ yazarız: $f(5) = 3\\cdot 5 - 2 = 15 - 2 = 13$."
+            },
+            {
+              "type": "info",
+              "title": "Grafik Okuma: Doğrular ve Paraboller",
+              "body": "Bir fonksiyonun grafiği, tüm $(x, f(x))$ noktalarının birleşimidir. Doğrusal fonksiyon $f(x) = mx + b$ düz bir çizgi çizer: $m$ doğrunun dikliğini (eğimini), $b$ ise $y$ eksenini kestiği yeri gösterir. $f(x) = x^2$ gibi karesel fonksiyonlar ise U biçimli bir eğri (parabol) oluşturur.",
+              "example": "$f(x) = 2x + 1$ doğrusunda $x$ her $1$ arttığında $y$ değeri $2$ artar; $x=0$'da $y=1$'dir."
+            },
+            {
+              "type": "match",
+              "question": "Fonksiyon türlerini grafik özellikleriyle eşleştir.",
+              "pairs": [
+                [
+                  "$f(x) = 5$",
+                  "Yatay düz çizgi (değer hiç değişmez)"
+                ],
+                [
+                  "$f(x) = 2x + 1$",
+                  "Sağa doğru yükselen düz çizgi"
+                ],
+                [
+                  "$f(x) = -x + 4$",
+                  "Sağa doğru alçalan düz çizgi"
+                ],
+                [
+                  "$f(x) = x^2$",
+                  "Tabanı (0, 0) noktasında olan U biçimli eğri"
+                ]
+              ],
+              "explanation": "Sabit fonksiyon yataydır, pozitif eğimli doğru yükselir, negatif eğimli doğru alçalır ve $x^2$ parabol oluşturur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dikey doğru testi bir grafiğin fonksiyon olup olmadığını nasıl anlar?",
+              "back": "Grafiğe herhangi bir yerden dikey çizgi çektiğinde çizgi eğriyi iki veya daha fazla noktada kesiyorsa aynı $x$'in birden çok çıktısı var demektir; yani o grafik fonksiyon değildir."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen ifadeleri doğrusal fonksiyon veya doğrusal olmayan fonksiyon olarak ayır.",
+              "categories": [
+                {
+                  "name": "Doğrusal Fonksiyon",
+                  "items": [
+                    "f(x) = 4x - 7",
+                    "f(x) = -2x",
+                    "f(x) = 0,5x + 3"
+                  ]
+                },
+                {
+                  "name": "Doğrusal Olmayan",
+                  "items": [
+                    "f(x) = x^2 + 1",
+                    "f(x) = x^3",
+                    "f(x) = 1 / x"
+                  ]
+                }
+              ],
+              "explanation": "Doğrusal fonksiyonlar $mx + b$ biçimindedir ve $x$'in yalnızca $1$. kuvvetini içerir. $x^2$, $x^3$ ve $1/x$ eğrisel grafikler üretir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) İkinci ünitede gördüğümüz $f(x) = x + 1$ ve $g(x) = 7 - x$ fonksiyonlarının grafiklerinin kesiştiği nokta neyi ifade eder?",
+              "answer": "İki fonksiyonun aynı $x$ girdisi için eşit çıktı ($f(x) = g(x)$) ürettiği noktayı",
+              "distractors": [
+                "İki fonksiyonun da sıfır olduğu noktayı",
+                "İki doğrunun birbirine paralel olduğu yeri",
+                "Eğimlerinin toplamının sıfır olmasını"
+              ],
+              "explanation": "Kesişim noktası $(3, 4)$, $x = 3$ verildiğinde hem $f(3) = 4$ hem de $g(3) = 4$ olduğunu, yani iki kuralın eşit çıktı verdiğini gösterir."
+            },
+            {
+              "type": "fill",
+              "text": "$f(x) = 4x + 5$ doğrusal fonksiyonunun eğimi {{4}}, $y$ eksenini kestiği yükseklik ise {{5}} değeridir.",
+              "distractors": [
+                "9",
+                "1"
+              ],
+              "explanation": "$mx + b$ biçiminde $x$'in katsayısı $m = 4$ eğimi, sabit terim $b = 5$ ise $x = 0$ anındaki $y$-kesişimini verir."
+            },
+            {
+              "type": "number",
+              "question": "$g(x) = x^2 + 2x$ fonksiyonu için $g(3)$ değeri kaçtır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "x yerine 3 koyup 3^2 + 2*3 işlemini yap.",
+              "solution": "g(3) = 3^2 + 2 * 3\n= 9 + 6 = 15",
+              "explanation": "$3^2 = 9$ ve $2\\cdot 3 = 6$ olduğundan $g(3) = 9 + 6 = 15$ olur."
+            },
+            {
+              "type": "number",
+              "question": "Bir taksimetre açılışta $30$ TL, ardından gidilen her kilometre için $15$ TL yazıyor: $U(x) = 15x + 30$. $4$ km yolculuk kaç TL tutar?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "TL",
+              "hint": "x = 4 değerini U(x) = 15x + 30 kuralına yerleştir.",
+              "solution": "U(4) = 15 * 4 + 30\n= 60 + 30 = 90 TL",
+              "explanation": "Kilometre ücreti $15 \\cdot 4 = 60$ TL, açılış ücreti $30$ TL ile toplam $90$ TL olur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Ortalama Değişim Hızı ve Kiriş Eğimi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ne Kadar Hızlı Değişiyor? Kiriş Eğimi",
+              "body": "Bir büyüklüğün $x = a$ ile $x = b$ arasında ortalama ne hızla değiştiğini bulmak için çıktıdaki değişimi girdideki değişime böleriz: $\\frac{\\Delta y}{\\Delta x} = \\frac{f(b) - f(a)}{b - a}$. Geometrik olarak bu sayı, grafik üzerindeki iki noktayı birleştiren kiriş (sekant) doğrusunun eğimidir.",
+              "example": "$2$ saatte $120$ km yol alan aracın ortalama hızı $\\frac{120 - 0}{2 - 0} = 60$ km/sa olur."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $f(x) = x^2$ eğrisi görülüyor. Eğrinin hangi aralıktaki ortalama değişim hızı (kiriş eğimi) daha dik ve büyüktür?",
+              "answer": "$[2, 4]$ aralığında (eğim $6$)",
+              "distractors": [
+                "$[0, 2]$ aralığında (eğim $2$)",
+                "$[0, 1]$ aralığında (eğim $1$)",
+                "Tüm aralıklarda kiriş eğimi aynıdır"
+              ],
+              "explanation": "Grafikten de netçe görüldüğü gibi $f(x) = x^2$ sağa gittikçe dikleşir. $[0, 2]$'de $\\frac{4-0}{2-0}=2$ iken $[2, 4]$'te $\\frac{16-4}{4-2}=6$'dır.",
+              "chart": {
+                "type": "function",
+                "title": "f(x) = x^2 Eğrisi (0 <= x <= 4)",
+                "fn": "x^2",
+                "from": 0,
+                "to": 4,
+                "x": "x",
+                "y": "f(x)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Doğrusal bir fonksiyonda ($f(x) = mx + b$) hangi iki noktayı seçersen seç ortalama değişim hızı daima $m$ eğimine eşittir.",
+              "answer": true,
+              "explanation": "Doğrunun dikliği her yerde sabit olduğu için herhangi iki nokta arasındaki kiriş, doğrunun kendisiyle çakışır ve eğim hep $m$ çıkar."
+            },
+            {
+              "type": "info",
+              "title": "İşaret Yorumu: Artış, Azalış ve Denge",
+              "body": "Ortalama değişim hızı pozitifse fonksiyon o aralıkta net olarak yükselmiştir; negatifse net olarak alçalmıştır; sıfırsa başlangıç ve bitiş yükseklikleri aynıdır. Ancak dikkat: aralık içinde iniş çıkışlar olsa bile ortalama değişim hızı yalnızca iki uç noktaya bakar.",
+              "example": "Sabah $10^\\circ\\text{C}$ olan hava öğlen $18^\\circ\\text{C}$ olup akşam tekrar $10^\\circ\\text{C}$'ye dönerse tüm günün ortalama değişimi $0$'dır."
+            },
+            {
+              "type": "multi",
+              "question": "Ortalama değişim hızı $\\frac{f(b) - f(a)}{b - a}$ hakkında hangileri doğrudur?",
+              "answers": [
+                "Geometrik olarak $(a, f(a))$ ve $(b, f(b))$ noktalarını birleştiren kirişin eğimidir",
+                "$f(b) < f(a)$ ve $b > a$ ise ortalama değişim hızı negatiftir",
+                "Yol-zaman grafiğinde belirli bir zaman aralığındaki ortalama hızı verir"
+              ],
+              "distractors": [
+                "Eğrisel fonksiyonlarda tüm aralıklarda daima sabit çıkar",
+                "Yalnızca $a = 0$ olduğunda hesaplanabilir"
+              ],
+              "explanation": "Kiriş eğimi iki uç arasındaki net değişimi ölçer; azalan durumda negatiftir ve yol-zaman grafiğinde ortalama hızı verir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $f(x) = 5x - 3$ fonksiyonunun $x = 1$ ile $x = 4$ arasındaki ortalama değişim hızı kaçtır?",
+              "answer": "$5$",
+              "distractors": [
+                "$-3$",
+                "$15$",
+                "$2$"
+              ],
+              "explanation": "$f(1) = 2$ ve $f(4) = 17$, dolayısıyla $\\frac{17 - 2}{4 - 1} = \\frac{15}{3} = 5$. Önceki dersten de bildiğimiz gibi doğrusal fonksiyonda eğim doğrudan $x$'in katsayısıdır."
+            },
+            {
+              "type": "fill",
+              "text": "$f(x) = x^2$ için $x = 1$'den $x = 3$'e $\\Delta y = f(3) - f(1) =$ {{8}} ve $\\Delta x = 3 - 1 =$ {{2}} olduğundan ortalama değişim hızı {{4}} olur.",
+              "distractors": [
+                "9",
+                "3"
+              ],
+              "explanation": "$f(3) = 9$, $f(1) = 1$, yani $\\Delta y = 8$. $\\Delta x = 2$ olduğundan oran $\\frac{8}{2} = 4$ bulunur."
+            },
+            {
+              "type": "order",
+              "question": "Bir $f(x)$ fonksiyonunun $[a, b]$ aralığındaki ortalama değişim hızını bulma adımlarını sırala.",
+              "items": [
+                "Başlangıç noktasında $f(a)$ ve bitiş noktasında $f(b)$ değerlerini hesapla",
+                "Çıktı değişimini bul: $\\Delta y = f(b) - f(a)$",
+                "Girdi değişimini bul: $\\Delta x = b - a$",
+                "$\\Delta y$ değerini $\\Delta x$ değerine bölerek kiriş eğimini elde et"
+              ],
+              "explanation": "Önce iki uçtaki fonksiyon değerleri bulunur, sonra dikey ve yatay farklar alınıp birbirine bölünür."
+            },
+            {
+              "type": "build",
+              "question": "$f(x) = x^2$ fonksiyonunun $[2, 5]$ aralığındaki ortalama değişim hızı hesabını oluştur.",
+              "answer": [
+                "(25 - 4)",
+                "/ (5 - 2)",
+                "= 21 / 3",
+                "= 7"
+              ],
+              "distractors": [
+                "(5 - 2)",
+                "= 10"
+              ],
+              "explanation": "$f(5) = 25$ ve $f(2) = 4$ olduğundan $\\frac{25 - 4}{5 - 2} = \\frac{21}{3} = 7$."
+            },
+            {
+              "type": "number",
+              "question": "Bir bisikletli $t = 1$. saatte $15$. kilometrede, $t = 4$. saatte ise $69$. kilometrededir. Bu aralıktaki ortalama hızı kaç km/sa'tir?",
+              "answer": 18,
+              "tolerance": 0,
+              "unit": "km/sa",
+              "hint": "Alınan yolu (69 - 15) geçen süreye (4 - 1) böl.",
+              "solution": "Δyol = 69 - 15 = 54 km\nΔsüre = 4 - 1 = 3 saat\nOrtalama hız = 54 / 3 = 18 km/sa",
+              "explanation": "$\\frac{69 - 15}{4 - 1} = \\frac{54}{3} = 18$ km/sa."
+            },
+            {
+              "type": "number",
+              "question": "Bir sıcak kahvenin sıcaklığı $t = 0$. dakikada $80^\\circ\\text{C}$, $t = 5$. dakikada $55^\\circ\\text{C}$ ölçülüyor. Ortalama değişim hızı dakika başına kaç derecedir? (İşaretine dikkat!)",
+              "answer": -5,
+              "tolerance": 0,
+              "unit": "°C/dk",
+              "hint": "Sıcaklık düştüğü için (55 - 80) / (5 - 0) negatif çıkacaktır.",
+              "solution": "ΔT = 55 - 80 = -25 °C\nΔt = 5 - 0 = 5 dk\nOrtalama hız = -25 / 5 = -5 °C/dk",
+              "explanation": "Kahve soğuduğu için değişim negatiftir: $\\frac{55 - 80}{5 - 0} = -5$ °C/dk."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Limit: Bir Noktaya Yaklaşma Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tam Oraya Varmadan: Hedef Nedir?",
+              "body": "Limit, $x$ sayısı bir $a$ hedefine çok yaklaştığında $f(x)$ değerinin hangi sayıya yaklaştığını sorar ve $\\lim_{x \\to a} f(x) = L$ diye yazılır. En önemli incelik şudur: limit, $x$'in tam $a$ olduğu anda ne olduğuna değil, $a$'nın hemen etrafındaki gidişata bakar.",
+              "example": "$f(x) = 2x + 1$ için $x$ sayısı $3$'e yaklaştıkça ($2{,}99$, $3{,}01$) çıktı $7$'ye yaklaşır: $\\lim_{x \\to 3} (2x+1) = 7$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir fonksiyonun $x = a$ noktasında limiti olabilmesi için $f(a)$ değerinin mutlaka tanımlı olması gerekir.",
+              "answer": false,
+              "explanation": "Limit yalnızca $a$'ya yaklaşırkenki eğilime bakar. Grafikte tam $x = a$ noktasında küçük bir delik (tanımsızlık) olsa bile her iki yandan aynı yüksekliğe yaklaşılıyorsa limit vardır!"
+            },
+            {
+              "type": "choice",
+              "question": "$f(x) = x^2 + 4$ fonksiyonu için $\\lim_{x \\to 2} f(x)$ değeri kaçtır?",
+              "answer": "$8$",
+              "distractors": [
+                "$6$",
+                "$4$",
+                "$10$"
+              ],
+              "explanation": "$x$ sayısı $2$'ye yaklaştıkça $x^2$ sayısı $4$'e, dolayısıyla $x^2 + 4$ ifadesi $4 + 4 = 8$'e yaklaşır."
+            },
+            {
+              "type": "info",
+              "title": "İki Yönden Anlaşma ve Delikli Fonksiyonlar",
+              "body": "Bir noktada limitin var olması için soldan ($x < a$) yaklaşırken gidilen değerle sağdan ($x > a$) yaklaşırken gidilen değerin eşit olması gerekir. Örneğin $f(x) = \\frac{x^2 - 1}{x - 1}$ ifadesi $x = 1$'de $\\frac{0}{0}$ belirsizliği verse de, $x \\neq 1$ için sadeleşip $x + 1$ olur; iki taraftan da $2$'ye yaklaşır.",
+              "example": "$\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = \\lim_{x \\to 1} \\frac{(x-1)(x+1)}{x-1} = \\lim_{x \\to 1} (x+1) = 2$."
+            },
+            {
+              "type": "flashcard",
+              "front": "Soldan limit ile sağdan limit farklı iki sayı çıkarsa ne söyleriz?",
+              "back": "İki yön aynı hedefte anlaşamadığı için o noktada fonksiyonun genel limiti yoktur."
+            },
+            {
+              "type": "match",
+              "question": "Limit ifadelerini doğru sonuçlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "$\\lim_{x \\to 3} (2x + 1)$",
+                  "$7$"
+                ],
+                [
+                  "$\\lim_{x \\to 0} (x^2 + 5)$",
+                  "$5$"
+                ],
+                [
+                  "$\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$",
+                  "$2$"
+                ],
+                [
+                  "$\\lim_{x \\to 4} 9$",
+                  "$9$"
+                ]
+              ],
+              "explanation": "Polinomlarda doğrudan yerine koyabiliriz; sabit fonksiyonun limiti kendisidir; $\\frac{x^2-1}{x-1}$ ise sadeleşip $x+1$ olarak $2$'ye yaklaşır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Önceki dersteki ortalama değişim hızında $\\frac{f(a+h) - f(a)}{h}$ ifadesinde zaman aralığı $h$ sıfıra yaklaşırsa ($h \\to 0$) neden doğrudan $h = 0$ yazamayız?",
+              "answer": "Payda sıfır olur ($0/0$ belirsizliği çıkar); bu yüzden limit kullanarak yaklaşmamız gerekir",
+              "distractors": [
+                "Fonksiyonun değeri daima sonsuza gider",
+                "Eğim her zaman negatif çıkar",
+                "$h$ yalnızca tam sayı olabilir"
+              ],
+              "explanation": "$h = 0$ yazıldığında payda sıfır olup bölme tanımsızlaşır. Limit kavramı tam da $h \\to 0$ iken bu oranın hedeflediği sayıyı yakalamamızı sağlar."
+            },
+            {
+              "type": "fill",
+              "text": "Bir noktada limitin var olması için {{soldan}} limit ile {{sağdan}} limitin birbirine eşit olması şarttır.",
+              "distractors": [
+                "yukarıdan",
+                "çapraz"
+              ],
+              "explanation": "Sayı doğrusunda $a$ noktasına yalnızca iki yönden (soldan ve sağdan) yaklaşılabilir ve ikisi aynı $L$ değerine gitmelidir."
+            },
+            {
+              "type": "type",
+              "question": "Bir $x$ girdisi belirli bir hedefe yaklaşırken fonksiyonun yaklaştığı değeri inceleyen temel kalkülüs kavramı tek kelimeyle nedir?",
+              "answer": "limit",
+              "accept": [
+                "limit",
+                "Limit"
+              ],
+              "explanation": "Limit, hem sürekliliğin hem de türev ile integralin üzerine kurulduğu temel yaklaşma fikridir."
+            },
+            {
+              "type": "number",
+              "question": "$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$ limitinin değeri kaçtır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Payı (x - 2)(x + 2) diye çarpanlarına ayırıp (x - 2) terimini sadeleştir.",
+              "solution": "(x^2 - 4) / (x - 2) = (x - 2)(x + 2) / (x - 2)\nx != 2 için ifade x + 2 olur\nx -> 2 iken 2 + 2 = 4",
+              "explanation": "$x \\neq 2$ iken $\\frac{(x-2)(x+2)}{x-2} = x + 2$ olur. $x$ sayısı $2$'ye yaklaşırken $x + 2$ ifadesi $4$'e yaklaşır."
+            },
+            {
+              "type": "number",
+              "question": "$x$ değerleri $3$'e soldan ($2{,}9; 2{,}99; 2{,}999$) ve sağdan ($3{,}1; 3{,}01; 3{,}001$) yaklaşırken $f(x) = 4x - 5$ değerleri hangi sayıya yaklaşır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "4x - 5 kuralında x yerine 3'e çok yakın değerler dene veya doğrudan 3 koy.",
+              "solution": "f(2,99) = 4(2,99) - 5 = 6,96\nf(3,01) = 4(3,01) - 5 = 7,04\nHedeflenen limit = 4*3 - 5 = 7",
+              "explanation": "İki yandan da değerler $7$'ye sıkışır: $\\lim_{x \\to 3} (4x - 5) = 7$."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Süreklilik, Boşluklar ve Sıçramalar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kalemi Kaldırmadan Çizmek: Süreklilik",
+              "body": "Bir fonksiyonun grafiğini kalemi kâğıttan hiç kaldırmadan tek hamlede çizebiliyorsan o fonksiyon süreklidir. Matematiksel olarak bir $a$ noktasında süreklilik için üç koşul gerekir: $f(a)$ tanımlı olmalı, $\\lim_{x \\to a} f(x)$ var olmalı ve bu limit tam olarak $f(a)$ değerine eşit olmalıdır.",
+              "example": "Oda sıcaklığının zamana göre değişimi süreklidir; $20^\\circ\\text{C}$'den $25^\\circ\\text{C}$'ye aradaki tüm değerlerden geçerek ulaşır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir fonksiyonun $x = a$ noktasında limiti varsa, o noktada mutlaka süreklidir.",
+              "answer": false,
+              "explanation": "Limitin var olması tek başına yetmez! Grafikte o noktada bir delik olabilir ($f(a)$ tanımsızdır) ya da nokta başka bir yüksekliğe taşınmış olabilir ($\\lim_{x \\to a} f(x) \\neq f(a)$)."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki günlük durumlardan hangisi basamak şeklinde ani bir sıçrama (süreksizlik) sergiler?",
+              "answer": "Ağırlık $1$ kg'ı geçtiği anda kargo ücretinin birden $50$ TL'den $80$ TL'ye çıkması",
+              "distractors": [
+                "Sabit hızla giden arabanın aldığı yolun zamana göre artması",
+                "Çaydanlıktaki suyun sıcaklığının dakikalar içinde yükselmesi",
+                "Büyüyen bir fidanın boyunun aylara göre uzaması"
+              ],
+              "explanation": "Kargo tarifesi tam sınır ağırlıkta ani bir basamak sıçraması yapar; yol, sıcaklık ve boy ise aralıksız (sürekli) değişir."
+            },
+            {
+              "type": "info",
+              "title": "Üç Temel Süreksizlik Türü",
+              "body": "Grafikte kalemi kaldırmak zorunda kaldığımız üç klasik engel vardır: (1) Boşluk/delik: limit vardır ama tek bir nokta eksiktir (ör. $\\frac{x^2-1}{x-1}$). (2) Sıçrama: soldan ve sağdan limit farklıdır (kargo tarifesi). (3) Sonsuza kaçış: eğri dikey bir duvara doğru sınırsız büyür (ör. $f(x) = \\frac{1}{x}$, $x = 0$'da).",
+              "example": "$f(x) = \\frac{1}{x}$ için $x$ sıfıra yaklaştıkça çıktı sınırsızca büyür veya küçülür; $x = 0$'da süreksizdir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki fonksiyon veya durumları sürekli ya da süreksiz olarak sınıflandır.",
+              "categories": [
+                {
+                  "name": "Her Yerde Sürekli",
+                  "items": [
+                    "f(x) = 3x + 2 doğrusu",
+                    "f(x) = x^2 - 4x parabolü",
+                    "f(x) = 7 sabit fonksiyonu"
+                  ]
+                },
+                {
+                  "name": "En Az Bir Noktada Süreksiz",
+                  "items": [
+                    "f(x) = 1 / x (x = 0 noktasında)",
+                    "f(x) = (x^2 - 1) / (x - 1) (x = 1 noktasında)",
+                    "Kademeli otopark saat ücreti tarifesi"
+                  ]
+                }
+              ],
+              "explanation": "Tüm polinomlar (sabitler, doğrular, paraboller) her yerde süreklidir. Paydası sıfır olan rasyonel ifadeler ve basamak tarifeler ise ilgili noktalarda kopukluk içerir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir $f$ fonksiyonunun $x = a$ noktasında sürekli olması için gereken üç koşulu seç.",
+              "answers": [
+                "$f(a)$ değeri tanımlı olmalıdır",
+                "$\\lim_{x \\to a} f(x)$ limiti var olmalıdır",
+                "$\\lim_{x \\to a} f(x) = f(a)$ eşitliği sağlanmalıdır"
+              ],
+              "distractors": [
+                "$f(a) = 0$ olmalıdır",
+                "Grafik mutlaka düz bir doğru olmalıdır"
+              ],
+              "explanation": "Sürekliliğin üç altın şartı: nokta tanımlı, limit mevcut ve ikisi birbirine eşit! Değerin $0$ olması veya grafiğin düz olması gerekmez."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir grafikte $x = 2$'ye soldan yaklaşırken $y$ değeri $3$'e, sağdan yaklaşırken $5$'e gidiyorsa bu noktada ne vardır?",
+              "answer": "Sıçrama süreksizliği vardır ve $x = 2$'de limit yoktur",
+              "distractors": [
+                "Fonksiyon $x = 2$'de süreklidir",
+                "$x = 2$'de limit $4$'tür",
+                "Yalnızca tek noktalık boşluk vardır, limit $3$'tür"
+              ],
+              "explanation": "Önceki dersten: soldan limit ($3$) ile sağdan limit ($5$) farklıysa limit yoktur ve grafikte basamak biçimli sıçrama oluşur."
+            },
+            {
+              "type": "order",
+              "question": "Bir fonksiyonun $x = a$ noktasında sürekli olup olmadığını kontrol etme sırasını diz.",
+              "items": [
+                "$f(a)$ değerinin tanımlı olup olmadığını kontrol et",
+                "$x \\to a$ soldan ve sağdan limitlerini hesapla",
+                "Soldan ve sağdan limitlerin eşit (yani limitin var) olduğunu doğrula",
+                "Bulunan limit değerinin $f(a)$'ya eşit olup olmadığını karşılaştır"
+              ],
+              "explanation": "Bu dört adım sürekliliğin üç koşulunu eksiksiz biçimde sırayla sınamayı sağlar."
+            },
+            {
+              "type": "fill",
+              "text": "$f(x) = \\frac{1}{x - 3}$ fonksiyonu paydası $0$ olduğu için $x =$ {{3}} noktasında tanımsızdır ve bu noktada {{süreksiz}} olur.",
+              "distractors": [
+                "0",
+                "sürekli"
+              ],
+              "explanation": "$x - 3 = 0 \\Rightarrow x = 3$ noktasında sıfıra bölme oluştuğundan fonksiyon tanımlı değildir, dolayısıyla süreksizdir."
+            },
+            {
+              "type": "build",
+              "question": "$f(x)$ fonksiyonunun $x = a$ noktasında sürekli olmasını özetleyen matematiksel eşitliği kur.",
+              "answer": [
+                "lim (x → a)",
+                "f(x)",
+                "=",
+                "f(a)"
+              ],
+              "distractors": [
+                "= 0",
+                "f(0)"
+              ],
+              "explanation": "Limitin var olup tam da noktanın değerine eşit olması ($\\lim_{x \\to a} f(x) = f(a)$) sürekliliğin en özlü ifadesidir."
+            },
+            {
+              "type": "type",
+              "question": "Grafiği kalemi kâğıttan hiç kaldırmadan, kopukluk veya delik olmadan çizilebilen fonksiyonlara ne ad verilir? (Tek kelime)",
+              "answer": "sürekli",
+              "accept": [
+                "sürekli",
+                "surekli",
+                "Sürekli",
+                "Surekli"
+              ],
+              "explanation": "Kesintisiz grafiklere sahip fonksiyonlara sürekli fonksiyon denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Türev: Anlık Değişim Hızı ve Ekstremum",
+      "description": "Kirişten teğete geçerek anlık hızı keşfedecek, kuvvet ve toplam kurallarıyla türev alıp artan-azalan bölgelerle en iyi (optimum) noktayı bulacaksın.",
+      "emoji": "🎢",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Teğet Doğrusu ve Anlık Değişim Hızı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kirişten Teğete: O Andaki Hız",
+              "body": "Ortalama hız iki farklı zaman arasındaki kiriş eğimidir. Peki arabanın hız göstergesinin tam saat $14{:}05$'te gösterdiği anlık hız nasıl bulunur? İki noktayı birbirine sonsuz derecede yaklaştırdığımızda ($h \\to 0$) kiriş doğrusu eğriye tek noktada değen teğet doğrusuna dönüşür; bu teğetin eğimine türev ($f'(a)$) denir.",
+              "example": "Bir aracın $2$ saatlik ortalama hızı $80$ km/sa olabilir, ama tam $1$. saatteki anlık hızı (türevi) $110$ km/sa çıkabilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir fonksiyonun $x = a$ noktasındaki türevi $f'(a)$, geometrik olarak o noktadaki teğet doğrusunun eğimine eşittir.",
+              "answer": true,
+              "explanation": "Türevin en temel geometrik yorumu budur: eğriye o noktada tam değip geçen teğet doğrusunun dikliğini (eğimini) verir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir otomobilin yol-zaman grafiğinde, aracın gösterge panelindeki anlık hız ibresi matematiksel olarak hangisini ölçer?",
+              "answer": "Konum fonksiyonunun o andaki türevini (teğet eğimini)",
+              "distractors": [
+                "Yolculuk boyunca toplam gidilen mesafeyi",
+                "Başlangıç ile bitiş arasındaki kiriş eğimini",
+                "Yakıt deposundaki benzin miktarını"
+              ],
+              "explanation": "Hız ibresi tam o saniyedeki değişim hızını, yani konum fonksiyonunun anlık türevini gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Teğetin Yönü Ne Söyler?",
+              "body": "Bir eğri üzerinde soldan sağa giderken yokuş çıkıyorsan teğet yukarı bakar ve türev pozitiftir ($f'(a) > 0$). Yokuş iniyorsan teğet aşağı bakar ve türev negatiftir ($f'(a) < 0$). Tam bir tepenin zirvesinde ya da bir vadinin dibinde ise teğet yataydır ve türev sıfırdır ($f'(a) = 0$).",
+              "example": "Havaya atılan top en yüksek noktaya ulaştığı anda dikey hızı (türevi) tam $0$ olur."
+            },
+            {
+              "type": "match",
+              "question": "Bir noktadaki türev değerini grafiğin o noktadaki görünümüyle eşleştir.",
+              "pairs": [
+                [
+                  "$f'(a) > 0$",
+                  "Eğri soldan sağa yükseliyor (teğet yukarı eğimli)"
+                ],
+                [
+                  "$f'(a) < 0$",
+                  "Eğri soldan sağa alçalıyor (teğet aşağı eğimli)"
+                ],
+                [
+                  "$f'(a) = 0$",
+                  "Teğet yatay (zirve, dip veya düzleşme noktası)"
+                ],
+                [
+                  "$f'(a)$ çok büyük pozitif",
+                  "Eğri çok dik bir yokuşla tırmanıyor"
+                ]
+              ],
+              "explanation": "Türev eğim olduğundan işareti yönü, büyüklüğü ise yokuşun dikliğini belirtir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ortalama değişim hızı ile anlık değişim hızı arasındaki temel fark nedir?",
+              "back": "Ortalama değişim hızı iki ayrı nokta arasındaki kirişin eğimidir. Anlık değişim hızı (türev) ise bu iki nokta arasındaki mesafe sıfıra yaklaşırken elde edilen tek noktadaki teğetin eğimidir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Üçüncü üniteden hatırlayalım: kiriş eğimi $\\frac{f(a+h) - f(a)}{h}$ ifadesinden türeve geçmek için hangi aracı kullanırız?",
+              "answer": "$h \\to 0$ limitini",
+              "distractors": [
+                "Vektörlerin nokta çarpımını",
+                "Matris boyutlarını toplamayı",
+                "$h = 10$ değerini yerine koymayı"
+              ],
+              "explanation": "Türev tanımı tam olarak $f'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}$ limitidir; aralık $h$ sıfıra yaklaştıkça kiriş teğete dönüşür."
+            },
+            {
+              "type": "fill",
+              "text": "Eğri üzerindeki iki nokta birbirine sonsuz yaklaştığında {{kiriş}} doğrusu {{teğet}} doğrusuna dönüşür.",
+              "distractors": [
+                "paralel",
+                "dikey"
+              ],
+              "explanation": "İki noktayı kesen kiriş, noktalar üst üste yaklaşınca eğriye tek noktada dokunan teğet doğrusuna kavuşur."
+            },
+            {
+              "type": "order",
+              "question": "Bir eğrinin $x = a$ noktasındaki türevini sezgisel olarak bulma sürecini sırala.",
+              "items": [
+                "$a$ noktası ile ona $h$ kadar uzaklıktaki $a + h$ noktasını seç",
+                "Bu iki nokta arasındaki ortalama değişim hızını (kiriş eğimini) yaz",
+                "$h$ aralığını gitgide küçülterek $0$'a yaklaştır ($h \\to 0$)",
+                "Kiriş eğiminin yaklaştığı limit değerini $f'(a)$ türevi olarak al"
+              ],
+              "explanation": "Türev kavramı tam bu dört adımla ortalama değişimden anlık değişime köprü kurar."
+            },
+            {
+              "type": "type",
+              "question": "Bir fonksiyonun belirli bir noktadaki anlık değişim hızına ve teğet eğimine ne ad verilir? (Tek kelime)",
+              "answer": "türev",
+              "accept": [
+                "türev",
+                "turev",
+                "Türev",
+                "Turev"
+              ],
+              "explanation": "Anlık değişim hızı ve teğet eğimi kalkülüste türev kavramıyla ifade edilir."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = 3x + 7$ doğrusal fonksiyonunun her noktasında teğet doğrusu kendisiyle çakışır. Bu fonksiyonun $x = 5$ noktasındaki türevi $f'(5)$ kaçtır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Bir doğrunun eğimi her noktada sabittir ve x'in katsayısına eşittir.",
+              "solution": "f(x) = 3x + 7 bir doğrudur ve eğimi her yerde m = 3'tür.\nBu yüzden x = 5 noktasında f'(5) = 3 olur.",
+              "explanation": "$3x + 7$ doğrusunun dikliği her noktada $3$ olduğundan anlık değişim hızı da daima $3$'tür."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kuvvet, Sabit ve Toplam Türev Kuralları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hızlı Türev Makinesi: Kuvvet ve Sabit Kuralı",
+              "body": "Her seferinde limit hesabı yapmak yerine pratik kurallar kullanırız. Sabit bir sayının değişimi yoktur: $(c)' = 0$. Kuvvet kuralı ise üssü başa indirip üssü $1$ azaltır: $(x^n)' = n \\cdot x^{n-1}$. Örneğin $(x^2)' = 2x$ ve $(x^3)' = 3x^2$ olur.",
+              "example": "$f(x) = x^2$ için $f'(x) = 2x$. $x = 3$'te eğim $f'(3) = 2\\cdot 3 = 6$'dır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte $f(x) = x^2$ parabolü ile türevi $f'(x) = 2x$ doğrusu birlikte gösteriliyor. $x = -2$ noktasında parabolün eğimi (türevi) için hangisi doğrudur?",
+              "answer": "Negatiftir ($f'(-2) = -4$), çünkü parabol $x < 0$ bölgesinde aşağı doğru inmektedir",
+              "distractors": [
+                "Pozitiftir ($f'(-2) = 4$), çünkü $f(-2) = 4$ pozitiftir",
+                "Sıfırdır, çünkü parabol simetriktir",
+                "Sabit $2$ değerini alır"
+              ],
+              "explanation": "Grafikte $x < 0$ iken $x^2$ eğrisi aşağı iner ve $2x$ doğrusu $x$ ekseninin altında (negatif) kalır: $f'(-2) = 2(-2) = -4$.",
+              "chart": {
+                "type": "function",
+                "title": "f(x) = x^2 ve Türevi f'(x) = 2x (-3 <= x <= 3)",
+                "fn": [
+                  "x^2",
+                  "2*x"
+                ],
+                "from": -3,
+                "to": 3,
+                "x": "x",
+                "y": "Değer"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sabit fonksiyon $f(x) = 42$ için türev $f'(x) = 0$'dır.",
+              "answer": true,
+              "explanation": "Sabit bir sayı $x$ değiştikçe hiç değişmez; yatay bir doğru oluşturur ve eğimi (türevi) her noktada $0$'dır."
+            },
+            {
+              "type": "info",
+              "title": "Katsayı ve Toplam Kuralı: Parça Parça Türev",
+              "body": "Bir terimin önündeki sabit katsayı türev alınırken aynen kalır: $(k \\cdot f(x))' = k \\cdot f'(x)$. Toplam veya fark halindeki fonksiyonların türevi ise her terimin türevini ayrı ayrı alıp toplayarak bulunur. Böylece tüm polinomların türevini saniyeler içinde alabiliriz!",
+              "example": "$(4x^3 - 5x^2 + 6x - 9)' = 4(3x^2) - 5(2x) + 6(1) - 0 = 12x^2 - 10x + 6$."
+            },
+            {
+              "type": "match",
+              "question": "Her fonksiyonu türeviyle eşleştir.",
+              "pairs": [
+                [
+                  "$f(x) = x^4$",
+                  "$f'(x) = 4x^3$"
+                ],
+                [
+                  "$f(x) = 5x$",
+                  "$f'(x) = 5$"
+                ],
+                [
+                  "$f(x) = 7$",
+                  "$f'(x) = 0$"
+                ],
+                [
+                  "$f(x) = 3x^2$",
+                  "$f'(x) = 6x$"
+                ]
+              ],
+              "explanation": "Kuvvet kuralıyla $(x^4)' = 4x^3$, $(3x^2)' = 3\\cdot 2x = 6x$, $(5x)' = 5$ ve sabit $(7)' = 0$ bulunur."
+            },
+            {
+              "type": "multi",
+              "question": "$f(x) = x^3 + 2x^2 - 5x + 8$ fonksiyonunun türevi hakkında hangileri doğrudur?",
+              "answers": [
+                "$x^3$ teriminin türevi $3x^2$'dir",
+                "$2x^2$ teriminin türevi $4x$'tir",
+                "$+8$ sabit teriminin türevi $0$'dır"
+              ],
+              "distractors": [
+                "$-5x$ teriminin türevi $-5x^2$'dir",
+                "$f'(x) = 3x^3 + 4x^2 - 5$"
+              ],
+              "explanation": "Terim terim türev alınca $f'(x) = 3x^2 + 4x - 5$ elde edilir. $-5x$'in türevi $-5$'tir ve $+8$'in türevi sıfır olur."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $f(x) = x^2$ parabolüne $x = 3$ noktasında çizilen teğet doğrusunun eğimi kaçtır?",
+              "answer": "$6$",
+              "distractors": [
+                "$9$",
+                "$3$",
+                "$2$"
+              ],
+              "explanation": "Önceki dersten: teğet eğimi türeve eşittir. $f'(x) = 2x$ olduğundan $x = 3$ için $f'(3) = 2\\cdot 3 = 6$ olur."
+            },
+            {
+              "type": "fill",
+              "text": "Kuvvet kuralına göre $x^n$ ifadesinin türevinde üs {{başa}} çarpan olarak iner ve yeni üs $1$ {{azaltılır}}.",
+              "distractors": [
+                "sona",
+                "artırılır"
+              ],
+              "explanation": "$(x^n)' = n x^{n-1}$ kuralı üssü öne indirip üsten $1$ eksiltir."
+            },
+            {
+              "type": "build",
+              "question": "$f(x) = 2x^3 - 4x + 5$ fonksiyonunun türevini doğru parçalarla kur.",
+              "answer": [
+                "f'(x) =",
+                "6x^2",
+                "- 4"
+              ],
+              "distractors": [
+                "+ 5",
+                "2x^2"
+              ],
+              "explanation": "$(2x^3)' = 6x^2$, $(-4x)' = -4$ ve $(5)' = 0$ olduğundan $f'(x) = 6x^2 - 4$."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = x^3 - 2x + 1$ ise $f'(2)$ değeri kaçtır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Önce f'(x) = 3x^2 - 2 türevini al, sonra x yerine 2 yaz.",
+              "solution": "f'(x) = 3x^2 - 2\nf'(2) = 3 * (2^2) - 2\n= 3 * 4 - 2 = 12 - 2 = 10",
+              "explanation": "$f'(x) = 3x^2 - 2$ olup $x = 2$ yazıldığında $3(4) - 2 = 10$ çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Bir topun $t$ saniyedeki yüksekliği $h(t) = 20t - 5t^2$ metredir. Topun $t = 1$. saniyedeki anlık dikey hızı $h'(1)$ kaç m/sn'dir?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "m/sn",
+              "hint": "h(t) fonksiyonunun t'ye göre türevini al: h'(t) = 20 - 10t.",
+              "solution": "h'(t) = 20 - 5*(2t) = 20 - 10t\nt = 1 için h'(1) = 20 - 10(1) = 10 m/sn",
+              "explanation": "Hız, yüksekliğin türevidir: $h'(t) = 20 - 10t$. $t = 1$ anında $h'(1) = 10$ m/sn hızla yukarı çıkmaktadır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Artan-Azalan Aralıklar ve Kritik Noktalar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Türevin İşaretiyle Grafiği Okumak",
+              "body": "Bir aralık boyunca $f'(x) > 0$ ise fonksiyon o aralıkta artar (yokuş çıkar); $f'(x) < 0$ ise fonksiyon azalır (yokuş iner). Artıştan azalışa ya da azalıştan artışa geçerken eğim tam sıfır olur: $f'(x) = 0$ sağlayan bu noktalara kritik (durağan) nokta denir.",
+              "example": "$f(x) = x^2 - 6x$ için $f'(x) = 2x - 6 = 0 \\Rightarrow x = 3$ kritik noktadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir aralıkta $f'(x) < 0$ ise $f(x)$ fonksiyonu o aralıkta artan bir eğri çizer.",
+              "answer": false,
+              "explanation": "Negatif türev aşağı eğimli teğet demektir; yani $f(x)$ o aralıkta azalır, artmaz."
+            },
+            {
+              "type": "choice",
+              "question": "$f(x) = x^2 - 6x + 10$ fonksiyonunun türevinin sıfır olduğu kritik nokta hangisidir?",
+              "answer": "$x = 3$",
+              "distractors": [
+                "$x = 6$",
+                "$x = -3$",
+                "$x = 10$"
+              ],
+              "explanation": "$f'(x) = 2x - 6$. Bunu $0$'a eşitlersek $2x - 6 = 0 \\Rightarrow x = 3$ bulunur."
+            },
+            {
+              "type": "info",
+              "title": "Tepe mi, Çukur mu? İşaret Değişimi Testi",
+              "body": "Bir kritik noktanın tepe (yerel maksimum) mi yoksa çukur (yerel minimum) mu olduğunu türevin işaret değişimine bakarak anlarız. Türev solda $+$, sağda $-$ ise eğri önce çıkıp sonra inmiştir (tepe/maksimum). Solda $-$, sağda $+$ ise önce inip sonra çıkmıştır (çukur/minimum).",
+              "example": "$f'(x) = 2x - 6$ için $x < 3$'te $f' < 0$ (iniş), $x > 3$'te $f' > 0$ (çıkış) $\\Rightarrow x = 3$ yerel minimumdur."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki işaret geçişlerini ve türev durumlarını doğru geometrik davranışla grupla.",
+              "categories": [
+                {
+                  "name": "Yerel Maksimum (Tepe)",
+                  "items": [
+                    "Türev (+)'dan (-)'ye geçiyor",
+                    "Önce artan, sonra azalan davranış"
+                  ]
+                },
+                {
+                  "name": "Yerel Minimum (Çukur)",
+                  "items": [
+                    "Türev (-)'den (+)'ya geçiyor",
+                    "Önce azalan, sonra artan davranış"
+                  ]
+                },
+                {
+                  "name": "Ekstremum Olmayan",
+                  "items": [
+                    "Türev hep (+) kalıyor (işaret değişmiyor)",
+                    "Türev hep (-) kalıyor (işaret değişmiyor)"
+                  ]
+                }
+              ],
+              "explanation": "Tepe için artıştan azalışa ($+ \\to -$), çukur için azalıştan artışa ($- \\to +$) geçiş gerekir. İşaret değişmiyorsa ($x^3$'te $x=0$ gibi) tepe veya çukur oluşmaz."
+            },
+            {
+              "type": "flashcard",
+              "front": "Türevin sıfır olması tek başına yerel tepe veya çukur olduğunu garanti eder mi?",
+              "back": "Hayır! Örneğin $f(x) = x^3$ için $f'(0) = 0$'dır ama türev $3x^2$ her iki tarafta da pozitif kaldığı için eğri yükselmeye devam eder ve tepe ya da çukur oluşmaz. İşaret değişimi kontrol edilmelidir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) $g(x) = -x^2 + 8x$ fonksiyonunun türevi $g'(x) = -2x + 8$ olarak hesaplandı. $g(x)$ hangi aralıkta artandır?",
+              "answer": "$x < 4$ aralığında",
+              "distractors": [
+                "$x > 4$ aralığında",
+                "$x > 8$ aralığında",
+                "Tüm gerçel sayılarda"
+              ],
+              "explanation": "Artanlık için $g'(x) > 0$ gerekir: $-2x + 8 > 0 \\Rightarrow 8 > 2x \\Rightarrow x < 4$."
+            },
+            {
+              "type": "order",
+              "question": "Bir polinomun yerel minimum veya maksimum noktalarını bulma adımlarını sırala.",
+              "items": [
+                "$f(x)$ fonksiyonunun türevi $f'(x)$'i hesapla",
+                "$f'(x) = 0$ denklemini çözerek kritik noktaları bul",
+                "Kritik noktanın solunda ve sağında $f'(x)$ işaretini test et",
+                "İşaret $- \\to +$ ise minimum, $+ \\to -$ ise maksimum olarak sınıflandır"
+              ],
+              "explanation": "Birinci türev testi tam olarak bu dört adımla tepe ve çukurları kesinleştirir."
+            },
+            {
+              "type": "fill",
+              "text": "Bir kritik noktada türev soldan sağa artıdan eksiye geçiyorsa orada yerel {{maksimum}}, eksiden artıya geçiyorsa yerel {{minimum}} vardır.",
+              "distractors": [
+                "süreksizlik",
+                "asimptot"
+              ],
+              "explanation": "Artıştan azalışa geçiş bir zirve (yerel maksimum), azalıştan artışa geçiş bir dip (yerel minimum) oluşturur."
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = -x^2 + 10x - 9$ parabolünün tepe noktasına (yerel maksimuma) ulaştığı $x$ değeri kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Türevi alıp sıfıra eşitle: -2x + 10 = 0.",
+              "solution": "f'(x) = -2x + 10\n-2x + 10 = 0 => 2x = 10 => x = 5\n(x < 5'te f' > 0, x > 5'te f' < 0 => maksimum)",
+              "explanation": "$f'(x) = -2x + 10 = 0 \\Rightarrow x = 5$. Solda $+$, sağda $-$ olduğu için $x = 5$ yerel maksimum noktasıdır."
+            },
+            {
+              "type": "number",
+              "question": "Önceki sorudaki $f(x) = -x^2 + 10x - 9$ fonksiyonunun $x = 5$ tepe noktasındaki en büyük değeri $f(5)$ kaçtır?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Bulduğun x = 5 değerini ana fonksiyon f(x)'te yerine yaz.",
+              "solution": "f(5) = -(5^2) + 10*5 - 9\n= -25 + 50 - 9 = 16",
+              "explanation": "Maksimum nokta $x = 5$'te değer $f(5) = -25 + 50 - 9 = 16$ olur."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Türevle Basit Optimizasyon: En İyi Noktayı Bulmak",
+          "context": "Bir el yapımı seramik atölyesi günlük $x$ kutu üretim yaptığında kutu başı ek maliyetini $M(x) = x^2 - 4x + 5$ (yüz TL cinsinden) olarak modelliyor; amaç bu maliyeti en aza indirmek. Ayrıca atölyenin arka bahçesini toplam $20$ metre çitle dikdörtgen biçiminde çevirip en büyük alanı elde etmek istiyorlar: kenarları $x$ ve $10 - x$ seçildiğinde alan $A(x) = x(10 - x) = 10x - x^2$ olur. İki günlük problemi de türevle çözeceğiz.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gerçek Dünyada En İyiyi Seçmek: Optimizasyon",
+              "body": "En az maliyet, en yüksek kâr veya en geniş alan gibi sorulara optimizasyon problemi denir. Türev sayesinde tahmine gerek kalmaz: hedef büyüklüğü tek bir $x$ değişkenine bağlı fonksiyon olarak yazar, türevini $0$'a eşitler ve bulduğumuz noktanın en küçük mü en büyük mü olduğunu kontrol ederiz.",
+              "example": "Maliyet $M(x) = x^2 - 4x + 5$ için $M'(x) = 2x - 4 = 0 \\Rightarrow x = 2$ en düşük maliyeti verir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte atölyenin maliyet eğrisi $M(x) = x^2 - 4x + 5$ görünüyor. Eğrinin en dip noktası (minimum maliyet) hangi $(x, M)$ noktasındadır?",
+              "answer": "$(2, 1)$, yani $2$ kutuda maliyet $1$ yüz TL",
+              "distractors": [
+                "$(0, 5)$, yani hiç üretim yapmamak",
+                "$(4, 5)$, yani $4$ kutu üretmek",
+                "$(1, 2)$, yani $1$ kutu üretmek"
+              ],
+              "explanation": "Grafiğin en alt çukuru $x = 2$ hizasında ve $M(2) = 2^2 - 4(2) + 5 = 1$ yüksekliğindedir. Türevle de $M'(x) = 2x - 4 = 0 \\Rightarrow x = 2$ doğrulanır.",
+              "chart": {
+                "type": "function",
+                "title": "Maliyet Fonksiyonu M(x) = x^2 - 4x + 5",
+                "fn": "x^2 - 4*x + 5",
+                "from": -1,
+                "to": 5,
+                "x": "Üretim (x)",
+                "y": "Maliyet (yüz TL)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sabit uzunlukta ($20$ m) çitle çevrilebilecek en büyük alanlı dikdörtgen bahçe bir karedir.",
+              "answer": true,
+              "explanation": "Alan $A(x) = 10x - x^2$ olup türevi $A'(x) = 10 - 2x = 0 \\Rightarrow x = 5$ çıkar. Diğer kenar da $10 - 5 = 5$ m olduğundan en geniş dikdörtgen karedir."
+            },
+            {
+              "type": "info",
+              "title": "Kısıtlı Problemlerde Tek Değişkene İndirme",
+              "body": "Bahçe örneğinde başta iki kenar ($x$ ve $y$) vardı ama çevre kısıtı $2x + 2y = 20 \\Rightarrow y = 10 - x$ bağıntısını verdi. Bunu alan formülüne ($x \\cdot y$) yerleştirince tek değişkenli $A(x) = 10x - x^2$ fonksiyonuna ulaştık. Kısıtı kullanıp tek değişkene inmek optimizasyonun kilit hamlesidir.",
+              "example": "Toplamı $12$ olan iki sayının çarpımı: $P(x) = x(12 - x) = 12x - x^2 \\Rightarrow P'(x) = 12 - 2x = 0 \\Rightarrow x = 6$."
+            },
+            {
+              "type": "multi",
+              "question": "Atölyenin $M(x) = x^2 - 4x + 5$ maliyet fonksiyonu hakkında hangileri doğrudur?",
+              "answers": [
+                "$M'(x) = 2x - 4$'tür",
+                "$x < 2$ iken maliyet azalmakta ($M' < 0$), $x > 2$ iken artmaktadır ($M' > 0$)",
+                "Minimum maliyet değeri $M(2) = 1$'dir"
+              ],
+              "distractors": [
+                "$x = 2$ noktası bir maksimum (tepe) noktasıdır",
+                "Üretim arttıkça maliyet sürekli düşer"
+              ],
+              "explanation": "Türev $x = 2$'de eksiden artıya geçtiği için $x = 2$ minimum noktasıdır ve en düşük maliyet $1$ yüz TL'dir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir kâr fonksiyonunda $K'(x) = 0$ sağlayan bir $x_0$ noktası bulduk. Buranın kârı en çoklayan tepe (maksimum) olduğunu nasıl doğrularız?",
+              "answer": "$x_0$'ın solunda $K'(x) > 0$, sağında $K'(x) < 0$ olduğunu kontrol ederek",
+              "distractors": [
+                "$K(0) = 0$ olduğunu kontrol ederek",
+                "$x_0$'ın solunda $K'(x) < 0$, sağında $K'(x) > 0$ olduğunu göstererek",
+                "Yalnızca $x_0 > 0$ olmasına bakarak"
+              ],
+              "explanation": "Önceki dersten: maksimum (tepe) noktada fonksiyon önce artar ($K' > 0$), sonra azalır ($K' < 0$)."
+            },
+            {
+              "type": "order",
+              "question": "Bir optimizasyon problemini türevle çözme basamaklarını doğru sıraya koy.",
+              "items": [
+                "En büyük veya en küçük yapılmak istenen hedef fonksiyonu yaz",
+                "Varsa kısıt denklemini kullanarak fonksiyonu tek değişkene ($x$) indirge",
+                "Türevi alıp $f'(x) = 0$ denklemini çözerek kritik noktayı bul",
+                "Bulunan noktanın gerçekten maksimum ya da minimum olduğunu işaret testiyle doğrula"
+              ],
+              "explanation": "Model kurma, tek değişkene indirme, türevi sıfırlama ve doğrulama optimizasyonun evrensel dört adımıdır."
+            },
+            {
+              "type": "build",
+              "question": "$20$ m çitle maksimum bahçe alanı için $A(x) = 10x - x^2$ fonksiyonunun türevini sıfırlama denklemini kur.",
+              "answer": [
+                "A'(x) =",
+                "10 - 2x",
+                "= 0",
+                "⇒ x = 5"
+              ],
+              "distractors": [
+                "10 + 2x",
+                "⇒ x = 10"
+              ],
+              "explanation": "$(10x - x^2)' = 10 - 2x$. Bunu $0$'a eşitleyince $2x = 10 \\Rightarrow x = 5$ bulunur."
+            },
+            {
+              "type": "type",
+              "question": "Bir fonksiyonun en küçük (minimum) veya en büyük (maksimum) değerini arama problemine genel olarak ne ad verilir? (Tek kelime)",
+              "answer": "optimizasyon",
+              "accept": [
+                "optimizasyon",
+                "Optimizasyon",
+                "eniyileme"
+              ],
+              "explanation": "Kaynakları en verimli kullanmak için minimum veya maksimum aramaya optimizasyon (eniyileme) denir."
+            },
+            {
+              "type": "number",
+              "question": "Atölyenin $20$ metrelik çitle ($A(x) = 10x - x^2$) elde edebileceği en büyük dikdörtgen bahçe alanı kaç metrekaredir?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "m²",
+              "hint": "x = 5 kenar uzunluğunu alan fonksiyonu A(x) = 10x - x^2 içinde yerine yaz.",
+              "solution": "A'(x) = 10 - 2x = 0 => x = 5 m\nDiğer kenar = 10 - 5 = 5 m\nMaksimum alan = 5 * 5 = 25 m²",
+              "explanation": "$x = 5$ m iken diğer kenar da $5$ m olur ve en büyük alan $A(5) = 10(5) - 5^2 = 25\\text{ m}^2$ bulunur."
+            },
+            {
+              "type": "number",
+              "question": "Toplamları $16$ olan iki pozitif sayının çarpımı $P(x) = x(16 - x) = 16x - x^2$ en fazla kaç olabilir?",
+              "answer": 64,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "P'(x) = 16 - 2x = 0 denkleminden x'i bulup P(x) değerini hesapla.",
+              "solution": "P'(x) = 16 - 2x = 0 => x = 8\nDiğer sayı = 16 - 8 = 8\nEn büyük çarpım = 8 * 8 = 64",
+              "explanation": "Türev $16 - 2x = 0 \\Rightarrow x = 8$ verir; iki sayı da $8$ seçildiğinde çarpım maksimum $8 \\cdot 8 = 64$ olur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "İntegral: Alan ve Toplam Birikim",
+      "description": "Eğri altındaki alanı dikdörtgen dilimleriyle tahmin edecek, ters türevle Kalkülüsün Temel Teoremini keşfedip hızdan yola ve maliyet birikimine ulaşacaksın.",
+      "emoji": "🧱",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Dikdörtgenlerle Alan: Riemann Toplamı Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Eğri Altındaki Alanı Dilimlemek",
+              "body": "Dikdörtgenin alanını bulmak kolaydır: taban $\\times$ yükseklik. Peki üst sınırı eğri olan bir şeklin alanını nasıl ölçeriz? Bölgeyi yan yana dizilmiş ince dikdörtgen dilimlerine ayırıp alanlarını toplarız! Bu yaklaşıma Riemann toplamı denir. Dilimler inceldikçe ve sayısı arttıkça toplam, gerçek alana kusursuz biçimde yaklaşır.",
+              "example": "Her biri $1$ birim genişliğinde $4$ dikdörtgenin yükseklikleri $2, 4, 6, 8$ ise toplam alan $1\\cdot(2+4+6+8) = 20$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir eğrinin altındaki alanı Riemann dikdörtgenleriyle tahmin ederken sonucu gerçek alana daha da yaklaştırmak için ne yapmalıyız?",
+              "answer": "Dikdörtgenleri daha ince yapıp sayılarını artırmalıyız",
+              "distractors": [
+                "Tüm bölgeyi tek bir geniş dikdörtgenle kapatmalıyız",
+                "Dikdörtgenlerin taban genişliklerini büyütmeliyiz",
+                "Sadece en kısa dikdörtgeni alıp diğerlerini silmeliyiz"
+              ],
+              "explanation": "Dikdörtgenler inceldikçe eğrinin üstünde taşan veya altında boş kalan köşe hataları hızla küçülür ve toplam gerçek alana yaklaşır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sürekli artan pozitif bir fonksiyon için her alt aralığın sağ ucunu yükseklik seçtiğimizde Riemann toplamı gerçek alandan biraz büyük (üstten tahmin) çıkar.",
+              "answer": true,
+              "explanation": "Fonksiyon sağa doğru yükseldiği için her dilimin sağ ucu o dilimdeki en yüksek değerdir; dikdörtgenler eğrinin biraz üstüne taşar ve üstten tahmin verir."
+            },
+            {
+              "type": "info",
+              "title": "Sol Uç, Sağ Uç ve Sonsuz Dilim Limiti",
+              "body": "Artan bir eğride sol uç yüksekliği seçilirse dikdörtgenler eğrinin içinde kalır (alttan tahmin); sağ uç seçilirse biraz dışarı taşar (üstten tahmin). Gerçek alan her zaman bu ikisinin arasındadır. Dikdörtgen sayısı sonsuza giderken ($n \\to \\infty$, genişlik $\\Delta x \\to 0$) iki tahmin de aynı gerçek alanda buluşur.",
+              "example": "$f(x) = 2x$ için $[0, 4]$ aralığındaki gerçek üçgen alanı $\\frac{4 \\cdot 8}{2} = 16$'dır; sol toplam $12$, sağ toplam $20$ verir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Riemann toplamı fikri neden doğrudan limit kavramına dayanır?",
+              "back": "Sonlu sayıda dikdörtgen her zaman küçük bir yaklaşım hatası bırakır. Dikdörtgen sayısı sonsuza ($n \\to \\infty$) ve taban genişliği sıfıra ($\\Delta x \\to 0$) giderken alınan limit, tam (kesin) alanı verir."
+            },
+            {
+              "type": "multi",
+              "question": "$[0, 4]$ aralığında $4$ eşit genişlikli dikdörtgen kullanıldığında hangileri doğrudur?",
+              "answers": [
+                "Her dikdörtgenin taban genişliği $\\Delta x = \\frac{4 - 0}{4} = 1$ birimdir",
+                "Alt aralıklar $[0,1], [1,2], [2,3]$ ve $[3,4]$ olur",
+                "Her dikdörtgenin alanı $\\Delta x \\cdot \\text{yükseklik}$ ile hesaplanır"
+              ],
+              "distractors": [
+                "Her dikdörtgenin genişliği $4$ birimdir",
+                "Dikdörtgen sayısı $4$'ten $40$'a çıkarsa hata büyür"
+              ],
+              "explanation": "Toplam uzunluk $4$ birim $4$ eşit parçaya bölününce $\\Delta x = 1$ çıkar ve her parça kendi yüksekliğiyle çarpılıp toplanır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Üçüncü ünitedeki limit fikriyle bağ kur: Riemann toplamında dikdörtgenlerin genişliği $\\Delta x \\to 0$ iken ne elde edilir?",
+              "answer": "Eğri altındaki kesin (tam) alan değeri",
+              "distractors": [
+                "Eğrinin o aralıktaki en yüksek noktası",
+                "Her zaman sıfır sayısı",
+                "Yalnızca dikdörtgenlerden birinin çevresi"
+              ],
+              "explanation": "Tıpkı kirişten teğete geçerken $h \\to 0$ limiti kullanmamız gibi, dikdörtgenlerden tam alana geçerken de $\\Delta x \\to 0$ limitini kullanırız."
+            },
+            {
+              "type": "fill",
+              "text": "Artan pozitif bir fonksiyonda {{sağ}} uç dikdörtgenleri gerçek alandan büyük, {{sol}} uç dikdörtgenleri ise gerçek alandan küçük tahmin üretir.",
+              "distractors": [
+                "üst",
+                "alt"
+              ],
+              "explanation": "Artan fonksiyonda her aralığın en büyük değeri sağ uçta, en küçük değeri sol uçta yer alır."
+            },
+            {
+              "type": "order",
+              "question": "Bir $[a, b]$ aralığında $n$ eşit dikdörtgenle Riemann toplamı hesaplama sırasını diz.",
+              "items": [
+                "Aralığı $n$ eşit parçaya bölerek genişliği bul: $\\Delta x = \\frac{b - a}{n}$",
+                "Her alt aralıkta yükseklik için örnek nokta (sol veya sağ uç) seç",
+                "Her dikdörtgenin alanını $\\Delta x \\cdot f(x_i)$ olarak hesapla",
+                "Tüm dikdörtgen alanlarını toplayarak yaklaşık toplam alanı bul"
+              ],
+              "explanation": "Önce dilim genişliği belirlenir, sonra her dilimin yüksekliği ve alanı hesaplanıp hepsi toplanır."
+            },
+            {
+              "type": "number",
+              "question": "Grafikte $f(x) = 2x$ doğrusu için $[0, 4]$ aralığındaki $4$ adet $1$ birim genişlikli sağ-uç dikdörtgeninin yükseklikleri görülüyor. Bu $4$ dikdörtgenin alanları toplamı kaçtır?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "birim²",
+              "hint": "Her dikdörtgenin tabanı 1 birim; grafikteki 4 yüksekliği topla.",
+              "solution": "Taban genişliği Δx = 1\nYükseklikler = 2, 4, 6, 8\nToplam alan = 1*(2 + 4 + 6 + 8) = 20 birim²",
+              "explanation": "Taban genişliği $1$ olduğundan toplam alan doğrudan yükseklikler toplamıdır: $2 + 4 + 6 + 8 = 20$ birim$^2$.",
+              "chart": {
+                "type": "bar",
+                "title": "f(x) = 2x Altında 4 Eşit Dikdörtgen (Sağ Uç, Δx = 1)",
+                "labels": [
+                  "[0,1]",
+                  "[1,2]",
+                  "[2,3]",
+                  "[3,4]"
+                ],
+                "values": [
+                  2,
+                  4,
+                  6,
+                  8
+                ],
+                "x": "Alt Aralık",
+                "y": "Dikdörtgen Yüksekliği"
+              }
+            },
+            {
+              "type": "number",
+              "question": "$f(x) = 2x$ doğrusunun $[0, 4]$ aralığında $x$ ekseniyle oluşturduğu dik üçgenin tabanı $4$, yüksekliği $f(4) = 8$ birimdir. Bu üçgenin gerçek (tam) alanı kaç birimkaredir?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "birim²",
+              "hint": "Üçgen alanı = (taban * yükseklik) / 2.",
+              "solution": "Taban = 4, Yükseklik = f(4) = 8\nGerçek alan = (4 * 8) / 2 = 16 birim²\n(Dikkat: Sağ Riemann 20, sol Riemann 12 idi; tam ortası 16!)",
+              "explanation": "$\\frac{4 \\cdot 8}{2} = 16$ birim$^2$. Dikkat edersen sağ toplam ($20$) üstten, sol toplam ($0+2+4+6=12$) alttan tahmin etti; gerçek alan tam ortada $16$ çıktı!"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Ters Türev: Türevden Geriye Gitmek",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Geri Sarma Düğmesi: Ters Türev Nedir?",
+              "body": "Türev almayı bir ileri adım gibi düşünürsen, ters türev (belirsiz integral) geri sarma düğmesidir: 'Hangi $F(x)$ fonksiyonunun türevi bana verilen $f(x)$'i verir?' sorusunu yanıtlar ve $\\int f(x)\\,dx = F(x) + C$ yazılır. Sabitlerin türevi $0$ olduğu için sonuna her zaman $+C$ sabiti eklenir.",
+              "example": "$(x^2)' = 2x$, $(x^2 + 5)' = 2x$ ve $(x^2 - 9)' = 2x$ olduğundan $\\int 2x\\,dx = x^2 + C$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hem $x^2 + 3$ hem de $x^2 - 10$ fonksiyonları, $f(x) = 2x$ fonksiyonunun birer ters türevidir.",
+              "answer": true,
+              "explanation": "İkisinin de türevi $2x$'tir çünkü $+3$ ve $-10$ sabitlerinin türevi sıfırdır. İşte belirsiz integraldeki $+C$ sabiti tüm bu ailenin tamamını tek seferde temsil eder."
+            },
+            {
+              "type": "choice",
+              "question": "Türevi $f(x) = 3x^2$ olan genel ters türev (belirsiz integral) $\\int 3x^2\\,dx$ hangisidir?",
+              "answer": "$x^3 + C$",
+              "distractors": [
+                "$6x + C$",
+                "$3x^3 + C$",
+                "$x^2 + C$"
+              ],
+              "explanation": "Sağlamasını türevle yapalım: $(x^3 + C)' = 3x^2$. Tam olarak başlangıçtaki ifadeyi geri verdi!"
+            },
+            {
+              "type": "info",
+              "title": "Ters Kuvvet Kuralı ve Sağlama Alışkanlığı",
+              "body": "Kuvvet türevinde üssü başa indirip $1$ azaltıyorduk; ters türevde tam tersini yaparız: üssü $1$ artırıp yeni üsse böleriz: $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ ($n \\neq -1$). Sabit bir $k$ sayısının ters türevi ise $kx + C$ olur. En güzel yanı: bulduğun cevabın türevini alarak doğruluğunu anında test edebilirsin!",
+              "example": "$\\int x^3\\,dx = \\frac{x^4}{4} + C$. Kontrol: $\\left(\\frac{x^4}{4}\\right)' = \\frac{4x^3}{4} = x^3$."
+            },
+            {
+              "type": "match",
+              "question": "Her belirsiz integrali doğru ters türeviyle eşleştir.",
+              "pairs": [
+                [
+                  "$\\int 5\\,dx$",
+                  "$5x + C$"
+                ],
+                [
+                  "$\\int 2x\\,dx$",
+                  "$x^2 + C$"
+                ],
+                [
+                  "$\\int x^2\\,dx$",
+                  "$\\frac{x^3}{3} + C$"
+                ],
+                [
+                  "$\\int 4x^3\\,dx$",
+                  "$x^4 + C$"
+                ]
+              ],
+              "explanation": "Sağ sütundaki her ifadenin türevini aldığında sol sütundaki integral içindeki fonksiyonu geri elde edersin."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Dördüncü ünitedeki türev kurallarıyla sağlamasını yap: $\\int (4x + 3)\\,dx$ hangisine eşittir?",
+              "answer": "$2x^2 + 3x + C$",
+              "distractors": [
+                "$4x^2 + 3x + C$",
+                "$4 + C$",
+                "$2x^2 + 3 + C$"
+              ],
+              "explanation": "$(2x^2 + 3x + C)' = 4x + 3$. Katsayıyı yeni üs olan $2$'ye bölmeyi unutmazsak ($4/2 = 2$) sonuç hatasız çıkar."
+            },
+            {
+              "type": "fill",
+              "text": "$\\int x^n\\,dx$ ters kuvvet kuralında ($n \\neq -1$) üs $1$ {{artırılır}} ve ifade yeni üsse {{bölünür}}.",
+              "distractors": [
+                "azaltılır",
+                "çarpılır"
+              ],
+              "explanation": "Türevin tam tersi olarak önce $n$'i $n+1$ yapar, sonra $n+1$'e böleriz: $\\frac{x^{n+1}}{n+1} + C$."
+            },
+            {
+              "type": "build",
+              "question": "$\\int (3x^2 + 2x + 1)\\,dx$ belirsiz integralinin sonucunu doğru parçalarla oluştur.",
+              "answer": [
+                "x^3",
+                "+ x^2",
+                "+ x",
+                "+ C"
+              ],
+              "distractors": [
+                "3x^3",
+                "6x"
+              ],
+              "explanation": "Terim terim ters türev alırız: $\\int 3x^2\\,dx = x^3$, $\\int 2x\\,dx = x^2$, $\\int 1\\,dx = x$ ve sonuna $+ C$ eklenir."
+            },
+            {
+              "type": "type",
+              "question": "Türevi $f(x)$ fonksiyonunu veren $F(x)$ fonksiyonuna ne ad verilir? (İki kelime)",
+              "answer": "ters türev",
+              "accept": [
+                "ters türev",
+                "ters turev",
+                "Ters türev",
+                "Ters turev",
+                "ilkel fonksiyon"
+              ],
+              "explanation": "$F'(x) = f(x)$ şartını sağlayan $F(x)$ fonksiyonuna ters türev (ilkel fonksiyon) denir."
+            },
+            {
+              "type": "number",
+              "question": "$F'(x) = 2x + 1$ ve $F(0) = 5$ koşulları veriliyor. $F(x) = x^2 + x + C$ ters türevinde $C$ sabiti kaçtır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "F(0) = 0^2 + 0 + C = 5 eşitliğinden C'yi bul.",
+              "solution": "F(x) = x^2 + x + C\nF(0) = 0 + 0 + C = 5\nC = 5",
+              "explanation": "Bir başlangıç noktası verildiğinde belirsiz $+C$ sabiti kesinleşir: $F(0) = C = 5$, yani $F(x) = x^2 + x + 5$."
+            },
+            {
+              "type": "number",
+              "question": "Yukarıdaki $F(x) = x^2 + x + 5$ fonksiyonu için $F(3)$ değeri kaçtır?",
+              "answer": 17,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "x yerine 3 yazıp 3^2 + 3 + 5 işlemini hesapla.",
+              "solution": "F(3) = 3^2 + 3 + 5\n= 9 + 3 + 5 = 17",
+              "explanation": "$F(3) = 9 + 3 + 5 = 17$ bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Belirli İntegral ve Kalkülüsün Temel Teoremi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kalkülüsün Büyük Köprüsü: Temel Teorem",
+              "body": "İlk bakışta eğri altı alan (dikdörtgen toplamı) ile teğet eğimi (türev) bambaşka konular gibi durur. Kalkülüsün Temel Teoremi bu ikisini birleştirir: $F$, $f$'nin bir ters türevi ise $[a, b]$ aralığındaki kesin alan (belirli integral) sadece iki uçtaki farkla bulunur: $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+              "example": "$\\int_0^4 2x\\,dx = \\left[x^2\\right]_0^4 = 4^2 - 0^2 = 16$ (az önce bulduğumuz üçgen alanıyla birebir aynı!)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Belirli integral $\\int_a^b f(x)\\,dx = F(b) - F(a)$ hesaplanırken $+C$ sabiti birbirini götürdüğü için sonuca etki etmez.",
+              "answer": true,
+              "explanation": "$(F(b) + C) - (F(a) + C) = F(b) - F(a)$ olduğundan $+C$ sabiti belirli integralde otomatik olarak sadeleşir."
+            },
+            {
+              "type": "choice",
+              "question": "$\\int_1^3 2x\\,dx$ belirli integralinin değeri kaçtır?",
+              "answer": "$8$",
+              "distractors": [
+                "$9$",
+                "$4$",
+                "$6$"
+              ],
+              "explanation": "$2x$'in ters türevi $F(x) = x^2$'dir. Temel Teoreme göre $F(3) - F(1) = 3^2 - 1^2 = 9 - 1 = 8$ bulunur."
+            },
+            {
+              "type": "info",
+              "title": "İşaretli (Net) Alan Sezgisi",
+              "body": "Belirli integral aslında işaretli (net) alandır: eğri $x$ ekseninin üstündeyse ($f(x) > 0$) alana pozitif katkı yapar; $x$ ekseninin altındaysa ($f(x) < 0$) negatif katkı yapar. Örneğin yarısı üstte, eş yarısı altta kalan simetrik bir parçanın belirli integrali $0$ çıkabilir (net değişim sıfır).",
+              "example": "$\\int_{-2}^2 x\\,dx = \\left[\\frac{x^2}{2}\\right]_{-2}^2 = 2 - 2 = 0$; negatif ve pozitif üçgenler birbirini dengeler."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen belirli integralleri sonuçlarının işaretine göre sınıflandır.",
+              "categories": [
+                {
+                  "name": "Pozitif Sonuç",
+                  "items": [
+                    "0'dan 3'e x^2 integrali",
+                    "1'den 5'e 4 integrali"
+                  ]
+                },
+                {
+                  "name": "Sıfır Sonuç",
+                  "items": [
+                    "-2'den 2'ye x integrali",
+                    "3'ten 3'e (2x + 1) integrali"
+                  ]
+                },
+                {
+                  "name": "Negatif Sonuç",
+                  "items": [
+                    "0'dan 2'ye (-3) integrali",
+                    "1'den 4'e (-2x) integrali"
+                  ]
+                }
+              ],
+              "explanation": "$x$ ekseninin üstündeki eğriler pozitif, altındakiler negatif integral verir. Simetrik zıt alanlar veya sıfır genişlikli $[3, 3]$ aralığı ise $0$ verir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kalkülüsün Temel Teoremi neden devrim niteliğinde bir kısayoldur?",
+              "back": "Sonsuz tane ince dikdörtgenin alanını tek tek toplamak yerine yalnızca bir ters türev $F(x)$ bulup iki sınır değerinin farkını $F(b) - F(a)$ alarak kesin alana anında ulaşmamızı sağlar."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bu ünitenin ilk dersinde $f(x) = 2x$ için $[0, 4]$ üçgen alanını $16$ bulmuştuk. $\\int_0^4 2x\\,dx$ sonucu neden tam $16$ çıkar?",
+              "answer": "Çünkü $f(x) = 2x \\ge 0$ eğrisi altındaki $[0, 4]$ kesin alanı belirli integrale eşittir",
+              "distractors": [
+                "Çünkü $4$ dikdörtgenin sağ Riemann toplamı $16$'dır",
+                "Çünkü $f'(4) = 16$'dır",
+                "Çünkü rastlantısal olarak $4^2 = 16$ olmuştur"
+              ],
+              "explanation": "Belirli integral, sonsuz ince Riemann dikdörtgenlerinin limitidir; bu yüzden $f(x) \\ge 0$ olduğunda geometriyle bulunan kesin alanla birebir örtüşür."
+            },
+            {
+              "type": "order",
+              "question": "$\\int_1^2 3x^2\\,dx$ belirli integralini Kalkülüsün Temel Teoremiyle hesaplama adımlarını sırala.",
+              "items": [
+                "$f(x) = 3x^2$ için bir ters türev bul: $F(x) = x^3$",
+                "Üst sınır $x = 2$'yi yerine koy: $F(2) = 2^3 = 8$",
+                "Alt sınır $x = 1$'i yerine koy: $F(1) = 1^3 = 1$",
+                "Üst değerden alt değeri çıkar: $F(2) - F(1) = 8 - 1 = 7$"
+              ],
+              "explanation": "Temel Teorem adımları her zaman aynıdır: ters türev bul, üst sınır değerini hesapla, alt sınır değerini hesapla ve çıkar ($F(b) - F(a)$)."
+            },
+            {
+              "type": "build",
+              "question": "$\\int_0^3 x^2\\,dx$ belirli integralinin hesabını doğru parçalarla kur.",
+              "answer": [
+                "[ x^3 / 3 ] (0..3)",
+                "= 27/3 - 0/3",
+                "= 9"
+              ],
+              "distractors": [
+                "[ 2x ] (0..3)",
+                "= 6"
+              ],
+              "explanation": "$x^2$'nin ters türevi $\\frac{x^3}{3}$'tür. $x = 3$ için $\\frac{27}{3} = 9$, $x = 0$ için $0$ olduğundan sonuç $9 - 0 = 9$ olur."
+            },
+            {
+              "type": "number",
+              "question": "$\\int_0^2 (3x^2 + 1)\\,dx$ belirli integralinin değeri kaçtır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Ters türev F(x) = x^3 + x olur; F(2) - F(0) farkını hesapla.",
+              "solution": "F(x) = x^3 + x\nF(2) = 2^3 + 2 = 8 + 2 = 10\nF(0) = 0 + 0 = 0\nİntegral = 10 - 0 = 10",
+              "explanation": "Ters türev $F(x) = x^3 + x$ olduğundan $F(2) - F(0) = (8 + 2) - 0 = 10$."
+            },
+            {
+              "type": "number",
+              "question": "$\\int_1^4 5\\,dx$ belirli integralinin (tabanı $3$, yüksekliği $5$ olan dikdörtgenin alanı) değeri kaçtır?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "F(x) = 5x için F(4) - F(1) değerini bul veya dikdörtgen alanını hesapla.",
+              "solution": "F(x) = 5x\nF(4) - F(1) = 5*4 - 5*1 = 20 - 5 = 15",
+              "explanation": "Hem Temel Teorem ($20 - 5 = 15$) hem de dikdörtgen alanı ($3 \\cdot 5 = 15$) aynı sonucu verir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Vaka Uygulamaları: Hızdan Yola ve Maliyet Birikimi",
+          "context": "İki gerçek yaşam birikim vakasını belirli integralle çözüyoruz. Birinci vakada elektrikli bir bisiklet test pistinde hızını $v(t) = 2t + 4$ (m/sn) kuralıyla düzenli artırıyor; $t = 0$'dan $t = 3$. saniyeye kadar aldığı toplam yolu bulacağız. İkinci vakada küçük bir atölyenin birim başına ek (marjinal) üretim maliyeti $M'(x) = 3x^2 + 2$ (TL/adet) olarak modelleniyor; $0$'dan $2$ adede toplam değişken maliyet birikimini hesaplayıp tüm kursu birleştireceğiz.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Değişim Hızından Toplam Birikime",
+              "body": "Türev, toplam bir miktardan anlık değişim hızına gider (yol $\\to$ hız; toplam maliyet $\\to$ marjinal maliyet). İntegral ise tam tersini yapar: anlık değişim hızını belirli bir aralıkta toplayarak toplam birikimi bulur! Hız grafiğinin altındaki alan alınan yolu, su debisinin integrali depoda biriken suyu verir.",
+              "example": "$\\int_a^b v(t)\\,dt$ alınan net yolu; $\\int_a^b M'(x)\\,dx$ ise $a$'dan $b$'ye biriken toplam ek maliyeti verir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Pozitif hızla ilerleyen bir aracın hız-zaman grafiği altındaki alan, o zaman aralığında aracın aldığı toplam yola eşittir.",
+              "answer": true,
+              "explanation": "Hız, yolun türevidir ($s'(t) = v(t)$). Kalkülüsün Temel Teoremiyle $\\int_a^b v(t)\\,dt = s(b) - s(a)$, yani alınan toplam yolu verir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir musluktan akan suyun debisi (litre/dakika) $r(t)$ fonksiyonuyla veriliyor. $\\int_0^{10} r(t)\\,dt$ belirli integrali neyi hesaplar?",
+              "answer": "İlk $10$ dakikada depoda biriken toplam su miktarını (litre)",
+              "distractors": [
+                "$10$. dakikadaki anlık su akış hızını",
+                "Suyun sıcaklığındaki değişimi",
+                "Musluğun boru çapını"
+              ],
+              "explanation": "Akış hızının (birim zamandaki değişimin) zaman aralığındaki integrali, o sürede biriken toplam hacmi verir."
+            },
+            {
+              "type": "info",
+              "title": "Büyük Resim: Lineer Cebir ve Kalkülüs Birlikte",
+              "body": "Bu kursta modern matematiğin iki ana sütununu kurdun. Lineer cebir; vektörler, matrisler ve doğrusal sistemlerle veriyi ve dönüşümleri düzenli biçimde temsil eder. Kalkülüs ise limit, türev ve integralle değişimi, optimizasyonu ve toplam birikimi ölçer. Yapay zekâdan fiziğe her alanda bu iki araç omuz omuza çalışır.",
+              "example": "Bir yapay zekâ modeli veriyi vektör/matrisle işler, hatasını ise türevle adım adım en aza indirir!"
+            },
+            {
+              "type": "match",
+              "question": "(Kurs Sentezi) Beş ünitede öğrendiğin temel araçları ana görevleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Nokta çarpım (Ünite 1)",
+                  "İki vektörün dikliğini ve yön benzerliğini ölçer"
+                ],
+                [
+                  "Matris-vektör çarpımı (Ünite 2)",
+                  "Bir vektörü doğrusal dönüşümden geçirir"
+                ],
+                [
+                  "Limit (Ünite 3)",
+                  "Bir noktaya yaklaşırkenki hedef değeri yakalar"
+                ],
+                [
+                  "Türev (Ünite 4)",
+                  "Anlık değişim hızını ve tepe/çukur noktalarını bulur"
+                ],
+                [
+                  "Belirli integral (Ünite 5)",
+                  "Eğri altındaki alanı ve toplam birikimi hesaplar"
+                ]
+              ],
+              "explanation": "Beş ünitenin her biri farklı bir temel soruyu çözer ve birlikte bilim ile mühendisliğin ortak dilini oluştururlar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki soruları çözmek için türev mi yoksa integral mi kullanmamız gerektiğini ayır.",
+              "categories": [
+                {
+                  "name": "Türev Kullanılır (Anlık Hız / En İyi)",
+                  "items": [
+                    "Konum fonksiyonundan 3. saniyedeki anlık hızı bulmak",
+                    "Maliyet eğrisinin en dip noktasını bulmak",
+                    "Eğrinin bir noktadaki teğet eğimini hesaplamak"
+                  ]
+                },
+                {
+                  "name": "İntegral Kullanılır (Alan / Toplam Birikim)",
+                  "items": [
+                    "Hız fonksiyonundan ilk 3 saniyedeki yolu bulmak",
+                    "Marjinal maliyetten toplam ek maliyeti hesaplamak",
+                    "Eğri ile x ekseni arasındaki alanı ölçmek"
+                  ]
+                }
+              ],
+              "explanation": "Anlık oran, eğim ve ekstremum sorularında türev; toplam birikim ve alan sorularında ise integral kullanılır."
+            },
+            {
+              "type": "multi",
+              "question": "Vaka 1'deki bisikletin hızı $v(t) = 2t + 4$ (m/sn) için $[0, 3]$ aralığında hangileri doğrudur?",
+              "answers": [
+                "Başlangıç ($t = 0$) hızı $4$ m/sn, bitiş ($t = 3$) hızı $10$ m/sn'dir",
+                "$v(t)$'nin ters türevi (yol fonksiyonu adayı) $s(t) = t^2 + 4t$'dir",
+                "Alınan yol $\\int_0^3 (2t + 4)\\,dt$ integraliyle bulunur"
+              ],
+              "distractors": [
+                "Alınan yolu bulmak için $v(t)$'nin türevi olan $2$ hesaplanır",
+                "Bisiklet sabit hızla gitmektedir"
+              ],
+              "explanation": "$v(t) = 2t + 4$ zamanla artan bir hızdır; $v'(t) = 2$ ivmeyi verir, alınan yol ise $v(t)$'nin ters türevi $t^2 + 4t$'nin $[0, 3]$ farkıyla bulunur."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Birinci ve ikinci üniteden hatırlayalım: $\\vec{v} = (3, 4)$ vektörünü $\\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ matrisiyle çarparsak yeni vektörün uzunluğu kaç olur?",
+              "answer": "$10$",
+              "distractors": [
+                "$5$",
+                "$20$",
+                "$7$"
+              ],
+              "explanation": "Matris çarpımı $(6, 8)$ vektörünü verir; Pisagor ile uzunluğu $\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$ olur (başlangıçtaki $5$'in $2$ katı)."
+            },
+            {
+              "type": "fill",
+              "text": "Hızdan yola geçerken {{integral}}, yoldan anlık hıza geçerken ise {{türev}} kullanılır.",
+              "distractors": [
+                "matris",
+                "skaler"
+              ],
+              "explanation": "Türev ve integral birbirinin ters işlemleri olarak hareket problemlerinde yol ile hız arasında iki yönlü köprü kurar."
+            },
+            {
+              "type": "number",
+              "question": "Vaka 1: Hızı $v(t) = 2t + 4$ (m/sn) olan elektrikli bisikletin $t = 0$'dan $t = 3$. saniyeye kadar aldığı toplam yol $\\int_0^3 (2t + 4)\\,dt$ kaç metredir?",
+              "answer": 21,
+              "tolerance": 0,
+              "unit": "m",
+              "hint": "Ters türev s(t) = t^2 + 4t için s(3) - s(0) hesapla.",
+              "solution": "Ters türev: s(t) = t^2 + 4t\ns(3) = 3^2 + 4*3 = 9 + 12 = 21\ns(0) = 0\nToplam yol = 21 - 0 = 21 m",
+              "explanation": "$\\int_0^3 (2t + 4)\\,dt = \\left[t^2 + 4t\\right]_0^3 = (9 + 12) - 0 = 21$ metredir. Geometrik yamuk alanıyla da $\\frac{4+10}{2}\\cdot 3 = 21$ m doğrulanır!"
+            },
+            {
+              "type": "number",
+              "question": "Vaka 2: Marjinal maliyeti $M'(x) = 3x^2 + 2$ (TL/adet) olan atölyenin $x = 0$'dan $x = 2$ adede biriken toplam değişken maliyeti $\\int_0^2 (3x^2 + 2)\\,dx$ kaç TL'dir?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "TL",
+              "hint": "M'(x) = 3x^2 + 2 fonksiyonunun ters türevi M(x) = x^3 + 2x olur.",
+              "solution": "Ters türev: M(x) = x^3 + 2x\nM(2) = 2^3 + 2*2 = 8 + 4 = 12\nM(0) = 0\nToplam değişken maliyet = 12 - 0 = 12 TL",
+              "explanation": "$\\int_0^2 (3x^2 + 2)\\,dx = \\left[x^3 + 2x\\right]_0^2 = (8 + 4) - 0 = 12$ TL birikmiş değişken maliyet elde edilir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

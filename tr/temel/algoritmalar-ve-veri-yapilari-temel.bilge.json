@@ -1,0 +1,2868 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "algoritmalar-ve-veri-yapilari-temel",
+  "title": "Algoritmalar ve Veri Yapıları: Temel Seviye",
+  "description": "Günlük hayat benzetmeleriyle algoritma düşüncesinden dizilere, yığın-kuyruğa, özyinelemeye, ağaçlara ve harita graflarına sıfırdan temel giriş.",
+  "emoji": "🧩",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Algoritmik Düşünme ve Adım Sayma",
+    "Diziler, Arama ve Temel Sıralama",
+    "Yığın (Stack), Kuyruk (Queue) ve Sözlükler",
+    "Özyineleme (Recursion) ve Ağaç Yapısına Giriş",
+    "Günlük Hayat Grafları ve Problem Çözme Stratejileri"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Algoritmik Düşünme ve Adım Sayma",
+      "description": "Günlük tariflerden esinlenerek algoritma kurmayı, karar ve döngü adımlarını, en iyi-en kötü durum farkını ve hızlı-yavaş büyüme sezgisini keşfet.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Algoritma Nedir? Günlük Hayattan Tarifler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bir Yemek Tarifi Gibi: Algoritma",
+              "body": "**Algoritma**, bir problemi çözmek veya bir işi tamamlamak için izlenen **açık, sıralı ve sonlu** adımlar dizisidir. Tıpkı bir yemek tarifi gibi elinde başlangıç malzemeleri (**girdi**) vardır; adımları eksiksiz uyguladığında ortaya hazır bir sonuç (**çıktı**) çıkar.",
+              "example": "Girdi: Su, çay, demlik -> Adımlar: Suyu kaynat, çayı koy, 15 dakika demle -> Çıktı: Sıcak çay."
+            },
+            {
+              "type": "choice",
+              "question": "Günlük hayattan düşünüldüğünde aşağıdakilerden hangisi bir algoritmayı en doğru şekilde tanımlar?",
+              "answer": "Belirli bir hedefe ulaşmak için yazılmış açık, sıralı ve sonlu adımlar listesi",
+              "distractors": [
+                "Yalnızca süper bilgisayarlarda çalışabilen gizli matematiksel şifre",
+                "Sonu gelmeyen ve rastgele sırayla yapılan deneme yanılma süreci",
+                "İçinde sadece sayıların bulunduğu uzun bir hesap tablosu"
+              ],
+              "explanation": "Algoritma yalnızca bilgisayarlara özgü değildir; açık, sırası belli ve bir noktada biten her çözüm planı bir algoritmadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir yemek tarifindeki adımların sırasını değiştirmek sonucu hiçbir zaman etkilemez.",
+              "answer": false,
+              "explanation": "Sıra kritik önem taşır: Yumurtayı kırmadan tavaya koymaya çalışmak veya ocağı yakmadan pişmesini beklemek tarifi bozar."
+            },
+            {
+              "type": "match",
+              "question": "Algoritmanın temel kavramlarını yemek tarifi benzetmesiyle eşleştir:",
+              "pairs": [
+                [
+                  "Girdi",
+                  "Un, yumurta, süt gibi başlangıç malzemeleri"
+                ],
+                [
+                  "Adımlar",
+                  "Malzemeleri karıştırıp 20 dakika pişirme yönergeleri"
+                ],
+                [
+                  "Çıktı",
+                  "Fırından çıkan hazır kek"
+                ],
+                [
+                  "Sonluluk",
+                  "Tarifin belirli bir sürede bitip servis aşamasına ulaşması"
+                ]
+              ],
+              "explanation": "Her algoritma girdileri alır, net adımlarla işler ve sonlu sayıda işlemden sonra bir çıktı üretir."
+            },
+            {
+              "type": "info",
+              "title": "Açık ve Belirsiz Komut Farkı",
+              "body": "İnsanlar \"göz kararı tuz ekle\" ifadesini sezgisiyle anlayabilir ama bilgisayarlar tahmin yürütemez. İyi bir algoritmada her adım **net ve ölçülebilir** olmalıdır. Belirsiz ifadeler farklı kişilerin veya makinelerin farklı sonuçlar üretmesine yol açar.",
+              "example": "\"Biraz ısıt\" belirsizdir; \"180 derecede 12 dakika ısıt\" ise net ve algoritmiktir."
+            },
+            {
+              "type": "multi",
+              "question": "İyi tasarlanmış bir algoritmanın sahip olması gereken özellikler hangileridir?",
+              "answers": [
+                "Her adımın yoruma yer bırakmayacak kadar açık olması",
+                "Belirli ve sonlu sayıda adımda tamamlanması",
+                "Doğru girdilerle beklenen çıktıyı üretmesi"
+              ],
+              "distractors": [
+                "Adımlarının her çalışmada rastgele sırayla değişmesi",
+                "Hiç durmadan sonsuza kadar çalışmaya devam etmesi"
+              ],
+              "explanation": "Açıklık, sonluluk ve doğruluk temel algoritma nitelikleridir; rastgele sırayla veya sonsuza kadar süren süreçler güvenilir çözüm vermez."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen yönergeleri algoritmik açıdan net veya belirsiz olmalarına göre sınıflandır:",
+              "categories": [
+                {
+                  "name": "Net (Ölçülebilir) Adım",
+                  "items": [
+                    "Bardağa 200 ml su doldur",
+                    "Listede en baştaki sayıyı seç",
+                    "Tencereyi 10 dakika kaynat"
+                  ]
+                },
+                {
+                  "name": "Belirsiz Adım",
+                  "items": [
+                    "Kıvamı güzel olana kadar karıştır",
+                    "Göz kararı biraz şeker ekle",
+                    "İçinden geçen bir sayıyı al"
+                  ]
+                }
+              ],
+              "explanation": "Bilgisayarlar veya takipçiler aynı sonucu üretebilsin diye adımlar ölçülebilir miktarlar ve kesin kurallar içermelidir."
+            },
+            {
+              "type": "order",
+              "question": "Demlikte çay hazırlama algoritmasının adımlarını mantıklı sıraya diz:",
+              "items": [
+                "Çaydanlığın alt kısmına su doldur",
+                "Ocağı yak ve suyun kaynamasını bekle",
+                "Demliğe çay koyup üzerine kaynar su ekle",
+                "15 dakika demlenmesini bekle ve bardağa doldur"
+              ],
+              "explanation": "Önce su konur ve kaynatılır, ardından kaynar su çayla buluşturulur ve son olarak demlenip servis edilir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Bir algoritmaya başlangıçta verilen ham bilgilere {{girdi}}, adımlar tamamlandığında elde edilen sonuca ise {{çıktı}} denir.",
+              "distractors": [
+                "döngü",
+                "hata",
+                "süre"
+              ],
+              "explanation": "Algoritma, verilen girdileri belirli adımlardan geçirerek istenen çıktılara dönüştürür."
+            },
+            {
+              "type": "build",
+              "question": "İki sayının ortalamasını bulan basit bir algoritmanın adımlarını sırayla kur:",
+              "answer": [
+                "İki sayıyı al",
+                "Sayıları topla",
+                "Toplamı 2'ye böl",
+                "Sonucu göster"
+              ],
+              "distractors": [
+                "Sayıları rastgele değiştir",
+                "İşlemi hiç bitirme"
+              ],
+              "accept": [],
+              "explanation": "Ortalama almak için önce girdiler alınır, toplanır, eleman sayısı olan 2'ye bölünür ve çıktı olarak sunulur."
+            },
+            {
+              "type": "type",
+              "question": "Bir problemi çözmek için oluşturulan açık, sıralı ve sonlu adımlar dizisine ne ad verilir?",
+              "answer": "algoritma",
+              "accept": [
+                "Algoritma"
+              ],
+              "explanation": "Adım adım çözüm tarifine algoritma denir; sözcük 9. yüzyıl matematikçisi Harezmi'nin adından gelir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Karar Verme ve Tekrar Eden Adımlar (Koşul ve Döngü)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yol Ayrımı: Koşul (Karar) Adımı",
+              "body": "Gerçek hayatta her zaman düz bir çizgide ilerlemeyiz; duruma göre karar veririz. Algoritmalarda buna **koşul** (eğer-değilse) denir. Koşul doğruysa bir yol, yanlışsa başka bir yol seçilir. Böylece tek bir algoritma farklı durumlara akıllıca uyum sağlar.",
+              "example": "EĞER dışarıda yağmur yağıyorsa -> şemsiye al; DEĞİLSE -> güneş gözlüğü al."
+            },
+            {
+              "type": "choice",
+              "question": "Bir evden çıkış algoritmasında \"Eğer hava 10 dereceden soğuksa mont giy, değilse hırka giy\" ifadesi hangi yapıya örnektir?",
+              "answer": "Koşul (karar) yapısı",
+              "distractors": [
+                "Sonsuz döngü",
+                "Sabit çıktı",
+                "Sıralama adımı"
+              ],
+              "explanation": "Bir şartın doğruluğuna göre iki farklı eylemden birini seçmeye koşul (karar) yapısı denir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste gördüğümüz gibi, bir algoritmanın sonlu sayıda adımda bitmesi temel bir kuraldır.",
+              "answer": true,
+              "explanation": "Evet! Bir algoritma mutlaka belirli bir noktada durup sonuç üretmelidir; sonsuza kadar süren bir süreç geçerli bir algoritma değildir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Koşul (Eğer-Değilse) adımı bir algoritmada ne işe yarar?",
+              "back": "Bir şartın doğru ya da yanlış olmasına göre algoritmanın hangi yoldan ilerleyeceğine karar vermesini sağlar."
+            },
+            {
+              "type": "info",
+              "title": "Aynı İşi Tekrarlamak: Döngü ve Çıkış Şartı",
+              "body": "Sepetteki 20 elmayı yıkamak için \"elma yıka\" cümlesini 20 kez yazmak yerine **döngü** kurarız: \"Sepette elma kaldıkça bir elma al ve yıka.\" Her döngünün mutlaka bir **durma şartı** olmalıdır; yoksa algoritma **sonsuz döngüye** girer ve hiç bitmez.",
+              "example": "Şampuan şişesindeki \"Köpürt, durula, tekrarla\" talimatında durma şartı olmadığı için sonsuz döngü şakası yapılır."
+            },
+            {
+              "type": "categorize",
+              "question": "Günlük hayattaki adımları sıralı işlem, koşul veya döngü olarak grupla:",
+              "categories": [
+                {
+                  "name": "Koşul (Karar)",
+                  "items": [
+                    "Trafik ışığı kırmızıysa dur, yeşilse geç",
+                    "Şifre doğruysa kapıyı aç, yanlışsa uyar"
+                  ]
+                },
+                {
+                  "name": "Döngü (Tekrar)",
+                  "items": [
+                    "Tabaktaki çorba bitene kadar kaşıkla iç",
+                    "Sınıftaki tüm öğrencilerin yoklamasını tek tek al"
+                  ]
+                },
+                {
+                  "name": "Sıralı İşlem",
+                  "items": [
+                    "Bardağı al ve musluktan su doldur",
+                    "Defteri aç ve bugünün tarihini yaz"
+                  ]
+                }
+              ],
+              "explanation": "Kararlar şarta göre dallanır, döngüler bir şart bozulana dek tekrarlanır, sıralı işlemler ise bir kez arka arkaya uygulanır."
+            },
+            {
+              "type": "multi",
+              "question": "Bir döngünün sonsuz döngüye girmemesi için hangileri sağlanmalıdır?",
+              "answers": [
+                "Açık bir durma (çıkış) koşulunun tanımlanması",
+                "Her tekrarda durma koşuluna bir adım daha yaklaşılması"
+              ],
+              "distractors": [
+                "Döngünün içindeki adımların her seferinde iki katına çıkması",
+                "Hiçbir koşul yazılmadan sürekli başa dönülmesi"
+              ],
+              "explanation": "Durma şartı olmalı ve her turda bu şarta doğru ilerlenmelidir (örneğin sepetteki elma sayısı her adımda 1 azalmalıdır)."
+            },
+            {
+              "type": "order",
+              "question": "Kasada poşetteki tüm ürünleri okutma döngüsünü doğru sıraya diz:",
+              "items": [
+                "Sepette okutulmamış ürün var mı diye kontrol et",
+                "Varsa sıradaki ürünü al ve barkodunu okut",
+                "Ürünün fiyatını toplam tutara ekle",
+                "Sepet boşalana kadar ilk adıma geri dön"
+              ],
+              "explanation": "Önce devam şartı kontrol edilir, ardından ürün okutulup fiyata eklenir ve sepet boşalana dek başa dönülür."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Belirli bir şart sağlandığı sürece aynı adımları tekrarlayan yapıya {{döngü}}, durma şartı hiç sağlanmadığında ortaya çıkan hataya ise {{sonsuz döngü}} denir.",
+              "distractors": [
+                "girdi",
+                "çıktı",
+                "seçim"
+              ],
+              "explanation": "Döngüler tekrarlı işleri kısaltır, ancak çıkış koşuluna ulaşamayan döngüler sonsuz döngüye takılır."
+            },
+            {
+              "type": "number",
+              "question": "Bir sepette 12 elma var. Algoritma her turda sepetten 2 elma çıkarıp yıkıyor ve sepet boşalınca duruyor. Döngü toplam kaç tur çalışır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "tur",
+              "hint": "12 elma her turda 2'şer azalıyor.",
+              "solution": "1. Başlangıçta sepette 12 elma vardır.\n2. Her turda 2 elma yıkandığı için kalan elma 2 azalır.\n3. $12 / 2 = 6$ tur sonunda sepette 0 elma kalır ve döngü biter.",
+              "explanation": "Her turda 2 elma işlendiğinden $12 / 2 = 6$ turda sepet boşalır ve çıkış koşulu sağlanır."
+            },
+            {
+              "type": "build",
+              "question": "Bir kapı kilidi için şifre kontrol koşulunu doğru sırayla kur:",
+              "answer": [
+                "EĞER",
+                "girilen şifre doğruysa",
+                "kapıyı aç",
+                "DEĞİLSE hata göster"
+              ],
+              "distractors": [
+                "SONSUZA KADAR",
+                "şifreyi unut"
+              ],
+              "accept": [],
+              "explanation": "Koşul yapısı EĞER ile şartı sorar, doğruysa ilk eylemi, DEĞİLSE alternatif eylemi uygular."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Adım Sayma: En İyi, Ortalama ve En Kötü Durum",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Saniye Yerine Adım Saymak",
+              "body": "Bir algoritmanın ne kadar hızlı olduğunu saniyeyle ölçmek yanıltıcıdır; çünkü yeni bir bilgisayar aynı kodu eski bilgisayardan 10 kat hızlı çalıştırır. Bunun yerine algoritmanın yaptığı **temel adım sayısını** sayarız. Böylece hızı bilgisayardan bağımsız, adil biçimde kıyaslarız.",
+              "example": "100 kişilik yoklama listesinde tek tek isim kontrol etmek her bilgisayarda en fazla 100 karşılaştırma adımı sürer."
+            },
+            {
+              "type": "choice",
+              "question": "100 kişilik sırasız bir listede aradığın ismi baştan sona tek tek arıyorsun. Grafiğe göre en kötü durumda kaç kişi kontrol edilir?",
+              "answer": "100",
+              "distractors": [
+                "1",
+                "50",
+                "10"
+              ],
+              "explanation": "Grafikte görüldüğü gibi en kötü durumda (aranan isim en sonda veya listede hiç yoksa) 100 kişinin tamamı kontrol edilir.",
+              "chart": {
+                "type": "bar",
+                "title": "100 Kişilik Listede Tek Tek İsim Arama Adımları",
+                "labels": [
+                  "En İyi Durum",
+                  "Ortalama Durum",
+                  "En Kötü Durum"
+                ],
+                "values": [
+                  1,
+                  50,
+                  100
+                ],
+                "x": "Senaryo",
+                "y": "Kontrol Edilen Kişi Sayısı"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çantanın gözlerinde anahtar ararken anahtarı ilk baktığın gözde bulman, en iyi durum örneğidir.",
+              "answer": true,
+              "explanation": "İlk denemede sonuca ulaşmak mümkün olan en az adımı (1 adım) gerektirdiği için en iyi durumdur."
+            },
+            {
+              "type": "match",
+              "question": "Çantada anahtar arama senaryolarını durum türleriyle eşleştir:",
+              "pairs": [
+                [
+                  "En iyi durum",
+                  "Anahtarın baktığın ilk cepten çıkması"
+                ],
+                [
+                  "Ortalama durum",
+                  "Anahtarın ceplerin yaklaşık yarısına bakınca bulunması"
+                ],
+                [
+                  "En kötü durum",
+                  "Tüm ceplere baktıktan sonra anahtarın son cepte çıkması veya hiç olmaması"
+                ],
+                [
+                  "Adım sayma",
+                  "Algoritmanın hızını cihazdan bağımsız ölçme yöntemi"
+                ]
+              ],
+              "explanation": "Üç durum da aynı algoritmanın farklı şans/konum senaryolarındaki adım sayısını gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Neden En Kötü Duruma Odaklanırız?",
+              "body": "Trafikte bir sınava yetişirken \"her ışık yeşil yanarsa 10 dakika\" hesabına güvenmezsin; \"en yoğun hâlde 35 dakika\" diyerek yola çıkarsın. Bilgisayar biliminde de **en kötü durum** bize sağlam bir garanti verir: Algoritma bundan daha yavaş çalışmayacaktır.",
+              "example": "Bir uçak sisteminde en kötü durum süresini bilmek, kritik işlemin her şartta zamanında bitmesini garanti eder."
+            },
+            {
+              "type": "multi",
+              "question": "Algoritmaları saniye yerine adım sayısıyla karşılaştırmanın avantajları nelerdir?",
+              "answers": [
+                "Farklı hızlardaki bilgisayarlarda bile aynı sonucu vermesi",
+                "Veri büyüdükçe iş yükünün nasıl değiştiğini net göstermesi"
+              ],
+              "distractors": [
+                "Bilgisayarın pil ömrünü doğrudan iki katına çıkarması",
+                "Algoritmada döngü kullanma ihtiyacını tamamen ortadan kaldırması"
+              ],
+              "explanation": "Adım sayısı donanımdan bağımsızdır ve problemin büyüklüğüyle iş yükü arasındaki ilişkiyi şeffaf biçimde ortaya koyar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bilgisayar biliminde neden çoğunlukla en kötü durum analizi tercih edilir?",
+              "back": "Algoritmanın hiçbir girdide aşmayacağı kesin üst sınırı (garantiyi) gösterdiği için."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Sırasız bir listede aranan öğenin en başta bulunması {{en iyi durum}}, listede hiç bulunmaması ise {{en kötü durum}} olarak adlandırılır.",
+              "distractors": [
+                "sonsuz döngü",
+                "koşul adımı",
+                "rastgele çıktı"
+              ],
+              "explanation": "Aranan öğe ilk sırada çıkarsa yalnızca 1 adım, hiç yoksa listenin sonuna kadar tüm adımlar harcanır."
+            },
+            {
+              "type": "number",
+              "question": "Bir kütüphane rafında yan yana duran 40 sırasız kitap arasında aradığın roman hiç yok. Kitaplara baştan sona tek tek baktığında en kötü durumda kaç kontrol adımı yaparsın?",
+              "answer": 40,
+              "tolerance": 0,
+              "unit": "adım",
+              "hint": "Kitabın rafta olmadığından emin olmak için tüm kitaplara bakmalısın.",
+              "solution": "1. Rafta toplam 40 kitap vardır ve kitaplar sırasızdır.\n2. Aranan kitap rafta olmadığı için hiçbirine denk gelinmez.\n3. Emin olmak için 40 kitabın tamamı kontrol edilir: 40 adım.",
+              "explanation": "Sırasız bir koleksiyonda bir öğenin olmadığını kanıtlamak için her elemana bir kez bakmak gerekir."
+            },
+            {
+              "type": "order",
+              "question": "Aynı sırasız listede arama yaparken harcanan adım sayısını en azdan en çoğa sırala:",
+              "items": [
+                "En iyi durum (1 adım)",
+                "Ortalama durum (yaklaşık yarısı)",
+                "En kötü durum (tüm elemanlar)"
+              ],
+              "explanation": "En iyi durum en az adımı, ortalama durum orta düzeyde adımı, en kötü durum ise en fazla adımı gerektirir."
+            },
+            {
+              "type": "type",
+              "question": "Bir döngünün bitmeyip sonsuza kadar dönmemesi için mutlaka bulunması gereken kurala ne denir? (Önceki dersten hatırlatma: iki kelime, ... şartı)",
+              "answer": "durma şartı",
+              "accept": [
+                "durma sarti",
+                "çıkış şartı",
+                "cikis sarti",
+                "durma koşulu",
+                "durma kosulu"
+              ],
+              "explanation": "Her döngüde algoritmayı sonlandıran bir durma (çıkış) şartı bulunmalıdır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Hızlı ve Yavaş Büyüme Sezgisi: O(1), O(n) ve O(n²)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Büyük O (Big-O): Veri Büyüyünce Ne Olur?",
+              "body": "Küçük listelerde neredeyse her yöntem hızlı görünür. Asıl fark, veri sayısı ($n$) binlere çıktığında belli olur. **Büyük O (Big-O)** notasyonu, veri boyutu büyüdükçe en kötü durumdaki adım sayısının ne hızda tırmandığını özetleyen pratik bir etikettir.",
+              "example": "$O(1)$ sabit kalır, $O(n)$ veriyle doğru orantılı artar, $O(n^2)$ ise karesi kadar sıçrar."
+            },
+            {
+              "type": "choice",
+              "question": "Veri boyutu $n = 10$'dan $n = 100$'e (10 katına) çıktığında, grafiğe göre $O(n^2)$ karesel algoritmanın adım sayısı 100'den kaça fırlar?",
+              "answer": "10.000",
+              "distractors": [
+                "100",
+                "1.000",
+                "2.500"
+              ],
+              "explanation": "Grafikte $n = 100$ noktasında $O(n^2)$ eğrisi $100 \\times 100 = 10.000$ değerine ulaşır; veri 10 kat artınca iş 100 kat artmıştır.",
+              "chart": {
+                "type": "line",
+                "title": "Veri Sayısı (n) Arttıkça Adım Sayısı Karşılaştırması",
+                "labels": [
+                  "n = 10",
+                  "n = 20",
+                  "n = 50",
+                  "n = 100"
+                ],
+                "series": [
+                  {
+                    "name": "Sabit O(1)",
+                    "values": [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "name": "Doğrusal O(n)",
+                    "values": [
+                      10,
+                      20,
+                      50,
+                      100
+                    ]
+                  },
+                  {
+                    "name": "Karesel O(n²)",
+                    "values": [
+                      100,
+                      400,
+                      2500,
+                      10000
+                    ]
+                  }
+                ],
+                "x": "Veri Sayısı (n)",
+                "y": "Yaklaşık Adım Sayısı"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "1.000 sayfalık bir kitabın doğrudan en üstteki kapağını açmak, 50 sayfalık kitabın kapağını açmaktan 20 kat daha fazla adım gerektirir.",
+              "answer": false,
+              "explanation": "Sayfa sayısı kaç olursa olsun kapağı açmak her zaman tek bir adımdır; bu yüzden sabit zamanlıdır, yani $O(1)$."
+            },
+            {
+              "type": "categorize",
+              "question": "Günlük hayat işlerini büyüme hızlarına göre sınıflandır:",
+              "categories": [
+                {
+                  "name": "Sabit Zaman O(1)",
+                  "items": [
+                    "Sıradaki listenin en ilk satırını okumak",
+                    "Masadaki destenin en üstündeki kartı çekmek"
+                  ]
+                },
+                {
+                  "name": "Doğrusal Zaman O(n)",
+                  "items": [
+                    "Sınıftaki tüm öğrencilerin adlarını tek tek okumak",
+                    "Alışveriş fişindeki tüm kalemleri sırayla toplamak"
+                  ]
+                },
+                {
+                  "name": "Karesel Zaman O(n²)",
+                  "items": [
+                    "Salondaki her kişinin diğer herkesle tek tek tokalaşması",
+                    "Dağınık bir sepette her çorabı diğer tüm çoraplarla tek tek kıyaslamak"
+                  ]
+                }
+              ],
+              "explanation": "Veri sayısından bağımsız işler $O(1)$, tek geçişli işler $O(n)$, her öğeyi diğer her öğeyle kıyaslayan işler $O(n^2)$ büyür."
+            },
+            {
+              "type": "info",
+              "title": "İç İçe Döngü ve Çorap Eşleştirme Tuzağı",
+              "body": "Tek bir döngüyle 100 eşyaya bir kez bakmak $O(n)$ (100 adım) sürer. Ama bir döngünün içine başka bir döngü koyarsan (her çorap için kalan tüm çoraplara tek tek bakmak gibi) iş yükü $n \\times n$, yani $O(n^2)$ olur. Veri büyüdükçe bu fark devasa hâle gelir.",
+              "example": "10 kişi herkesle eşleşirse ~100 kıyaslama; 1.000 kişi eşleşirse ~1.000.000 kıyaslama gerekir!"
+            },
+            {
+              "type": "match",
+              "question": "Big-O ifadelerini sezgisel açıklamalarıyla eşleştir:",
+              "pairs": [
+                [
+                  "$O(1)$",
+                  "Veri miktarı artsa da adım sayısı değişmez (sabit)"
+                ],
+                [
+                  "$O(n)$",
+                  "Veri 2 katına çıkınca adım sayısı da yaklaşık 2 katına çıkar"
+                ],
+                [
+                  "$O(n^2)$",
+                  "Veri 2 katına çıkınca adım sayısı yaklaşık 4 katına çıkar"
+                ],
+                [
+                  "$n$",
+                  "Algoritmanın işlediği toplam öğe (veri) sayısı"
+                ]
+              ],
+              "explanation": "Big-O sembolleri veri sayısı $n$ arttıkça adım sayısının büyüme karakterini özetler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Veri boyutu 5 katına çıktığında doğrusal ve karesel algoritmaların adım sayısı nasıl değişir?",
+              "back": "Doğrusal O(n) algoritmanın adımları 5 katına çıkarken, karesel O(n²) algoritmanın adımları 5 × 5 = 25 katına çıkar."
+            },
+            {
+              "type": "order",
+              "question": "Büyük veriler için en hızlıdan (en az adım) en yavaşa (en çok adım) doğru büyüme hızlarını sırala:",
+              "items": [
+                "Sabit zaman: O(1)",
+                "Doğrusal zaman: O(n)",
+                "Karesel zaman: O(n²)"
+              ],
+              "explanation": "Büyük $n$ değerlerinde sabit zaman en hızlıdır; ardından doğrusal zaman gelir; karesel zaman ise en hızlı şişen ve en yavaş olandır."
+            },
+            {
+              "type": "number",
+              "question": "Adım sayısı tam olarak $n^2$ olan bir algoritma, $n = 30$ öğelik bir veride kaç adım çalıştırır?",
+              "answer": 900,
+              "tolerance": 0,
+              "unit": "adım",
+              "hint": "30 sayısının karesini ($30 \\times 30$) hesapla.",
+              "solution": "1. Adım sayısı formülü: $n^2$.\n2. $n = 30$ değerini yerine koyalım: $30 \\times 30$.\n3. Sonuç: $900$ adım bulunur.",
+              "explanation": "Karesel büyümede $n = 30$ için $30^2 = 900$ adım gerçekleşir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Veri büyüklüğü ne olursa olsun tek hamlede biten işlemler {{sabit}} zamanlı, her elemanı diğer tüm elemanlarla karşılaştıran iç içe döngüler ise {{karesel}} zamanlı büyür.",
+              "distractors": [
+                "sonsuz",
+                "sıfır",
+                "rastgele"
+              ],
+              "explanation": "Tek hamlelik erişimler sabit $O(1)$, tüm ikili karşılaştırmalar ise karesel $O(n^2)$ karmaşıklığa sahiptir."
+            },
+            {
+              "type": "build",
+              "question": "Bir listedeki her sayının diğer tüm sayılarla karşılaştırıldığı $O(n^2)$ yapısını sırayla kur:",
+              "answer": [
+                "Dış döngü: ilk sayıyı seç",
+                "İç döngü: diğer tüm sayıları gez",
+                "İki sayıyı karşılaştır",
+                "Tüm çiftler bitince dur"
+              ],
+              "distractors": [
+                "Yalnızca ilk sayıya bak",
+                "Durma şartını sil"
+              ],
+              "accept": [],
+              "explanation": "Bir dış döngünün her turunda tüm listeyi gezen bir iç döngü çalıştığında toplam iş yükü $O(n^2)$ olur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Diziler, Arama ve Temel Sıralama",
+      "description": "Sıralı kutular hâlindeki dizileri, doğrusal ve ikili arama farkını, kabarcık ve seçmeli sıralamanın çalışma mantığını ve sıralama maliyetini öğren.",
+      "emoji": "🔎",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Dizi (Array) ve İndeks Mantığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yan Yana Numaralı Dolaplar: Dizi",
+              "body": "**Dizi (Array)**, aynı türden verileri bellekte yan yana dizilmiş numaralı kutularda saklayan temel veri yapısıdır. Bir spor salonundaki numaralı kilitli dolaplar gibi her kutunun bir sıra numarası (**indeks**) vardır. Bilgisayar biliminde indeksler neredeyse her zaman **0'dan** başlar!",
+              "example": "[\"Elma\", \"Armut\", \"Muz\"] dizisinde 0. indeks \"Elma\", 1. indeks \"Armut\", 2. indeks \"Muz\"dur."
+            },
+            {
+              "type": "choice",
+              "question": "İndekslemenin 0'dan başladığı `[\"Pazartesi\", \"Salı\", \"Çarşamba\", \"Perşembe\"]` dizisinde indeks 2 hangi güne karşılık gelir?",
+              "answer": "Çarşamba",
+              "distractors": [
+                "Salı",
+                "Perşembe",
+                "Pazartesi"
+              ],
+              "explanation": "Saymaya 0'dan başladığımızda 0 = Pazartesi, 1 = Salı ve 2 = Çarşamba olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İndeks numarasını bildiğin bir dizi elemanına doğrudan ulaşmak sabit zamanlıdır, yani $O(1)$ adımda gerçekleşir.",
+              "answer": true,
+              "explanation": "Dolaplar yan yana sıralı olduğu için bilgisayar başlangıç adresine indeksi ekleyerek tek hamlede doğrudan o kutuya gider."
+            },
+            {
+              "type": "flashcard",
+              "front": "Dizilerde indeks nedir ve genellikle kaçtan başlar?",
+              "back": "Bir elemanın dizideki konumunu gösteren sıra numarasıdır ve bilgisayar biliminde genellikle 0'dan başlar."
+            },
+            {
+              "type": "info",
+              "title": "Hızlı Erişim, Zahmetli Araya Ekleme",
+              "body": "Dizide 500. kutuyu açmak tek adımdır ($O(1)$). Ancak 1. sıraya yeni bir eleman sıkıştırmak istersen, arkasındaki tüm elemanları tek tek bir kutu sağa **kaydırman** gerekir. Eleman silerken de boşluğu kapatmak için sola kaydırma yapılır; bu da en kötü durumda $O(n)$ adım sürer.",
+              "example": "Sinema sırasında en başa yeni biri girerse, sıradaki herkes birer koltuk yana kaymak zorunda kalır."
+            },
+            {
+              "type": "categorize",
+              "question": "Dizi üzerindeki işlemleri hızlarına göre $O(1)$ (hızlı) ve $O(n)$ (kaydırma/tarama gerektiren) gruplarına ayır:",
+              "categories": [
+                {
+                  "name": "Hızlı İşlem O(1)",
+                  "items": [
+                    "İndeksi 7 olan elemanı doğrudan okumak",
+                    "Dizinin 0. indeksindeki değeri değiştirmek",
+                    "Boş yeri olan dizinin en sonuna yeni eleman eklemek"
+                  ]
+                },
+                {
+                  "name": "Yavaş İşlem O(n)",
+                  "items": [
+                    "Dizinin en başına yeni eleman ekleyip herkesi kaydırmak",
+                    "Dizinin ilk elemanını silip kalanları sola kaydırmak",
+                    "Sırasız dizide bir değerin yerini baştan sona aramak"
+                  ]
+                }
+              ],
+              "explanation": "Doğrudan indeks erişimi ve sona ekleme sabit $O(1)$ sürede biter; başa ekleme/silme kaydırma gerektirdiği için $O(n)$ sürer."
+            },
+            {
+              "type": "match",
+              "question": "Dizi kavramlarını günlük hayat karşılıklarıyla eşleştir:",
+              "pairs": [
+                [
+                  "Dizi (Array)",
+                  "Koridorda yan yana duran sabit numaralı kilitli dolaplar"
+                ],
+                [
+                  "İndeks",
+                  "Her dolabın kapısında yazan ve 0'dan başlayan numara"
+                ],
+                [
+                  "Doğrudan erişim",
+                  "14 numaralı dolaba diğerlerine bakmadan anında gitmek"
+                ],
+                [
+                  "Kaydırma maliyeti",
+                  "Sinema sırasının başına yeni biri gelince herkesin yana kayması"
+                ]
+              ],
+              "explanation": "Diziler yan yana yerleşimleri sayesinde rastgele erişimde mükemmeldir, ancak araya ekleme-silmede kaydırma maliyeti doğurur."
+            },
+            {
+              "type": "number",
+              "question": "`[\"Elma\", \"Armut\", \"Muz\", \"Kiraz\", \"Çilek\"]` dizisinde indeksler 0'dan başlıyor. \"Kiraz\" elemanının indeks numarası kaçtır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "Elma = 0, Armut = 1 şeklinde saymaya devam et.",
+              "solution": "1. İndeks 0 -> Elma\n2. İndeks 1 -> Armut, İndeks 2 -> Muz\n3. İndeks 3 -> Kiraz bulunur.",
+              "explanation": "0'dan başlayan indekslemede 4. sıradaki \"Kiraz\" elemanının indeksi 3'tür."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Dizide elemanların konumunu gösteren sıra numarasına {{indeks}} denir; dizinin başına yeni bir eleman eklerken diğer elemanları hareket ettirmeye ise {{kaydırma}} denir.",
+              "distractors": [
+                "döngü",
+                "çıktı",
+                "bölme"
+              ],
+              "explanation": "İndeks doğrudan erişimi sağlar; başa veya araya ekleme yapıldığında yer açmak için diğer öğeler kaydırılır."
+            },
+            {
+              "type": "build",
+              "question": "Dolu bir sinema sırasının en başına yeni bir izleyici ekleme (kaydırma) adımlarını sırayla kur:",
+              "answer": [
+                "En sondaki kişiden başla",
+                "Herkesi bir koltuk sağa kaydır",
+                "Boşalan 0. koltuğa yeni kişiyi oturt"
+              ],
+              "distractors": [
+                "0. koltuğun üstüne doğrudan otur",
+                "Tüm koltukları sil"
+              ],
+              "accept": [],
+              "explanation": "Veri kaybetmemek için önce sondan başlayarak elemanlar sağa kaydırılır, en son açılan başa yeni eleman konur."
+            },
+            {
+              "type": "type",
+              "question": "Bir dizide veri boyutu $n$ ne kadar büyürse büyüsün indeksi bilinen elemana ulaşmanın zaman türü nedir? (1. Üniteden hatırlatma: tek kelime, ... zaman)",
+              "answer": "sabit",
+              "accept": [
+                "Sabit",
+                "sabit zaman",
+                "Sabit zaman"
+              ],
+              "explanation": "İndeksle doğrudan erişim eleman sayısından bağımsız olarak tek hamlede bittiği için sabit zamanlıdır ($O(1)$)."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Doğrusal Arama ve İkili Arama (O(log n))",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dağınık Masada Tek Tek: Doğrusal Arama",
+              "body": "**Doğrusal arama (Linear Search)**, bir listenin en başından başlayıp aranan öğeyi bulana kadar her elemana sırayla bakmaktır. Listenin sıralı olmasına hiç gerek yoktur; ancak 1.000 kişilik listede aranan isim en sondaysa en kötü durumda 1.000 adım ($O(n)$) sürer.",
+              "example": "Karışık duran 50 sınav kağıdı arasında kendi kağıdını baştan sona tek tek çevirerek aramak."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Doğrusal arama yönteminin çalışabilmesi için listenin mutlaka küçükten büyüğe sıralı olması gerekir.",
+              "answer": false,
+              "explanation": "Doğrusal arama her elemana sırayla baktığı için dağınık (sırasız) listelerde de sorunsuz çalışır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte liste uzunluğu 1024'e çıktığında doğrusal arama en fazla 1024 adım sürerken, ikili arama en fazla kaç adım sürer?",
+              "answer": "10",
+              "distractors": [
+                "512",
+                "128",
+                "32"
+              ],
+              "explanation": "Grafikte görüldüğü gibi 1024 elemanlı sıralı listede her adımda yarısı elendiği için ikili arama en fazla 10 adımda ($2^{10} = 1024$) biter!",
+              "chart": {
+                "type": "line",
+                "title": "Doğrusal Arama O(n) vs İkili Arama O(log n)",
+                "labels": [
+                  "8",
+                  "32",
+                  "128",
+                  "512",
+                  "1024"
+                ],
+                "series": [
+                  {
+                    "name": "Doğrusal Arama",
+                    "values": [
+                      8,
+                      32,
+                      128,
+                      512,
+                      1024
+                    ]
+                  },
+                  {
+                    "name": "İkili Arama",
+                    "values": [
+                      3,
+                      5,
+                      7,
+                      9,
+                      10
+                    ]
+                  }
+                ],
+                "x": "Liste Uzunluğu (n)",
+                "y": "En Fazla Adım Sayısı"
+              }
+            },
+            {
+              "type": "match",
+              "question": "İki arama yöntemini temel özellikleriyle eşleştir:",
+              "pairs": [
+                [
+                  "Doğrusal arama",
+                  "Sırasız listelerde bile çalışır; en kötü durumda $O(n)$"
+                ],
+                [
+                  "İkili arama",
+                  "Her hamlede kalan listenin yarısını eler; en kötü durumda $O(\\log n)$"
+                ],
+                [
+                  "Telefon rehberi benzetmesi",
+                  "Kitabı tam ortadan açıp harfe göre sağ veya sol yarıya gitmek"
+                ],
+                [
+                  "Sıralı olma şartı",
+                  "İkili aramanın doğru sonuç vermesi için zorunlu ön koşul"
+                ]
+              ],
+              "explanation": "İkili arama yalnızca sıralı veride çalışır ama her adımda arama alanını yarılayarak olağanüstü hız kazanır."
+            },
+            {
+              "type": "info",
+              "title": "Telefon Rehberi Sihri: İkili Arama ($O(\\log n)$)",
+              "body": "Kalın bir sözlükte \"M\" harfini ararken \"A\"dan tek tek başlamazsın; kitabı **tam ortadan** açarsın! Açtığın sayfa \"K\" ise sol yarıyı tamamen atıp sağ yarıya bakarsın. **İkili arama (Binary Search)** her adımda kalanı yarıya böler. Bu olağanüstü hıza **logaritmik zaman** ($O(\\log n)$) denir.",
+              "example": "Liste 1.000'den 2.000'e (iki katına) çıkınca ikili aramaya yalnızca 1 tek ekstra adım eklenir!"
+            },
+            {
+              "type": "multi",
+              "question": "İkili arama (Binary Search) hakkında hangileri doğrudur?",
+              "answers": [
+                "Listenin önceden sıralı olmasını zorunlu kılar",
+                "Her karşılaştırmada kalan elemanların yaklaşık yarısını eler",
+                "Büyük listelerde doğrusal aramadan kat kat daha az adım atar"
+              ],
+              "distractors": [
+                "Dağınık ve sırasız listelerde de hatasız sonuç verir",
+                "Her zaman ilk elemandan başlayıp tek tek ilerler"
+              ],
+              "explanation": "İkili arama ortadaki elemana bakarak tek hamlede yarısını elediği için ancak sıralı listelerde geçerlidir."
+            },
+            {
+              "type": "order",
+              "question": "Sıralı bir sayı listesinde 73 sayısını ikili aramayla bulma adımlarını sıraya diz:",
+              "items": [
+                "Mevcut aralığın tam ortasındaki sayıyı kontrol et",
+                "Ortadaki sayı 73'ten küçükse sol yarıyı tamamen ele",
+                "Kalan sağ yarının yeni ortasını bul ve tekrar karşılaştır",
+                "73'e ulaşınca veya aralık boşalınca aramayı bitir"
+              ],
+              "explanation": "İkili arama her turda orta noktaya bakar, yanlış yarıyı atar ve hedef bulunana ya da aralık tükenene dek tekrarlar."
+            },
+            {
+              "type": "number",
+              "question": "64 sayfalık sıralı bir katalogda her adımda kalan sayfa sayısı tam yarıya indiriliyor. 64 sayfadan 1 sayfaya inmek için kaç kez yarıya bölme yapılır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "bölme",
+              "hint": "64'ü 1'e ulaşana kadar sürekli 2'ye böl ve kaç kez böldüğünü say.",
+              "solution": "1. $64 \\to 32 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1$.\n2. Toplam bölme adımı sayılır: 6 kez ikiye bölünür.\n3. Yani $2^6 = 64$ olduğundan sonuç 6'dır.",
+              "explanation": "64 sayısı 6 kez ikiye bölündüğünde 1'e iner ($\\log_2 64 = 6$)."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "İkili aramanın doğru çalışabilmesi için dizinin mutlaka {{sıralı}} olması gerekir; bu yöntem her adımda kalan verinin {{yarısını}} eleyerek ilerler.",
+              "distractors": [
+                "dağınık",
+                "tamamını",
+                "ilk elemanını"
+              ],
+              "explanation": "Sıralı yapı sayesinde orta elemanla yapılan tek kıyaslama, arananın hangi yarıda olamayacağını kesinleştirir."
+            },
+            {
+              "type": "build",
+              "question": "1'den 100'e kadar tutulan bir sayıyı en az tahminde bulmak için ikili arama stratejisini kur:",
+              "answer": [
+                "Ortadan başla: 50 de",
+                "\"Daha büyük\" derse 1-50 arasını ele",
+                "Yeni orta olan 75'i söyle",
+                "Doğru sayı bulunana kadar yarılayarak devam et"
+              ],
+              "distractors": [
+                "1'den başlayıp tek tek 1, 2, 3 diye sor",
+                "Rastgele sayılar söyle"
+              ],
+              "accept": [],
+              "explanation": "Sayı tahmin oyununda her seferinde kalan aralığın tam ortasını seçmek en hızlı garanti yöntemdir."
+            },
+            {
+              "type": "type",
+              "question": "Bir dizide elemanların konumunu gösteren ve genellikle 0'dan başlayan sıra numarasına ne ad verilir? (Önceki dersten hatırlatma: tek kelime)",
+              "answer": "indeks",
+              "accept": [
+                "İndeks",
+                "index",
+                "Index"
+              ],
+              "explanation": "Dizilerdeki her kutunun 0'dan başlayan konum numarasına indeks denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Temel Sıralama: Seçmeli ve Kabarcık Sıralama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "En Küçüğü Seç, Başa Koy: Seçmeli Sıralama",
+              "body": "İkili arama gibi hızlı yöntemler için önce listeyi sıralamamız gerekir. **Seçmeli Sıralama (Selection Sort)** çok doğaldır: Elindeki dağınık iskambil kartlarına bak, **en küçük** olanı bul ve en başa koy. Sonra kalanlar içinden yine en küçüğünü bulup 2. sıraya koy; bitene kadar tekrarla!",
+              "example": "[9, 4, 7, 2] -> En küçük 2 başa geçer: [2, 4, 7, 9]."
+            },
+            {
+              "type": "choice",
+              "question": "Seçmeli sıralama algoritması her turda hangi temel işlemi yapar?",
+              "answer": "Sıralanmamış kısımdaki en küçük elemanı bulup o kısmın başına yerleştirir",
+              "distractors": [
+                "Yalnızca ilk ve son elemanı karşılaştırıp hemen durur",
+                "Tüm elemanları rastgele yeni kutulara dağıtır",
+                "Listeyi ortadan ikiye bölüp sağ yarısını siler"
+              ],
+              "explanation": "Seçmeli sıralama, kalan elemanlar arasında minimum değeri seçerek sırayla en baştaki doğru yerine koyar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste gördüğümüz ikili arama algoritması, sıralanmamış dağınık bir dizide doğrudan çalışabilir.",
+              "answer": false,
+              "explanation": "Hayır! İkili arama ancak sıralı listelerde çalışır; sıralama algoritmalarına ihtiyaç duymamızın en büyük nedenlerinden biri de budur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kabarcık sıralama (Bubble Sort) adını nereden alır?",
+              "back": "Yan yana duran komşu elemanlar karşılaştırılıp yer değiştirildikçe en büyük değerin her turda su kabarcığı gibi listenin en sonuna yükselmesinden alır."
+            },
+            {
+              "type": "info",
+              "title": "Komşuların Dansı: Kabarcık Sıralama ve $O(n^2)$",
+              "body": "**Kabarcık Sıralama (Bubble Sort)**, yan yana duran iki komşuyu kıyaslar; soldaki daha büyükse yerlerini değiştirir. Bir tur bittiğinde en büyük sayı mutlaka en sona oturur. Hem seçmeli hem kabarcık sıralama iç içe iki döngü kullandığından büyük listelerde **karesel** ($O(n^2)$) zaman alır.",
+              "example": "[5, 2, 4] dizisinde 5 ve 2 yer değişir -> [2, 5, 4]; sonra 5 ve 4 yer değişir -> [2, 4, 5]."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen özellikleri Seçmeli Sıralama ve Kabarcık Sıralama başlıklarına doğru dağıt:",
+              "categories": [
+                {
+                  "name": "Seçmeli Sıralama (Selection)",
+                  "items": [
+                    "Kalanlar içinden en küçüğünü seçip başa taşır",
+                    "Her turda en fazla 1 kez yer değiştirme (takas) yapar",
+                    "Beden dersinde en kısa öğrenciyi seçip en öne koymaya benzer"
+                  ]
+                },
+                {
+                  "name": "Kabarcık Sıralama (Bubble)",
+                  "items": [
+                    "Yalnızca yan yana duran komşuları karşılaştırır",
+                    "Her turda en büyük eleman adım adım en sona taşınır",
+                    "Tek turda çok sayıda komşu takası yapabilir"
+                  ]
+                }
+              ],
+              "explanation": "Seçmeli sıralama minimumu seçip başa koyar; kabarcık sıralama ise komşuları takas ederek maksimumu sona yükseltir."
+            },
+            {
+              "type": "match",
+              "question": "Sıralama kavramlarını açıklamalarıyla eşleştir:",
+              "pairs": [
+                [
+                  "Takas (Swap)",
+                  "İki elemanın listedeki yerlerini birbirleriyle değiştirmek"
+                ],
+                [
+                  "Tur (Pass)",
+                  "Algoritmanın listeyi baştan sona bir kez taraması"
+                ],
+                [
+                  "Seçmeli sıralama",
+                  "Her turda en küçük elemanı sıradaki baş konuma yerleştirme"
+                ],
+                [
+                  "$O(n^2)$ büyüme",
+                  "Hem seçmeli hem kabarcık sıralamanın en kötü durum maliyeti"
+                ]
+              ],
+              "explanation": "Temel sıralama algoritmaları turlar boyunca karşılaştırma ve takas yaparak diziyi düzene sokar."
+            },
+            {
+              "type": "order",
+              "question": "`[7, 3, 9, 1]` dizisinin Seçmeli Sıralama ile küçükten büyüğe adım adım sıralanışını sıraya diz:",
+              "items": [
+                "Başlangıç: [7, 3, 9, 1]",
+                "1. tur (en küçük 1 başa gelir): [1, 3, 9, 7]",
+                "2. tur (kalan en küçük 3 yerinde kalır): [1, 3, 9, 7]",
+                "3. tur (7 ile 9 yer değiştirir): [1, 3, 7, 9]"
+              ],
+              "explanation": "İlk turda 1 ile 7 takas edilir, ikinci turda 3 zaten en küçüktür, üçüncü turda 7 ile 9 yer değiştirerek dizi sıralanır."
+            },
+            {
+              "type": "number",
+              "question": "Kabarcık sıralamada 5 elemanlı `[8, 3, 6, 1, 4]` dizisinin ilk turunda yan yana duran komşular baştan sona karşılaştırılıyor. Bu ilk turda toplam kaç komşu karşılaştırması yapılır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "karşılaştırma",
+              "hint": "5 eleman yan yana durduğunda aralarında kaç tane komşu ikili vardır?",
+              "solution": "1. Komşu ikililer: (8-3), (3-6), (6-1), (1-4).\n2. 5 eleman arasında $5 - 1 = 4$ komşu çifti vardır.\n3. İlk turda toplam 4 karşılaştırma yapılır.",
+              "explanation": "$n$ elemanlı bir dizide yan yana duran komşu çifti sayısı $n - 1$'dir; 5 eleman için $5 - 1 = 4$ karşılaştırma olur."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Yan yana duran iki komşuyu kıyaslayarak büyük olanı sona doğru taşıyan yönteme {{kabarcık sıralama}}, kalanların içinden en küçüğünü seçip başa koyan yönteme ise {{seçmeli sıralama}} denir.",
+              "distractors": [
+                "ikili arama",
+                "doğrusal arama",
+                "sabit erişim"
+              ],
+              "explanation": "İki temel sıralama yöntemi de kolay anlaşılır ancak iç içe döngüler nedeniyle büyük verilerde $O(n^2)$ maliyetlidir."
+            },
+            {
+              "type": "build",
+              "question": "Kabarcık sıralamada iki komşu eleman için yapılan takas kararını doğru sırayla kur:",
+              "answer": [
+                "Soldaki ve sağdaki komşuya bak",
+                "EĞER soldaki > sağdaki ise",
+                "İkisinin yerini değiştir",
+                "Bir sonraki komşu çifte geç"
+              ],
+              "distractors": [
+                "Dizinin tamamını sil",
+                "Her zaman ilk elemanla değiştir"
+              ],
+              "accept": [],
+              "explanation": "Kabarcık sıralama yalnızca soldaki komşu sağdakinden büyük olduğunda yer değiştirir ve bir sağdaki çifte ilerler."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Ne Zaman Sıralamaya Değer? (Maliyet-Fayda Sezgisi)",
+          "context": "Bir okul kütüphanesinde sisteme yeni girilmiş 1.000 kitabın sırasız bir listesi var. Kütüphaneci iki strateji arasında kararsız: Ya hiçbir sıralama yapmadan her öğrencinin aradığı kitabı doğrusal aramayla (en kötü 1.000 adım) arayacak ya da listeyi hızlı bir yöntemle tek seferde sıralayıp (10.000 adım) sonraki her aramayı ikili aramayla (10 adım) yapacak.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ön Yatırım Mantığı: Sıralama Bedava Değildir",
+              "body": "İkili arama harika bir hız sunar ama listeyi önce **sıralamanın bir maliyeti** vardır. 1.000 kitaplık sırasız bir listede yalnızca **tek bir kitap** arayıp listeyi kapatacaksan, önce sıralamak zaman kaybıdır! Doğrusal arama 1.000 adımda işi hemen bitirir.",
+              "example": "Bir kez okuyacağın kağıt yığınını alfabetik dizmek yerine doğrudan göz gezdirmek daha hızlıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Kütüphane grafiğine göre, 1.000 kitaplık listede **100 kez** arama yapılacaksa hangi strateji daha az adım harcar ve yaklaşık kaç adım sürer?",
+              "answer": "Önce Sırala + 100 İkili Arama (11.000 adım)",
+              "distractors": [
+                "100 Doğrusal Arama (100.000 adım)",
+                "Önce Sırala + 1 İkili Arama (10.010 adım)",
+                "1 Doğrusal Arama (1.000 adım)"
+              ],
+              "explanation": "Grafikte görüldüğü gibi 100 doğrusal arama 100.000 adım sürerken, tek seferlik 10.000 adımlık sıralama + 100 adet 10 adımlık ikili arama yalnızca 11.000 adım sürer!",
+              "chart": {
+                "type": "bar",
+                "title": "1.000 Kitaplık Listede Toplam Adım: 1 Arama vs 100 Arama",
+                "labels": [
+                  "1 Doğrusal",
+                  "Sırala + 1 İkili",
+                  "100 Doğrusal",
+                  "Sırala + 100 İkili"
+                ],
+                "values": [
+                  1000,
+                  10010,
+                  100000,
+                  11000
+                ],
+                "x": "Strateji",
+                "y": "Yaklaşık Toplam Adım"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir veri listesinde yalnızca bir kez arama yapılacak olsa bile, önce sıralayıp sonra ikili arama yapmak her zaman daha hızlıdır.",
+              "answer": false,
+              "explanation": "Tek bir arama için sıralama maliyeti doğrusal aramadan çok daha yüksektir (10.010 adım vs 1.000 adım); sıralama ancak çok sayıda arama yapılacaksa kârlı olur."
+            },
+            {
+              "type": "multi",
+              "question": "Bir listeyi önceden sıralı tutmak hangi durumlarda büyük avantaj sağlar?",
+              "answers": [
+                "Aynı liste üzerinde gün içinde yüzlerce kez arama yapılacaksa",
+                "En küçük, en büyük veya ortanca değere sık sık bakılıyorsa",
+                "Listeye çok nadir yeni öğe eklenip sıkça okuma yapılıyorsa"
+              ],
+              "distractors": [
+                "Liste yalnızca bir kez aranıp hemen silinecekse",
+                "Saniyede binlerce kez karışık öğe eklenip hiç arama yapılmıyorsa"
+              ],
+              "explanation": "Sıralama yatırımı, liste sıkça arandığında veya sıralı raporlandığında kendini fazlasıyla amorti eder."
+            },
+            {
+              "type": "info",
+              "title": "Neredeyse Sıralı Listeler ve Akıllı Erken Durma",
+              "body": "Bazen bir liste zaten neredeyse sıralıdır (örneğin 1.000 kitabın sadece sonuna 1 yeni kitap eklenmiştir). Kabarcık sıralamaya \"Bir turda hiç yer değiştirme olmazsa dur\" kuralı eklersen, zaten sıralı bir listeyi **tek turda** ($O(n)$) fark edip bitirir. Algoritma seçerken verinin durumunu bilmek büyük güçtür!",
+              "example": "Hiç takas yapılmayan ilk tur, tüm komşuların zaten doğru sırada olduğunu kanıtlar."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki gerçek hayat senaryolarını en mantıklı stratejiye göre grupla:",
+              "categories": [
+                {
+                  "name": "Doğrudan Doğrusal Ara",
+                  "items": [
+                    "Tek seferlik çekiliş listesinde kendi adını 1 kez aramak",
+                    "Az önce gelen 15 mesaj içinde tek bir kelimeye bakmak",
+                    "Sürekli değişen ve tek sefer taranıp atılacak geçici liste"
+                  ]
+                },
+                {
+                  "name": "Önce Sırala + İkili Ara",
+                  "items": [
+                    "Binlerce öğrencinin günde yüzlerce kez baktığı okul sözlüğü",
+                    "Sabit kalan 10.000 ürünlü mağaza fiyat kataloğu",
+                    "Yıl boyu binlerce kez sorgulanacak şehir telefon rehberi"
+                  ]
+                }
+              ],
+              "explanation": "Tek seferlik veya çok küçük aramalarda doğrusal arama yeterlidir; çok tekrarlı aramalarda sıralama + ikili arama kazandırır."
+            },
+            {
+              "type": "match",
+              "question": "2. Ünitede öğrendiğin tüm temel yöntemleri en güçlü yönüyle eşleştir:",
+              "pairs": [
+                [
+                  "Dizi (İndeksli)",
+                  "Sıra numarası bilinen kutuya $O(1)$ sürede doğrudan gitmek"
+                ],
+                [
+                  "Doğrusal arama",
+                  "Sıralama maliyeti olmadan dağınık listede tek seferlik arama"
+                ],
+                [
+                  "İkili arama",
+                  "Sıralı listede $O(\\log n)$ hızıyla yarılaya yarılaya bulma"
+                ],
+                [
+                  "Kabarcık sıralama (erken durmalı)",
+                  "Zaten sıralı bir listeyi tek turda $O(n)$ sürede fark etmek"
+                ]
+              ],
+              "explanation": "Tek bir \"en iyi\" algoritma yoktur; verinin sıralı olup olmaması ve kaç kez aranacağı doğru seçimi belirler."
+            },
+            {
+              "type": "number",
+              "question": "Kütüphaneci 1.000 kitabı tek seferde 10.000 adımda sıralıyor. Ardından gelen 200 öğrencinin her biri için ikili aramayla 10'ar adım harcıyor. Toplam kaç adım yapılmış olur?",
+              "answer": 12000,
+              "tolerance": 0,
+              "unit": "adım",
+              "hint": "Tek seferlik sıralama adımına, 200 öğrencinin toplam arama adımını ekle.",
+              "solution": "1. Tek seferlik sıralama maliyeti: $10.000$ adım.\n2. 200 ikili arama maliyeti: $200 \\times 10 = 2.000$ adım.\n3. Toplam: $10.000 + 2.000 = 12.000$ adım.",
+              "explanation": "200 doğrusal arama 200.000 adım sürecekken, sırala + ikili ara stratejisi işi yalnızca 12.000 adımda bitirir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Bir listede yalnızca tek bir arama yapılacaksa önce sıralama yapmak yerine {{doğrusal arama}} kullanmak daha hızlıdır; ancak aynı liste yüzlerce kez aranacaksa önce sıralayıp {{ikili arama}} yapmak çok büyük zaman kazandırır.",
+              "distractors": [
+                "kabarcık takası",
+                "sonsuz döngü",
+                "sıfır indeks"
+              ],
+              "explanation": "Arama sayısı arttıkça başlangıçtaki sıralama maliyeti yüzlerce hızlı ikili aramaya bölünerek önemsizleşir."
+            },
+            {
+              "type": "order",
+              "question": "1.000 öğelik sabit bir listede çok sayıda arama yaparken izlenmesi gereken en verimli iş akışını sıraya diz:",
+              "items": [
+                "Listeyi başlangıçta bir kez sırala",
+                "Her yeni arama isteğinde listenin ortasına bak",
+                "Aranan değere göre ilgili yarıyı eleyerek devam et",
+                "Sonucu en fazla yaklaşık 10 adımda kullanıcıya döndür"
+              ],
+              "explanation": "Bir kerelik sıralama yatırımından sonra her sorgu logaritmik sürede hızla yanıtlanır."
+            },
+            {
+              "type": "type",
+              "question": "Erken durma özelliği eklenmiş kabarcık sıralamada, bir tur boyunca hiçbir eleman yer değiştirmezse listenin hangi durumda olduğu kesinleşir? (Tek kelime)",
+              "answer": "sıralı",
+              "accept": [
+                "sirali",
+                "Sıralı",
+                "Sirali"
+              ],
+              "explanation": "Tüm komşu çiftler zaten doğru sıradaysa hiç takas olmaz ve listenin tamamen sıralı olduğu kesinleşir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Yığın (Stack), Kuyruk (Queue) ve Sözlükler",
+      "description": "Tabak yığını, market kasası, tren vagonu ve rehber anahtarlarıyla yığın (LIFO), kuyruk (FIFO), bağlı liste ve sözlük veri yapılarını kavra.",
+      "emoji": "📚",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Yığın (Stack) ve LIFO Kuralı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tabak Yığını Mantığı: Yığın (Stack)",
+              "body": "Mutfakta üst üste dizilmiş temiz tabakları düşün: Yeni tabağı en üste koyarsın, yemek servisi yaparken de yine **en üstteki** tabağı alırsın! İşte bu kurala **LIFO** (Son Giren İlk Çıkar) ve bu veri yapısına **Yığın (Stack)** denir.",
+              "example": "Sırayla Kırmızı, Mavi, Sarı tabakları üst üste koyarsan, ilk alacağın tabak en son koyduğun Sarı olur."
+            },
+            {
+              "type": "choice",
+              "question": "Boş bir yığına sırayla önce \"A\", sonra \"B\", en son \"C\" kitapları konuyor. Yığından ilk çıkarılacak kitap hangisidir?",
+              "answer": "C",
+              "distractors": [
+                "A",
+                "B",
+                "Rastgele biri"
+              ],
+              "explanation": "Yığın LIFO (Son Giren İlk Çıkar) kuralıyla çalıştığı için en son eklenen \"C\" ilk olarak çıkarılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yığın yapısında hem ekleme hem çıkarma işlemleri yalnızca en üst uçtan yapıldığı için her ikisi de $O(1)$ sabit zamanda gerçekleşir.",
+              "answer": true,
+              "explanation": "Yığında kaç eleman olursa olsun sadece en tepeye erişildiği için kaydırma gerekmez ve işlem tek adımda ($O(1)$) biter."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yığın (Stack) yapısında push, pop ve peek işlemleri ne yapar?",
+              "back": "push en üste yeni eleman ekler, pop en üstteki elemanı çıkarır, peek ise çıkarmadan en üstteki elemana göz atar."
+            },
+            {
+              "type": "info",
+              "title": "Günlük Dijital Hayatta Yığın: Ctrl+Z ve Geri Tuşu",
+              "body": "Yığın sadece tabaklarda değil, her gün kullandığın uygulamalarda da yaşar! Bir metin belgesinde **Geri Al (Ctrl+Z)** tuşuna bastığında en son yaptığın işlem geri alınır. İnternet tarayıcındaki **Geri** tuşu da en son ziyaret ettiğin sayfadan bir öncekine döner.",
+              "example": "Sayfa 1 -> Sayfa 2 -> Sayfa 3 gezdin; Geri tuşuna basınca önce Sayfa 2'ye, sonra Sayfa 1'e dönersin."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri Yığın (LIFO) mantığına uygun gerçek hayat veya yazılım örnekleridir?",
+              "answers": [
+                "Yazı programında Geri Al (Ctrl+Z) tuşuyla son işlemi geri almak",
+                "İnternet tarayıcısında Geri tuşuyla en son açılan sayfadan geriye gitmek",
+                "Dar bir cips kutusundan her seferinde en üstteki cipsi almak"
+              ],
+              "distractors": [
+                "Fırın önünde sıraya giren müşterilerin geliş sırasına göre ekmek alması",
+                "Markette kasaya ilk gelen müşterinin ilk ödeme yapması"
+              ],
+              "explanation": "Geri Al, tarayıcı geçmişi ve dar cips kutusu en son giren öğenin ilk çıktığı LIFO yapılarıdır."
+            },
+            {
+              "type": "match",
+              "question": "Yığın terimlerini anlamlarıyla eşleştir:",
+              "pairs": [
+                [
+                  "LIFO",
+                  "Son Giren İlk Çıkar (Last In, First Out) kuralı"
+                ],
+                [
+                  "Push (Ekle)",
+                  "Yığının en üstüne yeni bir eleman koyma işlemi"
+                ],
+                [
+                  "Pop (Çıkar)",
+                  "Yığının en üstündeki elemanı alıp çıkarma işlemi"
+                ],
+                [
+                  "Peek (Göz at)",
+                  "En üstteki elemanı çıkarmadan sadece ne olduğuna bakma"
+                ]
+              ],
+              "explanation": "Bu üç temel işlem (push, pop, peek) yığının yalnızca tek bir ucundan çalışmasını sağlar."
+            },
+            {
+              "type": "order",
+              "question": "Boş bir yığına sırayla 10, 20, 30 ve 40 eklendi. Yığın boşalana kadar yapılan pop (çıkarma) işlemlerinde sayıların çıkış sırasını diz:",
+              "items": [
+                "40",
+                "30",
+                "20",
+                "10"
+              ],
+              "explanation": "En son giren 40 ilk çıkar; ardından sırasıyla 30, 20 ve en başta giren 10 yığından çıkar."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Yığın veri yapısında en üste eleman eklemeye {{push}}, en üstteki elemanı çıkarmaya ise {{pop}} denir.",
+              "distractors": [
+                "indeks",
+                "takas",
+                "bölme"
+              ],
+              "explanation": "Push yeni öğeyi yığının tepesine koyar, pop ise tepedeki öğeyi yığından alır."
+            },
+            {
+              "type": "type",
+              "question": "Yığın (Stack) veri yapısının \"Son Giren İlk Çıkar\" kuralını özetleyen 4 harfli İngilizce kısaltma nedir?",
+              "answer": "LIFO",
+              "accept": [
+                "lifo",
+                "Lifo"
+              ],
+              "explanation": "LIFO, \"Last In, First Out\" (Son Giren İlk Çıkar) ifadesinin baş harfleridir."
+            },
+            {
+              "type": "build",
+              "question": "Tarayıcıda sırayla Anasayfa -> Haberler -> Spor açıldıktan sonra 2 kez Geri tuşuna basıldığında yaşanan yığın akışını sırayla kur:",
+              "answer": [
+                "Anasayfa, Haberler, Spor yığına eklenir",
+                "1. Geri: Spor çıkar, Haberler açılır",
+                "2. Geri: Haberler çıkar, Anasayfa açılır"
+              ],
+              "distractors": [
+                "1. Geri: Anasayfa çıkar, Spor kalır",
+                "Tüm geçmiş rastgele karıştırılır"
+              ],
+              "accept": [],
+              "explanation": "Her Geri tıklaması yığının en üstündeki son sayfayı çıkarır ve bir alttaki sayfaya geri döner."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Kuyruk (Queue) ve FIFO Kuralı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Adil Bekleme Sırası: Kuyruk (Queue)",
+              "body": "Market kasasında ödeme bekleyen insanları düşün: Yeni gelen kişi **arkadan** sıraya girer, sırası gelen kişi ise **önden** çıkıp hizmet alır. Kim önce geldiyse o önce çıkar! Bu kurala **FIFO** (İlk Giren İlk Çıkar), bu veri yapısına da **Kuyruk (Queue)** denir.",
+              "example": "Sıraya önce Ali, sonra Burcu, sonra Can girerse kasadan ilk geçen Ali olur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ofis yazıcısına sırayla önce \"Fatura\", sonra \"Ödev\", en son \"Rapor\" belgeleri gönderiliyor. Yazıcı kuyruğu FIFO kuralıyla çalıştığına göre ilk basılacak belge hangisidir?",
+              "answer": "Fatura",
+              "distractors": [
+                "Rapor",
+                "Ödev",
+                "En kısa belge"
+              ],
+              "explanation": "Kuyruk FIFO (İlk Giren İlk Çıkar) mantığıyla işlediği için ilk gönderilen \"Fatura\" ilk olarak yazdırılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste gördüğümüz Yığın (Stack) ve bu dersteki Kuyruk (Queue) veri yapılarının ikisi de her zaman en son eklenen elemanı ilk olarak çıkarır.",
+              "answer": false,
+              "explanation": "Hayır! Yığın en son ekleneni (LIFO), Kuyruk ise en ilk ekleneni (FIFO) çıkarır; aralarındaki temel fark budur."
+            },
+            {
+              "type": "categorize",
+              "question": "Günlük hayat ve yazılım örneklerini Yığın (LIFO) veya Kuyruk (FIFO) olarak doğru gruba yerleştir:",
+              "categories": [
+                {
+                  "name": "Yığın (LIFO - Son Giren İlk Çıkar)",
+                  "items": [
+                    "Metin editöründe Geri Al (Ctrl+Z) geçmişi",
+                    "Üst üste dizilmiş lokanta tabakları",
+                    "Tarayıcıda Geri tuşuyla sayfa dönme"
+                  ]
+                },
+                {
+                  "name": "Kuyruk (FIFO - İlk Giren İlk Çıkar)",
+                  "items": [
+                    "Müşteri hizmetleri çağrı merkezinde bekleme hattı",
+                    "Yazıcıya gönderilen belgelerin basım sırası",
+                    "Bilet gişesi önünde bekleyen yolcular"
+                  ]
+                }
+              ],
+              "explanation": "Geri alma ve üst üste yığma işleri LIFO, adil bekleme ve sırayla hizmet alma işleri FIFO yapısındadır."
+            },
+            {
+              "type": "info",
+              "title": "İki Uçlu Akış: Arkadan Gir, Önden Çık",
+              "body": "Yığında tek bir açık uç (tepe) varken, kuyrukta **iki uç** vardır: **Arka (rear)** uçtan yeni öğe eklenir (**enqueue**), **ön (front)** uçtan sırası gelen öğe çıkarılır (**dequeue**). İyi tasarlanmış bir kuyrukta hem ekleme hem çıkarma $O(1)$ sabit zamanda yapılır.",
+              "example": "Bir tünelden geçen arabalar gibi: Yeni araç arka girişten girer, öndeki araç çıkıştan çıkar."
+            },
+            {
+              "type": "match",
+              "question": "Kuyruk ve yığın terimlerini doğru açıklamalarıyla eşleştir:",
+              "pairs": [
+                [
+                  "FIFO",
+                  "İlk Giren İlk Çıkar (First In, First Out) kuralı"
+                ],
+                [
+                  "Enqueue",
+                  "Kuyruğun arkasına yeni bir eleman ekleme işlemi"
+                ],
+                [
+                  "Dequeue",
+                  "Kuyruğun önündeki ilk elemanı çıkarma işlemi"
+                ],
+                [
+                  "LIFO (Yığın)",
+                  "En son eklenen elemanı ilk çıkaran karşıt kural"
+                ]
+              ],
+              "explanation": "Kuyrukta enqueue arkaya ekler, dequeue önden çıkarır; böylece adil geliş sırası korunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kuyruk ile Yığın arasındaki uç sayısı ve çıkarma kuralı farkı nedir?",
+              "back": "Yığında tek uç (tepe) kullanılır ve son giren ilk çıkar (LIFO); kuyrukta ise iki uç (arka giriş, ön çıkış) kullanılır ve ilk giren ilk çıkar (FIFO)."
+            },
+            {
+              "type": "order",
+              "question": "Müşteri hizmetleri hattına sırayla Deniz, Ece, Furkan ve Gizem bağlanıyor. Kuyruk (FIFO) kuralına göre görüşmeye alınma sırasını diz:",
+              "items": [
+                "Deniz",
+                "Ece",
+                "Furkan",
+                "Gizem"
+              ],
+              "explanation": "Kuyrukta elemanlar tam olarak geldikleri sırayla (önce Deniz, sonra Ece, Furkan ve Gizem) hizmet alır."
+            },
+            {
+              "type": "number",
+              "question": "Bir bilet kuyruğunda başlangıçta 5 kişi bekliyor. Önden 2 kişi biletini alıp kuyruktan çıkıyor, ardından arkadan 4 yeni kişi kuyruğa katılıyor. Son durumda kuyrukta kaç kişi vardır?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "kişi",
+              "hint": "Başlangıçtaki 5 kişiden çıkan 2 kişiyi çıkar, yeni eklenen 4 kişiyi ekle.",
+              "solution": "1. Başlangıçtaki kişi sayısı: 5.\n2. Önden 2 kişi çıkınca (dequeue): $5 - 2 = 3$ kişi kalır.\n3. Arkadan 4 kişi girince (enqueue): $3 + 4 = 7$ kişi olur.",
+              "explanation": "Her dequeue kuyruğu 1 azaltır, her enqueue 1 artırır; $5 - 2 + 4 = 7$ kişi kalır."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Kuyruk veri yapısında yeni elemanlar her zaman {{arkadan}} eklenir, sırası gelen elemanlar ise {{önden}} çıkarılır.",
+              "distractors": [
+                "ortadan",
+                "rastgele yerden",
+                "üstten"
+              ],
+              "explanation": "Arkadan giriş ve önden çıkış kuralı ilk gelenin ilk çıkmasını (FIFO) garanti eder."
+            },
+            {
+              "type": "type",
+              "question": "Kuyruk (Queue) veri yapısının \"İlk Giren İlk Çıkar\" kuralını gösteren 4 harfli İngilizce kısaltma nedir?",
+              "answer": "FIFO",
+              "accept": [
+                "fifo",
+                "Fifo"
+              ],
+              "explanation": "FIFO, \"First In, First Out\" (İlk Giren İlk Çıkar) ifadesinin kısaltmasıdır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Bağlı Liste (Linked List) Sezgisi: Tren Vagonları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Vagon Zinciri Gibi: Bağlı Liste (Linked List)",
+              "body": "2. Ünitede dizideki kutuların yan yana sabit olduğunu ve başa eleman eklemenin herkesi kaydırdığını görmüştük. **Bağlı Liste (Linked List)** ise bir trenin vagonları gibidir: Her **düğüm (node)** kendi verisini ve **bir sonraki düğümün adresini** (bağlantı okunu) taşır; bellekte yan yana durmaları gerekmez!",
+              "example": "[Vagon A | -> B] -> [Vagon B | -> C] -> [Vagon C | Son]."
+            },
+            {
+              "type": "choice",
+              "question": "Bağlı listedeki her bir düğüm (node) temel olarak hangi iki bilgiyi içinde barındırır?",
+              "answer": "Kendi verisi ve bir sonraki düğümü gösteren bağlantı (ok)",
+              "distractors": [
+                "Yalnızca kendi verisi ve listedeki tüm elemanların toplamı",
+                "Sıra indeksi ve dizideki boş kutuların sayısı",
+                "Sadece listenin en sonundaki elemanın kopyası"
+              ],
+              "explanation": "Bağlı liste düğümleri veri + sonraki düğüm bağlantısından oluşur; bu zincir sayesinde bellekte dağınık dursalar bile birbirine bağlı kalırlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bağlı listede 50. sıradaki düğüme, tıpkı bir dizide olduğu gibi diğer 49 düğüme hiç bakmadan doğrudan indeksle tek adımda ($O(1)$) atlayabiliriz.",
+              "answer": false,
+              "explanation": "Bağlı listede düğümler yan yana dizili olmadığı için 50. düğüme ulaşmak adına baştan başlayıp okları tek tek izlemek ($O(n)$) gerekir."
+            },
+            {
+              "type": "match",
+              "question": "Bağlı liste kavramlarını tren benzetmesiyle eşleştir:",
+              "pairs": [
+                [
+                  "Düğüm (Node)",
+                  "İçinde yolcu (veri) ve bir sonraki vagonun bağlantısını taşıyan tek vagon"
+                ],
+                [
+                  "Baş (Head)",
+                  "Lokomotiften hemen sonraki ilk vagon (listenin giriş noktası)"
+                ],
+                [
+                  "Bağlantı (Ok)",
+                  "Bir vagonu sıradaki diğer vagona bağlayan kanca"
+                ],
+                [
+                  "Son (Null/Boş)",
+                  "En son vagonun arkasında başka vagon olmadığını gösteren işaret"
+                ]
+              ],
+              "explanation": "Bağlı listeye her zaman baş (head) düğümden girilir ve boş (son) işarete kadar bağlantılar takip edilir."
+            },
+            {
+              "type": "info",
+              "title": "Dizi mi, Bağlı Liste mi? Al-Ver Dengesi",
+              "body": "Bağlı listenin en başına yeni bir vagon eklemek harikadır: Kimseyi kaydırmadan yeni vagonun okunu eski başa bağlarsın; işlem **$O(1)$ sabit zamanda** biter! Buna karşılık doğrudan sıradan erişim yoktur ($O(n)$). Dizide ise durum tam tersidir: İndeksle erişim $O(1)$, başa ekleme $O(n)$ sürer.",
+              "example": "Sık sık sıranın ortasına/başına öğe takıp çıkarıyorsan bağlı liste; numarayla hızla okuyorsan dizi parlar."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen özellikleri Dizi veya Bağlı Liste için en güçlü avantajlarına göre sınıflandır:",
+              "categories": [
+                {
+                  "name": "Dizinin Güçlü Yönü",
+                  "items": [
+                    "İndeks numarasıyla herhangi bir elemana $O(1)$ sürede anında ulaşmak",
+                    "Bellekte bitişik durduğu için ekstra bağlantı oku saklamamak",
+                    "Sıralıysa ikili arama yapmaya doğrudan elverişli olmak"
+                  ]
+                },
+                {
+                  "name": "Bağlı Listenin Güçlü Yönü",
+                  "items": [
+                    "Kaydırma yapmadan listenin en başına $O(1)$ sürede eleman eklemek",
+                    "Bellekte yan yana büyük boş blok aramadan kolayca büyümek",
+                    "Sadece iki bağlantı okunu değiştirerek aradan düğüm çıkarmak"
+                  ]
+                }
+              ],
+              "explanation": "Dizi hızlı indeks erişiminde, bağlı liste ise kaydırmasız ekleme ve silme işlemlerinde öne çıkar."
+            },
+            {
+              "type": "multi",
+              "question": "Bir bağlı liste (Linked List) hakkında hangi ifadeler doğrudur?",
+              "answers": [
+                "Düğümlerin bellekte fiziksel olarak yan yana durması gerekmez",
+                "En başa yeni düğüm eklemek mevcut düğümleri kaydırmadan $O(1)$ sürede yapılır",
+                "Aranan bir değere ulaşmak için baş düğümden başlayarak okları izlemek gerekir"
+              ],
+              "distractors": [
+                "İndeks numarası vererek doğrudan ortadaki düğüme $O(1)$ sürede gidilebilir",
+                "Sabit boyutludur, oluşturulduktan sonra asla yeni düğüm eklenemez"
+              ],
+              "explanation": "Bağlı listeler esnek büyür ve kaydırmasız başa ekleme sunar, ancak doğrudan indeks erişimi desteklemez."
+            },
+            {
+              "type": "order",
+              "question": "Mevcut bir bağlı listenin en başına (Head önüne) yeni bir \"X\" düğümü ekleme adımlarını doğru sıraya diz:",
+              "items": [
+                "İçinde \"X\" verisi olan yeni düğümü oluştur",
+                "\"X\" düğümünün okunu mevcut ilk düğüme (eski Baş) bağla",
+                "Listenin \"Baş (Head)\" etiketini artık \"X\" düğümüne taşı"
+              ],
+              "explanation": "Önce yeni düğüm yaratılır, eski başa bağlanır (böylece eski liste kaybolmaz) ve son olarak yeni baş olarak işaretlenir."
+            },
+            {
+              "type": "number",
+              "question": "6 vagonlu (1 -> 2 -> 3 -> 4 -> 5 -> 6) bir bağlı listede 1. vagonda (Baş) duruyorsun. 5. vagona ulaşmak için kaç tane bağlantı okunu takip etmen gerekir?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "ok",
+              "hint": "1'den 2'ye, 2'den 3'e, 3'ten 4'e ve 4'ten 5'e olan geçişleri say.",
+              "solution": "1. Başlangıç noktası 1. vagondur (0 geçiş).\n2. Geçişler: $1 \\to 2$, $2 \\to 3$, $3 \\to 4$, $4 \\to 5$.\n3. Toplam $5 - 1 = 4$ bağlantı oku izlenir.",
+              "explanation": "Bağlı listede 1. düğümden $k$. düğüme gitmek için $k - 1$ bağlantı izlenir; 5. düğüm için 4 ok gerekir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Bağlı listenin ilk düğümüne {{baş}} denir; dizideki gibi kaydırma gerekmeden başa yeni düğüm eklemek yalnızca {{bağlantı}} oklarını güncellemeyi gerektirir.",
+              "distractors": [
+                "indeks",
+                "sıralama",
+                "kuyruk"
+              ],
+              "explanation": "Bağlı listede yapısal değişiklikler verileri fiziksel olarak taşımak yerine bağlantı oklarını yönlendirerek yapılır."
+            },
+            {
+              "type": "build",
+              "question": "A -> B -> C şeklindeki bağlı listeden ortadaki B düğümünü zinciri koparmadan çıkarma adımlarını kur:",
+              "answer": [
+                "A düğümünü bul",
+                "A'nın okunu B yerine doğrudan C'ye bağla",
+                "Boşta kalan B düğümünü serbest bırak"
+              ],
+              "distractors": [
+                "Önce C düğümünü tamamen sil",
+                "Tüm düğümleri sola kaydır"
+              ],
+              "accept": [],
+              "explanation": "A'nın okunu doğrudan C'ye yönlendirdiğimizde B zincirden temizce ayrılır ve hiçbir kaydırma yapılmaz."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Sözlük (Dictionary / Hash Tablosu) Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Anahtarla Doğrudan Raf Bulmak: Sözlük (Hash)",
+              "body": "**Sözlük (Dictionary / Hash Tablosu)**, verileri **Anahtar -> Değer** çiftleri hâlinde saklar (örneğin `\"06\" -> \"Ankara\"`). Sırrı, **özet (hash) fonksiyonudur**: Anahtarı küçük bir matematik hesabıyla doğrudan raf numarasına çevirir. Böylece 1.000 veya 1 milyon kayıt içinde bile aradığın değeri ortalama tek adımda (**$O(1)$**) bulursun!",
+              "example": "Bir vestiyerde adını söylediğinde görevli tüm ceketlere tek tek bakmaz; baş harfinin rafına doğrudan uzanır."
+            },
+            {
+              "type": "choice",
+              "question": "1.000 kayıtlı bir sistemde ortalama arama adım sayılarını gösteren grafiğe göre Sözlük (Hash) yapısı, sırasız diziye kıyasla ne kadar az adım atar?",
+              "answer": "Sırasız dizi ortalama 500 adım atarken Sözlük ortalama yalnızca 1 adım atar",
+              "distractors": [
+                "Sözlük 500 adım atarken sırasız dizi 10 adım atar",
+                "İkisi de ortalama 10 adımda aramayı tamamlar",
+                "Sözlük bağlı listeden 2 kat daha fazla adım atar"
+              ],
+              "explanation": "Grafikte sırasız dizi ve bağlı liste ortalama 500 adım, sıralı dizide ikili arama 10 adım, Sözlük (Hash) ise ortalama 1 adım ($O(1)$) gerektirir.",
+              "chart": {
+                "type": "bar",
+                "title": "1.000 Kayıtta Ortalama Arama Adımı Karşılaştırması",
+                "labels": [
+                  "Sırasız Dizi",
+                  "Bağlı Liste",
+                  "Sıralı Dizi (İkili)",
+                  "Sözlük (Hash)"
+                ],
+                "values": [
+                  500,
+                  500,
+                  10,
+                  1
+                ],
+                "x": "Veri Yapısı",
+                "y": "Ortalama Adım Sayısı"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sözlük (Hash Tablosu) yapısında her anahtar benzersiz bir etikettir ve ona karşılık gelen değere hızlıca erişmek için kullanılır.",
+              "answer": true,
+              "explanation": "Evet! Örneğin T.C. kimlik numarası veya plaka kodu gibi benzersiz anahtarlar üzerinden ilgili değere doğrudan ulaşılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Özet (Hash) fonksiyonu bir sözlükte ne görev yapar?",
+              "back": "Verilen anahtarı (örneğin bir kelimeyi veya numarayı) hızlıca bir raf/kutu numarasına dönüştürerek veriye tek hamlede ulaşmayı sağlar."
+            },
+            {
+              "type": "info",
+              "title": "İki Anahtar Aynı Rafa Düşerse: Çakışma (Collision)",
+              "body": "Vestiyer örneğini düşün: \"Ali\" ve \"Ayşe\" ikisi de \"A\" harfiyle başladığı için aynı rafa denk gelir! Hash tablosunda iki farklı anahtarın aynı raf numarasını üretmesine **çakışma (collision)** denir. Bu bir hata değildir; o rafta küçük bir yan liste tutularak iki kayıt da güvenle saklanır.",
+              "example": "10 raflı dolapta raf = numaranın son rakamı kuralında 27 ve 47 aynı 7. rafa düşer (çakışma)."
+            },
+            {
+              "type": "multi",
+              "question": "Sözlük (Hash Tablosu) veri yapısı hakkında hangileri doğrudur?",
+              "answers": [
+                "Verileri Anahtar-Değer (Key-Value) çiftleri biçiminde tutar",
+                "İyi bir özet fonksiyonuyla arama ve ekleme ortalama $O(1)$ sürer",
+                "İki farklı anahtar aynı rafa denk geldiğinde çakışma oluşur ve ek kuralla çözülür"
+              ],
+              "distractors": [
+                "Elemanları her zaman otomatik olarak küçükten büyüğe sıralı tutar",
+                "Yalnızca en son eklenen anahtara ulaşmaya izin verir"
+              ],
+              "explanation": "Sözlükler anahtar-değer eşlemesiyle ortalama $O(1)$ erişim sunar; sıralı tutmak veya LIFO gibi davranmak temel görevleri değildir."
+            },
+            {
+              "type": "match",
+              "question": "3. Ünitedeki dört temel veri yapısını günlük hayat benzetmeleriyle eşleştir:",
+              "pairs": [
+                [
+                  "Yığın (Stack)",
+                  "En üstten konup alınan mutfak tabakları (LIFO)"
+                ],
+                [
+                  "Kuyruk (Queue)",
+                  "Market kasasında geliş sırasıyla bekleyenler (FIFO)"
+                ],
+                [
+                  "Bağlı Liste",
+                  "Birbirine kancayla bağlı tren vagonları zinciri"
+                ],
+                [
+                  "Sözlük (Hash)",
+                  "Plaka kodunu verince şehri anında söyleyen rehber"
+                ]
+              ],
+              "explanation": "Her veri yapısı belirli bir erişim ve düzenleme ihtiyacını en pratik biçimde karşılamak için tasarlanmıştır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ihtiyaçları Sözlük (Anahtar-Değer) için ideal olanlar ve Kuyruk/Yığın için ideal olanlar şeklinde ayır:",
+              "categories": [
+                {
+                  "name": "Sözlük (Hash) İçin İdeal",
+                  "items": [
+                    "Öğrenci numarasını yazınca not ortalamasını anında getirmek",
+                    "İngilizce bir kelimenin Türkçe karşılığını tek hamlede bulmak",
+                    "Ürün barkodunu okutunca fiyatını hemen görmek"
+                  ]
+                },
+                {
+                  "name": "Kuyruk veya Yığın İçin İdeal",
+                  "items": [
+                    "Yazıcıya gönderilen belgeleri sırayla basmak",
+                    "Oyun hamlelerini tek tek geri almak (Ctrl+Z)",
+                    "Müşterileri gişeye geliş sırasıyla çağırmak"
+                  ]
+                }
+              ],
+              "explanation": "Benzersiz bir anahtarla doğrudan bilgi çekmek sözlüğün, sırayla veya sondan başa işlemek ise kuyruk/yığının işidir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Sözlükte anahtarı doğrudan raf numarasına çeviren kurala {{özet fonksiyonu}} denir; iki farklı anahtarın aynı raf numarasına denk gelmesi durumuna ise {{çakışma}} adı verilir.",
+              "distractors": [
+                "indeks kaydırma",
+                "sonsuz döngü",
+                "ikili bölme"
+              ],
+              "explanation": "Özet (hash) fonksiyonu hızlı konum bulmayı sağlar; aynı rafa düşen anahtarlar çakışma çözümüyle yönetilir."
+            },
+            {
+              "type": "number",
+              "question": "0'dan 9'a kadar numaralı 10 raflı basit bir sözlük dolabında, her dosya numarasının **son rakamına** (10'a bölümünden kalana) göre rafa yerleştiriliyor. 47 numaralı dosya kaç numaralı rafa gider?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "47 sayısının birler basamağındaki (son) rakama bak.",
+              "solution": "1. Özet (hash) kuralı: Dosya numarasının 10'a bölümünden kalan (son rakam).\n2. 47 sayısının 10'a bölümünden kalan 7'dir ($47 = 4 \\times 10 + 7$).\n3. Dosya 7 numaralı rafa yerleştirilir.",
+              "explanation": "Basit kalan (mod) hesabı özet fonksiyonlarının en klasik temel örneğidir; 47 sayısı 7. rafa yerleşir."
+            },
+            {
+              "type": "type",
+              "question": "Bir sözlükte (hash tablosunda) iki farklı anahtarın aynı raf numarasına denk gelmesine Türkçe ne ad verilir? (Tek kelime)",
+              "answer": "çakışma",
+              "accept": [
+                "cakisma",
+                "Çakışma",
+                "Cakisma",
+                "collision"
+              ],
+              "explanation": "Farklı anahtarların aynı hash değerini (rafı) üretmesine çakışma (collision) denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Özyineleme (Recursion) ve Ağaç Yapısına Giriş",
+      "description": "Matruşka bebekleriyle özyineleme ve taban durumunu, dosya klasörleriyle ağaç yapısını, ikili arama ağacını ve ağaçta dolaşma yollarını öğren.",
+      "emoji": "🌳",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Özyineleme (Recursion) Nedir? Matruşka Mantığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İç İçe Bebekler: Özyineleme (Recursion)",
+              "body": "Büyük bir matruşka bebeğini açtığında içinden aynı bebeğin daha küçüğü çıkar; onu açarsın, daha küçüğü çıkar... ta ki açılmayan en minik bebeğe ulaşana dek! Bir problemin **kendisinin daha küçük bir kopyası** cinsinden çözülmesine **özyineleme (recursion)** denir.",
+              "example": "Bir merdivenin 5. basamağından inmek = 1 basamak in + 4. basamaktan inme problemini çöz!"
+            },
+            {
+              "type": "choice",
+              "question": "Özyinelemeli (recursive) bir çözümün temel fikri aşağıdakilerden hangisidir?",
+              "answer": "Problemi, kendisinin daha küçük bir hâline indirgeyerek durma noktasına kadar kendini çağırmak",
+              "distractors": [
+                "Problemi çözmek yerine tüm veriyi rastgele silmek",
+                "Hiç durmadan her adımda problemi iki kat büyütmek",
+                "Yalnızca sabit $O(1)$ sürede çalışan tek satırlık işlemler yazmak"
+              ],
+              "explanation": "Özyineleme, büyük bir işi aynı kuralı uygulayan daha küçük bir alt işe dönüştürür ve en küçük adımda durur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Özyinelemeli bir fonksiyonda durma kuralı (taban durumu) unutulursa fonksiyon sonsuza kadar kendini çağırır ve program hata verir.",
+              "answer": true,
+              "explanation": "Tıpkı durma şartı olmayan bir sonsuz döngü gibi, taban durumu olmayan özyineleme de asla durmaz ve belleği taşırır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Özyinelemede taban durumu (base case) ne anlama gelir?",
+              "back": "Fonksiyonun artık kendini tekrar çağırmadan doğrudan cevabı verip durduğu en küçük, en basit problemdir (en içteki açılmayan matruşka bebeği)."
+            },
+            {
+              "type": "info",
+              "title": "İki Zorunlu Parça ve Çağrı Yığını Bağlantısı",
+              "body": "Her özyinelemeli çözümde iki parça bulunur: **Taban durumu** (durma noktası) ve **özyinelemeli adım** (problemi küçültme). Bilgisayar yarım kalan çağrıları 3. Ünitede gördüğümüz **Yığın (Stack)** yapısında üst üste biriktirir. Taban durumu unutulursa bu yığın dolar ve **yığın taşması (stack overflow)** oluşur.",
+              "example": "Faktöriyel: $4! = 4 \\times 3!$, $3! = 3 \\times 2!$, $2! = 2 \\times 1!$ ve taban durumu $1! = 1$."
+            },
+            {
+              "type": "multi",
+              "question": "Doğru çalışan bir özyinelemeli algoritma için hangi ikisi mutlaka bulunmalıdır?",
+              "answers": [
+                "Çağrıyı sonlandıran en az bir taban durumu (base case)",
+                "Her çağrıda problemi taban durumuna yaklaştıran özyinelemeli adım"
+              ],
+              "distractors": [
+                "Her adımda problemi daha da büyüten bir çarpım kuralı",
+                "Verilerin her seferinde alfabetik sıralanması zorunluluğu"
+              ],
+              "explanation": "Taban durumu durma güvencesi verir, küçülen özyinelemeli adım ise o durma noktasına gerçekten ulaşılmasını sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Özyineleme kavramlarını matruşka ve bilgisayar karşılıklarıyla eşleştir:",
+              "pairs": [
+                [
+                  "Taban durumu",
+                  "İçinden başka bebek çıkmayan en küçük matruşka"
+                ],
+                [
+                  "Özyinelemeli adım",
+                  "Büyük bebeği açıp içindeki daha küçük bebekle aynı işi yapmak"
+                ],
+                [
+                  "Çağrı Yığını (Stack)",
+                  "Bilgisayarın henüz bitmemiş çağrıları LIFO kuralıyla beklettiği alan"
+                ],
+                [
+                  "Yığın taşması (Stack Overflow)",
+                  "Taban durumu unutulduğunda çağrı yığınının dolup hata vermesi"
+                ]
+              ],
+              "explanation": "Özyineleme perde arkasında Yığın (Stack) veri yapısını kullanarak en son açılan çağrıyı ilk olarak tamamlar."
+            },
+            {
+              "type": "order",
+              "question": "4'ten başlayıp 1'e kadar geri sayan özyinelemeli `GeriSay(n)` algoritmasının çağrı sırasını en baştan taban durumuna doğru diz:",
+              "items": [
+                "GeriSay(4) başlar ve 4 yazar",
+                "GeriSay(3) çağrılır ve 3 yazar",
+                "GeriSay(2) çağrılır ve 2 yazar",
+                "GeriSay(1) taban durumuna ulaşır, 1 yazar ve durur"
+              ],
+              "explanation": "Her çağrı sayıyı 1 küçülterek kendini tekrar çağırır ve taban durumu olan 1'e ulaşınca zincir sona erer."
+            },
+            {
+              "type": "number",
+              "question": "Özyinelemeli faktöriyel tanımına göre $n! = n \\times (n-1)!$ ve taban durumu $1! = 1$'dir. Buna göre $4!$ (4 faktöriyel) değeri kaçtır?",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "$4! = 4 \\times 3 \\times 2 \\times 1$ çarpımını hesapla.",
+              "solution": "1. $1! = 1$ (taban durumu).\n2. $2! = 2 \\times 1 = 2$, ardından $3! = 3 \\times 2 = 6$.\n3. $4! = 4 \\times 6 = 24$ bulunur.",
+              "explanation": "Faktöriyel özyinelemenin en klasik örneğidir; $4! = 4 \\times 3 \\times 2 \\times 1 = 24$ eder."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Özyinelemeli bir fonksiyonun kendini çağırmayı bıraktığı en küçük duruma {{taban durumu}} denir; yarım kalan çağrılar bilgisayar belleğinde {{yığın}} yapısında tutulur.",
+              "distractors": [
+                "kuyruk",
+                "sözlük",
+                "indeks"
+              ],
+              "explanation": "Taban durumu sonsuz çağrıyı önler; bekleyen fonksiyon çağrıları ise son giren ilk çıkar (LIFO) mantığıyla yığında saklanır."
+            },
+            {
+              "type": "build",
+              "question": "Bir klasörün içindeki tüm alt klasörlerde kayıp bir fotoğrafı arayan özyinelemeli algoritmayı sırayla kur:",
+              "answer": [
+                "Mevcut klasördeki dosyalara bak",
+                "EĞER fotoğraf buradaysa buldum de ve dur",
+                "DEĞİLSE içindeki her alt klasör için aynı aramayı tekrar çağır"
+              ],
+              "distractors": [
+                "Alt klasörleri hiç açmadan hemen kapat",
+                "Fotoğrafı bulsan da aramaya sonsuza dek devam et"
+              ],
+              "accept": [],
+              "explanation": "İç içe klasörlerde arama yapmak özyinelemenin günlük hayattaki en doğal kullanım alanlarından biridir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Hiyerarşik Veri: Ağaç (Tree) Yapısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Düz Çizgiden Dallara: Ağaç (Tree) Yapısı",
+              "body": "Dizi, bağlı liste, yığın ve kuyruk verileri tek bir çizgide tutar (**doğrusal** yapılar). Oysa bilgisayarındaki klasörler veya bir aile soy ağacı yukarıdan aşağıya dallanır! Bu **hiyerarşik** yapıya **Ağaç (Tree)** denir. Bilgisayar biliminde ağaç baş aşağı çizilir: **Kök (root)** en tepededir!",
+              "example": "Kök klasör `Belgeler` -> altında `Okul` ve `Fotoğraflar` -> `Okul` altında `Ödevler`."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ağaç veri yapısında hiç alt düğümü (çocuğu) bulunmayan en uçtaki düğümlere ne ad verilir?",
+              "answer": "Yaprak (Leaf)",
+              "distractors": [
+                "Kök (Root)",
+                "Ebeveyn (Parent)",
+                "Gövde (Trunk)"
+              ],
+              "explanation": "Doğadaki bir ağacın dallarının en ucundaki yapraklar gibi, altında başka çocuk düğüm barındırmayan düğümlere yaprak denir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki ünitede gördüğümüz bağlı listeler doğrusal bir zincir oluştururken, ağaç veri yapıları bir düğümden birden fazla alt düğüme dallanabilir.",
+              "answer": true,
+              "explanation": "Bağlı listede her düğüm tek bir sonraki düğüme bağlanırken, ağaçta bir ebeveyn düğüm birden çok çocuk düğüme bağlanabilir."
+            },
+            {
+              "type": "match",
+              "question": "Ağaç veri yapısının temel terimlerini aile/klasör karşılıklarıyla eşleştir:",
+              "pairs": [
+                [
+                  "Kök (Root)",
+                  "Ağacın en tepesindeki tek başlangıç düğümü (ana klasör)"
+                ],
+                [
+                  "Ebeveyn (Parent)",
+                  "Doğrudan altında bir veya daha fazla düğüm bulunan üst düğüm"
+                ],
+                [
+                  "Çocuk (Child)",
+                  "Bir üst düğüme doğrudan bağlı alt düğüm"
+                ],
+                [
+                  "Yaprak (Leaf)",
+                  "Hiç çocuğu olmayan, dallanmanın bittiği en uç düğüm"
+                ]
+              ],
+              "explanation": "Ağaç terimleri doğrudan doğadan ve aile soy ağacından alınmıştır; bu sayede hiyerarşiyi okumak çok kolaydır."
+            },
+            {
+              "type": "info",
+              "title": "Ağacın Altın Kuralı: Tek Yol ve Döngüsüzlük",
+              "body": "Bir yapının gerçekten **ağaç** sayılabilmesi için iki sade kural vardır: Kök dışındaki her düğümün tam olarak **tek bir ebeveyni** vardır ve ağaç içinde başa dönen **kapalı bir döngü (halka) bulunmaz**. Bu sayede kökten herhangi bir düğüme giden yol her zaman tek ve nettir.",
+              "example": "Bir alt klasör aynı anda kendi ana klasörünü içinde barındıramaz; aksi hâlde kapalı bir döngü oluşur."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen yapıları Doğrusal (düz çizgi) veya Hiyerarşik (ağaç) olmalarına göre ayır:",
+              "categories": [
+                {
+                  "name": "Doğrusal Yapılar",
+                  "items": [
+                    "Market kasası kuyruğu (Queue)",
+                    "Tabak yığını (Stack)",
+                    "Tren vagonları bağlı listesi (Linked List)"
+                  ]
+                },
+                {
+                  "name": "Hiyerarşik (Ağaç) Yapılar",
+                  "items": [
+                    "Bilgisayardaki ana klasör ve alt klasör düzeni",
+                    "Şirket genel müdüründen ekiplere inen organizasyon şeması",
+                    "Bir web sitesinin başlık ve alt başlık menüsü"
+                  ]
+                }
+              ],
+              "explanation": "Doğrusal yapılar tek bir sıralı hat izlerken, ağaç yapıları üst-alt (ebeveyn-çocuk) ilişkileriyle dallanır."
+            },
+            {
+              "type": "multi",
+              "question": "Bilgisayar bilimindeki bir ağaç (Tree) veri yapısı hakkında hangileri doğrudur?",
+              "answers": [
+                "En tepede yalnızca tek bir kök (root) düğüm bulunur",
+                "İçinde kapalı döngü (halka) barındırmaz",
+                "Kök dışındaki her düğümün yalnızca bir ebeveyni vardır"
+              ],
+              "distractors": [
+                "Her düğümün en az beş çocuğu olması zorunludur",
+                "Ağaçtaki yaprak düğümlerin mutlaka başka yapraklara bağlı olması gerekir"
+              ],
+              "explanation": "Tek kök, tek ebeveyn ve döngüsüzlük bir ağaç yapısını tanımlayan temel özelliklerdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ağaç yapısında derinlik (yükseklik) kavramı sezgisel olarak neyi ölçer?",
+              "back": "Kök düğümden başlayarak bir düğüme veya en alttaki yaprağa ulaşmak için kaç katman (adım) aşağı inildiğini gösterir."
+            },
+            {
+              "type": "number",
+              "question": "Bir okul kulübü ağacının en tepesinde 1 başkan (kök), başkanın altında 2 ekip lideri ve her ekip liderinin altında da 2'şer üye (yaprak) vardır. Bu ağaçta toplam kaç düğüm bulunur?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "düğüm",
+              "hint": "Üç katmandaki kişi sayılarını (1 + 2 + 4) topla.",
+              "solution": "1. 1. katman (kök): 1 düğüm.\n2. 2. katman (ekip liderleri): 2 düğüm.\n3. 3. katman (üyeler): $2 \\times 2 = 4$ düğüm.\n4. Toplam: $1 + 2 + 4 = 7$ düğüm.",
+              "explanation": "Her düğümün 2 çocuğu olduğu 3 katmanlı tam ikili ağaçta $1 + 2 + 4 = 7$ düğüm yer alır."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Bir ağaç veri yapısında en tepedeki başlangıç düğümüne {{kök}}, hiç çocuğu olmayan en alttaki uç düğümlere ise {{yaprak}} adı verilir.",
+              "distractors": [
+                "vagon",
+                "kuyruk",
+                "anahtar"
+              ],
+              "explanation": "Ağaç kökten başlar, dallanarak iner ve çocuk sahibi olmayan yaprak düğümlerde son bulur."
+            },
+            {
+              "type": "type",
+              "question": "Ağaç veri yapısında ebeveyni olmayan, en tepedeki tek başlangıç düğümüne Türkçe ne ad verilir? (Tek kelime)",
+              "answer": "kök",
+              "accept": [
+                "kok",
+                "Kök",
+                "Kok",
+                "root"
+              ],
+              "explanation": "Bilgisayar biliminde ağaçlar yukarıdan aşağı çizildiği için başlangıç düğümü kök (root) olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "İkili Arama Ağacı (BST) Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Küçükler Sola, Büyükler Sağa: İkili Arama Ağacı (BST)",
+              "body": "Her düğümün en fazla iki çocuğu (sol ve sağ) varsa buna **ikili ağaç** denir. Buna bir sıralama kuralı eklersek **İkili Arama Ağacı (BST)** elde ederiz: Her düğümün **solundaki** tüm sayılar ondan **küçük**, **sağındaki** tüm sayılar ondan **büyük** olmalıdır!",
+              "example": "Kök 50 ise, 30 ve 40 sol tarafa; 70 ve 85 ise sağ tarafa yerleştirilir."
+            },
+            {
+              "type": "choice",
+              "question": "Kök düğümünde 50 sayısının bulunduğu bir İkili Arama Ağacı'nda (BST) 72 sayısını arıyorsun. İlk adımda hangi yöne gitmelisin?",
+              "answer": "Sağ alt ağaca (çünkü 72 > 50)",
+              "distractors": [
+                "Sol alt ağaca (çünkü 72 > 50)",
+                "Önce tüm yaprakları rastgele kontrol etmeye",
+                "50'yi silip yerine 72 yazmaya"
+              ],
+              "explanation": "BST kuralına göre bir düğümden büyük olan tüm değerler sağ alt ağaçta yer alır; 72 > 50 olduğu için sağa gidilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Dengeli bir İkili Arama Ağacı'nda her karşılaştırmada sol veya sağ alt ağacın tamamı elendiği için arama işlemi tıpkı telefon rehberindeki ikili arama gibi $O(\\log n)$ hızında çalışır.",
+              "answer": true,
+              "explanation": "Her adımda kalan düğümlerin yaklaşık yarısını elediğimiz için dengeli BST'de arama $O(\\log n)$ logaritmik sürede tamamlanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir İkili Arama Ağacı (BST) neden dengesini kaybedip yavaşlayabilir?",
+              "back": "Sayılar zaten küçükten büyüğe sıralı eklenirse (10, 20, 30, 40...) hepsi sürekli sağa eklenir; ağaç tek çizgi hâlinde bağlı listeye dönüşür ve arama O(n) hızına düşer."
+            },
+            {
+              "type": "info",
+              "title": "Dengeli Ağaç vs Tek Yana Yatan Ağaç",
+              "body": "Ağaç iki yana eşit yayıldığında (**dengeli ağaç**), 1.000 düğüm bile yalnızca 10 katmana sığar ve arama en fazla 10 adım sürer ($O(\\log n)$). Ama boş bir BST'ye 10, 20, 30, 40 diye sırayla eklersen hepsi sağa dizilir; ağaç 3. Ünitedeki **bağlı listeye** benzer ve arama **$O(n)$**'e yavaşlar!",
+              "example": "Dengeli ağaç geniş bir meşe ağacı gibidir; dengesiz ağaç ise tek yana yatmış uzun bir sırık gibidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Kök düğümü 50 olan bir İkili Arama Ağacı'nda aşağıdaki sayılar sol alt ağaca mı, sağ alt ağaca mı yerleştirilir?",
+              "categories": [
+                {
+                  "name": "Sol Alt Ağaç (50'den Küçük)",
+                  "items": [
+                    "12",
+                    "35",
+                    "49"
+                  ]
+                },
+                {
+                  "name": "Sağ Alt Ağaç (50'den Büyük)",
+                  "items": [
+                    "51",
+                    "68",
+                    "94"
+                  ]
+                }
+              ],
+              "explanation": "BST kuralı gereği kökten küçük sayılar (12, 35, 49) sol alt ağaçta, büyük sayılar (51, 68, 94) sağ alt ağaçta yer alır."
+            },
+            {
+              "type": "multi",
+              "question": "İkili Arama Ağacı (BST) hakkında hangi ifadeler doğrudur?",
+              "answers": [
+                "Her düğümün en fazla iki çocuğu (sol ve sağ) olabilir",
+                "Bir düğümün sol alt ağacındaki tüm değerler o düğümden küçüktür",
+                "Dengeli bir BST'de arama yapmak yaklaşık $O(\\log n)$ adım sürer"
+              ],
+              "distractors": [
+                "Her düğümün solundaki sayılar kendisinden her zaman büyüktür",
+                "Sayılar sıralı eklense bile ağaç her zaman otomatik olarak mükemmel dengede kalır"
+              ],
+              "explanation": "BST'de küçükler sola, büyükler sağa gider; standart bir BST sıralı eklemede dengesini kaybedebileceği için dengeli kalması önemlidir."
+            },
+            {
+              "type": "order",
+              "question": "Kökü 50, 50'nin solu 30, 50'nin sağı 70 ve 30'un sağı 40 olan bir BST'de **40** sayısını ararken uğranan düğümleri sıraya diz:",
+              "items": [
+                "Kök 50'ye bak (40 < 50 olduğu için sola git)",
+                "30 düğümüne bak (40 > 30 olduğu için sağa git)",
+                "40 düğümüne ulaş ve aramayı bitir"
+              ],
+              "explanation": "Arama her zaman kökten (50) başlar; 40 küçük olduğu için 30'a iner, 30'dan büyük olduğu için sağdaki 40'a ulaşır."
+            },
+            {
+              "type": "number",
+              "question": "Tam ve dengeli bir İkili Arama Ağacı'nın 4 katmanı (1 + 2 + 4 + 8 = 15 düğüm) vardır. Kökten başlayarak en alttaki bir yaprak düğümü bulmak için toplam kaç düğüm kontrol edilir?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "düğüm",
+              "hint": "Her katmanda yalnızca tek bir düğüme uğrayarak aşağı iniyorsun.",
+              "solution": "1. Ağaçta 4 katman vardır ve arama kökten (1. katman) başlar.\n2. Her karşılaştırmada bir alt katmandaki tek bir çocuğa inilir.\n3. En alttaki 4. katmandaki yaprağa ulaşmak için tam 4 düğüm kontrol edilir.",
+              "explanation": "15 düğümlü dengeli BST'de 4 katman boyunca her katmanda 1 düğüm kontrol edilir; doğrusal taramadaki 15 adıma kıyasla büyük kazançtır."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "İkili Arama Ağacı'nda her düğümün {{sol}} tarafında kendisinden küçük, {{sağ}} tarafında ise kendisinden büyük değerler bulunur.",
+              "distractors": [
+                "üst",
+                "rastgele",
+                "dış"
+              ],
+              "explanation": "Sol = küçük, sağ = büyük kuralı BST'de hızlı arama yapabilmenin temelidir."
+            },
+            {
+              "type": "build",
+              "question": "Bir İkili Arama Ağacı'nda hedef sayıyı ararken her düğümde verilen kararı doğru sırayla kur:",
+              "answer": [
+                "Kök düğümden başla",
+                "EĞER hedef düğüme eşitse buldum de",
+                "EĞER hedef küçükse sola, büyükse sağa in",
+                "Boşluğa ulaşırsan sayı ağaçta yok de"
+              ],
+              "distractors": [
+                "Hem sola hem sağa aynı anda rastgele git",
+                "Ağacı her adımda sıfırdan sil"
+              ],
+              "accept": [],
+              "explanation": "BST araması kökten başlayıp eşitlik kontrolü yapar; küçükse sola, büyükse sağa inerek sonuca ulaşır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Ağaçta Dolaşma: Klasörleri Gezmek",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Her Düğüme Eksiksiz Uğramak: Ağaçta Dolaşma",
+              "body": "Düz bir listede baştan sona gitmek kolaydır; peki dallanan bir ağaçtaki tüm düğümlere eksiksiz nasıl uğrarsın? Buna **ağaçta dolaşma (traversal)** denir. Kökü ne zaman ziyaret ettiğimize göre üç ünlü yol vardır: **Önce Kök**, **Ortada Kök** ve **Sonda Kök**.",
+              "example": "Önce Kök: Kök -> Sol -> Sağ | Ortada Kök: Sol -> Kök -> Sağ | Sonda Kök: Sol -> Sağ -> Kök."
+            },
+            {
+              "type": "choice",
+              "question": "Bir İkili Arama Ağacı'ndaki (BST) tüm sayıları otomatik olarak **küçükten büyüğe sıralı** biçimde yazdırmak için hangi dolaşma yöntemi kullanılır?",
+              "answer": "Ortada Kök (In-order: Sol -> Kök -> Sağ)",
+              "distractors": [
+                "Önce Kök (Pre-order: Kök -> Sol -> Sağ)",
+                "Sonda Kök (Post-order: Sol -> Sağ -> Kök)",
+                "Sadece yaprakları tersten okuma"
+              ],
+              "explanation": "BST'de soldakiler küçük, sağdakiler büyük olduğundan Sol -> Kök -> Sağ sırası sayıları tam olarak küçükten büyüğe verir!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ağaçta dolaşma algoritmaları, her alt ağacın da kendi içinde daha küçük bir ağaç olması sayesinde 1. derste gördüğümüz özyineleme (recursion) ile çok sade biçimde yazılır.",
+              "answer": true,
+              "explanation": "Ağaç yapısı doğası gereği özyinelemelidir: Bir ağacı gezmek, köküne uğrayıp sol ve sağ alt ağaçları aynı kuralla gezmek demektir."
+            },
+            {
+              "type": "match",
+              "question": "Üç ağaç dolaşma yöntemini ziyaret sırasıyla eşleştir:",
+              "pairs": [
+                [
+                  "Önce Kök (Pre-order)",
+                  "Kök -> Sol -> Sağ"
+                ],
+                [
+                  "Ortada Kök (In-order)",
+                  "Sol -> Kök -> Sağ"
+                ],
+                [
+                  "Sonda Kök (Post-order)",
+                  "Sol -> Sağ -> Kök"
+                ],
+                [
+                  "Ağaçta dolaşma (Traversal)",
+                  "Ağaçtaki tüm düğümleri belirli bir kurala göre eksiksiz ziyaret etme"
+                ]
+              ],
+              "explanation": "İsimlerdeki \"Önce\", \"Ortada\" ve \"Sonda\" sözcükleri doğrudan kökün ne zaman ziyaret edildiğini söyler!"
+            },
+            {
+              "type": "info",
+              "title": "Hangi Gezinti Ne İşe Yarar? (Klasör Benzetmesi)",
+              "body": "Bilgisayarındaki klasörleri kopyalarken önce ana klasörü oluşturur, sonra içindekilere geçersin (**Önce Kök**). Bir klasörü tamamen silerken ise önce içindeki tüm dosya ve alt klasörleri silip en son ana klasörü silersin (**Sonda Kök**). BST'yi sıralı listelemek içinse **Ortada Kök** kullanılır.",
+              "example": "Silme işleminde önce çocuklar, en son ebeveyn silinir: Sol -> Sağ -> Kök (Post-order)."
+            },
+            {
+              "type": "multi",
+              "question": "Ağaçta dolaşma yöntemlerinin gerçek hayat ve yazılım kullanımlarıyla ilgili hangileri doğrudur?",
+              "answers": [
+                "Ortada Kök (In-order) bir BST'deki verileri küçükten büyüğe sıralı okur",
+                "Sonda Kök (Post-order) bir klasör ağacını içten dışa güvenle silmek için uygundur",
+                "Önce Kök (Pre-order) ağaç yapısını baştan kopyalamak veya içindekiler listesi çıkarmak için uygundur"
+              ],
+              "distractors": [
+                "Önce Kök yöntemi kök düğüme her zaman en son uğrar",
+                "Sonda Kök yöntemi yaprak düğümleri hiç ziyaret etmez"
+              ],
+              "explanation": "Her üç yöntem de ağaçtaki tüm düğümleri ziyaret eder; yalnızca kökün sırası kullanım amacına göre değişir."
+            },
+            {
+              "type": "order",
+              "question": "Kökü 30, sol çocuğu 15 (15'in solu 5, sağı 20) ve sağ çocuğu 40 olan bir BST'yi **Ortada Kök (Sol -> Kök -> Sağ)** yöntemiyle dolaşırken düğümlerin yazdırılma sırasını diz:",
+              "items": [
+                "5",
+                "15",
+                "20",
+                "30",
+                "40"
+              ],
+              "explanation": "Önce sol alt ağaç (5 -> 15 -> 20), sonra kök (30), en son sağ alt ağaç (40) ziyaret edilir ve sonuç tam sıralı çıkar!"
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen görevleri en uygun ağaç dolaşma yöntemine göre sınıflandır:",
+              "categories": [
+                {
+                  "name": "Önce Kök (Pre-order)",
+                  "items": [
+                    "Önce ana klasör adını, sonra içindeki alt klasörleri ekrana listelemek",
+                    "Bir ağaç yapısının kopyasını kökten başlayarak oluşturmak"
+                  ]
+                },
+                {
+                  "name": "Ortada Kök (In-order)",
+                  "items": [
+                    "Bir İkili Arama Ağacı'ndaki öğrenci notlarını küçükten büyüğe yazdırmak",
+                    "Sözlük kelimelerini tutan bir BST'yi alfabetik sırada okumak"
+                  ]
+                },
+                {
+                  "name": "Sonda Kök (Post-order)",
+                  "items": [
+                    "Önce alt dosyaları silip en son ana klasörü silmek",
+                    "Alt klasörlerin boyutlarını toplayıp en son üst klasörün toplam boyutunu bulmak"
+                  ]
+                }
+              ],
+              "explanation": "Yukarıdan kopyalama Pre-order, BST sıralı okuma In-order, aşağıdan yukarıya silme/hesaplama ise Post-order gerektirir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Kökün en başta ziyaret edildiği dolaşma {{Önce Kök}}, çocukların tamamı bitince kökün en son ziyaret edildiği dolaşma ise {{Sonda Kök}} yöntemidir.",
+              "distractors": [
+                "Doğrusal Arama",
+                "Kuyruk Çıkışı",
+                "Kabarcık Takası"
+              ],
+              "explanation": "Önce Kök (Pre-order) Kök-Sol-Sağ, Sonda Kök (Post-order) ise Sol-Sağ-Kök sırasını izler."
+            },
+            {
+              "type": "type",
+              "question": "Bir İkili Arama Ağacı'nda (BST) sayıları küçükten büyüğe sıralı veren \"Sol -> Kök -> Sağ\" dolaşma yönteminin Türkçe adı nedir? (İki kelime)",
+              "answer": "Ortada Kök",
+              "accept": [
+                "ortada kök",
+                "ortada kok",
+                "Ortada kok",
+                "In-order",
+                "in-order",
+                "inorder"
+              ],
+              "explanation": "Kökün sol ve sağ alt ağaçlar arasında ziyaret edildiği Ortada Kök (In-order) dolaşması BST'yi sıralı verir."
+            },
+            {
+              "type": "build",
+              "question": "Kökü A, solu B, sağı C olan basit bir ağaçta **Önce Kök (Pre-order)** gezintisinin adımlarını sırayla kur:",
+              "answer": [
+                "Önce kök olan A'yı ziyaret et",
+                "Sonra sol çocuk olan B'yi ziyaret et",
+                "En son sağ çocuk olan C'yi ziyaret et"
+              ],
+              "distractors": [
+                "Önce sağ çocuk C'den başla",
+                "Kök A'yı tamamen atla"
+              ],
+              "accept": [],
+              "explanation": "Önce Kök (Pre-order) kuralı her düğümde Kök -> Sol -> Sağ sırasını izler: A -> B -> C."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Günlük Hayat Grafları ve Problem Çözme Stratejileri",
+      "description": "Metro haritaları ve arkadaş ağlarıyla graf kavramını, en az aktarma bulan genişlik öncelikli aramayı, açgözlü yaklaşımı ve doğru veri yapısı seçimini öğren.",
+      "emoji": "🗺️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Haritalar ve Ağlar: Graf (Graph) Nedir?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Metro Haritasından Sosyal Ağlara: Graf",
+              "body": "4. Ünitede ağaçların tek bir kökü olduğunu ve içinde kapalı döngü bulunmadığını öğrendik. Peki ya metro hatları, uçuş haritaları veya arkadaşlık ağları? Bir duraktan çıkıp birkaç durak dolaşarak başlangıca dönebilirsin! İşte birbirine bağlı **düğümler (noktalar)** ve **kenarlar (bağlantılar)** topluluğuna **Graf (Graph)** denir.",
+              "example": "Metro haritasında her istasyon bir düğüm (vertex), iki istasyonu bağlayan ray ise bir kenardır (edge)."
+            },
+            {
+              "type": "choice",
+              "question": "Bir şehirler arası kara yolu haritasını graf olarak modellediğimizde şehirler ve yollar sırasıyla neye karşılık gelir?",
+              "answer": "Şehirler düğüm (node), yollar kenar (edge)",
+              "distractors": [
+                "Şehirler kenar, yollar kök",
+                "Şehirler indeks, yollar yığın",
+                "Şehirler yaprak, yollar çakışma"
+              ],
+              "explanation": "Graflarda nesneler (şehir, durak, kişi) düğüm; aralarındaki ilişkiler (yol, hat, arkadaşlık) ise kenar olarak gösterilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ağaç yapılarından farklı olarak graflarda kapalı döngüler (bir düğümden çıkıp tekrar aynı düğüme dönen yollar) bulunabilir.",
+              "answer": true,
+              "explanation": "Evet! Örneğin bir şehir içi ring metro hattı dairesel bir döngü oluşturur ve bu bir graftır (ama ağaç değildir)."
+            },
+            {
+              "type": "match",
+              "question": "Graf kavramlarını günlük hayat karşılıklarıyla eşleştir:",
+              "pairs": [
+                [
+                  "Düğüm (Node / Vertex)",
+                  "Haritadaki bir metro istasyonu veya sosyal ağdaki bir kullanıcı"
+                ],
+                [
+                  "Kenar (Edge)",
+                  "İki istasyonu bağlayan metro hattı veya iki kişi arasındaki bağ"
+                ],
+                [
+                  "Yönsüz graf",
+                  "İki yönlü cadde veya karşılıklı arkadaşlık ağı"
+                ],
+                [
+                  "Yönlü graf",
+                  "Tek yönlü sokak veya tek taraflı sosyal medya takibi"
+                ]
+              ],
+              "explanation": "İlişki çift yönlüyse yönsüz graf, tek yönlü bir ok gerektiriyorsa yönlü graf kullanılır."
+            },
+            {
+              "type": "info",
+              "title": "Yönlü, Yönsüz ve Ağırlıklı Graflar",
+              "body": "İki kişi karşılıklı arkadaşsa aralarındaki kenar **yönsüzdür**. Sen bir sanatçıyı takip ediyorsun ama o seni takip etmiyorsa kenar **yönlüdür** (ok ucu vardır). Kenarların üzerinde mesafe, dakika veya bilet ücreti gibi sayılar da yazıyorsa buna **ağırlıklı graf** denir.",
+              "example": "Navigasyon uygulaması, her yolun üzerine dakika bilgisini eklediği için ağırlıklı ve yönlü bir graftır."
+            },
+            {
+              "type": "categorize",
+              "question": "Günlük hayat ağlarını Yönsüz Graf (çift yönlü) veya Yönlü Graf (tek yönlü) olarak sınıflandır:",
+              "categories": [
+                {
+                  "name": "Yönsüz Graf",
+                  "items": [
+                    "Karşılıklı arkadaşlık onayına dayalı sosyal ağ",
+                    "İki yönlü yürüyüş parkuruyla bağlı park noktaları",
+                    "Çift yönlü çalışan tren istasyonu bağlantıları"
+                  ]
+                },
+                {
+                  "name": "Yönlü Graf",
+                  "items": [
+                    "Sadece tek yönde araç geçişine açık şehir sokakları",
+                    "Bir web sayfasından başka bir sayfaya verilen tıklanabilir link",
+                    "Tek taraflı takip etmeye izin veren sosyal medya hesabı"
+                  ]
+                }
+              ],
+              "explanation": "A'dan B'ye gidiş otomatik olarak B'den A'ya dönüşü de sağlıyorsa yönsüz, sağlamıyorsa yönlü graf söz konusudur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ağırlıklı graf nedir ve nerede karşımıza çıkar?",
+              "back": "Kenarlarının üzerinde mesafe, süre veya maliyet gibi sayısal değerler (ağırlıklar) bulunan graftır; harita ve navigasyon uygulamalarında kullanılır."
+            },
+            {
+              "type": "multi",
+              "question": "Graf veri yapısı hakkında hangi ifadeler doğrudur?",
+              "answers": [
+                "Düğümlerden ve bu düğümleri birbirine bağlayan kenarlardan oluşur",
+                "İki düğüm arasında birden fazla farklı rota bulunabilir",
+                "Her ağaç aslında döngüsü olmayan özel bir graf türüdür"
+              ],
+              "distractors": [
+                "Graflarda her zaman yalnızca tek bir kök düğüm olmak zorundadır",
+                "Bir düğüm en fazla iki kenara bağlanabilir"
+              ],
+              "explanation": "Graflar çok esnektir: Düğüm sınırsız kenara sahip olabilir, döngü içerebilir ve tek bir köke ihtiyaç duymaz."
+            },
+            {
+              "type": "number",
+              "question": "4 farklı şehir (A, B, C, D) arasında her şehir diğer her şehre tam bir tane iki yönlü direkt yolla bağlanıyor. Bu yönsüz grafta toplam kaç yol (kenar) vardır?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "kenar",
+              "hint": "Tüm ikili şehir çiftlerini say: A-B, A-C, A-D, B-C, B-D, C-D.",
+              "solution": "1. Şehir çiftlerini yazalım: (A-B), (A-C), (A-D), (B-C), (B-D), (C-D).\n2. Çift yönlü olduğu için A-B ile B-A aynı tek kenardır.\n3. Toplam $\\frac{4 \\times 3}{2} = 6$ kenar vardır.",
+              "explanation": "4 düğümlü tam bağlantılı yönsüz bir grafta 6 benzersiz kenar bulunur."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Grafta nesneleri temsil eden noktalara {{düğüm}}, bu noktaları birbirine bağlayan çizgilere ise {{kenar}} denir; kenarların üzerinde mesafe veya süre yazıyorsa bu bir {{ağırlıklı}} graftır.",
+              "distractors": [
+                "indeks",
+                "taban",
+                "kuyruk"
+              ],
+              "explanation": "Düğüm, kenar ve ağırlık kavramları harita ve ağ problemlerini bilgisayara anlatmanın temel dilidir."
+            },
+            {
+              "type": "type",
+              "question": "Bir grafta iki düğümü birbirine bağlayan çizgiye (örneğin iki şehir arasındaki yola) Türkçe ne ad verilir? (Tek kelime)",
+              "answer": "kenar",
+              "accept": [
+                "Kenar",
+                "edge"
+              ],
+              "explanation": "Graftaki bağlantılara kenar (edge), bağlanan noktalara ise düğüm (vertex/node) adı verilir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "En Az Aktarma Nasıl Bulunur? (BFS Sezgisi)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Su Dalgaları Gibi Yayıl: Genişlik Öncelikli Arama (BFS)",
+              "body": "Metro haritasında A durağından F durağına **en az durak geçerek** nasıl gidersin? Durgun göle taş attığında yayılan halkalar gibi düşün: Önce A'ya **1 durak** uzaklıktaki tüm komşulara bak, sonra **2 durak** uzaklıktakilere, sonra **3 durak** uzaklıktakilere... Bu katman katman aramaya **Genişlik Öncelikli Arama (BFS)** denir!",
+              "example": "Ağırlıksız bir haritada BFS hedefe ulaştığı an, bulduğu yol mutlaka en az kenarlı (en az aktarmalı) yoldur."
+            },
+            {
+              "type": "choice",
+              "question": "Genişlik Öncelikli Arama (BFS), durakları tam olarak yakınlık sırasıyla (önce 1 adım, sonra 2 adım...) ziyaret edebilmek için 3. Ünitede gördüğümüz hangi veri yapısını kullanır?",
+              "answer": "Kuyruk (Queue - FIFO)",
+              "distractors": [
+                "Yığın (Stack - LIFO)",
+                "Kabarcık Sıralama",
+                "İkili Arama Ağacı"
+              ],
+              "explanation": "İlk keşfedilen (daha yakın) komşuların ilk işlenmesi için Kuyruk (FIFO: İlk Giren İlk Çıkar) yapısı kullanılır!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Döngü içeren bir grafta BFS yaparken daha önce uğranan düğümleri \"ziyaret edildi\" diye işaretlemezsek algoritma aynı düğümler arasında sonsuza kadar dönebilir.",
+              "answer": true,
+              "explanation": "A-B-C-A gibi bir halkada ziyaret edilenleri not etmezsen kuyruğa sürekli aynı duraklar eklenir ve sonsuz döngü oluşur."
+            },
+            {
+              "type": "flashcard",
+              "front": "BFS (Genişlik Öncelikli Arama) ile DFS (Derinlik Öncelikli Arama) arasındaki temel hareket farkı nedir?",
+              "back": "BFS yakın komşulardan uzağa doğru dalga dalga (katman katman) yayılır; DFS ise tek bir yoldan gidebildiği en derin noktaya kadar dalıp çıkmaz sokakta geri döner."
+            },
+            {
+              "type": "info",
+              "title": "BFS vs DFS: Dalga mı, Labirent Yürüyüşü mü?",
+              "body": "**BFS** bir kuyruk (FIFO) kullanarak çevreyi halka halka tarar ve ağırlıksız graflarda **en az adımlı yolu** garanti eder. **DFS (Derinlik Öncelikli Arama)** ise bir labirentte tek bir koridordan sonuna kadar gidip çıkmaza gelince geri dönmeye benzer ve arka planda **Yığın (Stack)** ya da **özyineleme** kullanır.",
+              "example": "Sosyal medyada \"2. derece arkadaşlarını\" (arkadaşının arkadaşları) bulmak tam bir BFS işlemidir!"
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen özellikleri Genişlik Öncelikli Arama (BFS) veya Derinlik Öncelikli Arama (DFS) grubuna yerleştir:",
+              "categories": [
+                {
+                  "name": "Genişlik Öncelikli Arama (BFS)",
+                  "items": [
+                    "Kuyruk (FIFO) veri yapısını kullanır",
+                    "Başlangıçtan katman katman (su dalgası gibi) yayılır",
+                    "Ağırlıksız metro haritasında en az duraklı rotayı garanti eder"
+                  ]
+                },
+                {
+                  "name": "Derinlik Öncelikli Arama (DFS)",
+                  "items": [
+                    "Yığın (LIFO) veya özyineleme kullanır",
+                    "Tek bir koldan en sona kadar dalıp sonra geri döner",
+                    "Bir labirentte duvarı izleyerek sonuna kadar ilerlemeye benzer"
+                  ]
+                }
+              ],
+              "explanation": "BFS kuyrukla en yakın katmanları tarar; DFS yığın/özyinelemeyle tek bir patikanın dibine kadar iner."
+            },
+            {
+              "type": "match",
+              "question": "Graf arama bileşenlerini görevleriyle eşleştir:",
+              "pairs": [
+                [
+                  "BFS",
+                  "En az kenarlı (en az aktarmalı) yolu bulan katmanlı arama"
+                ],
+                [
+                  "DFS",
+                  "Tek bir daldan sonuna kadar inip geri dönerek tarayan arama"
+                ],
+                [
+                  "Kuyruk (Queue)",
+                  "BFS'nin keşfettiği düğümleri sırayla beklettiği yapı"
+                ],
+                [
+                  "Ziyaret edildi listesi",
+                  "Aynı düğüme tekrar girip sonsuz döngüye düşmeyi engelleyen kayıt"
+                ]
+              ],
+              "explanation": "Doğru veri yapısı seçimi (Kuyruk vs Yığın), aynı graf üzerinde tamamen farklı iki keşif davranışı doğurur."
+            },
+            {
+              "type": "order",
+              "question": "A düğümünden başlayarak BFS ile bir ağı tararken gerçekleşen katman sırasını baştan sona diz:",
+              "items": [
+                "0. Katman: Başlangıç düğümü A'yı ziyaret et ve kuyruğa ekle",
+                "1. Katman: A'ya doğrudan bağlı (1 adım uzak) tüm komşuları ziyaret et",
+                "2. Katman: 1. katmandakilerin henüz görülmemiş komşularını ziyaret et",
+                "3. Katman: Hedef düğüm bulunana veya kuyruk boşalana dek devam et"
+              ],
+              "explanation": "BFS her zaman mesafeye göre (0 -> 1 -> 2 -> 3...) sırayla ilerleyerek en kısa adımı ilk bulduğu anda yakalar."
+            },
+            {
+              "type": "number",
+              "question": "İki yönlü küçük bir metro ağında şu bağlantılar vardır: A-B, A-C, B-D, C-E, D-F ve E-D. A durağından F durağına en az kaç durak geçişi (kenar) ile ulaşılır?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "kenar",
+              "hint": "A'dan katman katman git: 1. adım B ve C; 2. adım D ve E; 3. adım hangisi?",
+              "solution": "1. 0. katman: A.\n2. 1. katman (1 kenar): B ve C.\n3. 2. katman (2 kenar): B'den D'ye, C'den E'ye ulaşılır.\n4. 3. katman (3 kenar): D'den F'ye ulaşılır (A -> B -> D -> F = 3 kenar).",
+              "explanation": "En kısa rota A -> B -> D -> F yoludur ve toplam 3 kenar (geçiş) sürer; A -> C -> E -> D -> F yolu ise 4 kenardır."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Genişlik Öncelikli Arama (BFS), ağırlıksız bir grafta en az adımlı yolu bulmak için {{kuyruk}} veri yapısını kullanır ve aynı yere dönmemek için uğradığı düğümleri {{ziyaret edildi}} olarak işaretler.",
+              "distractors": [
+                "sıralı dizi",
+                "çakışma",
+                "yaprak"
+              ],
+              "explanation": "Kuyruk katman sırasını korur, ziyaret edildi kaydı ise döngülü graflarda sonsuz tekrarı önler."
+            },
+            {
+              "type": "build",
+              "question": "BFS algoritmasının her döngü adımında kuyrukla yaptığı işi doğru sırayla kur:",
+              "answer": [
+                "Kuyruğun önündeki düğümü çıkar",
+                "EĞER hedef düğümse aramayı bitir",
+                "Henüz ziyaret edilmemiş tüm komşularını işaretle",
+                "Bu komşuları kuyruğun arkasına ekle"
+              ],
+              "distractors": [
+                "Kuyruğu her adımda tamamen boşalt",
+                "Ziyaret edilen komşuları tekrar tekrar ekle"
+              ],
+              "accept": [],
+              "explanation": "Önden çıkar, kontrol et, yeni komşuları işaretle ve arkadan ekle döngüsü BFS'nin kalbidir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Açgözlü Yaklaşım (Greedy): Bozuk Para Üstü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "O Anki En İyi Seçim: Açgözlü (Greedy) Yaklaşım",
+              "body": "Kasiyer sana 87 TL para üstü verirken en az sayıda para kullanmak için ne yapar? Önce sığan **en büyük** banknotu verir (50 TL), kalan 37 TL için yine en büyüğünü seçer (20 TL), sonra 10, 5, 1, 1 TL! Her adımda geleceği hesaplamadan **o anki en kârlı seçimi** yapmaya **Açgözlü (Greedy) Yaklaşım** denir.",
+              "example": "Standart TL paralarıyla (50, 20, 10, 5, 1) 87 TL = 50 + 20 + 10 + 5 + 1 + 1 (6 adet para)."
+            },
+            {
+              "type": "choice",
+              "question": "Sadece 1 TL, 3 TL ve 4 TL'lik özel madeni paraların olduğu bir sistemde 6 TL para üstü veriliyor. Grafiğe göre açgözlü yaklaşım ile en iyi (optimal) çözüm arasındaki fark nedir?",
+              "answer": "Açgözlü yöntem 3 adet para (4+1+1) kullanırken en iyi çözüm yalnızca 2 adet para (3+3) kullanır",
+              "distractors": [
+                "Açgözlü yöntem 2 adet para kullanarak en iyi çözümü bulur",
+                "Her iki yöntem de tam olarak 6 adet madeni para harcar",
+                "En iyi çözüm açgözlü yöntemden daha fazla madeni para kullanır"
+              ],
+              "explanation": "Grafikte görüldüğü gibi açgözlü yaklaşım ilk adımda hemen 4 TL'yi seçtiği için 4+1+1 (3 adet) verir; oysa 3+3 (2 adet) daha azdır!",
+              "chart": {
+                "type": "bar",
+                "title": "Özel Paralarla (1, 3, 4 TL) 6 TL Verme: Kullanılan Adet",
+                "labels": [
+                  "Açgözlü (4+1+1)",
+                  "En İyi Çözüm (3+3)",
+                  "Sadece 1 TL (6 adet)"
+                ],
+                "values": [
+                  3,
+                  2,
+                  6
+                ],
+                "x": "Yöntem",
+                "y": "Madeni Para Adedi"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Açgözlü (Greedy) algoritmalar çok basit ve hızlı oldukları için karşılaştıkları her problemde mutlaka en iyi (optimal) sonucu garanti ederler.",
+              "answer": false,
+              "explanation": "Hayır! 1, 3, 4 TL örneğinde gördüğümüz gibi o an en büyük görünen hamle bazen daha sonra bizi daha kötü bir sonuca sıkıştırabilir."
+            },
+            {
+              "type": "match",
+              "question": "Açgözlü yaklaşım kavramlarını örnekleriyle eşleştir:",
+              "pairs": [
+                [
+                  "Açgözlü (Greedy) seçim",
+                  "Her adımda geleceği tümüyle denemeden o anki en kârlı seçeneği almak"
+                ],
+                [
+                  "Başarılı açgözlü örnek",
+                  "Standart 50, 20, 10, 5, 1 TL paralarıyla en az adet para üstü vermek"
+                ],
+                [
+                  "Başarısız açgözlü örnek",
+                  "1, 3, 4 TL paralarıyla 6 TL için 3+3 yerine 4+1+1 seçmek"
+                ],
+                [
+                  "Hız avantajı",
+                  "Tüm olası kombinasyonları tek tek denemediği için çok az adım atması"
+                ]
+              ],
+              "explanation": "Açgözlü yaklaşım hızlıdır ve standart para üstü gibi birçok problemde mükemmel çalışır, ancak her problemde en iyi sonucu vermeyebilir."
+            },
+            {
+              "type": "info",
+              "title": "Ne Zaman Açgözlü, Ne Zaman Dikkatli Olmalı?",
+              "body": "Açgözlü yaklaşım bir toplantı salonuna en çok sayıda etkinliği sığdırmak (her seferinde en erken biten etkinliği seçmek) veya standart para üstü vermek gibi problemlerde **en iyi çözümü** hızla verir. Ancak bir sırt çantasına bölünemeyen eşyaları doldururken en pahalıyı hemen almak çantayı verimsiz doldurabilir!",
+              "example": "Bir çantaya tek bir ağır ve orta değerli eşya koymak yerine, iki hafif ama toplamı daha değerli eşya koymak daha kârlı olabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Açgözlü (Greedy) problem çözme stratejisi hakkında hangileri doğrudur?",
+              "answers": [
+                "Her adımda mevcut duruma göre en cazip yerel seçimi yapar",
+                "Geriye dönüp önceki kararlarını değiştirmez, bu yüzden çok hızlı çalışır",
+                "Kullanmadan önce bu problem için gerçekten en iyi sonucu verip vermediğini kontrol etmek gerekir"
+              ],
+              "distractors": [
+                "Bütün olası çözümleri tek tek deneyerek her zaman $O(n^2)$ sürede çalışır",
+                "Sadece ağaç veri yapılarında kullanılabilir, başka yerde işe yaramaz"
+              ],
+              "explanation": "Açgözlü strateji geriye bakmadan yerel en iyiyi seçtiği için hızlıdır, ancak global en iyiyi garanti etmediği durumlar olabilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Açgözlü (Greedy) bir algoritma neden bazen en iyi çözümü kaçırabilir?",
+              "back": "Yalnızca o anki en kârlı hamleye odaklanıp kararını sonradan değiştirmediği için, başlangıçta küçük görünen ama toplamda daha iyi olan birleşimleri gözden kaçırabilir."
+            },
+            {
+              "type": "number",
+              "question": "Standart 50, 20, 10, 5 ve 1 TL'lik paralar kullanılarak **76 TL** para üstü verilecek. Açgözlü algoritma her seferinde sığan en büyük parayı seçtiğinde toplam kaç adet para kullanır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "adet",
+              "hint": "76'dan önce 50, kalan 26'dan 20, kalan 6'dan 5 ve kalan 1'den 1 TL çıkar.",
+              "solution": "1. 76 TL içine sığan en büyük para: 50 TL (kalan 26 TL).\n2. 26 TL içine sığan en büyük para: 20 TL (kalan 6 TL).\n3. 6 TL içine 5 TL (kalan 1 TL), ardından 1 TL (kalan 0 TL).\n4. Kullanılanlar: 50 + 20 + 5 + 1 = toplam 4 adet para.",
+              "explanation": "Açgözlü strateji 76 TL'yi 50, 20, 5 ve 1 TL olmak üzere en az sayıda, yani 4 adet parayla tamamlar."
+            },
+            {
+              "type": "order",
+              "question": "Bozuk para üstü veren açgözlü algoritmanın çalışma adımlarını doğru sıraya diz:",
+              "items": [
+                "Elimizdeki para birimlerini en büyükten en küçüğe sırala",
+                "Kalan tutardan küçük veya eşit olan en büyük para birimini seç",
+                "Seçilen parayı müşteriye ver ve tutardan düş",
+                "Kalan tutar 0 TL olana kadar bu seçimi tekrarla"
+              ],
+              "explanation": "Önce paralar büyükten küçüğe düzenlenir, sonra kalan tutar sıfırlanana kadar her adımda sığan en büyük para verilir."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "Her adımda geleceği tümüyle hesaplamadan o anki en kârlı seçimi yapan stratejiye {{açgözlü}} yaklaşım denir; bu yöntem çok hızlıdır ancak her problemde {{en iyi}} çözümü garantilemez.",
+              "distractors": [
+                "sonsuz",
+                "ikili",
+                "sırasız"
+              ],
+              "explanation": "Açgözlü (greedy) yaklaşımın hız avantajı ile doğruluk sınırı arasındaki dengeyi bilmek iyi bir problem çözücünün temel becerisidir."
+            },
+            {
+              "type": "build",
+              "question": "Tek bir toplantı salonuna gün içinde **en fazla sayıda** çakışmayan etkinlik sığdırmak için açgözlü algoritmayı sırayla kur:",
+              "answer": [
+                "Tüm etkinlikleri bitiş saatine göre en erken bitenden sırala",
+                "En erken biten ilk etkinliği seç",
+                "Onunla çakışmayan ve en erken biten sonraki etkinliği seç",
+                "Uygun etkinlik kalmayana dek tekrarla"
+              ],
+              "distractors": [
+                "En uzun süren tek etkinliği seç",
+                "Etkinlikleri rastgele sırayla yerleştir"
+              ],
+              "accept": [],
+              "explanation": "En erken biten etkinliği seçmek salonu mümkün olan en erken saatte boşalttığı için açgözlü yaklaşım bu problemde en iyi sonucu verir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Vaka Çalışması: Doğru Veri Yapısını Seçme Rehberi",
+          "context": "Yeni bir mobil yemek siparişi uygulaması olan HızlıLezzet'i tasarlıyorsun! Uygulamanın altı temel bölümü var: (1) Mutfağa gelen siparişleri adil geliş sırasıyla pişirmek, (2) Müşterinin sepetindeki son değişikliği Geri Al ile iptal etmek, (3) Restoran kodunu yazınca menüyü tek hamlede açmak, (4) Fiyata göre sıralı 1.024 restoran içinde bütçeye uygun olanı hızla aramak, (5) Yemek kategorilerini ana ve alt dallara ayırmak, (6) Kuryeye mahalleler arasında en az geçişli rotayı bulmak.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Alet Çantası Mantığı: Her İşe Uygun Veri Yapısı",
+              "body": "Bu kurs boyunca harika bir alet çantası doldurdun: **Dizi**, **Yığın**, **Kuyruk**, **Bağlı Liste**, **Sözlük**, **Ağaç** ve **Graf**! Gerçek hayatta \"en iyi tek veri yapısı\" diye bir şey yoktur. Usta bir tasarımcı, önce \"Bu veriye nasıl erişeceğim?\" sorusunu sorar ve işe en uygun aracı seçer.",
+              "example": "Çivi çakmak için tornavida kullanılmaz; adil sipariş sırası için de Yığın değil Kuyruk seçilir!"
+            },
+            {
+              "type": "choice",
+              "question": "HızlıLezzet uygulamasında mutfağa düşen siparişlerin tam olarak **verildikleri sırayla** hazırlanıp çıkması için hangi veri yapısı seçilmelidir?",
+              "answer": "Kuyruk (Queue - FIFO)",
+              "distractors": [
+                "Yığın (Stack - LIFO)",
+                "İkili Arama Ağacı (BST)",
+                "Yönlü Graf"
+              ],
+              "explanation": "İlk sipariş veren müşterinin yemeği ilk hazırlanmalıdır; bu da tam olarak İlk Giren İlk Çıkar (FIFO) yani Kuyruk yapısıdır."
+            },
+            {
+              "type": "match",
+              "question": "HızlıLezzet uygulamasının dört farklı özelliğini en uygun veri yapısı veya algoritmayla eşleştir:",
+              "pairs": [
+                [
+                  "Sepette son eklenen ürünü Geri Al (Ctrl+Z) ile silme",
+                  "Yığın (Stack - LIFO)"
+                ],
+                [
+                  "Restoran kodunu yazınca menüyü $O(1)$ sürede getirme",
+                  "Sözlük (Hash Tablosu)"
+                ],
+                [
+                  "Yemek -> Ana Yemek -> Kebap alt kategori hiyerarşisi",
+                  "Ağaç (Tree)"
+                ],
+                [
+                  "Mahalleler arası en az geçişli kurye rotası bulma",
+                  "Graf + BFS"
+                ]
+              ],
+              "explanation": "Geri alma Yığın, anında anahtar erişimi Sözlük, kategori hiyerarşisi Ağaç, ağ içi en kısa adım ise Graf + BFS ile çözülür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "HızlıLezzet uygulamasında müşterinin restoran kodunu girerek menüye anında ulaşabilmesi için tüm restoranları sırasız bir bağlı listede tutup baştan sona aramak en verimli yoldur.",
+              "answer": false,
+              "explanation": "Bağlı listede arama $O(n)$ sürer; oysa restoran kodunu anahtar yapan bir Sözlük (Hash Tablosu) menüye ortalama $O(1)$ sürede anında ulaşır."
+            },
+            {
+              "type": "info",
+              "title": "Hız ve Bellek Dengesini Düşünmek",
+              "body": "Doğru aracı seçerken şu 3 soruyu sormak her zaman yol gösterir: **(1) Sıra önemli mi?** (Kuyruk / Yığın / Sıralı Dizi), **(2) Bir anahtarla doğrudan mı arayacağım?** (Sözlük), **(3) Veriler arasında hiyerarşi veya harita bağlantısı var mı?** (Ağaç / Graf). Bu üç soru seni her zaman doğru çözüme taşır!",
+              "example": "Tek seferlik küçük aramada doğrusal arama yeter; binlerce sık aramada sıralama + ikili arama veya sözlük parlar."
+            },
+            {
+              "type": "categorize",
+              "question": "Tüm kursta öğrendiğin veri yapılarını temel yapısal ailelerine göre sınıflandır:",
+              "categories": [
+                {
+                  "name": "Doğrusal Yapılar",
+                  "items": [
+                    "Dizi (Array)",
+                    "Yığın (Stack)",
+                    "Kuyruk (Queue)",
+                    "Bağlı Liste (Linked List)"
+                  ]
+                },
+                {
+                  "name": "Hiyerarşik ve Ağ Yapıları",
+                  "items": [
+                    "Ağaç (Tree)",
+                    "İkili Arama Ağacı (BST)",
+                    "Graf (Graph)"
+                  ]
+                },
+                {
+                  "name": "Anahtar-Değer Yapısı",
+                  "items": [
+                    "Sözlük (Hash Tablosu)"
+                  ]
+                }
+              ],
+              "explanation": "Veri yapıları doğrusal çizgiler, dallanan/ağ bağlantılı sistemler ve anahtar-değer eşleme tabloları olarak üç büyük ailede özetlenebilir."
+            },
+            {
+              "type": "multi",
+              "question": "HızlıLezzet uygulamasında yüksek hız ($O(1)$ veya $O(\\log n)$) sağlayan doğru tasarım kararları hangileridir?",
+              "answers": [
+                "Restoran kodundan menüye ulaşmak için Sözlük (Hash Tablosu) kullanmak",
+                "Fiyata göre sıralı restoran listesinde İkili Arama yapmak",
+                "Mutfak sipariş sırasına ekleme ve çıkarmayı Kuyruk (FIFO) ile yapmak"
+              ],
+              "distractors": [
+                "Her yeni sipariş geldiğinde tüm restoran listesini kabarcık sıralamayla baştan sıralamak",
+                "Sepetteki son ürünü geri almak için tüm geçmişi baştan sona doğrusal taramak"
+              ],
+              "explanation": "Sözlük ve kuyruk $O(1)$, sıralı dizide ikili arama ise $O(\\log n)$ hızında çalışarak uygulamanın binlerce kullanıcıda bile akıcı kalmasını sağlar."
+            },
+            {
+              "type": "order",
+              "question": "Büyük veri boyutlarında (örneğin 10.000 öğe) kursta öğrendiğimiz dört temel büyüme hızını **en hızlıdan en yavaşa** doğru sırala:",
+              "items": [
+                "Sabit zaman: O(1) — örn. Dizi indeks erişimi veya Sözlük",
+                "Logaritmik zaman: O(log n) — örn. İkili Arama",
+                "Doğrusal zaman: O(n) — örn. Doğrusal Arama",
+                "Karesel zaman: O(n²) — örn. Kabarcık veya Seçmeli Sıralama"
+              ],
+              "explanation": "Büyük verilerde $O(1) < O(\\log n) < O(n) < O(n^2)$ sıralaması, algoritma performansını anlamanın altın pusulasıdır."
+            },
+            {
+              "type": "fill",
+              "question": "Boşlukları doldur.",
+              "text": "HızlıLezzet uygulamasında siparişleri geliş sırasıyla işlemek için {{kuyruk}}, restoran kodundan menüye tek hamlede ulaşmak için {{sözlük}} ve en az geçişli kurye rotasını bulmak için {{graf}} yapısı kullanılır.",
+              "distractors": [
+                "kabarcık",
+                "matruşka",
+                "yaprak"
+              ],
+              "explanation": "Doğru veri yapısı seçimi karmaşık bir uygulamayı sade, hızlı ve güvenilir parçalara ayırır."
+            },
+            {
+              "type": "number",
+              "question": "HızlıLezzet'teki **1.024** restoran fiyata göre sıralı bir dizide tutuluyor. İkili aramayla her adımda kalan restoran sayısı tam yarıya indirildiğinde 1.024'ten 1'e inmek için kaç kez ikiye bölme yapılır?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "bölme",
+              "hint": "2'nin kaçıncı kuvveti 1024 eder? ($2^{10}$)",
+              "solution": "1. 1024'ü 1'e kadar 2'ye bölelim: 512, 256, 128, 64, 32, 16, 8, 4, 2, 1.\n2. Toplam 10 kez yarıya bölünür ($2^{10} = 1024$).\n3. Yani $O(\\log n)$ sayesinde 1.024 restoran sadece 10 bölmede taranır!",
+              "explanation": "İkili arama 1.024 elemanlık sıralı dizide yalnızca 10 bölme adımında sonuca iner; doğrusal arama ise en kötü 1.024 adım sürerdi."
+            },
+            {
+              "type": "build",
+              "question": "Gerçek bir yazılım problemiyle karşılaştığında izleyeceğin algoritmik problem çözme adımlarını sırayla kur:",
+              "answer": [
+                "Girdi ve istenen çıktıyı netleştir",
+                "Veriye nasıl erişileceğine göre uygun veri yapısını seç",
+                "Açık, sonlu ve verimli algoritma adımlarını tasarla",
+                "En kötü durum hızını (Big-O) kontrol edip çözümü test et"
+              ],
+              "distractors": [
+                "Veriyi incelemeden her problemde kabarcık sıralama kullan",
+                "Durma şartı koymadan sonsuz döngü başlat"
+              ],
+              "accept": [],
+              "explanation": "Problemi anlama -> veri yapısı seçme -> algoritma tasarlama -> hız ve doğruluk kontrolü, algoritmik düşüncenin temel döngüsüdür."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

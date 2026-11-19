@@ -1,0 +1,2774 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "istatistik-ve-veri-bilimi-temel",
+  "title": "İstatistik ve Veri Bilimi: Temel Seviye",
+  "description": "Grafik okuma ve ortalama-medyan seçiminden yayılım ölçülerine, çan eğrisine, korelasyona ve yanıltıcı veri tuzaklarını yakalamaya sıfırdan başlangıç.",
+  "emoji": "📈",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Veri Türleri ve Grafik Okuryazarlığı",
+    "Merkezi Eğilim: Ortalama, Medyan ve Mod",
+    "Yayılım ve Dağılım Şekli",
+    "Şans, Normal Dağılım ve Z-Skoru Sezgisi",
+    "İlişki, Örnekleme ve Veri Dedektifliği"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Veri Türleri ve Grafik Okuryazarlığı",
+      "description": "Sayısal ve kategorik verileri ayırt etmeyi, doğru grafiği seçmeyi, yanıltıcı görselleri yakalamayı ve veriyi temizlemeyi öğrenin.",
+      "emoji": "📊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Veri Nedir? Sayısal ve Kategorik Veriler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Günlük Hayatta Veri ve Değişken",
+              "body": "Veri, çevremizden topladığımız düzenli bilgilerdir. Her bir kişi, ürün veya gün bir **gözlem**dir; ölçtüğümüz özellikler ise **değişken** adını alır. Veriler iki ana gruba ayrılır: etiket veya sınıf bildiren **kategorik (nitel)** veriler ve ölçülebilen ya da sayılabilen **sayısal (nicel)** veriler. Doğru analiz, verinin türünü tanımakla başlar.",
+              "example": "Bir kafe sipariş tablosunda her fiş bir gözlemdir. İçecek türü (latte, çay) kategorik; ödenen tutar (120 TL) sayısal veridir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdakilerden hangisi **kategorik (nitel)** bir veridir?",
+              "answer": "Bir öğrencinin en sevdiği ders",
+              "distractors": [
+                "Bir öğrencinin boy uzunluğu (cm)",
+                "Bir günde atılan adım sayısı",
+                "Bir fincan kahvenin sıcaklığı (°C)"
+              ],
+              "explanation": "En sevilen ders sayısal bir büyüklük değil, bir kategori etiketidir. Boy, adım sayısı ve sıcaklık ise ölçülebilir veya sayılabilir sayısal verilerdir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Posta kodu ve telefon numarası rakamlardan oluşsa bile matematiksel olarak toplanıp ortalaması alınmadığı için kategorik veri sayılır.",
+              "answer": true,
+              "explanation": "Doğru! Rakam içermesi bir veriyi otomatik olarak sayısal yapmaz. İki posta kodunun ortalamasını almak anlamsızdır; bu tür veriler yalnızca etiket görevi görür."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki günlük hayat verilerini sayısal veya kategorik olarak gruplandırın.",
+              "categories": [
+                {
+                  "name": "Kategorik (Nitel) Veri",
+                  "items": [
+                    "Kan grubu (A, B, AB, 0)",
+                    "Yaşanılan şehir",
+                    "Ulaşım aracı (otobüs, metro, yürüyüş)"
+                  ]
+                },
+                {
+                  "name": "Sayısal (Nicel) Veri",
+                  "items": [
+                    "Aylık elektrik faturası (TL)",
+                    "Günlük uyku süresi (saat)",
+                    "Sınıftaki öğrenci sayısı"
+                  ]
+                }
+              ],
+              "explanation": "Kan grubu, şehir ve ulaşım aracı birer etiket veya sınıftır (kategorik). Fatura tutarı, uyku süresi ve öğrenci sayısı ise miktar bildirir (sayısal)."
+            },
+            {
+              "type": "info",
+              "title": "Kesikli, Sürekli ve Sıralı Veriler",
+              "body": "Sayısal veriler ikiye ayrılır: **kesikli** veriler sayma ile elde edilir (örneğin kardeş sayısı: 0, 1, 2) ve arada buçuklu değer almaz. **Sürekli** veriler ölçülür (örneğin boy: 172,4 cm) ve aralıkta sonsuz değer alabilir. Kategorik veriler ise doğal sıralı (**sıralı**: düşük-orta-yüksek) veya sırasız (**nominal**: göz rengi) olabilir.",
+              "example": "Kafede satılan bardak sayısı kesikli, kahvenin soğuma süresi süreklidir. Müşteri memnuniyeti (1'den 5'e yıldız) sıralı kategorik veridir."
+            },
+            {
+              "type": "match",
+              "question": "Her veri örneğini en doğru alt türüyle eşleştirin.",
+              "pairs": [
+                [
+                  "Bir ailedeki çocuk sayısı",
+                  "Kesikli sayısal"
+                ],
+                [
+                  "Koşucunun 100 m bitirme süresi",
+                  "Sürekli sayısal"
+                ],
+                [
+                  "Tişört bedeni (S, M, L, XL)",
+                  "Sıralı kategorik"
+                ],
+                [
+                  "Araba rengi (beyaz, mavi, gri)",
+                  "Sırasız kategorik"
+                ]
+              ],
+              "explanation": "Çocuk sayısı sayılır (kesikli), süre ölçülür (sürekli). Tişört bedeni doğal bir sıralama taşır (sıralı kategorik), araba renginde ise büyüklük sırası yoktur (sırasız kategorik)."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri **sürekli sayısal** veriye örnektir? (Birden fazla seçin)",
+              "answers": [
+                "Bir bebeğin doğum ağırlığı (kg)",
+                "İstanbul'da öğlen hava sıcaklığı (°C)",
+                "Evden okula gidiş süresi (dakika)"
+              ],
+              "distractors": [
+                "Bir sepetteki yumurta sayısı",
+                "Öğrencinin okul numarası"
+              ],
+              "explanation": "Ağırlık, sıcaklık ve süre ölçümle bulunur ve ondalıklı değerler alabilir (sürekli). Yumurta sayısı kesiklidir, okul numarası ise yalnızca kimlik etiketidir."
+            },
+            {
+              "type": "fill",
+              "text": "Sayma yoluyla bulunan tam değerli sayısal verilere {{kesikli}} veri, ölçümle elde edilen ve ondalıklı değer alabilen verilere ise {{sürekli}} veri denir.",
+              "distractors": [
+                "nominal",
+                "sıralı"
+              ],
+              "explanation": "Sayılan büyüklükler (kitap sayısı, gol sayısı) kesikli; ölçülen büyüklükler (boy, ağırlık, süre) sürekli sayısal verilerdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Sıralı kategorik veri ile sırasız kategorik veri arasındaki fark nedir?",
+              "back": "Sıralı kategorik veride sınıflar arasında doğal bir düzen vardır (ör. ilkokul < lise < üniversite). Sırasız (nominal) kategorik veride sınıflar sadece farklı grupları gösterir (ör. Ankara, İzmir, Bursa)."
+            },
+            {
+              "type": "build",
+              "question": "Veri türünü belirleme mantığını doğru sırayla kurun.",
+              "answer": [
+                "Önce ölçülebilir bir miktar mı,",
+                "yoksa grup etiketi mi diye bak;",
+                "miktar ise sayma mı ölçme mi ayır."
+              ],
+              "distractors": [
+                "rakam varsa mutlaka ortalamasını al.",
+                "tüm etiketleri sayıya çevirip topla."
+              ],
+              "explanation": "İlk adım sayısal-kategorik ayrımı yapmaktır. Sayısal ise sayma (kesikli) veya ölçme (sürekli) ayrımı uygulanır."
+            },
+            {
+              "type": "type",
+              "question": "Sayısal olmayan, grup veya etiket bildiren verilere ne tür veri denir? (Tek kelime)",
+              "answer": "kategorik",
+              "accept": [
+                "kategorik",
+                "nitel"
+              ],
+              "explanation": "Sınıf veya etiket belirten verilere kategorik (veya nitel) veri denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Doğru Grafiği Seçmek ve Okumak",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Her Sorunun Kendi Grafiği Vardır",
+              "body": "İyi bir grafik, tabloda gizli kalan hikâyeyi saniyeler içinde görünür kılar. Kategorileri kıyaslamak için **çubuk grafiği**, zaman içindeki değişimi izlemek için **çizgi grafiği**, bir bütünün az sayıda parçaya bölünüşünü göstermek için **pasta grafiği** ve iki sayısal değişkenin ilişkisini görmek için **serpilme grafiği** seçilir.",
+              "example": "Aylık kira-mutfak payları için pasta, yıl boyu elektrik tüketimi için çizgi, beş farklı kahvenin satışı için çubuk grafiği idealdir."
+            },
+            {
+              "type": "match",
+              "question": "Her veri sorusunu en uygun grafik türüyle eşleştirin.",
+              "pairs": [
+                [
+                  "Beş şubenin aylık satışını kıyaslamak",
+                  "Çubuk grafiği"
+                ],
+                [
+                  "12 ay boyunca benzin fiyatının seyrini izlemek",
+                  "Çizgi grafiği"
+                ],
+                [
+                  "Aylık bütçenin 4 ana kalemdeki yüzde payı",
+                  "Pasta grafiği"
+                ],
+                [
+                  "Ders çalışma saati ile sınav notu ilişkisi",
+                  "Serpilme grafiği"
+                ]
+              ],
+              "explanation": "Çubuk kategorileri karşılaştırır, çizgi zaman eğilimini gösterir, pasta bütünün parçalarını sunar, serpilme ise iki sayısal değişkenin ilişkisini çizer."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre bu öğrencinin **Kira** ve **Mutfak** harcamaları toplam bütçesinin yüzde kaçını oluşturmaktadır?",
+              "chart": {
+                "type": "pie",
+                "title": "Aylık Öğrenci Bütçesi Dağılımı (%)",
+                "labels": [
+                  "Kira",
+                  "Mutfak",
+                  "Ulaşım",
+                  "Faturalar",
+                  "Diğer"
+                ],
+                "values": [
+                  45,
+                  25,
+                  12,
+                  10,
+                  8
+                ]
+              },
+              "answer": "%70",
+              "distractors": [
+                "%57",
+                "%55",
+                "%60"
+              ],
+              "explanation": "Pasta grafiğinde Kira payı %45, Mutfak payı %25'tir. İkisinin toplamı $45 + 25 = 70$, yani bütçenin %70'idir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "(Tekrar) Bir anket sorusundaki 'Hiç memnun değilim, Kararsızım, Çok memnunum' yanıtları sırasız (nominal) kategorik veridir.",
+              "answer": false,
+              "explanation": "Yanlış! Bu yanıtlar memnuniyet düzeyine göre doğal bir sıralamaya sahiptir; dolayısıyla **sıralı kategorik** veridir."
+            },
+            {
+              "type": "info",
+              "title": "Pasta Grafiği Ne Zaman Bozulur?",
+              "body": "Pasta grafiği yalnızca parçaların toplamı %100'ü verdiğinde ve kategori sayısı az olduğunda (genellikle 2–5 dilim) işe yarar. 10 veya 15 dilimli bir pasta grafiğinde gözümüz yakın açıları ayırt edemez. Çok sayıda kategoriyi veya birbirine yakın değerleri karşılaştırırken çubuk grafiği her zaman daha okunaklıdır.",
+              "example": "12 farklı şehrin nüfusunu pasta grafiğiyle göstermek yerine sıralı bir çubuk grafiği kullanmak farkları anında belli eder."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki senaryoları çubuk grafiği mi yoksa çizgi grafiği mi daha iyi anlatır?",
+              "categories": [
+                {
+                  "name": "Çubuk Grafiği",
+                  "items": [
+                    "4 farklı futbol takımının sezonluk gol sayısı",
+                    "Mahalledeki 5 fırının günlük ekmek satışı",
+                    "Okuldaki kulüplerin üye sayıları"
+                  ]
+                },
+                {
+                  "name": "Çizgi Grafiği",
+                  "items": [
+                    "Ocak'tan Aralık'a aylık ortalama sıcaklık",
+                    "Bir haftalık günlük adım sayısının değişimi",
+                    "Son 10 yılda şehir nüfusunun seyri"
+                  ]
+                }
+              ],
+              "explanation": "Bağımsız kategorileri kıyaslarken çubuk grafiği, zaman içinde süregelen bir değişimi takip ederken çizgi grafiği kullanılır."
+            },
+            {
+              "type": "multi",
+              "question": "İyi bir pasta grafiği için aşağıdakilerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Tüm dilimlerin toplamı %100'e (bütüne) eşit olmalıdır",
+                "Kategori sayısı az tutulduğunda (2–5 dilim) en net sonucu verir"
+              ],
+              "distractors": [
+                "Zaman içindeki aylık artışı izlemek için en iyi grafiktir",
+                "15 farklı kategorideki küçük farkları mükemmel gösterir"
+              ],
+              "explanation": "Pasta grafiği bir bütünün az sayıdaki parçasını göstermek içindir. Zaman serileri için çizgi, çok sayıda kategori için çubuk grafiği seçilmelidir."
+            },
+            {
+              "type": "fill",
+              "text": "Zaman içindeki artışı ve düşüşü izlemek için {{çizgi}} grafiği, iki sayısal değişken arasındaki ilişkiyi görmek için {{serpilme}} grafiği kullanılır.",
+              "distractors": [
+                "pasta",
+                "çubuk"
+              ],
+              "explanation": "Çizgi grafiği zamana bağlı eğilimleri, serpilme (scatter) grafiği ise iki sayısal değişkenin birlikte nasıl hareket ettiğini gösterir."
+            },
+            {
+              "type": "order",
+              "question": "Bir grafiği doğru okumak için izlenecek adımları baştan sona sıralayın.",
+              "items": [
+                "Grafiğin başlığını ve konusunu oku",
+                "Yatay ve dikey eksen adları ile birimleri kontrol et",
+                "Ölçeğin nereden başladığına ve aralıklara bak",
+                "Genel eğilimi ve dikkat çeken en büyük/küçük değerleri yorumla"
+              ],
+              "explanation": "Önce başlık ve eksen birimleri anlaşılır, ardından ölçek kontrol edilir ve en son verinin anlattığı desen yorumlanır."
+            },
+            {
+              "type": "number",
+              "question": "Kafe satış grafiğine göre en çok satılan içecek ile en az satılan içecek arasındaki satış farkı kaç adettir?",
+              "chart": {
+                "type": "bar",
+                "title": "Haftalık Kafe İçecek Satışları (Adet)",
+                "labels": [
+                  "Türk Kahvesi",
+                  "Filtre Kahve",
+                  "Latte",
+                  "Çay",
+                  "Limonata"
+                ],
+                "values": [
+                  90,
+                  145,
+                  180,
+                  210,
+                  65
+                ],
+                "x": "İçecek",
+                "y": "Satış (Adet)"
+              },
+              "answer": 145,
+              "tolerance": 0,
+              "unit": "adet",
+              "hint": "En uzun çubuk (Çay) ile en kısa çubuğun (Limonata) değerlerini çıkarın.",
+              "solution": "En çok satılan içecek: Çay = 210 adet\nEn az satılan içecek: Limonata = 65 adet\nFark = 210 - 65 = 145 adet",
+              "explanation": "Çubuk grafiğinde Çay 210 adetle zirvede, Limonata 65 adetle en alttadır. İkisi arasındaki fark $210 - 65 = 145$ adettir."
+            },
+            {
+              "type": "type",
+              "question": "Farklı kategorilerin büyüklüklerini yan yana kıyaslamak için en sık kullanılan grafik türü nedir? (İki kelime)",
+              "answer": "çubuk grafiği",
+              "accept": [
+                "çubuk grafiği",
+                "cubuk grafigi",
+                "çubuk grafik",
+                "cubuk grafik",
+                "bar grafiği"
+              ],
+              "explanation": "Kategorileri yan yana ve hatasız kıyaslamak için en güvenilir seçenek çubuk grafiğidir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Yanıltıcı Grafik Tuzakları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kesik Eksen Tuzağı",
+              "body": "Haberlerde ve reklamlarda en sık rastlanan görsel hile **kesik y-ekseni**dir. Bir çubuk grafiği 0 yerine örneğin 90'dan başlatıldığında, 92 ile 96 arasındaki küçücük fark gözümüze 3 katlık dev bir sıçrama gibi görünür. Çubuk grafiklerinde uzunluk değeri temsil ettiği için dikey eksen mutlaka **sıfırdan** başlamalıdır.",
+              "example": "Müşteri memnuniyeti %95'ten %98'e çıktığında eksen %94'ten başlatılırsa, ikinci çubuk ilkinin 4 katı uzunlukta görünür!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir gazete haberinde memnuniyetin %92'den %94'e çıkışı, ikinci çubuk birincinin 3 katı uzunlukta olacak şekilde çizilmiş. Bunun en olası nedeni nedir?",
+              "answer": "Dikey eksen 0 yerine 91'den başlatılmıştır",
+              "distractors": [
+                "Grafikte çok fazla renk kullanılmıştır",
+                "Veriler çizgi yerine çubukla gösterilmiştir",
+                "Yatay eksendeki yazılar eğik yazılmıştır"
+              ],
+              "explanation": "Dikey eksen 91'den başladığında 92 değeri 1 birim, 94 değeri ise 3 birim yükseklikte çizilir. Gerçekte artış sadece 2 puan olmasına rağmen çubuk 3 kat büyümüş gibi algılanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çubuk grafiklerinde dikey eksenin sıfırdan başlamaması, küçük sayısal farkları olduğundan çok daha büyük gösterir.",
+              "answer": true,
+              "explanation": "Doğru! Beynimiz çubukların boy oranına bakarak büyüklük tahmini yapar; eksen kesildiğinde bu görsel oran tamamen çarpıtılır."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri bir grafiğin okuyucuyu yanıltmasına yol açan yaygın tuzaklardır? (Birden fazla seçin)",
+              "answers": [
+                "Çubuk grafiğinde y-eksenini sıfırdan başlatmamak",
+                "3 boyutlu pasta grafiğinde öndeki dilimi olduğundan büyük göstermek",
+                "Sadece işine gelen kısa bir zaman aralığını seçmek (cımbızlama)"
+              ],
+              "distractors": [
+                "Eksenlere açık başlık ve ölçüm birimi yazmak",
+                "Çubukları büyükten küçüğe doğru sıralamak"
+              ],
+              "explanation": "Kesik eksen, 3 boyutlu perspektif çarpıtması ve seçici tarih aralığı (cherry-picking) veriyi eğip büker. Birim yazmak ve sıralamak ise iyi uygulamalardır."
+            },
+            {
+              "type": "info",
+              "title": "3D Efekt, Cımbızlama ve Alan Yanılgısı",
+              "body": "Kesik eksen tek tuzak değildir. **3 boyutlu pasta grafikleri** perspektif yüzünden öndeki dilimi arkadakinden iri gösterir. **Cımbızlama (seçici aralık)**, uzun vadeli düşüşü saklayıp sadece yükseldiği 2 ayı ekrana getirir. **İkon büyütme** ise bir resmin hem enini hem boyunu 2 katına çıkarınca alanı 4 kat abartır.",
+              "example": "Satışlar 2 katına çıktığında kahve bardağı simgesinin hem genişliğini hem yüksekliğini 2 kat büyütmek, bardağı 4 kat iri gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Her yanıltıcı grafik örneğini ilgili tuzak adıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Çubuk grafiğinin 80'den başlaması",
+                  "Kesik eksen tuzağı"
+                ],
+                [
+                  "5 yıllık düşüşü gizleyip son 3 haftayı göstermek",
+                  "Seçici zaman aralığı"
+                ],
+                [
+                  "Eğik açılı pasta diliminde ön tarafın iri durması",
+                  "3D perspektif çarpıtması"
+                ],
+                [
+                  "2 kat artışı göstermek için ikonu 4 kat alana büyütmek",
+                  "Alan-yükseklik yanılgısı"
+                ]
+              ],
+              "explanation": "Bu dört görsel numara medyada sıkça karşılaşılan temel manipülasyon teknikleridir; sayıları ve eksenleri kontrol ederek hepsini yakalayabilirsiniz."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir ikonun eni ve boyu aynı anda 2 katına çıkarıldığında alanı kaç katına çıkar ve bu neden yanıltıcıdır?",
+              "back": "Alan 2 x 2 = 4 katına çıkar. Değer yalnızca 2 kat arttığı halde gözümüz alana baktığı için artışı 4 kat sanır."
+            },
+            {
+              "type": "fill",
+              "text": "Uzun vadeli resmi gizleyip yalnızca iddiayı destekleyen kısa bir dönemi seçmeye {{cımbızlama}}, pasta grafiğinde öndeki dilimi gereğinden iri gösteren etkiye ise {{3D perspektif}} çarpıtması denir.",
+              "distractors": [
+                "sıralama",
+                "örnekleme"
+              ],
+              "explanation": "Cımbızlama (seçici veri aralığı) bağlamı koparır; 3 boyutlu efektler ise açı ve derinlik nedeniyle dilim oranlarını bozar."
+            },
+            {
+              "type": "order",
+              "question": "Sosyal medyada şaşırtıcı bir grafik gördüğünüzde uygulayacağınız doğrulama adımlarını sıralayın.",
+              "items": [
+                "Eksen başlangıç noktasını (0 mı değil mi) kontrol et",
+                "Gösterilen zaman aralığının kesilip kesilmediğine bak",
+                "Verinin kaynağını ve toplam gözlem sayısını incele",
+                "Manşet ile grafikteki gerçek sayıların uyuşup uyuşmadığını değerlendir"
+              ],
+              "explanation": "Önce grafik eksenleri ve zaman penceresi incelenir, sonra kaynak doğrulanır ve manşetin abartılı olup olmadığına karar verilir."
+            },
+            {
+              "type": "build",
+              "question": "Kesik eksen tuzağını açıklayan doğru kuralı oluşturun.",
+              "answer": [
+                "Çubuk grafiklerinde",
+                "dikey eksen sıfırdan başlamazsa",
+                "küçük farklar abartılı görünür."
+              ],
+              "distractors": [
+                "pasta dilimleri her zaman eşit çizilir.",
+                "tüm veriler otomatik olarak silinir."
+              ],
+              "explanation": "Çubuk uzunlukları değerlerle orantılı olmalıdır; bu da yalnızca eksen sıfırdan başladığında sağlanır."
+            },
+            {
+              "type": "number",
+              "question": "Bir çubuk grafiğinde iki marka sırasıyla 96 ve 100 puan almış, ancak dikey eksen 0 yerine 95'ten başlatılmıştır. Bu durumda 100 puanlık çubuk, 96 puanlık çubuğun görsel olarak kaç katı uzunlukta görünür?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "kat",
+              "hint": "Her iki değerden eksen başlangıcı olan 95'i çıkarıp birbirine bölün.",
+              "solution": "96 puanlık çubuğun çizilen boyu: 96 - 95 = 1 birim\n100 puanlık çubuğun çizilen boyu: 100 - 95 = 5 birim\nGörsel oran: 5 / 1 = 5 kat",
+              "explanation": "Gerçekte iki puan arasında yalnızca %4 civarı fark vardır; ancak eksen 95'ten başlatıldığı için ikinci çubuk birincinin tam 5 katı uzunluğunda çizilir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Veri Toplama ve Temizleme Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ham Veri Neden Temizlenmelidir?",
+              "body": "Gerçek hayattan toplanan **ham veri** nadiren kusursuzdur. Anket formlarında boş bırakılmış hücreler (**eksik değer**), yanlışlıkla iki kez kaydedilmiş satırlar (**tekrar eden kayıt**), imkânsız sayılar (yaş = 240 gibi **hatalı giriş**) ve farklı yazımlar ('İstanbul', 'istanbul', 'İst.') bulunur. Temizlenmemiş veri, en güzel grafiği bile yanlış sonuca götürür.",
+              "example": "'Çöp girerse çöp çıkar' kuralı veri biliminde çok ünlüdür: önce veriyi kontrol et, sonra hesapla."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki veri tablosu sorunlarını doğru hata türüyle gruplandırın.",
+              "categories": [
+                {
+                  "name": "Tutarsız Yazım",
+                  "items": [
+                    "'Ankara', 'ankara', 'ANK.' kayıtları",
+                    "'Kadın', 'K', 'kadin' girişleri"
+                  ]
+                },
+                {
+                  "name": "İmkânsız / Hatalı Değer",
+                  "items": [
+                    "Müşteri yaşı: -12",
+                    "Günlük uyku süresi: 38 saat"
+                  ]
+                },
+                {
+                  "name": "Eksik veya Tekrar Kayıt",
+                  "items": [
+                    "Sipariş tutarı hücresinin boş kalması",
+                    "Aynı fatura numarasının tabloda iki kez yer alması"
+                  ]
+                }
+              ],
+              "explanation": "Farklı büyük-küçük harf ve kısaltmalar tutarsız yazımdır; fiziksel olarak imkânsız sayılar hatalı giriştir; boş hücreler eksik, çift satırlar tekrar kayıttır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ankette maaş sorusunu boş bırakan kişilerin hücresine otomatik olarak 0 TL yazmak her zaman doğru bir temizleme yöntemidir.",
+              "answer": false,
+              "explanation": "Yanlış! Cevap vermemek '0 TL kazanıyorum' demek değildir. Boş hücreye 0 yazmak ortalama maaşı yapay olarak aşağı çeker; bunun yerine eksik değer ayrı işaretlenmelidir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir kafe 6 farklı tatlının günlük satışını kıyaslamak istiyor. En uygun ve yanıltıcı olmayan grafik hangisidir?",
+              "answer": "Dikey ekseni sıfırdan başlayan çubuk grafiği",
+              "distractors": [
+                "3 boyutlu pasta grafiği",
+                "Dikey ekseni 50'den başlayan çubuk grafiği",
+                "Serpilme grafiği"
+              ],
+              "explanation": "6 farklı kategoriyi hatasız kıyaslamanın en temiz yolu, dikey ekseni 0'dan başlayan bir çubuk grafiğidir."
+            },
+            {
+              "type": "info",
+              "title": "Veri Temizleme Adımları",
+              "body": "İyi bir veri temizleme dört sade adımla yapılır: (1) Önce ham verinin **yedeğini** al; (2) Aynı kaydın kopyalarını (**tekrarları**) sil; (3) Yazımları ve birimleri **standartlaştır** (örneğin hepsini TL veya cm yap); (4) Eksik ve imkânsız değerleri inceleyip nasıl işlediğini mutlaka not et.",
+              "example": "Bir boy tablosunda '1.75 m' ile '175 cm' yan yana duruyorsa önce tüm ölçümler santimetreye çevrilmelidir."
+            },
+            {
+              "type": "multi",
+              "question": "Bir öğrenci kayıt tablosunu analiz etmeden önce hangilerini düzeltmek gerekir? (Birden fazla seçin)",
+              "answers": [
+                "Aynı öğrencinin sisteme iki kez girilmiş satırını teke indirmek",
+                "'İzmir', 'izmir' ve 'İZMİR' yazımlarını tek biçime getirmek",
+                "100 üzerinden girilen sınav notundaki '850' yazım hatasını incelemek"
+              ],
+              "distractors": [
+                "Sınavdan düşük alan öğrencilerin satırlarını tamamen silmek",
+                "Tüm isimleri silip rastgele sayılarla değiştirmek"
+              ],
+              "explanation": "Tekrarlar, yazım tutarsızlıkları ve açık yazım hataları (850 gibi) temizlenir; fakat geçerli düşük notları silmek veriyi manipüle etmek olur!"
+            },
+            {
+              "type": "match",
+              "question": "Karşılaşılan veri sorununu en doğru temizleme hamlesiyle eşleştirin.",
+              "pairs": [
+                [
+                  "'1,80 m' ve '180 cm' karışık girilmiş",
+                  "Birimleri standartlaştır"
+                ],
+                [
+                  "Aynı sipariş no iki satırda görünüyor",
+                  "Tekrar eden kaydı kaldır"
+                ],
+                [
+                  "Yaş sütununda '999' yazıyor",
+                  "Hatalı girişi işaretle ve doğrula"
+                ],
+                [
+                  "'ist', 'İstanbul', 'ISTANBUL' yazılmış",
+                  "Metin yazımını tek tipleştir"
+                ]
+              ],
+              "explanation": "Her sorun türünün kendi temizleme hamlesi vardır: birim birliği, tekilleştirme, hatalı değer doğrulama ve metin standartlaştırma."
+            },
+            {
+              "type": "fill",
+              "text": "Veri temizlemeye başlamadan önce ham dosyanın {{yedeğini}} almak, farklı birimlerle girilmiş ölçümleri ise tek bir birime {{standartlaştırmak}} gerekir.",
+              "distractors": [
+                "silmek",
+                "rastgeleleştirmek"
+              ],
+              "explanation": "Orijinal ham veriyi yedeklemek geri dönüş güvenliği sağlar; birimleri standartlaştırmak ise yanlış toplam ve ortalamaları önler."
+            },
+            {
+              "type": "order",
+              "question": "Ham veriden güvenilir grafiğe ulaşma sürecini doğru sıraya koyun.",
+              "items": [
+                "Ham veriyi topla ve orijinal kopyasını yedekle",
+                "Tekrar eden satırları ve yazım tutarsızlıklarını temizle",
+                "Eksik veya imkânsız değerleri inceleyip karara bağla",
+                "Temiz veriyle uygun grafiği çiz ve yorumla"
+              ],
+              "explanation": "Sağlıklı bir analiz önce yedekleme ve temizleme ile başlar; görselleştirme ve yorumlama temiz veri hazır olduktan sonra yapılır."
+            },
+            {
+              "type": "build",
+              "question": "Veri biliminin temel kalite ilkesini doğru sırayla kurun.",
+              "answer": [
+                "Analize başlamadan önce",
+                "ham veriyi temizlemezsen",
+                "hesapların da grafiklerin de yanıltır."
+              ],
+              "distractors": [
+                "eksik her hücreye mutlaka sıfır yaz.",
+                "beğenmediğin yüksek sayıları hemen sil."
+              ],
+              "explanation": "Girdi verisi kirliyse üretilen sonuçlar da güvenilmez olur; bu nedenle veri temizleme her projenin temel adımıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir anket tablosunda toplam 120 satır vardır. İncelemede 8 satırın aynı kişinin tekrarı olduğu, 7 satırın ise tamamen boş kaldığı tespit edilip çıkarılıyor. Analize kaç geçerli kayıt ile devam edilir?",
+              "answer": 105,
+              "tolerance": 0,
+              "unit": "kayıt",
+              "hint": "Toplam satır sayısından tekrar eden ve tamamen boş satırları çıkarın.",
+              "solution": "Toplam satır = 120\nÇıkarılan satırlar = 8 (tekrar) + 7 (boş) = 15\nGeçerli kayıt = 120 - 15 = 105 kayıt",
+              "explanation": "120 satırdan 8 tekrar ve 7 boş satır çıkarıldığında $120 - 8 - 7 = 105$ temiz kayıt elde edilir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Merkezi Eğilim: Ortalama, Medyan ve Mod",
+      "description": "Veri setinin merkezini özetleyen ortalama, medyan ve mod ölçülerini hesaplamayı, aykırı değerlerin etkisini ve yüzdelik değişimi kavrayın.",
+      "emoji": "🎯",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Aritmetik Ortalama Nedir ve Nasıl Hesaplanır?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Verinin Denge Noktası: Aritmetik Ortalama",
+              "body": "Bir grup sayıyı tek bir özet değerle anlatmak istediğimizde ilk baktığımız ölçü **aritmetik ortalama**dır ($\\bar{x}$). Tüm değerleri toplayıp veri sayısına bölerek bulunur: $$\\bar{x} = \\frac{\\text{Toplam}}{n}$$ Ortalamayı bir tahterevallinin tam **denge noktası** gibi düşünebilirsiniz; tüm gözlemlerin ağırlığını hesaba katar.",
+              "example": "Üç günde sırasıyla 6, 8 ve 10 km yürüyen bir kişinin günlük ortalama yürüyüşü $(6 + 8 + 10) / 3 = 8$ km'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir arkadaş grubunun kahve hesapları 80 TL, 100 TL, 120 TL ve 100 TL'dir. Kişi başı ortalama hesap kaç TL'dir?",
+              "answer": "100 TL",
+              "distractors": [
+                "95 TL",
+                "105 TL",
+                "110 TL"
+              ],
+              "explanation": "Toplam hesap $80 + 100 + 120 + 100 = 400$ TL'dir. 4 kişiye bölündüğünde ortalama $400 / 4 = 100$ TL olur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir veri setindeki her sayıya 5 eklenirse aritmetik ortalama da tam olarak 5 artar.",
+              "answer": true,
+              "explanation": "Doğru! Her gözlem 5 birim sağa kaydığında denge noktası olan ortalama da aynı miktarda, yani 5 birim artar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aritmetik ortalama neden verinin denge noktası olarak adlandırılır?",
+              "back": "Ortalamanın üstündeki değerlerin ortalamadan fazlalıkları toplamı, altındaki değerlerin eksiklikleri toplamına tam olarak eşittir; tıpkı dengedeki bir tahterevalli gibi."
+            },
+            {
+              "type": "info",
+              "title": "Ortalama Ne Zaman Anlamlıdır?",
+              "body": "Aritmetik ortalama yalnızca **sayısal** veriler için hesaplanabilir; şehir adı veya göz rengi gibi kategorik verilerin ortalaması alınmaz. Ayrıca ortalamanın illa veri setinin içinde yer alan bir sayı olması gerekmez: örneğin aile başına ortalama çocuk sayısı $2,3$ çıkabilir; bu bir özet ölçüdür.",
+              "example": "Sınıftaki notlar 70 ve 80 ise ortalama 75'tir; 75 alan kimse olmasa bile 75 sınıfın merkezini doğru özetler."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangilerinin aritmetik ortalamasını almak anlamlıdır? (Birden fazla seçin)",
+              "answers": [
+                "Haftalık günlük adım sayıları",
+                "Bir sınıftaki Matematik sınavı puanları",
+                "Bir kafenin günlük gelir tutarları (TL)"
+              ],
+              "distractors": [
+                "Müşterilerin en sevdiği kahve türleri",
+                "Öğrencilerin doğduğu şehirler"
+              ],
+              "explanation": "Adım sayısı, sınav puanı ve gelir sayısal verilerdir, ortalaması anlamlıdır. Kahve türü ve şehir ise kategorik veridir."
+            },
+            {
+              "type": "match",
+              "question": "(Tekrar + Yeni) Her kavramı doğru açıklamasıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Aritmetik ortalama",
+                  "Tüm değerlerin toplamının veri sayısına bölümü"
+                ],
+                [
+                  "Kesikli sayısal veri",
+                  "Sayma yoluyla bulunan tam değerli sayısal veri"
+                ],
+                [
+                  "Çizgi grafiği",
+                  "Zaman içindeki değişimi izleyen grafik"
+                ],
+                [
+                  "Eksik değer",
+                  "Veri tablosunda boş kalmış gözlem hücresi"
+                ]
+              ],
+              "explanation": "Ünite 1'deki temel veri ve grafik kavramları ile yeni öğrendiğimiz aritmetik ortalama birbiriyle bağlantılı veri okuryazarlığı taşlarıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Aritmetik ortalamayı bulmak için tüm gözlemlerin {{toplamını}} gözlem {{sayısına}} böleriz.",
+              "distractors": [
+                "farkını",
+                "çarpımına"
+              ],
+              "explanation": "Ortalama formülü $\\bar{x} = \\frac{\\text{Toplam}}{n}$ şeklindedir: toplam değer gözlem sayısına bölünür."
+            },
+            {
+              "type": "build",
+              "question": "Veri setinin toplamını ortalamadan geri bulma kuralını oluşturun.",
+              "answer": [
+                "Veri setinin toplamı,",
+                "aritmetik ortalama ile",
+                "gözlem sayısının çarpımına eşittir."
+              ],
+              "distractors": [
+                "en büyük ve en küçük sayının farkına eşittir.",
+                "her zaman veri sayısından küçüktür."
+              ],
+              "explanation": "$\\bar{x} = \\text{Toplam} / n$ olduğundan $\\text{Toplam} = \\bar{x} \\cdot n$ bağıntısı her zaman geçerlidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir öğrencinin beş sınavdan aldığı puanlar 65, 75, 80, 85 ve 95'tir. Bu beş sınavın aritmetik ortalaması kaçtır?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Beş notu toplayıp 5'e bölün.",
+              "solution": "Toplam = 65 + 75 + 80 + 85 + 95 = 400\nVeri sayısı n = 5\nOrtalama = 400 / 5 = 80 puan",
+              "explanation": "Beş puanın toplamı 400'dür; 5'e böldüğümüzde ortalama 80 puan çıkar."
+            },
+            {
+              "type": "number",
+              "question": "İlk üç sınavından 70, 76 ve 82 alan bir öğrenci, dört sınav sonunda 80 ortalama tutturmak için dördüncü sınavdan kaç puan almalıdır?",
+              "answer": 92,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Önce 4 sınavda 80 ortalama için gereken toplam puanı (4 x 80) hesaplayın.",
+              "solution": "4 sınav için gereken toplam = 4 x 80 = 320\nİlk 3 sınavın toplamı = 70 + 76 + 82 = 228\nGereken 4. sınav notu = 320 - 228 = 92 puan",
+              "explanation": "4 sınavda 80 ortalama için toplam 320 puan gerekir. İlk üç sınav 228 puan ettiğine göre 4. sınavda $320 - 228 = 92$ puan alınmalıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Medyan (Ortanca) ve Mod (Tepe Değer)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tam Ortadaki Değer: Medyan",
+              "body": "**Medyan (ortanca)**, veriler küçükten büyüğe sıralandığında tam ortada kalan değerdir; veri setini iki eşit yarıya (%50 alt, %50 üst) böler. Veri sayısı **tek** ise tam ortadaki tek sayı medyandır. Veri sayısı **çift** ise ortada kalan iki sayının ortalaması medyan olarak alınır.",
+              "example": "3, 7, 15 dizisinin medyanı 7'dir. 4, 10, 14, 20 dizisinde ortadaki iki sayı 10 ve 14 olduğundan medyan $(10 + 14) / 2 = 12$ olur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir öğrenci sıralama yapmadan `50, 10, 90, 20, 30` dizisinin ortasındaki 90'ı medyan olarak seçmiştir. Yaptığı hata nedir?",
+              "answer": "Verileri önce küçükten büyüğe sıralamamıştır",
+              "distractors": [
+                "Tek sayıda veri olduğu için medyan hesaplanamaz",
+                "Ortadaki iki sayıyı toplaması gerekirdi",
+                "Tüm sayıları toplayıp 5'e bölmesi gerekirdi"
+              ],
+              "explanation": "Medyan bulmadan önce dizi mutlaka sıralanmalıdır: `10, 20, 30, 50, 90`. Sıralı dizinin tam ortasındaki doğru medyan 30'dur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Veri setinde çift sayıda gözlem varsa medyan, sıralı dizideki ortadaki iki değerin aritmetik ortalamasıdır.",
+              "answer": true,
+              "explanation": "Doğru! Örneğin 6 gözlem sıralandığında tam orta 3. ve 4. değerlerin arasındadır; bu iki sayının ortalaması medyanı verir."
+            },
+            {
+              "type": "order",
+              "question": "Çift sayıda veriden oluşan bir listede medyanı bulma adımlarını doğru sıraya koyun.",
+              "items": [
+                "Tüm sayıları küçükten büyüğe doğru sırala",
+                "Listenin tam ortasında yan yana duran iki sayıyı belirle",
+                "Bu iki ortanca sayıyı topla",
+                "Toplamı 2'ye bölerek medyan değerine ulaş"
+              ],
+              "explanation": "Önce sıralama yapılır, sonra ortadaki iki sayı tespit edilir ve bunların ortalaması alınarak medyan bulunur."
+            },
+            {
+              "type": "info",
+              "title": "En Sık Görülen Değer: Mod",
+              "body": "**Mod (tepe değer)**, bir veri setinde en fazla tekrar eden değerdir. En büyük avantajı yalnızca sayısal değil, **kategorik** verilerde de çalışmasıdır! Bir veri setinde hiç tekrar yoksa mod yoktur; iki değer eşit sıklıkta zirvedeyse veri seti **iki modlu (bimodal)** olur.",
+              "example": "Bir ayakkabı mağazasında en çok satılan numara 42 ise mod 42'dir. Kafede en çok sipariş edilen içecek 'Latte' ise mod Latte'dir."
+            },
+            {
+              "type": "match",
+              "question": "Merkezi eğilim ölçülerini günlük hayattaki en uygun kullanım alanıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Aritmetik ortalama",
+                  "Dengeli sınav notlarının genel puanını özetlemek"
+                ],
+                [
+                  "Medyan",
+                  "Verileri tam %50 alt ve %50 üst diye ikiye ayırmak"
+                ],
+                [
+                  "Mod",
+                  "Bir mağazada en çok satılan ayakkabı numarasını bulmak"
+                ]
+              ],
+              "explanation": "Ortalama dengeli sayısal özet için, medyan orta konumu görmek için, mod ise en popüler/en sık seçeneği belirlemek için kullanılır."
+            },
+            {
+              "type": "categorize",
+              "question": "(Tekrar + Yeni) Verilen her özellik için ortalama, medyan veya mod ölçüsünü eşleştirin.",
+              "categories": [
+                {
+                  "name": "Sadece Sayısal Veride Hesaplanır",
+                  "items": [
+                    "Tüm değerlerin toplamını veri sayısına böler",
+                    "Denge noktası gibi davranır"
+                  ]
+                },
+                {
+                  "name": "Sıralamaya Dayanır",
+                  "items": [
+                    "Küçükten büyüğe dizildiğinde ortayı verir",
+                    "Çift sayıda veride ortadaki ikinin ortalamasıdır"
+                  ]
+                },
+                {
+                  "name": "Kategorik Veride de Kullanılır",
+                  "items": [
+                    "En sık tekrar eden değeri gösterir",
+                    "Bir kafede en popüler içeceği bulur"
+                  ]
+                }
+              ],
+              "explanation": "Ortalama yalnızca sayısal veride, medyan sıralı/sayısal veride, mod ise hem sayısal hem de sırasız kategorik veride kullanılabilir."
+            },
+            {
+              "type": "fill",
+              "text": "Veriler küçükten büyüğe sıralandığında tam ortadaki değere {{medyan}}, veri setinde en sık tekrar eden değere ise {{mod}} denir.",
+              "distractors": [
+                "aralık",
+                "toplam"
+              ],
+              "explanation": "Medyan orta konumu, mod ise en yüksek tekrar sıklığını (tepe değeri) ifade eder."
+            },
+            {
+              "type": "number",
+              "question": "Beş günlük kahve satışları sırasız olarak `12, 45, 18, 30, 25` bardak kaydedilmiştir. Bu verilerin medyanı kaç bardaktır?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "bardak",
+              "hint": "Önce sayıları küçükten büyüğe sıralayıp 3. sıradaki sayıyı seçin.",
+              "solution": "Küçükten büyüğe sırala: 12, 18, 25, 30, 45\n5 değerin tam ortası 3. sıradaki değerdir\nMedyan = 25 bardak",
+              "explanation": "Sıralı dizi `12, 18, 25, 30, 45` olur; tam ortadaki 3. değer 25'tir."
+            },
+            {
+              "type": "number",
+              "question": "Altı öğrencinin kitap okuma sayıları `14, 22, 18, 30, 26, 40` olarak kaydedilmiştir. Bu veri setinin medyanı kaçtır?",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "kitap",
+              "hint": "Sıraladıktan sonra 3. ve 4. sayıların ortalamasını alın.",
+              "solution": "Küçükten büyüğe sırala: 14, 18, 22, 26, 30, 40\nOrtadaki iki değer: 22 ve 26\nMedyan = (22 + 26) / 2 = 24 kitap",
+              "explanation": "6 gözlem sıralandığında ortada 22 ve 26 kalır; bunların ortalaması $(22 + 26) / 2 = 24$ medyandır."
+            },
+            {
+              "type": "type",
+              "question": "Bir veri setinde en sık tekrar eden değere istatistikte ne ad verilir? (Tek kelime)",
+              "answer": "mod",
+              "accept": [
+                "mod",
+                "tepe değer",
+                "tepe deger"
+              ],
+              "explanation": "En sık tekrar eden değerin adı mod (tepe değer) olarak bilinir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Aykırı Değerler: Mahalle Maaş Örneği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aykırı Değer (Outlier) Ortalamayı Nasıl Çeker?",
+              "body": "Grubun geri kalanından olağanüstü derecede büyük veya küçük olan tekil gözlemlere **aykırı değer (outlier)** denir. Aritmetik ortalama tüm sayıları topladığı için tek bir aykırı değer bile ortalamayı kendi yönüne şiddetle çeker. **Medyan** ise yalnızca sıraya baktığından aykırı değerlere karşı çok **dayanıklıdır**.",
+              "example": "Mahalledeki 5 komşunun maaşı 30.000 TL iken sokağa aylık 390.000 TL kazanan bir milyoner taşınırsa ortalama 90.000 TL'ye fırlar ama medyan 30.000 TL kalır!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir şirkette 9 çalışanın maaşı 35.000 TL, genel müdürün maaşı ise 350.000 TL'dir. 'Tipik bir çalışan ne kadar kazanıyor?' sorusunu en dürüst hangi ölçü yanıtlar?",
+              "answer": "Medyan (35.000 TL)",
+              "distractors": [
+                "Aritmetik ortalama (66.500 TL)",
+                "En büyük ve en küçük maaşın toplamı",
+                "Genel müdürün maaşı"
+              ],
+              "explanation": "Genel müdürün maaşı tek bir aykırı değer olarak ortalamayı 66.500 TL'ye çeker; oysa çalışanların %90'ı 35.000 TL kazanmaktadır. Medyan gerçeği korur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Veri setindeki en büyük sayı iki katına çıkarılırsa aritmetik ortalama artar, ancak medyan (en az 3 veri varsa) değişmez.",
+              "answer": true,
+              "explanation": "Doğru! En büyük sayının büyümesi toplamı artırdığı için ortalamayı yükseltir; ancak ortadaki elemanın konumu ve değeri aynı kaldığı için medyan etkilenmez."
+            },
+            {
+              "type": "multi",
+              "question": "Hangi günlük hayat verilerinde aykırı değerler sık görülür ve bu yüzden medyan raporlamak daha güvenlidir? (Birden fazla seçin)",
+              "answers": [
+                "Bir şehirdeki konut satış fiyatları",
+                "Bir ülkedeki hanehalkı aylık gelirleri",
+                "Bir internet sitesindeki sayfa yüklenme süreleri (bazı aşırı gecikmelerle)"
+              ],
+              "distractors": [
+                "Fabrikada standart kalıpla üretilen 500 ml su şişelerinin hacimleri",
+                "Aynı yaştaki öğrencilerin benzer boy ölçümleri"
+              ],
+              "explanation": "Konut fiyatları, gelirler ve ağ gecikmeleri aşırı uç değerler barındırır; bu yüzden medyan tipik deneyimi ortalamadan çok daha iyi yansıtır."
+            },
+            {
+              "type": "info",
+              "title": "Aykırı Değer Her Zaman Hata Değildir!",
+              "body": "Ünite 1'de gördüğümüz 'yaş = 240' gibi imkânsız sayılar **veri hatası**dır ve düzeltilmelidir. Ancak bir mahalledeki çok yüksek gelir ya da rekor kıran bir satış günü tamamen **gerçek bir aykırı değer** olabilir. Gerçek aykırı değerleri gizlice silmek yerine, hem ortalamayı hem medyanı birlikte raporlamak en dürüst yoldur.",
+              "example": "Emlak haberinde 'Ortalama kira 32.000 TL, medyan kira 22.000 TL' yazmak okuyucuya lüks dairelerin ortalamayı yukarı çektiğini anında gösterir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aritmetik ortalama medyandan belirgin biçimde büyükse bu bize veri seti hakkında ne söyler?",
+              "back": "Veri setinde ortalamayı yukarı doğru çeken yüksek aykırı değerler (sağ tarafta uzun bir kuyruk) bulunduğuna işaret eder; tıpkı maaş ve ev fiyatlarında olduğu gibi."
+            },
+            {
+              "type": "match",
+              "question": "Verilen durumu en doğru istatistiksel yorumla eşleştirin.",
+              "pairs": [
+                [
+                  "Ortalama = 90 bin, Medyan = 30 bin",
+                  "Yüksek uç değerler ortalamayı yukarı çekmiş"
+                ],
+                [
+                  "Ortalama = 75, Medyan = 75",
+                  "Veriler merkez etrafında dengeli dağılmış"
+                ],
+                [
+                  "Ortalama = 55, Medyan = 78",
+                  "Çok düşük birkaç değer ortalamayı aşağı çekmiş"
+                ],
+                [
+                  "Yaş sütununda 999 yazıyor",
+                  "Gerçek aykırı değer değil, kayıt hatası"
+                ]
+              ],
+              "explanation": "Ortalama ile medyan arasındaki farkın yönü, uç değerlerin hangi tarafta toplandığını anında haber verir."
+            },
+            {
+              "type": "fill",
+              "text": "Aykırı değerlerden kolayca etkilenen merkezi eğilim ölçüsü {{ortalama}} iken, aykırı değerlere karşı dayanıklı kalan ölçü {{medyan}} olarak bilinir.",
+              "distractors": [
+                "toplam",
+                "aralık"
+              ],
+              "explanation": "Ortalama her sayının büyüklüğünü doğrudan toplama kattığı için aykırı değerlere duyarlıdır; medyan ise sıra temelli olduğu için dayanıklıdır."
+            },
+            {
+              "type": "number",
+              "question": "Bir kafede oturan 5 kişinin aylık geliri 30 bin TL'dir. İçeri aylık geliri 390 bin TL olan bir kişi daha oturunca masadaki 6 kişinin yeni gelir ortalaması kaç bin TL olur?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "6 kişinin toplam gelirini (5 x 30 + 390) bulup 6'ya bölün.",
+              "solution": "İlk 5 kişinin toplam geliri = 5 x 30 = 150 bin TL\n6 kişinin toplam geliri = 150 + 390 = 540 bin TL\nYeni ortalama = 540 / 6 = 90 bin TL",
+              "explanation": "Tek bir yüksek gelirli kişi ortalamayı 30 bin TL'den 90 bin TL'ye, yani tam 3 katına çıkardı; oysa masadaki 5 kişinin geliri hiç değişmedi!"
+            },
+            {
+              "type": "number",
+              "question": "Aynı kafedeki 6 kişinin gelirleri (bin TL cinsinden) `30, 30, 30, 30, 30, 390` şeklindedir. Bu 6 kişinin gelir medyanı kaç bin TL'dir?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "bin TL",
+              "hint": "6 sayının ortasındaki 3. ve 4. değerlere bakın.",
+              "solution": "Sıralı dizi: 30, 30, 30, 30, 30, 390\n3. ve 4. değerlerin ikisi de 30\nMedyan = (30 + 30) / 2 = 30 bin TL",
+              "explanation": "Ortalama 90 bin TL'ye fırlarken medyan 30 bin TL olarak kaldı. Bu, medyanın aykırı değerlere karşı dayanıklılığını net biçimde gösterir."
+            },
+            {
+              "type": "build",
+              "question": "Maaş veya ev fiyatı verisi sunarken izlenecek en doğru ilkeyi kurun.",
+              "answer": [
+                "Aykırı değer bulunan verilerde",
+                "tek başına ortalama yetmez;",
+                "medyanı da mutlaka birlikte ver."
+              ],
+              "distractors": [
+                "en yüksek değerleri gizlice silip sakla.",
+                "grafik eksenini ortalamadan başlat."
+              ],
+              "explanation": "Gerçek aykırı değerleri silmeden hem medyanı hem ortalamayı paylaşmak şeffaf ve dürüst veri iletişiminin altın kuralıdır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Ağırlıklı Ortalama ve Yüzdelik Değişim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Her Değer Eşit Önemde Değilse: Ağırlıklı Ortalama",
+              "body": "Basit ortalamada her sayı eşit oy hakkına sahiptir. Oysa üniversitede final sınavı %60, vize %40 etkili olabilir ya da bir ders 4 kredi, diğeri 2 kredi olabilir. Her değeri kendi **ağırlığı** ile çarpıp ağırlıklar toplamına bölmeye **ağırlıklı ortalama** denir: $$\\bar{x}_w = \\frac{\\sum w_i x_i}{\\sum w_i}$$",
+              "example": "Vizeden 50 (%40), finalden 100 (%60) alan öğrencinin notu 75 değil, $50 \\cdot 0{,}40 + 100 \\cdot 0{,}60 = 20 + 60 = 80$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir markette 100 TL'lik ürüne önce %20 zam yapılıyor, ertesi hafta yeni fiyat üzerinden %20 indirim uygulanıyor. Ürünün son fiyatı kaç TL olur?",
+              "answer": "96 TL",
+              "distractors": [
+                "100 TL",
+                "104 TL",
+                "92 TL"
+              ],
+              "explanation": "%20 zam sonrası fiyat $100 \\cdot 1{,}20 = 120$ TL olur. %20 indirim artık 120 TL üzerinden hesaplanır: $120 \\cdot 0{,}20 = 24$ TL düşer ve son fiyat $120 - 24 = 96$ TL olur!"
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir faiz oranı %10'dan %15'e çıktığında bu 5 yüzde puanlık, ancak göreceli olarak %50'lik bir artıştır.",
+              "answer": true,
+              "explanation": "Doğru! Mutlak fark $15 - 10 = 5$ yüzde puandır; göreceli değişim ise $\\frac{15 - 10}{10} \\times 100 = 50$, yani %50 artıştır. Haberlerde bu iki kavram sıkça karıştırılır!"
+            },
+            {
+              "type": "flashcard",
+              "front": "Yüzde puan ile yüzdelik değişim arasındaki fark nedir?",
+              "back": "Yüzde puan iki yüzde arasındaki düz çıkarma farkıdır (ör. %20'den %25'e = +5 yüzde puan). Yüzdelik değişim ise farkın başlangıç değerine oranıdır ((25-20)/20 = +%25 artış)."
+            },
+            {
+              "type": "info",
+              "title": "Yüzdelik Değişim ve Baz Etkisi",
+              "body": "İki dönem arasındaki artışı veya azalışı kıyaslarken **yüzdelik değişim** formülü kullanılır: $$\\text{Yüzdelik Değişim} = \\frac{\\text{Yeni} - \\text{Eski}}{\\text{Eski}} \\times 100$$ Paydada her zaman **eski (başlangıç)** değer bulunur. Bu yüzden aynı yüzdeyle önce artıp sonra azalmak başlangıç noktasına geri döndürmez!",
+              "example": "Günlük satış 40'tan 50'ye çıkarsa artış $\\frac{50 - 40}{40} \\times 100 = \\%25$'tir. 50'den 40'a inerse düşüş $\\frac{40 - 50}{50} \\times 100 = -\\%20$'dir."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdaki ifadelerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Yüzdelik değişim hesaplanırken fark başlangıç (eski) değere bölünür",
+                "Ağırlıklı ortalamada daha büyük ağırlığa sahip değer sonucu kendine daha çok çeker",
+                "Bir sayıyı %50 azaltıp sonra %50 artırmak başlangıç değerini geri vermez"
+              ],
+              "distractors": [
+                "Vize %40, final %60 etkiliyken basit ortalama her zaman doğru sonucu verir",
+                "Aykırı değerler medyanı ortalamadan daha fazla bozar"
+              ],
+              "explanation": "Yüzdelik değişimde baz eski değerdir, ağırlıklı ortalamada ağırlık sonucu belirler ve %50 düşüş sonrası başa dönmek için %100 artış gerekir (ör. 100 -> 50 -> 75)."
+            },
+            {
+              "type": "fill",
+              "text": "Yüzdelik değişim hesabında yeni değer ile eski değer arasındaki fark mutlaka {{eski}} değere bölünür; farklı önem derecesine sahip verilerde ise {{ağırlıklı}} ortalama kullanılır.",
+              "distractors": [
+                "yeni",
+                "kesikli"
+              ],
+              "explanation": "Paydada daima başlangıç (eski) değer yer alır. Farklı kredi veya yüzde etkilerine sahip veriler ağırlıklı ortalama ile birleştirilir."
+            },
+            {
+              "type": "number",
+              "question": "Bir derste vize %40, final %60 etkilidir. Vizeden 60, finalden 85 alan bir öğrencinin dönem sonu ağırlıklı notu kaçtır?",
+              "answer": 75,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "60'ı 0,40 ile, 85'i 0,60 ile çarpıp toplayın.",
+              "solution": "Vize katkısı = 60 x 0,40 = 24\nFinal katkısı = 85 x 0,60 = 51\nAğırlıklı not = 24 + 51 = 75 puan",
+              "explanation": "Basit ortalama $(60 + 85) / 2 = 72{,}5$ iken finalin ağırlığı daha fazla olduğu için ağırlıklı ortalama 75 puana yükselir."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki çizgi grafiğine göre bu kişinin aylık ortalama günlük adım sayısı Ocak ayından Haziran ayına yüzde kaç artmıştır?",
+              "chart": {
+                "type": "line",
+                "title": "Aylık Ortalama Günlük Adım Sayısı",
+                "labels": [
+                  "Oca",
+                  "Şub",
+                  "Mar",
+                  "Nis",
+                  "May",
+                  "Haz"
+                ],
+                "values": [
+                  5000,
+                  5500,
+                  6000,
+                  6500,
+                  7500,
+                  8000
+                ],
+                "x": "Ay",
+                "y": "Günlük Adım"
+              },
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Ocak (5000) ile Haziran (8000) arasındaki farkı Ocak değerine bölüp 100 ile çarpın.",
+              "solution": "Eski değer (Ocak) = 5000 adım\nYeni değer (Haziran) = 8000 adım\nArtış = 8000 - 5000 = 3000 adım\nYüzde artış = (3000 / 5000) x 100 = %60",
+              "explanation": "Ocak'ta 5000 olan günlük adım Haziran'da 8000'e çıkarak 3000 adım artmıştır. $3000 / 5000 = 0{,}60$, yani tam %60 artış gerçekleşmiştir."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki yüzdelik artışları en küçükten en büyüğe doğru sıralayın.",
+              "items": [
+                "100 TL'den 110 TL'ye çıkış (%10)",
+                "80 TL'den 100 TL'ye çıkış (%25)",
+                "50 TL'den 75 TL'ye çıkış (%50)",
+                "40 TL'den 80 TL'ye çıkış (%100)"
+              ],
+              "explanation": "Sırasıyla artış oranları %10, %25, %50 ve %100'dür. Göreceli değişim yalnızca TL farkına değil, başlangıç fiyatına bağlıdır."
+            },
+            {
+              "type": "type",
+              "question": "Her verinin kendi önem katsayısıyla çarpılarak hesaplandığı ortalama türüne ne ad verilir? (İki kelime)",
+              "answer": "ağırlıklı ortalama",
+              "accept": [
+                "ağırlıklı ortalama",
+                "agirlikli ortalama"
+              ],
+              "explanation": "Ders kredisi, sınav yüzdesi veya ürün adedi gibi önem katsayılarını hesaba katan ortalamaya ağırlıklı ortalama denir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Yayılım ve Dağılım Şekli",
+      "description": "Aynı ortalamaya sahip verilerin nasıl farklı yayıldığını aralık, çeyreklikler, standart sapma sezgisi ve çarpıklık kavramlarıyla analiz edin.",
+      "emoji": "📏",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Neden Ortalama Yetmez? Aralık ve Çeyreklikler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı Ortalama, Çok Farklı Hikâyeler",
+              "body": "İki sınıfın da Matematik ortalaması 70 olabilir; ancak A sınıfındaki herkes 68 ile 72 arasında alırken B sınıfında yarısı 40, yarısı 100 almış olabilir! Verilerin merkezin etrafında ne kadar dağınık olduğunu ölçen değerlere **yayılım ölçüleri** denir. En basit yayılım ölçüsü **aralık (açıklık)**tır: $$\\text{Aralık} = \\text{En büyük} - \\text{En küçük}$$",
+              "example": "A sınıfının aralığı $72 - 68 = 4$ puan iken B sınıfının aralığı $100 - 40 = 60$ puandır."
+            },
+            {
+              "type": "choice",
+              "question": "A şehrinin yıllık ortalama sıcaklığı 18 °C (en soğuk 12 °C, en sıcak 24 °C), B şehrinin yıllık ortalama sıcaklığı da 18 °C'dir (en soğuk -2 °C, en sıcak 38 °C). Bu veriden ne çıkarılır?",
+              "answer": "İki şehrin ortalaması aynı olsa da B şehrinin sıcaklık yayılımı çok daha geniştir",
+              "distractors": [
+                "İki şehirde yıl boyunca aynı kıyafetleri giymek yeterlidir",
+                "A şehrinin sıcaklık aralığı B şehrinden daha büyüktür",
+                "Ortalamalar eşit olduğundan iki şehrin iklimi özdeştir"
+              ],
+              "explanation": "A şehrinin aralığı $24 - 12 = 12$ °C iken B şehrinin aralığı $38 - (-2) = 40$ °C'dir. Tek başına ortalama iklimin sertliğini gizler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aralık (en büyük eksi en küçük), yalnızca iki uç değere baktığı için tek bir aykırı değerden çok kolay etkilenir.",
+              "answer": true,
+              "explanation": "Doğru! Veri setine tek bir aşırı büyük sayı eklendiğinde tüm diğer değerler aynı kalsa bile aralık bir anda devasa biçimde büyür."
+            },
+            {
+              "type": "match",
+              "question": "(Tekrar + Yeni) Her istatistik ölçüsünü neyi anlattığıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Aralık (Açıklık)",
+                  "En büyük ve en küçük değer arasındaki toplam mesafe"
+                ],
+                [
+                  "Medyan",
+                  "Sıralı veriyi tam iki eşit yarıya bölen orta değer"
+                ],
+                [
+                  "Aritmetik ortalama",
+                  "Tüm verilerin toplamının veri sayısına bölümü"
+                ],
+                [
+                  "Mod",
+                  "Veri setinde en sık tekrar eden değer"
+                ]
+              ],
+              "explanation": "Ortalama, medyan ve mod merkezi eğilimi; aralık ise verinin baştan sona ne kadar yayıldığını gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Çeyreklikler ve Çeyrekler Açıklığı (IQR)",
+              "body": "Aralık aykırı değerlere hassas olduğu için sıralı veriyi dört eşit parçaya bölen **çeyreklikler** kullanılır: **$Q_1$** alt %25'in sınırı, **$Q_2$** medyan (%50), **$Q_3$** ise üst %25'in sınırıdır. Ortadaki %50'lik ana kitlenin genişliğine **çeyrekler açıklığı (IQR)** denir: $$\\text{IQR} = Q_3 - Q_1$$ IQR uçtaki aykırı değerlere karşı dayanıklıdır.",
+              "example": "Bir sınavda $Q_1 = 60$ ve $Q_3 = 82$ ise öğrencilerin ortadaki yarısı $82 - 60 = 22$ puanlık bir bantta toplanmıştır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çeyrekler açıklığı (IQR) neden aralığa göre aykırı değerlere daha dayanıklıdır?",
+              "back": "IQR yalnızca verinin ortadaki %50'lik kısmının genişliğini (Q3 - Q1) ölçer; en alttaki %25 ve en üstteki %25'te yer alan aşırı uç değerlerden etkilenmez."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ölçüleri aykırı değerlere duyarlı mı yoksa dayanıklı mı olduğuna göre ayırın.",
+              "categories": [
+                {
+                  "name": "Aykırı Değere Duyarlı",
+                  "items": [
+                    "Aritmetik ortalama",
+                    "Aralık (En büyük - En küçük)"
+                  ]
+                },
+                {
+                  "name": "Aykırı Değere Dayanıklı",
+                  "items": [
+                    "Medyan (Q2)",
+                    "Çeyrekler açıklığı (IQR)"
+                  ]
+                }
+              ],
+              "explanation": "Ortalama ve aralık uç değerlerin büyüklüğünden doğrudan etkilenir; medyan ve IQR ise sıralamadaki orta dilime baktığı için dayanıklıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Sıralı veride alt %25'in sınırına {{Q1}}, üst %25'in sınırına {{Q3}} denir; bu ikisinin farkı ise ortadaki %50'nin genişliği olan {{IQR}} değerini verir.",
+              "distractors": [
+                "Mod",
+                "Toplam"
+              ],
+              "explanation": "$Q_1$ birinci çeyreklik, $Q_3$ üçüncü çeyrekliktir ve $\\text{IQR} = Q_3 - Q_1$ ortadaki %50'lik verinin yayılımını gösterir."
+            },
+            {
+              "type": "order",
+              "question": "Sıralı bir veri setindeki sınır noktalarını en küçükten en büyüğe doğru sıralayın.",
+              "items": [
+                "En küçük değer (Minimum)",
+                "Birinci çeyreklik (Q1 - %25)",
+                "Medyan (Q2 - %50)",
+                "Üçüncü çeyreklik (Q3 - %75)",
+                "En büyük değer (Maksimum)"
+              ],
+              "explanation": "Bu beş değer birlikte 'beş sayı özeti' adını alır ve bir veri setinin hem merkezini hem yayılımını sade biçimde özetler."
+            },
+            {
+              "type": "number",
+              "question": "Bir haftada (7 gün) ölçülen günlük en yüksek sıcaklıklar `16, 22, 14, 29, 20, 25, 18` °C'dir. Bu veri setinin aralığı (açıklığı) kaç °C'dir?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "°C",
+              "hint": "En yüksek sıcaklıktan en düşük sıcaklığı çıkarın.",
+              "solution": "En büyük değer = 29 °C\nEn küçük değer = 14 °C\nAralık = 29 - 14 = 15 °C",
+              "explanation": "Haftanın en sıcak günü 29 °C, en serin günü 14 °C'dir; aralık $29 - 14 = 15$ °C olur."
+            },
+            {
+              "type": "number",
+              "question": "Bir sınıftaki sınav puanlarının birinci çeyrekliği $Q_1 = 62$, medyanı $Q_2 = 74$ ve üçüncü çeyrekliği $Q_3 = 86$ olarak hesaplanmıştır. Bu dağılımın çeyrekler açıklığı (IQR) kaç puandır?",
+              "answer": 24,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "IQR = Q3 - Q1 formülünü uygulayın.",
+              "solution": "Q3 = 86 puan\nQ1 = 62 puan\nIQR = 86 - 62 = 24 puan",
+              "explanation": "Çeyrekler açıklığı $Q_3 - Q_1 = 86 - 62 = 24$ puandır; öğrencilerin ortadaki %50'si bu 24 puanlık aralıkta yer alır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Standart Sapma Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ortalamadan Tipik Uzaklık: Standart Sapma",
+              "body": "**Standart sapma** (kitle için $\\sigma$, örneklem için $s$), verilerin aritmetik ortalamadan **tipik olarak ne kadar uzakta** durduğunu gösteren en yaygın yayılım ölçüsüdür. Standart sapma **küçükse** veriler ortalamaya sıkıca toplanmıştır (tutarlı); **büyükse** veriler ortalamadan uzağa dağılmıştır (oynak). Orijinal veriyle aynı birime sahiptir (örneğin dakika veya TL).",
+              "example": "Her gün ortalama 20 dakikada gelen iki otobüsten A hattının standart sapması 1 dk (hep 19–21 dk), B hattınınki 9 dk (bazen 10, bazen 32 dk) olabilir."
+            },
+            {
+              "type": "choice",
+              "question": "İki basketbolcunun maç başı sayı ortalaması 18'dir. Ali'nin standart sapması 2 sayı, Burak'ın standart sapması 9 sayıdır. Hangi yorum doğrudur?",
+              "answer": "Ali her maç 18 sayıya yakın, daha istikrarlı bir performans sergilemektedir",
+              "distractors": [
+                "Burak sezon boyunca Ali'den toplamda daha fazla sayı atmıştır",
+                "Ali hiçbir maçta 18 sayıdan fazla atamamıştır",
+                "Standart sapması büyük olduğu için Burak daha tutarlıdır"
+              ],
+              "explanation": "Küçük standart sapma, değerlerin ortalamanın çevresinde dar bir bantta toplandığını yani yüksek tutarlılığı gösterir. Burak ise bazı maçlarda çok yüksek, bazı maçlarda çok düşük skor üretmektedir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir veri setindeki tüm sayılar birbirine eşitse (örneğin 50, 50, 50, 50) standart sapma sıfırdır ve standart sapma hiçbir zaman negatif olamaz.",
+              "answer": true,
+              "explanation": "Doğru! Tüm değerler ortalamaya eşitse ortalamadan hiç sapma yoktur, bu yüzden standart sapma 0'dır. Uzaklık ölçüsü olduğu için negatif değer alamaz."
+            },
+            {
+              "type": "multi",
+              "question": "Standart sapma hakkında aşağıdakilerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Veriler ortalamadan uzaklaştıkça standart sapma büyür",
+                "Verinin kendi birimiyle (cm, TL, puan) ifade edilir",
+                "Aykırı değerler eklendiğinde standart sapma belirgin biçimde artar"
+              ],
+              "distractors": [
+                "Veriler ortalamanın altında kalırsa standart sapma negatif çıkar",
+                "Aritmetik ortalama büyüdüğünde standart sapma mutlaka büyür"
+              ],
+              "explanation": "Standart sapma daima 0 veya pozitiftir, verinin birimini korur ve uç değerlere duyarlıdır. Tüm sayılara 100 eklemek ortalamayı büyütür ama standart sapmayı hiç değiştirmez!"
+            },
+            {
+              "type": "info",
+              "title": "Standart Sapma Nasıl Hesaplanır? (Sezgisel Bakış)",
+              "body": "Standart sapma dört sade adımda oluşur: (1) Ortalamayı bul; (2) Her sayının ortalamadan farkını al; (3) Eksi ve artı farklar birbirini götürmesin diye farkların karesini alıp ortalamasını bul (**varyans**); (4) Orijinal birime dönmek için karekök al! Tüm değerler ortalamadan eşit uzaklıktaysa standart sapma doğrudan o uzaklığa eşittir.",
+              "example": "`48, 48, 52, 52` grubunun ortalaması 50'dir. Her sayı 50'den tam 2 birim uzakta olduğundan kitle standart sapması doğrudan 2'dir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki günlük durumları küçük standart sapma mı yoksa büyük standart sapma mı beklediğinize göre gruplandırın.",
+              "categories": [
+                {
+                  "name": "Küçük Standart Sapma (Tutarlı)",
+                  "items": [
+                    "Otomatik makinede doldurulan 1 litrelik süt kutularının hacmi",
+                    "Dakik çalışan bir metronun istasyonlar arası varış süresi",
+                    "Aynı okul üniformasını giyen 1. sınıf öğrencilerinin yaşları"
+                  ]
+                },
+                {
+                  "name": "Büyük Standart Sapma (Dağınık)",
+                  "items": [
+                    "Büyük bir şehirdeki tüm sakinlerin yaşları (0–95 yaş)",
+                    "Farklı semtlerdeki kiralık dairelerin aylık fiyatları",
+                    "Hava durumunun ani değiştiği aylarda günlük yağış miktarı"
+                  ]
+                }
+              ],
+              "explanation": "Standartlaştırılmış ve dar aralıkta kalan süreçlerde standart sapma küçüktür; çok geniş çeşitlilik barındıran verilerde ise standart sapma büyüktür."
+            },
+            {
+              "type": "match",
+              "question": "Her veri setini standart sapmasının göreli büyüklüğüyle eşleştirin.",
+              "pairs": [
+                [
+                  "20, 20, 20, 20",
+                  "Standart sapma = 0 (hiç yayılım yok)"
+                ],
+                [
+                  "19, 20, 20, 21",
+                  "Çok küçük standart sapma"
+                ],
+                [
+                  "10, 15, 25, 30",
+                  "Orta düzeyde standart sapma"
+                ],
+                [
+                  "0, 2, 38, 40",
+                  "En büyük standart sapma"
+                ]
+              ],
+              "explanation": "Dört dizinin de ortalaması 20'dir! Ancak değerler 20'den ne kadar uzağa savrulursa standart sapma o kadar büyür."
+            },
+            {
+              "type": "fill",
+              "text": "Verilerin ortalamadan tipik uzaklığını ölçen değere {{standart sapma}} denir; bu değer sıfır ise veri setindeki tüm gözlemler birbirine {{eşittir}}.",
+              "distractors": [
+                "medyan",
+                "farklıdır"
+              ],
+              "explanation": "Standart sapma ortalamaya göre yayılımı ölçer ve tüm değerler aynı olduğunda tam olarak 0 değerini alır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir veri setindeki her sayıya 10 eklenirse standart sapma nasıl değişir?",
+              "back": "Hiç değişmez! Her sayı 10 birim sağa kaydığında ortalama da 10 birim sağa kayar; sayıların ortalamaya olan uzaklıkları aynı kaldığı için standart sapma sabit kalır."
+            },
+            {
+              "type": "number",
+              "question": "Dört kişilik küçük bir çalışma grubunun (tam kitle) puanları `65, 65, 75, 75` şeklindedir. Ortalaması 70 olan bu grupta her puan ortalamadan aynı uzaklıkta olduğuna göre standart sapma kaç puandır?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Her puanın ortalama olan 70'ten kaç puan uzakta olduğuna bakın.",
+              "solution": "Ortalama = (65 + 65 + 75 + 75) / 4 = 70\nHer değerin 70'ten uzaklığı: 5, 5, 5, 5\nKarelerin ortalaması = (25 + 25 + 25 + 25) / 4 = 25\nStandart sapma = karekök(25) = 5 puan",
+              "explanation": "Dört değerin tamamı ortalama olan 70'ten tam 5 puan uzaktadır; bu nedenle kitle standart sapması $\\sqrt{25} = 5$ puandır."
+            },
+            {
+              "type": "type",
+              "question": "Verilerin aritmetik ortalamadan tipik uzaklığını ölçen ve orijinal veriyle aynı birime sahip yayılım ölçüsü nedir? (İki kelime)",
+              "answer": "standart sapma",
+              "accept": [
+                "standart sapma"
+              ],
+              "explanation": "Standart sapma, bir veri setinin ortalama etrafındaki tipik yayılımını verinin kendi birimiyle özetler."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Dağılım Şekli: Simetrik ve Çarpık Veriler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kuyruk Nereye Uzuyorsa Çarpıklık O Yöndedir!",
+              "body": "Verilerin grafiğe diziliş biçimine **dağılım şekli** denir. Sol ve sağ yarısı ayna görüntüsü gibiyse dağılım **simetrik**tir ve ortalama $\\approx$ medyan olur. İnce uzun **kuyruk sağa** (yüksek değerlere) uzuyorsa **sağa çarpık** (örneğin maaşlar); kuyruk **sola** (düşük değerlere) uzuyorsa **sola çarpık**tır.",
+              "example": "Çok kolay bir sınavda neredeyse herkes 85–100 alır, sadece birkaç kişi 20–40 alırsa kuyruk solda kalır: bu sola çarpık bir dağılımdır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki şirket maaş dağılımı grafiğinin şekli nedir ve bu dağılımda ortalama ile medyan arasında nasıl bir ilişki beklenir?",
+              "chart": {
+                "type": "bar",
+                "title": "Bir Şirkette Aylık Maaş Aralıkları (Çalışan Sayısı)",
+                "labels": [
+                  "25-35 bin",
+                  "35-45 bin",
+                  "45-55 bin",
+                  "55-65 bin",
+                  "65-75 bin",
+                  "75+ bin"
+                ],
+                "values": [
+                  28,
+                  22,
+                  12,
+                  6,
+                  3,
+                  2
+                ],
+                "x": "Aylık Maaş (TL)",
+                "y": "Çalışan Sayısı"
+              },
+              "answer": "Sağa çarpıktır; yüksek maaşlı kuyruk nedeniyle ortalama medyandan büyüktür",
+              "distractors": [
+                "Sola çarpıktır; ortalama medyandan küçüktür",
+                "Tam simetriktir; ortalama ve medyan eşittir",
+                "Çarpıklık yoktur; tüm çalışanlar eşit maaş almaktadır"
+              ],
+              "explanation": "Çalışanların büyük çoğunluğu 25–45 bin TL aralığında toplanmış, kuyruk ise sağa (75+ bin TL yönüne) uzamıştır. Sağa çarpık dağılımlarda yüksek değerler ortalamayı medyanın üzerine çeker."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sola çarpık bir dağılımda, sol taraftaki düşük değerler ortalamayı aşağı çektiği için genellikle ortalama medyandan küçük olur.",
+              "answer": true,
+              "explanation": "Doğru! Kuyruk hangi yöne uzuyorsa aritmetik ortalama o tarafa doğru çekilir: sola çarpıkta $\\text{Ortalama} < \\text{Medyan}$, sağa çarpıkta $\\text{Ortalama} > \\text{Medyan}$."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki gerçek hayat dağılımlarını beklenen şekline göre gruplandırın.",
+              "categories": [
+                {
+                  "name": "Simetrik Dağılım",
+                  "items": [
+                    "Yetişkin kadınların boy uzunlukları",
+                    "Fabrikada üretilen standart paket ağırlıkları"
+                  ]
+                },
+                {
+                  "name": "Sağa Çarpık Dağılım",
+                  "items": [
+                    "Bir şehirdeki hanehalkı aylık gelirleri",
+                    "Bir hastanedeki acil servis bekleme süreleri"
+                  ]
+                },
+                {
+                  "name": "Sola Çarpık Dağılım",
+                  "items": [
+                    "Çok kolay bir sınavın puanları (çoğu 90–100)",
+                    "İnsanların doğal nedenlerle ölüm yaşı (çoğu ileri yaşta)"
+                  ]
+                }
+              ],
+              "explanation": "Boy ve standart üretim genelde simetrik; gelir ve bekleme süreleri yüksek uçlar nedeniyle sağa çarpık; kolay sınav notları ise düşük uçlar nedeniyle sola çarpıktır."
+            },
+            {
+              "type": "info",
+              "title": "Dağılım Şekline Göre Doğru Özet Seçimi",
+              "body": "Dağılımın şekli hangi istatistik çiftini seçeceğimizi belirler. Veri **simetrik** ve aykırı değersiz ise **ortalama + standart sapma** en iyi özeti verir. Veri belirgin biçimde **çarpık** veya aykırı değerli ise **medyan + IQR** çifti çok daha sağlıklı ve dürüst bir resim sunar.",
+              "example": "Boy verisini 'ortalama 172 cm, standart sapma 6 cm' diye, maaş verisini ise 'medyan 38.000 TL, IQR 14.000 TL' diye özetlemek idealdir."
+            },
+            {
+              "type": "match",
+              "question": "Her dağılım şeklini uygun özet ve özellikleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Simetrik dağılım",
+                  "Ortalama ve medyan neredeyse eşittir"
+                ],
+                [
+                  "Sağa (pozitif) çarpık",
+                  "Uzun kuyruk sağdadır, ortalama > medyan"
+                ],
+                [
+                  "Sola (negatif) çarpık",
+                  "Uzun kuyruk soldadır, ortalama < medyan"
+                ],
+                [
+                  "Çarpık veride önerilen çift",
+                  "Medyan ve çeyrekler açıklığı (IQR)"
+                ]
+              ],
+              "explanation": "Çarpıklık yönü daima uzun kuyruğun tarafıdır ve ortalama daima kuyruğa doğru kayar."
+            },
+            {
+              "type": "multi",
+              "question": "(Tekrar + Yeni) Sağa çarpık bir konut fiyatları veri seti için hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Çok pahalı birkaç villa aritmetik ortalamayı yukarı çeker",
+                "Medyan ve IQR ikilisi tipik ev fiyatını ve yayılımı daha iyi özetler",
+                "Çubuk grafiğinde uzun ve alçak kuyruk sağ tarafa doğru uzanır"
+              ],
+              "distractors": [
+                "Ortalama fiyat medyan fiyattan belirgin biçimde küçüktür",
+                "Bu veri setinin standart sapması mutlaka sıfırdır"
+              ],
+              "explanation": "Sağa çarpık konut verisinde kuyruk sağdadır, ortalama medyandan büyüktür ve dayanıklı özet olarak medyan + IQR tercih edilir."
+            },
+            {
+              "type": "fill",
+              "text": "Dağılımın çarpıklık yönü tepenin değil uzun {{kuyruğun}} uzandığı taraftır; simetrik veride ortalama ve {{standart sapma}}, çarpık veride ise medyan ve {{IQR}} tercih edilir.",
+              "distractors": [
+                "modun",
+                "aralık"
+              ],
+              "explanation": "Çarpıklık adını uzun kuyruktan alır. Simetrik veride ortalama+standart sapma, çarpık veride medyan+IQR en doğru çiftlerdir."
+            },
+            {
+              "type": "order",
+              "question": "Tek tepeli ve sağa çarpık bir dağılımda üç merkezi eğilim ölçüsünü genellikle soldan sağa (küçükten büyüğe) doğru sıralayın.",
+              "items": [
+                "Mod (en yüksek tepenin olduğu yer)",
+                "Medyan (veriyi ikiye bölen orta değer)",
+                "Aritmetik ortalama (sağdaki kuyruğun çektiği değer)"
+              ],
+              "explanation": "Sağa çarpık tek tepeli dağılımda tepe (mod) en solda, medyan ortada, uzun kuyruğa doğru çekilen ortalama ise en sağda (en büyük) yer alır."
+            },
+            {
+              "type": "build",
+              "question": "Çarpıklığın ortalamaya etkisini özetleyen pratik kuralı kurun.",
+              "answer": [
+                "Dağılımda uzun kuyruk",
+                "hangi yöne doğru uzuyorsa",
+                "ortalama o tarafa çekilir."
+              ],
+              "distractors": [
+                "medyan her zaman sıfıra iner.",
+                "tüm veriler simetrik hale gelir."
+              ],
+              "explanation": "Sağa çarpıkta ortalama sağa (büyük değerlere), sola çarpıkta ortalama sola (küçük değerlere) doğru çekilir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çoğu kişinin 85 ile 100 arasında aldığı, sadece birkaç kişinin 25 aldığı kolay bir sınavın dağılımı ne yöne çarpıktır?",
+              "back": "Sola çarpıktır (negatif çarpık). Çünkü az sayıdaki düşük puanlar grafiğin sol tarafında ince bir kuyruk oluşturur ve ortalamayı medyanın altına çeker."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "İki Grubu Kıyaslamak: Merkez + Yayılım",
+          "context": "Bir e-ticaret sitesi iki kargo firmasının son 100 teslimat süresini (saat cinsinden) karşılaştırıyor:\n• **İstikrarKargo:** Ortalama 48 saat, Medyan 48 saat, En kısa 42 saat, Q1 = 46, Q3 = 50, En uzun 54 saat, Standart sapma 3 saat.\n• **HızlıKargo:** Ortalama 48 saat, Medyan 42 saat, En kısa 18 saat, Q1 = 34, Q3 = 56, En uzun 96 saat, Standart sapma 15 saat.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Karar Verirken Merkez + Yayılım Birlikte Okunur",
+              "body": "Gerçek hayatta iki seçeneği yalnızca ortalamaya bakarak kıyaslamak sık yapılan bir hatadır. İki kargo firması, iki yatırım fonu veya iki otobüs hattı aynı ortalamaya sahipken biri son derece **öngörülebilir**, diğeri ise **sürprizlere açık** olabilir. **Beş sayı özeti** (min, $Q_1$, medyan, $Q_3$, max) ve standart sapma birlikte okunmalıdır.",
+              "example": "Yukarıdaki tabloda iki kargo firmasının da ortalama teslimat süresi 48 saattir; fakat müşteri deneyimleri bambaşkadır!"
+            },
+            {
+              "type": "choice",
+              "question": "Önemli bir doğum günü hediyesinin tam zamanında ulaşmasını isteyen ve gecikme riski almak istemeyen bir müşteri hangi firmayı seçmelidir?",
+              "answer": "İstikrarKargo, çünkü tüm teslimatları 42–54 saat gibi çok dar bir bantta toplanmıştır",
+              "distractors": [
+                "HızlıKargo, çünkü en uzun teslimat süresi 96 saattir",
+                "Fark etmez, çünkü iki firmanın da ortalama süresi 48 saattir",
+                "HızlıKargo, çünkü standart sapması 15 saat ile daha büyüktür"
+              ],
+              "explanation": "İstikrarKargo'nun standart sapması sadece 3 saat, en kötü teslimatı bile 54 saattir. HızlıKargo çoğu zaman hızlı olsa da paket 96 saate kadar gecikebilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "HızlıKargo'nun ortalamasının (48 saat) medyanından (42 saat) yüksek olması, çok geciken birkaç teslimat nedeniyle dağılımın sağa çarpık olduğunu gösterir.",
+              "answer": true,
+              "explanation": "Doğru! HızlıKargo'da paketlerin yarısı 42 saat veya altında teslim edilirken 96 saate uzanan gecikmeler sağa doğru kuyruk oluşturup ortalamayı 48 saate çekmiştir."
+            },
+            {
+              "type": "multi",
+              "question": "İki kargo firmasının verilerine bakıldığında aşağıdakilerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "İstikrarKargo'nun dağılımı simetriktir (ortalama = medyan = 48 saat)",
+                "HızlıKargo teslimatların %50'sini 42 saat veya daha kısa sürede yapmaktadır",
+                "İstikrarKargo'nun hem aralığı hem de standart sapması HızlıKargo'dan çok daha küçüktür"
+              ],
+              "distractors": [
+                "HızlıKargo her zaman İstikrarKargo'dan daha hızlı teslimat yapar",
+                "İstikrarKargo'nun teslimatlarının %75'i 46 saatin altındadır"
+              ],
+              "explanation": "HızlıKargo'nun medyanı 42 saattir (yarısı $\\le 42$ saat), fakat 96 saate kadar gecikme yaşanabilir. İstikrarKargo'da ise $Q_1 = 46$ olduğundan %75 değil %25'i 46 saatin altındadır."
+            },
+            {
+              "type": "info",
+              "title": "Kutu Grafiği (Box Plot) Sezgisi",
+              "body": "İki grubun beş sayı özetini yan yana göstermek için **kutu grafiği (box plot)** kullanılır. Ortadaki kutu $Q_1$'den $Q_3$'e uzanır (genişliği **IQR**'dir), kutunun içindeki çizgi **medyan**ı gösterir, iki yana uzanan bıyıklar ise en küçük ve en büyük değerlere (uçlara) işaret eder.",
+              "example": "İstikrarKargo'nun kutusu 46–50 arası incecik dururken HızlıKargo'nun kutusu 34–56 arası geniş, sağ bıyığı da 96'ya kadar uzundur."
+            },
+            {
+              "type": "match",
+              "question": "Kutu grafiğinin (box plot) her parçasını temsil ettiği değerle eşleştirin.",
+              "pairs": [
+                [
+                  "Kutunun içindeki çizgi",
+                  "Medyan (Q2)"
+                ],
+                [
+                  "Kutunun toplam uzunluğu",
+                  "Çeyrekler açıklığı (IQR = Q3 - Q1)"
+                ],
+                [
+                  "Kutunun sol kenarı",
+                  "Birinci çeyreklik (Q1)"
+                ],
+                [
+                  "Kutunun sağ kenarı",
+                  "Üçüncü çeyreklik (Q3)"
+                ]
+              ],
+              "explanation": "Kutu grafiği, beş sayı özetini tek bir çizimde göstererek birden fazla grubun merkezini, yayılımını ve çarpıklığını anında kıyaslamayı sağlar."
+            },
+            {
+              "type": "order",
+              "question": "HızlıKargo'nun beş sayı özetini en küçükten en büyüğe doğru sıralayın.",
+              "items": [
+                "En kısa teslimat: 18 saat",
+                "Birinci çeyreklik (Q1): 34 saat",
+                "Medyan (Q2): 42 saat",
+                "Üçüncü çeyreklik (Q3): 56 saat",
+                "En uzun teslimat: 96 saat"
+              ],
+              "explanation": "18, 34, 42, 56 ve 96 saat sırası HızlıKargo'nun tüm teslimat profilini çeyrek dilimler halinde özetler."
+            },
+            {
+              "type": "fill",
+              "text": "Kutu grafiğinde kutunun genişliği {{IQR}} değerini, kutunun içindeki çizgi ise {{medyan}} değerini gösterir.",
+              "distractors": [
+                "mod",
+                "ortalama"
+              ],
+              "explanation": "Kutu $Q_1$ ile $Q_3$ arasında uzanır (genişliği $\\text{IQR} = Q_3 - Q_1$) ve içindeki çizgi medyanı işaretler."
+            },
+            {
+              "type": "number",
+              "question": "Verilen kargo tablosuna göre HızlıKargo'nun çeyrekler açıklığı (IQR) ile İstikrarKargo'nun çeyrekler açıklığı (IQR) arasındaki fark kaç saattir?",
+              "answer": 18,
+              "tolerance": 0,
+              "unit": "saat",
+              "hint": "Her iki firma için Q3 - Q1 hesaplayıp farkını alın.",
+              "solution": "HızlıKargo IQR = 56 - 34 = 22 saat\nİstikrarKargo IQR = 50 - 46 = 4 saat\nIQR farkı = 22 - 4 = 18 saat",
+              "explanation": "HızlıKargo'nun ortadaki %50'lik teslimat bandı 22 saat genişliğinde, İstikrarKargo'nun bandı ise yalnızca 4 saattir; fark $22 - 4 = 18$ saattir."
+            },
+            {
+              "type": "build",
+              "question": "İki grubu adil kıyaslamak için izlenmesi gereken veri okuryazarlığı kuralını kurun.",
+              "answer": [
+                "İki grubu kıyaslarken",
+                "sadece ortalamaya değil,",
+                "yayılım ölçülerine ve şekle de bak."
+              ],
+              "distractors": [
+                "yalnızca en küçük değere göre karar ver.",
+                "ortalamalar eşitse grupları aynı kabul et."
+              ],
+              "explanation": "Aynı ortalamaya sahip iki grup çok farklı risk ve tutarlılık profiline sahip olabilir; merkez, yayılım ve şekil birlikte okunmalıdır."
+            },
+            {
+              "type": "type",
+              "question": "Bir kutu grafiğinde kutunun toplam genişliğini veren ve Q3 eksi Q1 ile hesaplanan ölçünün üç harfli kısaltması nedir?",
+              "answer": "IQR",
+              "accept": [
+                "IQR",
+                "iqr",
+                "çeyrekler açıklığı",
+                "ceyrekler acikligi"
+              ],
+              "explanation": "IQR (Interquartile Range — Çeyrekler Açıklığı), $Q_3 - Q_1$ farkıdır ve kutu grafiğindeki kutunun uzunluğunu verir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Şans, Normal Dağılım ve Z-Skoru Sezgisi",
+      "description": "Temel olasılık ve göreli sıklıktan çan eğrisine, 68-95-99.7 kuralına ve z-skoruyla farklı sınavları adil kıyaslamaya geçin.",
+      "emoji": "🔔",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Temel Olasılık ve Göreli Sıklık",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Şansı Sayıya Dökmek: Olasılık",
+              "body": "**Olasılık**, bir olayın gerçekleşme şansını **0 (imkânsız)** ile **1 (kesin)** arasında (veya %0–%100) ölçer. Tüm sonuçların eşit şanslı olduğu durumlarda **teorik olasılık**: $$P(A) = \\frac{\\text{İstenen durum sayısı}}{\\text{Tüm durum sayısı}}$$ Bir olayın gerçekleşmeme olasılığına **tümleyen olasılık** denir ve $P(\\text{A değil}) = 1 - P(A)$ ile bulunur.",
+              "example": "Hilesiz bir zarda 6 gelme olasılığı $1/6$, 6 gelmeme olasılığı ise $1 - 1/6 = 5/6$'dır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki sayılardan hangisi bir olayın olasılığı **olamaz**?",
+              "answer": "1,25",
+              "distractors": [
+                "0",
+                "0,45",
+                "1"
+              ],
+              "explanation": "Olasılık her zaman 0 ile 1 (yani %0 ile %100) arasında yer alır. 1'den büyük (%125 gibi) veya negatif bir değer olasılık olamaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Hilesiz bir madeni parayı art arda 4 kez attığımızda hepsi yazı gelse bile, 5. atışta tura gelme olasılığı hâlâ %50'dir.",
+              "answer": true,
+              "explanation": "Doğru! Madeni paranın hafızası yoktur; her atış bir öncekinden bağımsızdır. 'Artık kesin tura gelir' düşüncesi ünlü **kumarbaz yanılgısı**dır."
+            },
+            {
+              "type": "match",
+              "question": "Her olasılık kavramını günlük hayattaki örneğiyle eşleştirin.",
+              "pairs": [
+                [
+                  "İmkânsız olay (P = 0)",
+                  "Tek bir standart zarda 7 gelmesi"
+                ],
+                [
+                  "Kesin olay (P = 1)",
+                  "Haftanın bugünden sonraki gününün 7 günden biri olması"
+                ],
+                [
+                  "Teorik olasılık",
+                  "Hilesiz parada yazı gelmesinin 1/2 olması"
+                ],
+                [
+                  "Göreli sıklık (deneysel)",
+                  "100 penaltının 78'ini atan oyuncunun %78 gol oranı"
+                ]
+              ],
+              "explanation": "Teorik olasılık simetriden hesaplanır; göreli sıklık ise gerçek gözlem sonuçlarının toplam deneme sayısına bölünmesiyle bulunur."
+            },
+            {
+              "type": "info",
+              "title": "Göreli Sıklık ve Büyük Sayılar Yasası",
+              "body": "Gerçek hayatta olasılığı her zaman teorik olarak bilemeyiz; bu yüzden gözlem yapıp **göreli sıklık** hesaplarız (örneğin 500 günden 100'ü yağmurluysa %20). Az denemede şans çok dalgalanabilir (4 atışta 4 yazı gelebilir), fakat deneme sayısı büyüdükçe göreli sıklık gerçek olasılığa yaklaşır. Buna **Büyük Sayılar Yasası** denir.",
+              "example": "Parayı 10 kez atınca %70 yazı çıkabilir; ama 10.000 kez atınca yazı oranı %50'ye çok yaklaşır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Büyük Sayılar Yasası günlük hayatta ne anlama gelir?",
+              "back": "Az sayıda denemede şans yüzünden sürpriz oranlar görebiliriz; ancak gözlem veya deneme sayısı çok arttıkça elde edilen oran (göreli sıklık) gerçek olasılığa giderek daha fazla yaklaşır."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri olasılık hakkında doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Bir olayın olma ve olmama olasılıklarının toplamı daima 1'dir (%100)",
+                "Deneme sayısı arttıkça göreli sıklık teorik olasılığa yaklaşır",
+                "Bağımsız atışlarda geçmiş sonuçlar bir sonraki atışın olasılığını değiştirmez"
+              ],
+              "distractors": [
+                "5 kez üst üste tura gelirse 6. atışta yazı gelme olasılığı %90'a çıkar",
+                "Olasılık değerleri -1 ile +1 arasında değişebilir"
+              ],
+              "explanation": "Olasılık $[0, 1]$ aralığındadır, tümleyenler toplamı 1'dir ve bağımsız olaylar geçmişi hatırlamaz."
+            },
+            {
+              "type": "fill",
+              "text": "Bir olayın gerçekleşmeme olasılığına {{tümleyen}} olasılık denir; gerçek gözlemlerden hesaplanan başarı oranına ise {{göreli sıklık}} adı verilir.",
+              "distractors": [
+                "medyan",
+                "çarpıklık"
+              ],
+              "explanation": "Tümleyen olasılık $1 - P(A)$ ile bulunur; deney ve gözlem verilerinden çıkarılan oran ise göreli sıklıktır."
+            },
+            {
+              "type": "number",
+              "question": "Bir torbada 6 kırmızı ve 14 mavi özdeş bilye vardır. Rastgele seçilen bir bilyenin kırmızı olma olasılığı yüzde kaçtır?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Kırmızı bilye sayısını toplam bilye sayısına bölüp 100 ile çarpın.",
+              "solution": "Toplam bilye sayısı = 6 + 14 = 20\nKırmızı olasılığı = 6 / 20 = 0,30\nYüzde olarak = 0,30 x 100 = %30",
+              "explanation": "20 bilyenin 6'sı kırmızı olduğundan $6 / 20 = 0{,}30$, yani %30 olasılık vardır."
+            },
+            {
+              "type": "number",
+              "question": "Meteoroloji raporuna göre yarın yağmur yağma olasılığı %35'tir. Buna göre yarın yağmur **yağmama** olasılığı yüzde kaçtır?",
+              "answer": 65,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Tümleyen olay kuralını kullanın: %100 - %35.",
+              "solution": "P(yağmur) = %35\nP(yağmur yok) = %100 - %35 = %65",
+              "explanation": "Bir olayın gerçekleşme ve gerçekleşmeme olasılıklarının toplamı %100'dür: $100 - 35 = 65$."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki olayları en düşük olasılıktan en yüksek olasılığa doğru sıralayın.",
+              "items": [
+                "Standart bir zarda 7 gelmesi (%0)",
+                "Standart bir zarda 6 gelmesi (~%16,7)",
+                "Hilesiz parada yazı gelmesi (%50)",
+                "Standart bir zarda 6'dan küçük bir sayı gelmesi (~%83,3)"
+              ],
+              "explanation": "Olasılıklar sırasıyla $0$, $1/6$, $1/2$ ve $5/6$ şeklindedir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Çan Eğrisi: Normal Dağılım",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğanın En Ünlü Şekli: Çan Eğrisi",
+              "body": "Yetişkin boyları, büyük sınavların puanları ve fabrika ölçüm hataları grafiğe döküldüğünde neredeyse hep aynı şekil ortaya çıkar: **normal dağılım** (**çan eğrisi**). Ortada tek bir tepe vardır, sol ve sağ kanatlar tam **simetrik** biçimde alçalır. Normal dağılımda **ortalama = medyan = mod** aynı noktadadır.",
+              "example": "Çoğu yetişkin ortalama boya yakınken, çok kısa veya çok uzun bireyler iki uçta giderek seyrekleşir."
+            },
+            {
+              "type": "choice",
+              "question": "Tam normal dağılıma uyan bir veri setinde ortalama, medyan ve mod arasındaki ilişki nasıldır?",
+              "answer": "Üçü de çan eğrisinin tam merkezinde birbirine eşittir",
+              "distractors": [
+                "Ortalama her zaman medyanın iki katıdır",
+                "Mod en sol uçta, ortalama en sağ uçta yer alır",
+                "Medyan sıfırdır, ortalama ise pozitiftir"
+              ],
+              "explanation": "Normal dağılım tek tepeli ve tam simetrik olduğu için tepe noktası (mod), orta nokta (medyan) ve denge noktası (ortalama) tam üst üste biner."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Normal dağılım eğrisinde standart sapma ($\\sigma$) büyüdükçe çan eğrisi daha basık ve daha geniş bir şekil alır.",
+              "answer": true,
+              "explanation": "Doğru! Ortalama ($\\mu$) çanın sağa-sola konumunu belirler; standart sapma ($\\sigma$) ise çanın dar ve sivri mi yoksa geniş ve yayvan mı olacağını belirler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Normal dağılımı tamamen tanımlayan iki parametre hangileridir ve neyi kontrol ederler?",
+              "back": "Ortalama (mu) çan eğrisinin merkez konumunu (sağa-sola kaymasını), standart sapma (sigma) ise eğrinin genişliğini ve yayılımını kontrol eder."
+            },
+            {
+              "type": "info",
+              "title": "Her Veri Normal Dağılmaz!",
+              "body": "Normal dağılım çok yaygındır ama **her şeyi normal sanmak** büyük bir tuzaktır. Ünite 3'te gördüğümüz gibi maaşlar, ev fiyatları ve sosyal medya takipçi sayıları genellikle belirgin biçimde **sağa çarpıktır**. Bir veriye çan eğrisi kuralları uygulamadan önce grafiğine bakıp simetrik ve tek tepeli olduğunu doğrulamak gerekir.",
+              "example": "Yetişkin boyu çan eğrisine çok benzer; ancak mahalledeki aylık gelirler birkaç çok zengin kişi yüzünden sağa çarpıktır."
+            },
+            {
+              "type": "categorize",
+              "question": "(Tekrar + Yeni) Hangi günlük verilerin yaklaşık normal dağılması, hangilerinin belirgin çarpık olması beklenir?",
+              "categories": [
+                {
+                  "name": "Yaklaşık Normal (Çan Eğrisi)",
+                  "items": [
+                    "Aynı yaştaki binlerce yetişkinin boy uzunluğu",
+                    "Geniş katılımlı standart bir sınavın puanları",
+                    "Fabrikada üretilen 500 g makarna paketlerinin ağırlığı"
+                  ]
+                },
+                {
+                  "name": "Normal Değil (Belirgin Çarpık)",
+                  "items": [
+                    "Bir ülkedeki bireylerin yıllık servetleri",
+                    "Video platformundaki kanalların abone sayıları",
+                    "Çok kolay bir sınavın notları (herkes 90–100)"
+                  ]
+                }
+              ],
+              "explanation": "Çok sayıda küçük rastgele etkinin toplandığı doğal ölçümler normal dağılır; üst sınırı açık gelir/abone verileri veya tavan yapmış kolay sınavlar çarpıktır."
+            },
+            {
+              "type": "multi",
+              "question": "Normal dağılım (çan eğrisi) için aşağıdakilerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Ortalama eksenine göre sol ve sağ yarısı tam simetriktir",
+                "Verilerin %50'si ortalamanın altında, %50'si ortalamanın üstündedir",
+                "Ortalamadan uzaklaştıkça uç değerlerin görülme sıklığı hızla azalır"
+              ],
+              "distractors": [
+                "İki farklı tepesi bulunur",
+                "Standart sapma küçüldükçe eğri daha geniş ve basık olur"
+              ],
+              "explanation": "Çan eğrisi tek tepeli ve simetriktir; gözlemlerin yarısı ortalamanın altında yarısı üstündedir ve küçük standart sapma eğriyi dar/sivri yapar."
+            },
+            {
+              "type": "fill",
+              "text": "Normal dağılım eğrisinin tam merkezini {{ortalama}}, sağa ve sola ne kadar yayıldığını ise {{standart sapma}} belirler.",
+              "distractors": [
+                "aralık",
+                "medyan"
+              ],
+              "explanation": "Ortalama ($\\mu$) konumu, standart sapma ($\\sigma$) ise genişliği belirleyen iki temel parametredir."
+            },
+            {
+              "type": "number",
+              "question": "Aşağıdaki simetrik sınav puanı dağılımı grafiğine göre, merkezdeki 60–70 ve 70–80 puan aralıklarında yer alan toplam öğrenci sayısı kaçtır?",
+              "chart": {
+                "type": "bar",
+                "title": "Matematik Sınavı Puan Dağılımı (100 Öğrenci)",
+                "labels": [
+                  "40-50",
+                  "50-60",
+                  "60-70",
+                  "70-80",
+                  "80-90",
+                  "90-100"
+                ],
+                "values": [
+                  2,
+                  14,
+                  34,
+                  34,
+                  14,
+                  2
+                ],
+                "x": "Puan Aralığı",
+                "y": "Öğrenci Sayısı"
+              },
+              "answer": 68,
+              "tolerance": 0,
+              "unit": "öğrenci",
+              "hint": "60-70 ve 70-80 çubuklarındaki öğrenci sayılarını toplayın.",
+              "solution": "60-70 aralığındaki öğrenci sayısı = 34\n70-80 aralığındaki öğrenci sayısı = 34\nToplam = 34 + 34 = 68 öğrenci (100 öğrencinin %68'i!)",
+              "explanation": "Ortalamanın (70) bir standart sapma ($\\pm 10$ puan) çevresindeki 60–80 aralığında tam $34 + 34 = 68$ öğrenci (%68) bulunmaktadır!"
+            },
+            {
+              "type": "match",
+              "question": "Normal dağılımdaki görsel değişimi neden olan parametre değişimiyle eşleştirin.",
+              "pairs": [
+                [
+                  "Çan eğrisi şekli bozulmadan sağa kaydı",
+                  "Ortalama arttı, standart sapma sabit"
+                ],
+                [
+                  "Çan eğrisi aynı merkezde daralıp yükseldi",
+                  "Standart sapma küçüldü, ortalama sabit"
+                ],
+                [
+                  "Çan eğrisi aynı merkezde basıklaşıp genişledi",
+                  "Standart sapma büyüdü, ortalama sabit"
+                ],
+                [
+                  "Çan eğrisi şekli bozulmadan sola kaydı",
+                  "Ortalama azaldı, standart sapma sabit"
+                ]
+              ],
+              "explanation": "Ortalama yatay konumu kaydırır, standart sapma ise tepenin sivrilik ve genişliğini değiştirir."
+            },
+            {
+              "type": "type",
+              "question": "Tek tepeli, tam simetrik ve çan eğrisi şeklindeki ünlü istatistiksel dağılıma ne ad verilir? (İki kelime)",
+              "answer": "normal dağılım",
+              "accept": [
+                "normal dağılım",
+                "normal dagilim",
+                "çan eğrisi",
+                "can egrisi"
+              ],
+              "explanation": "Simetrik çan şeklindeki bu temel dağılımın adı normal dağılımdır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "68–95–99.7 Kuralıyla Hızlı Tahmin",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Üç Sihirli Sayı: 68 – 95 – 99,7",
+              "body": "Normal dağılan herhangi bir veri setinde gözlemlerin ne kadarının merkeze yakın olduğunu tek bakışta tahmin edebiliriz (**Ampirik Kural**):\n• Yaklaşık **%68**'i $\\mu \\pm 1\\sigma$ aralığındadır.\n• Yaklaşık **%95**'i $\\mu \\pm 2\\sigma$ aralığındadır.\n• Yaklaşık **%99,7**'si $\\mu \\pm 3\\sigma$ aralığındadır.",
+              "example": "Sınav ortalaması 70, standart sapması 10 ise öğrencilerin yaklaşık %68'i 60–80, %95'i 50–90, %99,7'si ise 40–100 arasındadır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir fabrikada üretilen ekmeklerin ağırlığı ortalama 250 g ve standart sapma 5 g ile normal dağılmaktadır. Ekmeklerin yaklaşık %68'i hangi aralıktadır?",
+              "answer": "245 g ile 255 g arası",
+              "distractors": [
+                "240 g ile 260 g arası",
+                "235 g ile 265 g arası",
+                "250 g ile 260 g arası"
+              ],
+              "explanation": "%68'lik bant $\\mu \\pm 1\\sigma$ aralığıdır: $250 - 5 = 245$ g ve $250 + 5 = 255$ g."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Normal dağılımda ortalamadan 3 standart sapmadan daha uzakta bir gözlemle karşılaşma olasılığı oldukça düşüktür (yaklaşık %0,3).",
+              "answer": true,
+              "explanation": "Doğru! Verilerin %99,7'si $\\mu \\pm 3\\sigma$ içine düştüğü için bunun dışında kalan iki kuyruğun toplamı yalnızca $100 - 99{,}7 = \\%0{,}3$'tür."
+            },
+            {
+              "type": "match",
+              "question": "68–95–99,7 kuralında her standart sapma aralığını kapsadığı yaklaşık veri oranıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Ortalama ± 1 standart sapma",
+                  "Yaklaşık %68"
+                ],
+                [
+                  "Ortalama ± 2 standart sapma",
+                  "Yaklaşık %95"
+                ],
+                [
+                  "Ortalama ± 3 standart sapma",
+                  "Yaklaşık %99,7"
+                ],
+                [
+                  "Ortalama + 2 standart sapmanın üstü (tek kuyruk)",
+                  "Yaklaşık %2,5"
+                ]
+              ],
+              "explanation": "%95'lik aralığın dışında toplam %5 kalır; simetri nedeniyle bu %5'in yarısı (%2,5) üst kuyrukta, yarısı (%2,5) alt kuyrukta yer alır."
+            },
+            {
+              "type": "info",
+              "title": "Simetriyle Tek Kuyruk Hesabı",
+              "body": "Çan eğrisi tam simetrik olduğu için dışarıda kalan yüzde iki eşit kuyruğa bölünür. Örneğin verilerin %68'i $\\mu \\pm 1\\sigma$ içindeyse, dışarıda $100 - 68 = \\%32$ kalır; bunun yarısı (**%16**) üstte, yarısı (**%16**) alttadır. Benzer şekilde $\\mu + 2\\sigma$ üstünde yalnızca **%2,5** bulunur!",
+              "example": "Ortalama 70, $\\sigma = 10$ olan sınavda 90'dan yüksek alanlar $\\mu + 2\\sigma$ üstündedir, yani sınıfın en başarılı yaklaşık %2,5'lik dilimindedir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Normal dağılımda ortalamanın 1 standart sapma üstünden (mu + sigma) daha büyük değerlerin oranı neden %16'dır?",
+              "back": "Ortalamanın +-1 standart sapma içinde %68 veri vardır. Geriye %32 kalır; eğri tam simetrik olduğundan bu %32'nin yarısı (%16) alt kuyrukta, yarısı (%16) üst kuyruktadır."
+            },
+            {
+              "type": "fill",
+              "text": "Normal dağılımda verilerin yaklaşık %95'i ortalamadan artı eksi {{2}} standart sapma aralığındadır; dışarıda kalan %5'in yarısı olan {{%2,5}} ise üst kuyrukta yer alır.",
+              "distractors": [
+                "1",
+                "%16"
+              ],
+              "explanation": "$\\mu \\pm 2\\sigma$ aralığı %95'i kapsar; dışarıda kalan %5 simetri gereği %2,5 alt ve %2,5 üst kuyruk olarak paylaşılır."
+            },
+            {
+              "type": "order",
+              "question": "Normal dağılım bölgelerini kapsadıkları veri yüzdesine göre en küçükten en büyüğe sıralayın.",
+              "items": [
+                "Ortalama + 2 standart sapmanın üstündeki bölge (%2,5)",
+                "Ortalama + 1 standart sapmanın üstündeki bölge (%16)",
+                "Ortalamanın üstündeki tüm bölge (%50)",
+                "Ortalama ± 1 standart sapma aralığı (%68)",
+                "Ortalama ± 2 standart sapma aralığı (%95)"
+              ],
+              "explanation": "Yüzdeler sırasıyla %2,5, %16, %50, %68 ve %95 olarak büyür."
+            },
+            {
+              "type": "number",
+              "question": "Yetişkin erkek boyları ortalama $\\mu = 170$ cm ve standart sapma $\\sigma = 6$ cm ile normal dağılmaktadır. 68–95–99,7 kuralına göre boyların yaklaşık %95'inin yer aldığı aralığın **üst sınırı** kaç cm'dir?",
+              "answer": 182,
+              "tolerance": 0,
+              "unit": "cm",
+              "hint": "%95'lik aralığın üst sınırı ortalama + 2 x standart sapmadır.",
+              "solution": "Ortalama (mu) = 170 cm, Standart sapma (sigma) = 6 cm\n%95 aralığı: mu - 2*sigma ile mu + 2*sigma arası\nÜst sınır = 170 + 2 x 6 = 170 + 12 = 182 cm",
+              "explanation": "%95'lik aralık $170 - 12 = 158$ cm ile $170 + 12 = 182$ cm arasıdır; üst sınır 182 cm'dir."
+            },
+            {
+              "type": "number",
+              "question": "Bir sınavın puanları ortalama $\\mu = 70$ ve standart sapma $\\sigma = 10$ ile normal dağılmaktadır. 68–95–99,7 kuralına göre 80 puandan daha yüksek alan öğrencilerin yaklaşık yüzdesi kaçtır?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "80 puan tam olarak ortalama + 1 standart sapmadır; dışarıda kalan %32'yi ikiye bölün.",
+              "solution": "80 = 70 + 1 x 10 (yani mu + 1*sigma)\n60 ile 80 arası = %68, dışarıda kalan toplam = %100 - %68 = %32\nSimetri gereği 80'den büyük kısım = %32 / 2 = %16",
+              "explanation": "60–80 arası %68'dir. Kalan %32'nin yarısı 60'ın altında (%16), diğer yarısı ise 80'in üstündedir (%16)."
+            },
+            {
+              "type": "build",
+              "question": "68–95–99,7 kuralını uygulamadan önce hatırlanması gereken temel koşulu kurun.",
+              "answer": [
+                "68-95-99,7 kuralı yalnızca",
+                "simetrik ve çan şeklindeki",
+                "normal dağılımlarda doğru çalışır."
+              ],
+              "distractors": [
+                "aşırı sağa çarpık maaş verilerinde kesindir.",
+                "yalnızca pasta grafiklerinde hesaplanır."
+              ],
+              "explanation": "Veri seti çarpıksa veya iki tepeliyse 68–95–99,7 oranları bozulur; önce dağılım şekli kontrol edilmelidir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Z-Skoru: Farklı Ölçekleri Adil Kıyaslamak",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Farklı Sınavları Nasıl Adil Kıyaslarız?",
+              "body": "Matematikten 75, Fizikten 85 aldınız; hangisinde sınıfa göre daha başarılısınız? Ham puanlar tek başına yetmez! **Z-skoru**, bir gözlemin ortalamadan **kaç standart sapma** yukarıda (+) veya aşağıda (-) olduğunu ölçer: $$z = \\frac{x - \\mu}{\\sigma}$$ Z-skoru **birimsiz** olduğu için farklı ölçeklerdeki sınavları ve ölçümleri adil biçimde kıyaslamamızı sağlar.",
+              "example": "Matematikte $\\mu=60, \\sigma=10$ ise 75 puanın $z = (75-60)/10 = +1{,}5$. Fizikte $\\mu=80, \\sigma=5$ ise 85 puanın $z = (85-80)/5 = +1{,}0$. Sınıfa göre Matematikte daha başarılısınız!"
+            },
+            {
+              "type": "choice",
+              "question": "Bir sınavda $z = 0$ skoru alan bir öğrenci hakkında ne kesinlikle doğrudur?",
+              "answer": "Aldığı puan sınıf ortalamasına tam olarak eşittir",
+              "distractors": [
+                "Sınavdan 0 puan almıştır",
+                "Sınıftaki en düşük notu almıştır",
+                "Standart sapma sıfır çıkmıştır"
+              ],
+              "explanation": "$z = \\frac{x - \\mu}{\\sigma} = 0$ olması $x = \\mu$ demektir; yani öğrenci tam olarak sınıf ortalaması kadar puan almıştır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Negatif bir z-skoru (örneğin $z = -1{,}2$), ilgili gözlemin ortalamanın altında kaldığını gösterir.",
+              "answer": true,
+              "explanation": "Doğru! $x < \\mu$ olduğunda $x - \\mu$ negatif çıkar; $z = -1{,}2$ değerin ortalamadan 1,2 standart sapma aşağıda olduğunu anlatır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Z-skorunun birimsiz olması bize ne avantaj sağlar?",
+              "back": "Farklı ortalama, standart sapma ve hatta farklı birimlere sahip ölçümleri (örneğin Matematik puanı ile 100 m koşu süresini) tek bir ortak ölçekte kıyaslamamızı sağlar."
+            },
+            {
+              "type": "info",
+              "title": "Z-Skoru ile Alışılmadık Değerleri Yakalamak",
+              "body": "Z-skoru, 68–95–99,7 kuralıyla el ele çalışır. Normal dağılımda z-skoru $-1$ ile $+1$ arasında olan değerler tamamen **sıradan** (%68) kabul edilir. $|z| > 2$ (yani $z > +2$ veya $z < -2$) ise gözlemlerin yalnızca %5'inde görülen **dikkat çekici uç değer**dir; $|z| > 3$ çok nadir bir aykırı değer işaretidir.",
+              "example": "Bir hastanın tahlil sonucunun z-skoru $+2{,}8$ ise bu değer sağlıklı referans ortalamasının oldukça üzerindedir ve doktorun dikkatini çeker."
+            },
+            {
+              "type": "multi",
+              "question": "Z-skoru için aşağıdakilerden hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Pozitif z-skoru, değerin ortalamanın üstünde olduğunu gösterir",
+                "Z-skorunun birimi yoktur; kaç standart sapma uzaklıkta olunduğunu belirtir",
+                "Normal dağılımda $z > +2$ olan bir puan en üst yaklaşık %2,5'lik dilimdedir"
+              ],
+              "distractors": [
+                "Z-skoru hiçbir zaman negatif olamaz",
+                "Ham puanı daha yüksek olan sınavın z-skoru her zaman daha büyüktür"
+              ],
+              "explanation": "Z-skoru artı, eksi veya sıfır olabilir, birimsizdir ve göreli konumu gösterir. Ham puan yüksek olsa bile sınıf ortalaması çok yüksekse z-skoru daha düşük kalabilir."
+            },
+            {
+              "type": "match",
+              "question": "Her z-skoru değerini normal dağılımdaki karşılığıyla eşleştirin.",
+              "pairs": [
+                [
+                  "z = 0",
+                  "Tam ortalama (%50'lik sınır)"
+                ],
+                [
+                  "z = +1",
+                  "Ortalamanın 1 standart sapma üstü (üst %16 sınırı)"
+                ],
+                [
+                  "z = +2",
+                  "Ortalamanın 2 standart sapma üstü (üst %2,5 sınırı)"
+                ],
+                [
+                  "z = -2",
+                  "Ortalamanın 2 standart sapma altı (alt %2,5 sınırı)"
+                ]
+              ],
+              "explanation": "Z-skoru doğrudan kaç standart sapma uzaklıkta olunduğunu verdiği için 68–95–99,7 dilimleriyle birebir örtüşür."
+            },
+            {
+              "type": "fill",
+              "text": "Z-skoru formülünde gözlemden {{ortalama}} çıkarılır ve sonuç {{standart sapma}} değerine bölünür; negatif bir z-skoru değerin ortalamanın {{altında}} olduğunu gösterir.",
+              "distractors": [
+                "medyan",
+                "üstünde"
+              ],
+              "explanation": "$z = \\frac{x - \\mu}{\\sigma}$ formülünde $x < \\mu$ ise $z < 0$, yani değer ortalamanın altındadır."
+            },
+            {
+              "type": "number",
+              "question": "Matematik sınavında sınıf ortalaması $\\mu = 60$ ve standart sapma $\\sigma = 10$'dur. Bu sınavdan 75 puan alan Deniz'in z-skoru kaçtır?",
+              "answer": 1.5,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "(75 - 60) / 10 işlemini yapın.",
+              "solution": "z = (x - mu) / sigma\nz = (75 - 60) / 10\nz = 15 / 10 = 1,5",
+              "explanation": "Deniz ortalamanın 15 puan, yani $15 / 10 = 1{,}5$ standart sapma üzerindedir."
+            },
+            {
+              "type": "number",
+              "question": "Tarih sınavında ortalama $\\mu = 50$ ve standart sapma $\\sigma = 8$'dir. Bu sınavda z-skoru $z = -2$ olan bir öğrencinin aldığı ham puan kaçtır?",
+              "answer": 34,
+              "tolerance": 0,
+              "unit": "puan",
+              "hint": "Ortalamadan 2 standart sapma (2 x 8) aşağı inin.",
+              "solution": "x = mu + z * sigma\nx = 50 + (-2) x 8\nx = 50 - 16 = 34 puan",
+              "explanation": "$z = -2$, puanın ortalamadan 2 standart sapma ($2 \\times 8 = 16$ puan) aşağıda olduğunu söyler: $50 - 16 = 34$ puan."
+            },
+            {
+              "type": "order",
+              "question": "Dört farklı sınava giren öğrencilerin z-skorlarını kendi sınıflarına göre en düşük göreceli başarıdan en yüksek göreceli başarıya doğru sıralayın.",
+              "items": [
+                "Ece: z = -1,5 (ortalamanın oldukça altında)",
+                "Mert: z = -0,4 (ortalamanın hafif altında)",
+                "Selin: z = 0,0 (tam sınıf ortalamasında)",
+                "Kaan: z = +1,8 (ortalamanın çok üstünde)"
+              ],
+              "explanation": "Z-skoru büyüdükçe (eksidekiler daha küçük, artıdakiler daha büyük) öğrencinin kendi grubuna göre göreceli başarısı artar: $-1{,}5 < -0{,}4 < 0{,}0 < +1{,}8$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "İlişki, Örnekleme ve Veri Dedektifliği",
+      "description": "Korelasyonun yönünü ve gücünü okumayı, nedensellik yanılgısından ve yanlı anketlerden kaçınmayı, gerçek veri raporlarını sorgulamayı öğrenin.",
+      "emoji": "🔍",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Serpilme Grafiği ve Korelasyon",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Değişken Birlikte Nasıl Hareket Eder?",
+              "body": "İki sayısal değişkenin ilişkisini görmek için **serpilme grafiği (scatter plot)** çizilir; her nokta bir gözlemdir. Biri artarken diğeri de artıyorsa **pozitif korelasyon**, biri artarken diğeri azalıyorsa **negatif korelasyon**, rastgele bulut gibiyse **korelasyon yok**tur. Bu doğrusal ilişkinin yönünü ve gücünü **korelasyon katsayısı ($r$)** ölçer ($-1 \\le r \\le +1$).",
+              "example": "Çalışma saati arttıkça not yükseliyorsa pozitif, telefonla oyun süresi arttıkça uyku süresi azalıyorsa negatif korelasyon vardır."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki serpilme grafiğindeki noktaların dizilişine göre günlük çalışma süresi ile sınav puanı arasında nasıl bir ilişki vardır?",
+              "chart": {
+                "type": "scatter",
+                "title": "Günlük Çalışma Süresi ve Sınav Puanı",
+                "series": [
+                  {
+                    "name": "Öğrenciler",
+                    "points": [
+                      [
+                        1,
+                        45
+                      ],
+                      [
+                        1.5,
+                        52
+                      ],
+                      [
+                        2,
+                        58
+                      ],
+                      [
+                        2.5,
+                        65
+                      ],
+                      [
+                        3,
+                        72
+                      ],
+                      [
+                        3.5,
+                        78
+                      ],
+                      [
+                        4,
+                        85
+                      ],
+                      [
+                        4.5,
+                        91
+                      ]
+                    ]
+                  }
+                ],
+                "x": "Günlük Çalışma (Saat)",
+                "y": "Sınav Puanı"
+              },
+              "answer": "Güçlü pozitif korelasyon: çalışma süresi arttıkça sınav puanı düzenli biçimde artmaktadır",
+              "distractors": [
+                "Güçlü negatif korelasyon: çalışma süresi arttıkça sınav puanı düşmektedir",
+                "İlişki yoktur (r ≈ 0): noktalar tamamen rastgele dağılmıştır",
+                "Mükemmel negatif ilişki (r = -1): iki değişken ters yönde hareket eder"
+              ],
+              "explanation": "Noktalar sol alttan sağ üste doğru neredeyse düz bir hat boyunca yükseliyor (1 saatte 45 puandan 4,5 saatte 91 puana). Bu güçlü pozitif korelasyondur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Korelasyon katsayısı $r = -0{,}90$, $r = +0{,}40$ değerinden daha **güçlü** bir doğrusal ilişkiyi gösterir.",
+              "answer": true,
+              "explanation": "Doğru! İşaret ($+$ veya $-$) yalnızca yönü gösterir; ilişkinin gücünü sıfırdan uzaklık ($|r|$) belirler. $|-0{,}90| = 0{,}90 > 0{,}40$ olduğundan $-0{,}90$ çok daha güçlü (ters yönlü) bir ilişkidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki günlük hayat çiftlerini beklenen korelasyon yönüne göre gruplandırın.",
+              "categories": [
+                {
+                  "name": "Pozitif Korelasyon",
+                  "items": [
+                    "Hava sıcaklığı ve klima elektrik tüketimi",
+                    "Dairenin metrekaresi ve aylık kirası"
+                  ]
+                },
+                {
+                  "name": "Negatif Korelasyon",
+                  "items": [
+                    "Arabanın yaşı ve ikinci el satış değeri",
+                    "Okula giderken yürüyüş hızı ve varış süresi"
+                  ]
+                },
+                {
+                  "name": "Korelasyon Yok (r ≈ 0)",
+                  "items": [
+                    "Ayakkabı numarası ve sınav puanı",
+                    "Doğum günü sayısı ve telefon pil yüzdesi"
+                  ]
+                }
+              ],
+              "explanation": "Aynı yönde değişenler pozitif, zıt yönde değişenler negatif, birbirinden bağımsız özellikler ise sıfıra yakın korelasyon gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Korelasyon Katsayısı (r) Rehberi",
+              "body": "$r$ her zaman **$-1$ ile $+1$** arasında değer alır; asla $+1$'i geçmez veya $-1$'in altına inmez. **$+1$** kusursuz pozitif, **$-1$** kusursuz negatif doğrusal ilişkidir. **$0$** civarı doğrusal ilişki olmadığını söyler. Dikkat: $r$ yalnızca **düz çizgi (doğrusal)** ilişkileri ölçer; U şeklindeki eğrisel bir ilişkiyi kaçırabilir!",
+              "example": "Az kahve uykuyu açar, çok fazla kahve çarpıntı yapıp odaklanmayı düşürür: bu ters-U ilişkisinde $r$ sıfıra yakın çıksa bile gerçek bir eğrisel ilişki vardır."
+            },
+            {
+              "type": "match",
+              "question": "Her korelasyon katsayısını doğru yorumuyla eşleştirin.",
+              "pairs": [
+                [
+                  "r = +0,94",
+                  "Çok güçlü pozitif doğrusal ilişki"
+                ],
+                [
+                  "r = -0,89",
+                  "Çok güçlü negatif doğrusal ilişki"
+                ],
+                [
+                  "r = +0,03",
+                  "Doğrusal ilişki neredeyse yok"
+                ],
+                [
+                  "r = -0,35",
+                  "Zayıf veya orta düzeyde negatif ilişki"
+                ]
+              ],
+              "explanation": "$-1$ ve $+1$'e yaklaştıkça ilişki güçlenir; $0$'a yaklaştıkça doğrusal ilişki zayıflar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Korelasyon katsayısı r = 0 çıkarsa iki değişken arasında kesinlikle hiçbir ilişki yoktur diyebilir miyiz?",
+              "back": "Hayır! r yalnızca düz çizgi (doğrusal) ilişkiyi ölçer. İki değişken arasında U veya ters-U gibi eğrisel bir ilişki varsa r sıfıra yakın çıkabilir; bu yüzden önce mutlaka serpilme grafiğine bakılır."
+            },
+            {
+              "type": "fill",
+              "text": "Korelasyon katsayısı en küçük {{-1}} ile en büyük {{+1}} arasında değer alır; biri artarken diğeri azalıyorsa {{negatif}} korelasyon söz konusudur.",
+              "distractors": [
+                "0",
+                "pozitif"
+              ],
+              "explanation": "Korelasyon katsayısının sınırları $-1$ ve $+1$'dir; ters yönlü birlikte hareket negatif korelasyon olarak adlandırılır."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki korelasyon katsayılarını en güçlü negatiften en güçlü pozitife doğru sıralayın.",
+              "items": [
+                "r = -0,92",
+                "r = -0,45",
+                "r = +0,05",
+                "r = +0,88"
+              ],
+              "explanation": "Sayı doğrusunda soldan sağa sıralama $-0{,}92 < -0{,}45 < +0{,}05 < +0{,}88$ şeklindedir."
+            },
+            {
+              "type": "multi",
+              "question": "(Tekrar + Yeni) Serpilme grafiği ve korelasyon için hangileri doğrudur? (Birden fazla seçin)",
+              "answers": [
+                "Serpilme grafiği iki sayısal değişkeni aynı anda gösterir",
+                "Aykırı bir tek nokta korelasyon katsayısını ciddi biçimde değiştirebilir",
+                "r = +1,45 gibi bir değer matematiksel olarak imkânsızdır"
+              ],
+              "distractors": [
+                "Negatif korelasyon her zaman pozitif korelasyondan daha zayıftır",
+                "Kategorik iki değişken için en iyi grafik serpilme grafiğidir"
+              ],
+              "explanation": "Serpilme grafiği iki sayısal değişken içindir, $r$ her zaman $[-1, +1]$ aralığındadır ve tek bir uç nokta $r$'yi büyük ölçüde etkileyebilir."
+            },
+            {
+              "type": "type",
+              "question": "İki sayısal değişkenin birlikte ne yönde ve ne güçte değiştiğini anlatan istatistiksel ilişki kavramı nedir? (Tek kelime)",
+              "answer": "korelasyon",
+              "accept": [
+                "korelasyon"
+              ],
+              "explanation": "İki sayısal değişken arasındaki birlikte değişim ölçüsüne korelasyon denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Korelasyon Nedensellik Değildir",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Dondurma Güneş Yanığına Yol Açar mı?",
+              "body": "Yaz aylarında dondurma satışları ile güneş yanığı vakaları arasında çok güçlü bir **pozitif korelasyon** vardır. Peki dondurma yemek derimizi mi yakıyor? Elbette hayır! İkisini de aynı anda artıran gizli bir üçüncü etken vardır: **yaz sıcaklığı ve güneş**! Buna **karıştırıcı değişken (gizli etken)** denir. Veri biliminde altın kural şudur: **Korelasyon nedensellik değildir!**",
+              "example": "Şemsiye satışı artınca trafik kazaları da artar; sebep şemsiye değil, yağmurlu havadır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir araştırmada 'Evinde daha çok kitap bulunan öğrencilerin sınav notları daha yüksek' bulunmuştur. Sadece bu veriye bakarak hangisi **söylenemez**?",
+              "answer": "Rafa 500 kitap koymak tek başına öğrencinin notunu kesin olarak yükseltir",
+              "distractors": [
+                "Evdeki kitap sayısı ile sınav notu arasında pozitif korelasyon vardır",
+                "Ailenin eğitime verdiği önem ve gelir düzeyi karıştırıcı değişken olabilir",
+                "Nedensellik kanıtlamak için daha kontrollü bir çalışma gerekir"
+              ],
+              "explanation": "Kitap sayısı ile notlar birlikte artıyor olabilir; ancak bunun ardında ailenin okuma alışkanlığı veya sosyoekonomik imkânlar gibi üçüncü değişkenler bulunabilir. Tek başına korelasyon nedenselliği kanıtlamaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İki değişken arasında $r = +0{,}95$ gibi çok yüksek bir korelasyon bulunması, birinin diğerine kesin olarak sebep olduğunu kanıtlar.",
+              "answer": false,
+              "explanation": "Yanlış! Korelasyon ne kadar yüksek olursa olsun ($+0{,}95$ bile olsa), üçüncü bir karıştırıcı değişken, ters nedensellik veya saf rastlantı söz konusu olabilir."
+            },
+            {
+              "type": "multi",
+              "question": "A ile B arasında korelasyon gördüğümüzde olası açıklamalar nelerdir? (Birden fazla seçin)",
+              "answers": [
+                "A gerçekten B'ye sebep oluyordur",
+                "Ters nedensellik vardır: aslında B, A'ya sebep oluyordur",
+                "Gizli bir üçüncü değişken (C) hem A'yı hem B'yi aynı anda etkiliyordur"
+              ],
+              "distractors": [
+                "İstatistik kurallarına göre daima soldaki değişken sağdakinin sebebidir",
+                "A ile B'nin ortalamaları mutlaka birbirine eşittir"
+              ],
+              "explanation": "Korelasyon gördüğümüzde dört olasılık vardır: A->B, B->A (ters nedensellik), üçüncü değişken C->A ve C->B, ya da saf rastlantı!"
+            },
+            {
+              "type": "info",
+              "title": "Ters Nedensellik ve Kontrollü Deney Sezgisi",
+              "body": "Bazen okun yönü terstir (**ters nedensellik**): 'Polis sayısının çok olduğu mahallelerde suç oranı yüksek, demek ki polis suçu artırıyor!' Hayır, suç yüksek olduğu için oraya daha çok polis görevlendirilmiştir. Gerçek nedenselliği test etmenin en güçlü yolu, kişileri **rastgele** iki gruba (deney ve **kontrol grubu**) ayırıp yalnızca birine uygulamayı vermektir.",
+              "example": "Yeni bir çalışma uygulamasının notu artırıp artırmadığını anlamak için öğrencileri kura ile iki gruba ayırıp yalnızca bir gruba uygulamayı veririz."
+            },
+            {
+              "type": "match",
+              "question": "Her yanıltıcı haberi arkasındaki temel hatayla eşleştirin.",
+              "pairs": [
+                [
+                  "Dondurma satışı arttıkça güneş yanığı artıyor",
+                  "Üçüncü gizli etken (karıştırıcı değişken)"
+                ],
+                [
+                  "Daha fazla itfaiye giden yangınlarda hasar büyük",
+                  "Ters nedensellik (büyük yangına çok ekip gider)"
+                ],
+                [
+                  "Yıllara göre peynir tüketimi ile mühendis sayısı uyuşuyor",
+                  "Rastlantısal (sahte) korelasyon"
+                ],
+                [
+                  "Rastgele deney ve kontrol grubu kıyaslaması",
+                  "Nedenselliği test etmenin güvenilir yolu"
+                ]
+              ],
+              "explanation": "İtfaiye-hasar örneği ters nedenselliğin, dondurma-güneş yanığı karıştırıcı değişkenin, peynir-mühendis ise saf rastlantısal korelasyonun klasiğidir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki iddiaları yalnızca gözlemsel korelasyon mu yoksa kontrollü nedensellik kanıtı mı olduğuna göre ayırın.",
+              "categories": [
+                {
+                  "name": "Yalnızca Gözlemsel Korelasyon",
+                  "items": [
+                    "Kahve içenlerin daha uzun yaşadığı gözlemlendi",
+                    "Sarı ayakkabı giyen öğrencilerin koşu süresi daha kısa çıktı",
+                    "Şemsiye satışı ile trafik kazaları aynı gün yükseldi"
+                  ]
+                },
+                {
+                  "name": "Kontrollü Deney (Nedensellik İçin Güçlü)",
+                  "items": [
+                    "Hastalar kura ile ilaç ve plasebo gruplarına ayrılıp izlendi",
+                    "Web sitesi ziyaretçileri rastgele iki farklı buton rengine yönlendirildi (A/B testi)"
+                  ]
+                }
+              ],
+              "explanation": "Sadece gözlem yapmak gizli etkenleri elemeye yetmez; rastgele atamalı kontrollü deneyler (ilaç deneyi, A/B testi) nedensellik için güçlü kanıt sunar."
+            },
+            {
+              "type": "fill",
+              "text": "Hem dondurma satışını hem de güneş yanığını aynı anda artıran yaz sıcaklığına {{karıştırıcı}} değişken denir; nedenselliği test etmek için rastgele atanan deney ve {{kontrol}} grupları kıyaslanır.",
+              "distractors": [
+                "kesikli",
+                "medyan"
+              ],
+              "explanation": "Üçüncü gizli etkene karıştırıcı değişken denir; nedensellik testinde uygulama alan deney grubu ile almayan kontrol grubu karşılaştırılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ters nedensellik nedir? Kısa bir örnekle açıklayın.",
+              "back": "Sebep ile sonucun yönünü tersine çevirmektir. Örneğin 'daha çok itfaiye aracı giden yangınlarda hasar büyük, demek ki itfaiye hasarı büyütüyor' demek terstir; aslında yangın büyük olduğu için daha çok itfaiye çağrılmıştır."
+            },
+            {
+              "type": "build",
+              "question": "Veri okuryazarlığının en ünlü uyarısını doğru sırayla kurun.",
+              "answer": [
+                "İki değişkenin birlikte değişmesi,",
+                "birinin diğerine sebep olduğunu",
+                "tek başına asla kanıtlamaz."
+              ],
+              "distractors": [
+                "her zaman kesin nedensellik ispatıdır.",
+                "grafik çizmeye gerek bırakmaz."
+              ],
+              "explanation": "Korelasyon önemli bir ipucu verir ama nedensellik iddiası için gizli etkenler ve yön mutlaka sorgulanmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir şehirde son 10 yılda soğuk içecek satışları ile kışlık mont satışları arasında $r = -0{,}85$ bulunmuştur. Bu sayı neyi ifade eder?",
+              "answer": "Güçlü negatif korelasyon: biri artarken diğeri belirgin biçimde azalmaktadır",
+              "distractors": [
+                "Zayıf pozitif korelasyon: iki satış birbirinden bağımsızdır",
+                "Soğuk içecek içmenin insanları mont almaktan vazgeçirdiğini kanıtlar",
+                "Hatalı hesaplanmıştır çünkü korelasyon negatif olamaz"
+              ],
+              "explanation": "$r = -0{,}85$ güçlü negatif korelasyondur (mevsim sıcaklığı karıştırıcı değişkendir: yazın soğuk içecek artar, kışın mont artar)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Örneklem, Kitle ve Yanlılık Tuzakları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bütün Tencereyi İçmeden Çorbanın Tadına Bakmak",
+              "body": "Hakkında bilgi edinmek istediğimiz tüm gruba **kitle (evren)** denir (örneğin Türkiye'deki tüm üniversite öğrencileri). Herkese ulaşmak zor olduğu için içinden seçtiğimiz daha küçük gruba **örneklem** denir. Tıpkı çorbayı iyice karıştırıp bir kaşık almak gibi, örneklemin kitleyi temsil etmesi için **rastgele (tesadüfi) seçim** şarttır!",
+              "example": "80 milyon kişiye sormak yerine, her kesimden rastgele seçilen 1.500 kişiyle yapılan iyi bir anket şaşırtıcı derecede isabetli sonuç verebilir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir muhabir spor salonunun kapısında 100 kişiye 'Düzenli spor yapıyor musunuz?' diye sorup 'Şehrin %94'ü düzenli spor yapıyor!' haberi yazmıştır. Bu araştırmadaki temel hata nedir?",
+              "answer": "Seçim yanlılığı: örneklem spor salonundan seçildiği için tüm şehri temsil etmez",
+              "distractors": [
+                "100 kişi çok fazla olduğu için hesaplama yapılamaz",
+                "Soru kategorik değil sürekli sayısal veri üretmektedir",
+                "Muhabir ortalama yerine medyan kullanmalıdır"
+              ],
+              "explanation": "Spor salonu kapısındaki kişiler zaten spor yapmaya gelen insanlardır. Rastgele seçilmemiş bu örneklem tüm şehir halkına genellenemez (**seçim yanlılığı**)."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İnternette herkese açık ve yalnızca isteyenlerin tıklayıp katıldığı bir ankette 50.000 oy toplanmış olması, o anketin tüm ülkeyi tarafsız biçimde temsil ettiğini garanti eder.",
+              "answer": false,
+              "explanation": "Yanlış! Yanlı bir örneklemi büyütmek yanlılığı yok etmez. **Gönüllü katılım yanlılığı** nedeniyle yalnızca konuya çok öfkeli veya çok tutkulu kişiler ankete katılır; bu da sonucu çarpıtır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki anket ve araştırma hatalarını doğru yanlılık türüyle gruplandırın.",
+              "categories": [
+                {
+                  "name": "Seçim / Gönüllü Katılım Yanlılığı",
+                  "items": [
+                    "Sadece lüks AVM ziyaretçilerine gelir anketi yapmak",
+                    "Restoran puanlarında yalnızca çok kızgın müşterilerin yorum yazması"
+                  ]
+                },
+                {
+                  "name": "Yönlendirici Soru Yanlılığı",
+                  "items": [
+                    "'Sizce de bu harika yeni park hemen yapılmalı değil mi?' diye sormak",
+                    "'Sağlığınızı tehdit eden bu gürültülü yolu yasaklayalım mı?' sorusu"
+                  ]
+                },
+                {
+                  "name": "Küçük Örneklem Yanılgısı",
+                  "items": [
+                    "Yalnızca 3 arkadaşa sorup tüm okulun görüşünü ilan etmek",
+                    "2 kez arızalanan bir telefonu görüp markanın %100 bozuk olduğunu söylemek"
+                  ]
+                }
+              ],
+              "explanation": "Kime sorduğunuz seçim/gönüllü yanlılığını, nasıl sorduğunuz yönlendirici soru yanlılığını, kaç kişiye sorduğunuz ise küçük örneklem riskini belirler."
+            },
+            {
+              "type": "info",
+              "title": "Büyük Ama Yanlı mı, Küçük Ama Rastgele mi?",
+              "body": "İstatistikte **örneklem kalitesi** çoğu zaman ham sayıdan daha önemlidir. Rastgele seçilmiş 1.000 kişilik bir örneklem, yalnızca bir televizyon kanalının izleyicilerinden toplanmış 100.000 oyluk gönüllü anketten çok daha güvenilirdir! İyi bir ankette üç şeyi mutlaka sorun: **Kime soruldu?**, **Kaç kişiye soruldu?** ve **Soru tarafsız mıydı?**",
+              "example": "1936 ABD başkanlık seçim anketinde 2,4 milyon yanıt toplayan bir dergi, yalnızca zengin abonelerine sorduğu için seçimi tamamen yanlış tahmin etmiştir."
+            },
+            {
+              "type": "match",
+              "question": "Örnekleme kavramlarını doğru tanımlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Kitle (Evren)",
+                  "Hakkında sonuç çıkarmak istediğimiz tüm bireyler grubu"
+                ],
+                [
+                  "Örneklem",
+                  "Kitlenin içinden seçilip verisi toplanan alt grup"
+                ],
+                [
+                  "Rastgele (Tesadüfi) örnekleme",
+                  "Kitledeki herkesin seçilme şansının adil olduğu yöntem"
+                ],
+                [
+                  "Gönüllü katılım yanlılığı",
+                  "Sadece güçlü duyguları olanların kendi isteğiyle katılması"
+                ]
+              ],
+              "explanation": "Kitle bütündür, örneklem parçadır; parçanın bütünü temsil etmesi için rastgelelik temel koşuldur."
+            },
+            {
+              "type": "multi",
+              "question": "Bir araştırma veya anket sonucuna güvenmeden önce aşağıdakilerden hangilerini kontrol etmelisiniz? (Birden fazla seçin)",
+              "answers": [
+                "Katılımcıların kitleden rastgele seçilip seçilmediği",
+                "Örneklem büyüklüğünün genelleme yapmak için yeterli olup olmadığı",
+                "Anket sorularının tarafsız ve yönlendirmesiz yazılıp yazılmadığı"
+              ],
+              "distractors": [
+                "Raporun renkli 3 boyutlu grafiklerle süslenip süslenmediği",
+                "Anketin sadece tek bir sosyal medya hesabında paylaşılıp paylaşılmadığı"
+              ],
+              "explanation": "Rastgele seçim, yeterli örneklem büyüklüğü ve tarafsız soru ifadeleri güvenilir bir araştırmanın üç temel direğidir."
+            },
+            {
+              "type": "fill",
+              "text": "Araştırmanın kapsadığı tüm gruba {{kitle}}, içinden seçilen alt gruba ise {{örneklem}} denir; temsil gücü için seçimin {{rastgele}} yapılması gerekir.",
+              "distractors": [
+                "medyan",
+                "yanlı"
+              ],
+              "explanation": "Kitle hedef bütün, örneklem seçilen alt kümedir; yanlılığı önleyen temel araç rastgele seçimdir."
+            },
+            {
+              "type": "order",
+              "question": "Bir üniversitede yemekhane memnuniyetini ölçmek için güvenilir bir anketin adımlarını sıraya koyun.",
+              "items": [
+                "Hedef kitleyi tanımla (tüm fakültelerdeki kayıtlı öğrenciler)",
+                "Tüm fakültelerden rastgele ve yeterli büyüklükte örneklem seç",
+                "Tarafsız, yönlendirmesiz ve anlaşılır anket soruları hazırla",
+                "Toplanan ham veriyi temizle ve sonuçları dürüstçe raporla"
+              ],
+              "explanation": "Önce kitle belirlenir, sonra rastgele örneklem ve tarafsız sorular hazırlanır, en son temizlenen veri raporlanır."
+            },
+            {
+              "type": "build",
+              "question": "Örnekleme kalitesi hakkındaki temel veri bilimi ilkesini kurun.",
+              "answer": [
+                "Rastgele seçilmiş temsili bir örneklem,",
+                "çok büyük ama yanlı bir anketten",
+                "her zaman daha güvenilir sonuç verir."
+              ],
+              "distractors": [
+                "sadece gönüllü yorumlardan oluşmalıdır.",
+                "hiçbir zaman kitle hakkında fikir vermez."
+              ],
+              "explanation": "Örneklem yanlıysa kişi sayısını artırmak yalnızca hatalı sonucu daha kesin görünür hale getirir; önce temsil gücü sağlanmalıdır."
+            },
+            {
+              "type": "number",
+              "question": "20.000 yetişkinin yaşadığı bir ilçede rastgele seçilen 400 kişilik temsili örneklemde 100 kişi 'bisiklet yollarını sık kullanıyorum' yanıtını vermiştir. Bu örnekleme göre tüm ilçede tahmini kaç kişinin bisiklet yollarını sık kullanması beklenir?",
+              "answer": 5000,
+              "tolerance": 0,
+              "unit": "kişi",
+              "hint": "Önce örneklemdeki oranı (100 / 400 = %25) bulun, sonra 20.000 ile çarpın.",
+              "solution": "Örneklem oranı = 100 / 400 = 0,25 (%25)\nİlçe nüfusu = 20.000 kişi\nTahmini kişi sayısı = 20.000 x 0,25 = 5.000 kişi",
+              "explanation": "Temsili örneklemde oran $100 / 400 = \\%25$ (dörtte bir) olduğundan 20.000 kişilik ilçede $20.000 \\times 0{,}25 = 5.000$ kişi tahmin edilir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Vaka Çalışması: Gerçek Hayat Veri Raporu",
+          "context": "'Şehir Yaşamı' adlı internet dergisi beş maddelik bir veri raporu yayımladı:\n1) Bir kahve zincirinin sitesindeki gönüllü 50 kişilik ankete dayanarak 'Şehrin %88'i her gün kahve içiyor!' manşeti atıldı.\n2) A semtinin aylık hane geliri ortalaması 64.000 TL, medyanı 34.000 TL.\n3) Memnuniyet %80'den %84'e çıkınca y-ekseni 78'den başlayan çubuk grafiğiyle 'Memnuniyet 3 katına fırladı!' denildi.\n4) 'Şemsiye satışı ile trafik kazası arasında r = +0,82 var; şemsiyeler kazaya yol açıyor!'\n5) Kurye teslimat süresi ortalama 30 dk, standart sapma 5 dk ile normal dağılıyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Veri Dedektifi İş Başında!",
+              "body": "Tebrikler, son derse ulaştınız! Şimdi beş ünitede öğrendiğimiz tüm araçları tek bir gerçek hayat raporunda kullanma zamanı. İyi bir **veri dedektifi**, parlak manşetlere hemen inanmaz; **grafik eksenini**, **ortalama-medyan farkını**, **normal dağılım ve z-skorunu**, **korelasyon-nedensellik ayrımını** ve **örneklem yanlılığını** tek tek sorgular!",
+              "example": "Yukarıdaki 'Şehir Yaşamı' raporunda tam dört farklı veri tuzağı gizli; gelin hepsini birlikte açığa çıkaralım."
+            },
+            {
+              "type": "choice",
+              "question": "Raporun 1. maddesindeki 'Şehrin %88'i her gün kahve içiyor!' manşetini geçersiz kılan en büyük sorun nedir?",
+              "answer": "Hem kahve sitesinde sorulduğu için seçim yanlılığı hem de gönüllü katılım ve küçük örneklem sorunu vardır",
+              "distractors": [
+                "Kahve içme oranı sürekli sayısal veri olduğu için yüzdeyle yazılamaz",
+                "50 kişinin yanıtlarının standart sapması negatif çıkmıştır",
+                "Yüzde değerleri pasta grafiğinde gösterilmediği için yanlıştır"
+              ],
+              "explanation": "Bir kahve zincirinin sitesine girenler zaten kahve severlerdir (seçim yanlılığı), anket gönüllüdür ve 50 kişi tüm şehri temsil edemez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Raporun 2. maddesinde A semtinin gelir ortalamasının (64.000 TL) medyanından (34.000 TL) çok yüksek olması, dağılımın sağa çarpık olduğunu ve birkaç çok yüksek gelirin ortalamayı yukarı çektiğini gösterir.",
+              "answer": true,
+              "explanation": "Doğru! Tipik bir hanenin gelirini anlamak için 64.000 TL'lik ortalama yerine 34.000 TL'lik medyana bakmak çok daha dürüsttür."
+            },
+            {
+              "type": "multi",
+              "question": "'Şehir Yaşamı' raporunda tespit edilen veri okuryazarlığı hataları hangileridir? (Birden fazla seçin)",
+              "answers": [
+                "Dikey ekseni 78'den başlatarak 4 puanlık artışı 3 kat gibi göstermek (kesik eksen)",
+                "Şemsiye-kaza korelasyonundan yağmuru unutup nedensellik çıkarmak",
+                "Kahve sitesindeki gönüllü anketi tüm şehre genellemek (örneklem yanlılığı)"
+              ],
+              "distractors": [
+                "A semti için hem ortalama hem medyan geliri birlikte paylaşmak",
+                "Kurye teslimat süresi için ortalama ve standart sapmayı belirtmek"
+              ],
+              "explanation": "Hem ortalama hem medyanı paylaşmak ve normal dağılımda ortalama+standart sapma vermek doğru uygulamalardır; diğer üçü ise klasik veri tuzaklarıdır."
+            },
+            {
+              "type": "info",
+              "title": "Her Rapor İçin 5 Soruluk Kontrol Listesi",
+              "body": "Haberlerde veya iş hayatında bir veri raporu gördüğünüzde şu beş soruyu sırayla sorun: (1) **Veri temiz ve kaynağı şeffaf mı?** (2) **Grafik ekseni sıfırdan mı başlıyor?** (3) **Çarpık veride medyan ve yayılım verilmiş mi?** (4) **Örneklem kitleyi rastgele temsil ediyor mu?** (5) **Korelasyon nedensellik diye mi pazarlanıyor?**",
+              "example": "Bu beş soru tek başına medyadaki yanıltıcı veri haberlerinin büyük çoğunluğunu saniyeler içinde yakalamanızı sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Rapordaki her maddeyi ilgili istatistik kavramıyla eşleştirin.",
+              "pairs": [
+                [
+                  "1. Madde: Kahve sitesinde 50 gönüllü anket",
+                  "Seçim ve gönüllü katılım yanlılığı"
+                ],
+                [
+                  "2. Madde: Ortalama 64 bin TL, Medyan 34 bin TL",
+                  "Sağa çarpık dağılım ve aykırı değer etkisi"
+                ],
+                [
+                  "3. Madde: Y-ekseni 78'den başlayan grafik",
+                  "Kesik eksen tuzağı"
+                ],
+                [
+                  "4. Madde: Şemsiye satışı ve trafik kazası",
+                  "Karıştırıcı değişken (yağmur) yanılgısı"
+                ]
+              ],
+              "explanation": "Dört farklı madde, kurs boyunca öğrendiğimiz dört temel veri tuzağını gerçek bir vaka içinde özetlemektedir."
+            },
+            {
+              "type": "categorize",
+              "question": "Rapordaki bulguları 'Güvenilir İstatistiksel Çıkarım' veya 'Yanıltıcı İddia' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Güvenilir İstatistiksel Çıkarım",
+                  "items": [
+                    "Kurye teslimatlarının yaklaşık %68'i 25–35 dakika arasındadır",
+                    "A semtindeki hanelerin yarısı 34.000 TL veya altında kazanmaktadır",
+                    "Şemsiye satışı ile kazalar yağmur nedeniyle birlikte artmaktadır"
+                  ]
+                },
+                {
+                  "name": "Yanıltıcı İddia",
+                  "items": [
+                    "Şehrin %88'i her gün kahve içmektedir",
+                    "Müşteri memnuniyeti üç katına fırlamıştır",
+                    "Şemsiye yasaklanırsa trafik kazaları biter"
+                  ]
+                }
+              ],
+              "explanation": "Normal dağılımda $30 \\pm 5 = [25, 35]$ dk %68'i kapsar, medyan %50 sınırıdır ve yağmur karıştırıcı değişkendir. Diğer üç ifade ise veri tuzaklarının ürünüdür."
+            },
+            {
+              "type": "fill",
+              "text": "Rapordaki şemsiye-kaza ilişkisinde yağmurlu hava {{karıştırıcı}} değişkendir; A semtinde tipik geliri en iyi {{medyan}} yansıtır; 78'den başlayan grafik ise {{kesik eksen}} tuzağıdır.",
+              "distractors": [
+                "standart sapma",
+                "rastgele örneklem"
+              ],
+              "explanation": "Yağmur her iki olayı etkileyen karıştırıcı değişkendir; çarpık gelirde medyan seçilir; sıfırdan başlamayan çubuk grafiği kesik eksen tuzağıdır."
+            },
+            {
+              "type": "number",
+              "question": "Raporun 5. maddesine göre kurye teslimat süresi ortalama $\\mu = 30$ dk ve standart sapma $\\sigma = 5$ dk ile normal dağılmaktadır. Buna göre **40 dakika** süren bir teslimatın z-skoru kaçtır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "",
+              "hint": "z = (x - ortalama) / standart sapma formülünü kullanın: (40 - 30) / 5.",
+              "solution": "x = 40 dk, mu = 30 dk, sigma = 5 dk\nz = (40 - 30) / 5\nz = 10 / 5 = 2",
+              "explanation": "40 dakika ortalamadan tam $+2$ standart sapma yukarıdadır ($z = 2$). 68–95–99,7 kuralına göre teslimatların yalnızca yaklaşık %2,5'i 40 dakikadan uzun sürer."
+            },
+            {
+              "type": "number",
+              "question": "Raporun 3. maddesinde memnuniyet %80'den %84'e çıkmış, ancak dikey eksen 78'den başlatılmıştır. Bu kesik eksenli grafikte %84'lük çubuk, %80'lik çubuğun görsel olarak kaç katı uzunluğunda çizilir?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "kat",
+              "hint": "Her iki değerden 78'i çıkarıp oranlayın: (84 - 78) / (80 - 78).",
+              "solution": "%80 çubuğunun çizilen boyu: 80 - 78 = 2 birim\n%84 çubuğunun çizilen boyu: 84 - 78 = 6 birim\nGörsel oran: 6 / 2 = 3 kat",
+              "explanation": "Gerçekte artış sadece 4 yüzde puan (%5 göreceli artış) olduğu halde, eksen 78'den başlatılınca çubuk 3 kat uzun çizilmiş ve '3 katına fırladı' yanılgısı üretilmiştir!"
+            },
+            {
+              "type": "build",
+              "question": "Kursun finalinde veri dedektifinin temel mottosunu doğru sırayla oluşturun.",
+              "answer": [
+                "Veri tek başına konuşmaz;",
+                "ekseni, dağılımı ve örneklemi sorgulayarak",
+                "gerçek hikâyeyi sen ortaya çıkarırsın."
+              ],
+              "distractors": [
+                "manşette yazan her yüzdeyi sorgusuz kabul edersin.",
+                "sadece yüksek korelasyona bakıp sebep ilan edersin."
+              ],
+              "explanation": "Tebrikler! Artık günlük hayatta karşınıza çıkan grafikleri, ortalamaları, anketleri ve istatistik haberlerini bilinçli bir veri dedektifi gözüyle okuyabilirsiniz."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

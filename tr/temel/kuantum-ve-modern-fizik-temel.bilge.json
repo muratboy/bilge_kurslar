@@ -1,0 +1,2628 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "kuantum-ve-modern-fizik-temel",
+  "title": "Modern Fizik, Görelilik ve Kuantum: Temel Seviye",
+  "description": "Isı ve entropiden ışık hızına, zamanın yavaşlamasından kara deliklere, fotonlardan çift yarık deneyine ve modern kuantum teknolojilerine sıfırdan giriş.",
+  "emoji": "🔭",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Klasik Fizikten Modern Fiziğe: Isı, Entropi ve Işık",
+    "Işık Hızı ve Özel Görelilik Sezgisi",
+    "Kütleçekimi, Uzay-Zaman ve Genel Görelilik",
+    "Fotonlar, Atom ve Dalga-Parçacık İkiliği",
+    "Belirsizlik, Dolaşıklık ve Kuantum Teknolojileri"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Klasik Fizikten Modern Fiziğe: Isı, Entropi ve Işık",
+      "description": "Sıcaklık, ısı akışı, entropinin belirlediği zaman oku, ışığın dalga doğası ve 1900 başında klasik fiziği sarsan büyük gizemler.",
+      "emoji": "🔥",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Sıcaklık, Isı Akışı ve Enerjinin Korunumu",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sıcaklık mı, ısı mı?",
+              "body": "**Sıcaklık**, bir maddedeki atom ve moleküllerin ortalama hareket enerjisinin göstergesidir. **Isı** ise sıcaklık farkı yüzünden daima sıcaktan soğuğa aktarılan enerjidir. Termodinamiğin 1. Yasasına göre enerji yoktan var olmaz, yok da olmaz; yalnızca bir biçimden diğerine dönüşür.",
+              "example": "Sıcak çay bardağını masaya bıraktığında çaydan odaya ısı akar; çayın kaybettiği enerji oda havasına geçer."
+            },
+            {
+              "type": "choice",
+              "question": "Sıcak bir kahve fincanı serin bir odada beklerken gerçekleşen olay aşağıdakilerden hangisidir?",
+              "answer": "Kahveden odaya doğru ısı enerjisi akar.",
+              "distractors": [
+                "Odadan kahveye doğru soğukluk parçacıkları akar.",
+                "Kahvenin enerjisi hiçbir yere gitmeden yok olur.",
+                "Kahve ile oda arasında yalnızca sıcaklık farkı yokken ısı akar."
+              ],
+              "explanation": "Isı, sıcaklık farkı nedeniyle her zaman sıcak cisimden soğuk çevreye doğru aktarılan enerjidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Termodinamiğin 1. Yasasına göre bir sistemde enerji bir biçimden diğerine dönüşebilir ama toplam enerji korunur.",
+              "answer": true,
+              "explanation": "Enerjinin korunumu yasası, toplam enerjinin sabit kaldığını; yalnızca ısı, iş, hareket veya ışık gibi biçimler değiştirdiğini söyler."
+            },
+            {
+              "type": "match",
+              "question": "Temel ısı ve enerji kavramlarını doğru tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Sıcaklık",
+                  "Parçacıkların ortalama hareket enerjisinin ölçüsü"
+                ],
+                [
+                  "Isı",
+                  "Sıcaklık farkı nedeniyle sıcaktan soğuğa akan enerji"
+                ],
+                [
+                  "Enerjinin korunumu",
+                  "Toplam enerjinin yok olmayıp biçim değiştirmesi"
+                ],
+                [
+                  "Isıl denge",
+                  "İki cismin aynı sıcaklığa ulaşıp ısı akışının durması"
+                ]
+              ],
+              "explanation": "Sıcaklık bir durum göstergesidir, ısı ise sıcaklık farkı varken aktarılan enerjidir; sıcaklıklar eşitlenince ısıl denge kurulur."
+            },
+            {
+              "type": "info",
+              "title": "Isı makineleri ve verim",
+              "body": "Araba motorları ve santraller ısıyı harekete (işe) çeviren **ısı makineleridir**. Alınan ısının tamamı işe dönüşemez; bir kısmı mutlaka çevreye **atık ısı** olarak verilir.\n\n$$\\text{Verim} = \\frac{\\text{Yararlı iş}}{\\text{Alınan ısı}} \\times 100\\%$$",
+              "example": "100 J ısı alıp 30 J yararlı iş üreten bir motorun verimi $\\%30$'dur; kalan 70 J atık ısı olur."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre $100\\text{ J}$ ısı enerjisi alan bir benzinli motor en fazla kaç joule yararlı iş üretir?",
+              "answer": 25,
+              "tolerance": 0,
+              "unit": "J",
+              "hint": "Grafikte Benzinli Motor sütununun yüzde değerini oku ve 100 J ile çarp.",
+              "solution": "1. Grafikten benzinli motorun verimi: %25\n2. Yararlı iş = Alınan ısı $\\times$ Verim\n3. Yararlı iş = $100 \\cdot 0,25 = 25\\text{ J}$",
+              "explanation": "Benzinli motorların tipik verimi %25 civarındadır; yani alınan her 100 J ısının 25 J'si harekete, 75 J'si atık ısıya gider.",
+              "chart": {
+                "type": "bar",
+                "title": "Farklı Isı Makinelerinin Tipik Verimleri (%)",
+                "labels": [
+                  "Eski Buhar Mak.",
+                  "Benzinli Motor",
+                  "Dizel Motor",
+                  "Modern Santral"
+                ],
+                "values": [
+                  15,
+                  25,
+                  40,
+                  45
+                ],
+                "x": "Sistem",
+                "y": "Verim (%)"
+              }
+            },
+            {
+              "type": "multi",
+              "question": "Bir ısı makinesi hakkında aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Alınan ısının bir kısmı çevreye atık ısı olarak aktarılır.",
+                "Toplam enerji, yararlı iş ile atık ısının toplamına eşittir.",
+                "Verimi hiçbir zaman %100'ü aşamaz."
+              ],
+              "distractors": [
+                "İyi yağlanırsa aldığı ısının %120'si kadar iş üretebilir.",
+                "Yalnızca soğuk ortamdan ısı alıp hiç enerji harcamadan çalışır."
+              ],
+              "explanation": "Enerjinin korunumu gereği Alınan Isı = Yararlı İş + Atık Isı olur ve gerçek ısı makinelerinde atık ısı kaçınılmazdır."
+            },
+            {
+              "type": "fill",
+              "text": "Bir otomobil motoru yakıttan aldığı ısının bir kısmını {{yararlı işe}} çevirir, geri kalanını ise çevreye {{atık ısı}} olarak bırakır.",
+              "distractors": [
+                "kütleye",
+                "ışık hızına",
+                "sıfır enerjiye"
+              ],
+              "explanation": "Isı makineleri sıcak kaynaktan aldığı enerjiyi yararlı iş ve çevreye verilen atık ısı olarak paylaştırır."
+            },
+            {
+              "type": "build",
+              "question": "Isı makinesinde enerjinin korunumunu gösteren eşitliği kur.",
+              "answer": [
+                "Alınan ısı",
+                "=",
+                "Yararlı iş",
+                "+",
+                "Atık ısı"
+              ],
+              "distractors": [
+                "-",
+                "×"
+              ],
+              "explanation": "Makineye giren toplam ısı enerjisi, üretilen yararlı iş ile dışarı atılan atık ısının toplamına eşittir."
+            },
+            {
+              "type": "number",
+              "question": "Bir elektrik santrali yakıttan $500\\text{ J}$ ısı alıyor ve bunun $200\\text{ J}$'sini yararlı elektrik işine çeviriyor. Çevreye verilen atık ısı kaç joule'dür?",
+              "answer": 300,
+              "tolerance": 0,
+              "unit": "J",
+              "hint": "Alınan ısıdan yararlı işi çıkar.",
+              "solution": "1. Alınan ısı = Yararlı iş + Atık ısı\n2. $500 = 200 + \\text{Atık ısı}$\n3. $\\text{Atık ısı} = 500 - 200 = 300\\text{ J}$",
+              "explanation": "Enerjinin korunumu nedeniyle işe dönüşmeyen $300\\text{ J}$ enerji çevreye atık ısı olarak aktarılır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Isı ile sıcaklık arasındaki temel fark nedir?",
+              "back": "Sıcaklık, parçacıkların ortalama hareket enerjisinin göstergesidir; ısı ise sıcaklık farkı yüzünden sıcaktan soğuğa aktarılan enerjidir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Entropi ve Zamanın Oku",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Entropi: Düzensizliğin ölçüsü",
+              "body": "**Entropi**, bir sistemdeki düzensizliğin ya da enerjinin ne kadar dağınık dağıldığının ölçüsüdür. Termodinamiğin 2. Yasasına göre yalıtılmış bir sistemde entropi kendiliğinden azalmaz; zamanla artma eğilimindedir. Düzenli bir hâli elde etmek için dışarıdan enerji harcamak gerekir.",
+              "example": "Düzgün dizilmiş bir oda kendi hâline bırakıldığında zamanla dağılır; toplamak içinse çaba ve enerji harcarsın."
+            },
+            {
+              "type": "choice",
+              "question": "Temiz bir bardak suya bir damla mavi mürekkep damlattığında mürekkebin tüm suya dağılması hangi fiziksel eğilimi gösterir?",
+              "answer": "Sistemin daha yüksek entropili ve daha dağınık duruma geçmesini",
+              "distractors": [
+                "Su moleküllerinin enerjisinin yok olmasını",
+                "Entropinin kendiliğinden sıfıra inmesini",
+                "Isının soğuktan sıcağa akmaya başlamasını"
+              ],
+              "explanation": "Mürekkep moleküllerinin suya eşit dağıldığı çok daha fazla olası düzen vardır; bu yüzden entropi artar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yalıtılmış bir sistemde entropi dışarıdan müdahale olmadan kendiliğinden azalma eğilimindedir.",
+              "answer": false,
+              "explanation": "Termodinamiğin 2. Yasasına göre yalıtılmış sistemlerde entropi kendiliğinden azalmaz, artar ya da dengede sabit kalır."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen olayları sistemin kendi iç entropisinin artması veya dış enerjiyle yerel olarak azalması bakımından grupla.",
+              "categories": [
+                {
+                  "name": "Entropi kendiliğinden artar",
+                  "items": [
+                    "Buz küpünün odada erimesi",
+                    "Parfüm kokusunun odaya yayılması",
+                    "Masadan düşen fincanın kırılması"
+                  ]
+                },
+                {
+                  "name": "Dış enerjiyle yerel düzen artar",
+                  "items": [
+                    "Buzdolabının suyu dondurması",
+                    "Dağınık odayı toparlamak",
+                    "Klima ile odayı serinletmek"
+                  ]
+                }
+              ],
+              "explanation": "Buzdolabı veya oda toplama gibi işlemler yerel düzensizliği azaltırken çevreye daha fazla ısı vererek toplam entropiyi yine artırır."
+            },
+            {
+              "type": "info",
+              "title": "Zamanın oku neden tek yönlü?",
+              "body": "Kırılan bir fincanın parçalarının yerden zıplayıp masada yeniden bütünleştiğini hiç görmeyiz. Oysa bu olay enerjinin korunumunu bozmazdı! Geçmiş ile geleceği ayıran şeye **zamanın oku** denir ve fizikte bu yönü belirleyen temel ilke entropinin sürekli artmasıdır.",
+              "example": "Bir videonun ileri mi yoksa geri mi sarıldığını, düşen yumurtanın kırılmasından ya da dumanın dağılmasından anında anlarız."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersteki enerjinin korunumu ile entropi yasasını birlikte düşün: Sıcak bir fincandaki çayın oda sıcaklığında kendi kendine kaynamaya başlamaması neden yasaktır?",
+              "answer": "Oda havasından çaya kendiliğinden ısı akışı entropiyi azaltacağı için 2. Yasa buna izin vermez.",
+              "distractors": [
+                "Oda havasında hiç ısı enerjisi bulunmadığı için",
+                "Enerjinin korunumu yasası ısının akmasını tamamen yasakladığı için",
+                "Çay moleküllerinin kütlesi sıfır olduğu için"
+              ],
+              "explanation": "Oda soğuyup çay ısınsaydı toplam enerji yine korunabilirdi; ancak bu olay toplam entropiyi azaltacağı için doğada gerçekleşmez."
+            },
+            {
+              "type": "order",
+              "question": "Aynı miktardaki suyu, en düzenli (en düşük entropili) hâlden en düzensiz (en yüksek entropili) hâle doğru sırala.",
+              "items": [
+                "Katı buz kristali",
+                "Soğuk sıvı su",
+                "Kaynar sıvı su",
+                "Odaya dağılmış su buharı"
+              ],
+              "explanation": "Katı buzda moleküller düzenli kafestedir; sıvıda hareketlenirler, buhar hâlinde ise tüm hacme serbestçe dağılarak en yüksek entropiye ulaşırlar."
+            },
+            {
+              "type": "fill",
+              "text": "Kırılan bir bardağın kendi kendine birleşmemesi ve ısının hep sıcaktan soğuğa akması, entropi artışının belirlediği {{zamanın oku}} ile ilgilidir.",
+              "distractors": [
+                "ışık hızı",
+                "elektrik yükü",
+                "yer çekimi"
+              ],
+              "explanation": "Makroskopik olayların yalnızca ileri yönde kendiliğinden gerçekleşmesine zamanın oku denir."
+            },
+            {
+              "type": "multi",
+              "question": "Buzdolabı içindeki yiyecekleri soğutarak içerideki entropiyi azaltır. Bu durum Termodinamiğin 2. Yasasıyla neden çelişmez?",
+              "answers": [
+                "Buzdolabı yalıtılmış bir sistem değildir; prizden elektrik enerjisi alır.",
+                "Arka ızgarasından mutfağa soğuttuğundan daha fazla ısı yayar.",
+                "Buzdolabı ile mutfağın toplam entropisi yine artar."
+              ],
+              "distractors": [
+                "Buzdolaplarının içinde fizik yasaları geçerli değildir.",
+                "Mutfak havası buzdolabının çalışmasıyla kendiliğinden soğur."
+              ],
+              "explanation": "2. Yasa toplam (yalıtılmış) sistem için geçerlidir; yerel bir bölgede düzen yaratılırken çevrede daha büyük bir entropi artışı oluşur."
+            },
+            {
+              "type": "type",
+              "question": "Bir sistemdeki düzensizliğin ve enerjinin dağınıklığının fizikteki tek kelimelik ölçüsü nedir?",
+              "answer": "entropi",
+              "accept": [
+                "Entropi"
+              ],
+              "explanation": "Entropi, düzensizliği ve enerji dağılımını ölçen termodinamik büyüklüktür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Termodinamiğin 2. Yasası zamanın yönü hakkında ne söyler?",
+              "back": "Yalıtılmış sistemlerde entropi (düzensizlik) kendiliğinden artar; bu tek yönlü artış geçmişi gelecekten ayıran zamanın okunu oluşturur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Işığın Dalga Doğası ve Elektromanyetik Tayf",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Işık bir elektromanyetik dalgadır",
+              "body": "Işık, elektrik ve manyetik alanların boşlukta titreşerek yayıldığı bir **elektromanyetik dalgadır**. İki dalga tepesi arası mesafeye **dalga boyu** ($\\lambda$), saniyedeki titreşim sayısına **frekans** ($f$) denir. Boşlukta tüm ışık türleri aynı $c$ hızıyla yayılır: $c = \\lambda \\cdot f$.",
+              "example": "Bir ipi hızlı sallarsan frekans artar, dalga tepeleri birbirine yaklaşır yani dalga boyu kısalır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre görünür ışık renkleri arasında dalga boyu en kısa olan renk hangisidir?",
+              "answer": "Mor",
+              "distractors": [
+                "Kırmızı",
+                "Sarı",
+                "Yeşil"
+              ],
+              "explanation": "Grafikte mor ışığın ortalama dalga boyu $410\\text{ nm}$ ile en kısa, kırmızı ışığınki ise $680\\text{ nm}$ ile en uzundur.",
+              "chart": {
+                "type": "bar",
+                "title": "Görünür Işık Renklerinin Ortalama Dalga Boyları (nm)",
+                "labels": [
+                  "Mor",
+                  "Mavi",
+                  "Yeşil",
+                  "Sarı",
+                  "Turuncu",
+                  "Kırmızı"
+                ],
+                "values": [
+                  410,
+                  470,
+                  530,
+                  580,
+                  610,
+                  680
+                ],
+                "x": "Renk",
+                "y": "Dalga Boyu (nm)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aynı ortamda hız sabitken, bir ışığın frekansı arttıkça dalga boyu kısalır.",
+              "answer": true,
+              "explanation": "$c = \\lambda \\cdot f$ bağıntısında $c$ sabit olduğu için frekans ($f$) ile dalga boyu ($\\lambda$) ters orantılıdır."
+            },
+            {
+              "type": "match",
+              "question": "Elektromanyetik dalga türlerini günlük yaşamdaki yaygın kullanım alanlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Radyo dalgaları",
+                  "TV, radyo ve kablosuz iletişim yayınları"
+                ],
+                [
+                  "Mikrodalgalar",
+                  "Yiyecek ısıtma ve radar sistemleri"
+                ],
+                [
+                  "Kızılötesi ışınlar",
+                  "TV kumandası ve termal kameralar"
+                ],
+                [
+                  "X-ışınları",
+                  "Hastanelerde kemik röntgeni çekimi"
+                ]
+              ],
+              "explanation": "Hepsi aynı elektromanyetik dalga ailesinin üyesidir; yalnızca dalga boyları ve frekansları farklıdır."
+            },
+            {
+              "type": "info",
+              "title": "Görünür ışık dev tayfın küçük bir dilimidir",
+              "body": "**Elektromanyetik tayf**, kilometrelerce uzunluktaki radyo dalgalarından atom boyutundan bile küçük gama ışınlarına uzanır. İnsan gözünün görebildiği kırmızı-mor aralığı bu dev yelpazenin küçücük bir parçasıdır. Dalga boyu kısaldıkça dalganın frekansı ve taşıdığı enerji artar.",
+              "example": "Güneş yanığına yol açan morötesi (UV) ışınlar, görünür mor ışıktan daha kısa dalga boylu ve daha yüksek enerjilidir."
+            },
+            {
+              "type": "order",
+              "question": "Elektromanyetik dalgaları en uzun dalga boyundan en kısa dalga boyuna (düşük frekanstan yüksek frekansa) doğru sırala.",
+              "items": [
+                "Radyo dalgaları",
+                "Kızılötesi ışınlar",
+                "Görünür ışık",
+                "X-ışınları",
+                "Gama ışınları"
+              ],
+              "explanation": "Radyo dalgaları en uzun dalga boyuna ve en düşük frekansa, gama ışınları ise en kısa dalga boyuna ve en yüksek frekansa sahiptir."
+            },
+            {
+              "type": "number",
+              "question": "Hızı sabit kalan bir dalgada frekans 2 katına çıkarılıyor. Başlangıçtaki dalga boyu $600\\text{ nm}$ ise yeni dalga boyu kaç nanometre olur?",
+              "answer": 300,
+              "tolerance": 0,
+              "unit": "nm",
+              "hint": "Hız sabitken frekans ile dalga boyu ters orantılıdır: frekans 2 katına çıkarsa dalga boyu yarıya iner.",
+              "solution": "1. $c = \\lambda \\cdot f$ sabittir.\n2. Frekans $2f$ olursa yeni dalga boyu $\\lambda / 2$ olur.\n3. $600 \\div 2 = 300\\text{ nm}$",
+              "explanation": "Dalga hızı sabit olduğundan saniyede iki kat fazla tepe geçmesi için tepeler arası mesafe yarıya düşer."
+            },
+            {
+              "type": "fill",
+              "text": "Ses dalgalarının aksine elektromanyetik dalgalar yayılabilmek için maddeye ihtiyaç duymaz, yani {{boşlukta}} da ilerleyebilir ve hepsinin hızı {{aynıdır}}.",
+              "distractors": [
+                "yalnızca suda",
+                "renge göre değişir",
+                "sıfırdır"
+              ],
+              "explanation": "Güneş ışığı ve uzak yıldızların radyo sinyalleri uzay boşluğunu aynı $c$ hızıyla geçerek Dünya'ya ulaşır."
+            },
+            {
+              "type": "build",
+              "question": "Boşlukta ışık hızı, dalga boyu ve frekans arasındaki temel bağıntıyı kur.",
+              "answer": [
+                "$c$",
+                "=",
+                "$\\lambda$",
+                "$\\cdot$",
+                "$f$"
+              ],
+              "distractors": [
+                "+",
+                "-"
+              ],
+              "explanation": "Dalganın hızı ($c$), bir dalga boyunun ($\\lambda$) saniyedeki titreşim sayısı ($f$) ile çarpımına eşittir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki derslerden hatırlayalım: Güneş'ten gelen düzenli ışık enerjisi Dünya'yı ısıttıktan sonra uzaya daha düşük enerjili kızılötesi ısı olarak geri yayılır. Bu süreç toplam entropiyi nasıl etkiler?",
+              "answer": "Toplam entropiyi artırır.",
+              "distractors": [
+                "Toplam entropiyi sıfıra indirir.",
+                "Enerjiyi yok ederek kütleyi azaltır.",
+                "Işık hızını yarıya düşürür."
+              ],
+              "explanation": "Yüksek frekanslı tek bir güneş fotonunun enerjisi çok sayıda düşük frekanslı kızılötesi fotona dağıldığından toplam entropi artar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Elektromanyetik tayfta dalga boyu kısaldıkça frekans nasıl değişir?",
+              "back": "Dalga boyu ($\\lambda$) kısaldıkça frekans ($f$) artar; çünkü boşlukta $\\lambda \\cdot f = c$ çarpımı sabittir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "1900'de Klasik Fiziği Zorlayan Gizemler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mükemmel binadaki üç çatlak",
+              "body": "1900 yılına gelindiğinde Newton'un hareket yasaları ve Maxwell'in ışık kuramı neredeyse tüm doğayı açıklamış gibi görünüyordu. Ancak laboratuvarlarda üç büyük gizem klasik hesaplarla uyuşmadı: ışık hızının gözlemciye göre değişmemesi, kızgın cisimlerin ışıması (morötesi felaket) ve metalden ışıkla elektron koparılması.",
+              "example": "Klasik kuram, kızgın bir fırının içine bakıldığında sonsuz morötesi enerji çıkması gerektiğini öngörüyordu; ama gerçekte öyle olmuyordu."
+            },
+            {
+              "type": "choice",
+              "question": "19. yüzyıl sonunda klasik fiziğin öngörüsüne göre sıcak bir cisim çok kısa dalga boylarında sonsuz enerji yaymalıydı. Bu çelişkiye ne ad verildi?",
+              "answer": "Morötesi felaket",
+              "distractors": [
+                "Isıl denge yasası",
+                "İkizler paradoksu",
+                "Kütleçekimsel mercekleme"
+              ],
+              "explanation": "Klasik dalga kuramı kısa dalga boylarına (morötesi bölgeye) gidildikçe ışımanın sonsuza tırmandığını öngörüyordu; buna morötesi felaket dendi."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Modern fiziğin doğuşu, Newton yasalarının günlük hız ve boyutlarda tamamen yanlış ve kullanışsız olduğunu göstermiştir.",
+              "answer": false,
+              "explanation": "Klasik fizik günlük hız ve boyutlarda son derece başarılı bir yaklaşımdır; modern fizik onu uç koşullarda (çok hızlı, çok ağır veya çok küçük ölçekte) genişletir."
+            },
+            {
+              "type": "categorize",
+              "question": "Olayları, klasik fizikle yeterince açıklanabilenler ve modern fizik gerektirenler olarak ayır.",
+              "categories": [
+                {
+                  "name": "Klasik fizik yeterli",
+                  "items": [
+                    "Futbol topunun uçuş yörüngesi",
+                    "Bisikletin fren mesafesi",
+                    "Çaydanlıktaki suyun ısınması"
+                  ]
+                },
+                {
+                  "name": "Modern fizik gerekli",
+                  "items": [
+                    "Işık hızına yakın roketin saati",
+                    "Tek bir atomun ışık yayması",
+                    "Kara delik yakınında ışığın bükülmesi"
+                  ]
+                }
+              ],
+              "explanation": "Günlük boyut ve düşük hızlarda klasik fizik fazlasıyla yeterlidir; çok yüksek hızlar, dev kütleler ve atom ölçeği modern fizik gerektirir."
+            },
+            {
+              "type": "info",
+              "title": "Modern fiziğin iki büyük sütunu",
+              "body": "1900'lerin başındaki gizemler fiziği iki dev kurama taşıdı: **Görelilik**, ışık hızına yakın hareketleri ve dev kütlelerin uzay-zamanı bükmesini açıklar. **Kuantum mekaniği** ise atomlar, elektronlar ve ışık paketlerinin (fotonların) tuhaf ama kesin olasılık kurallarını tanımlar.",
+              "example": "Bir GPS uydusu görelilik olmadan şaşar; telefonundaki işlemci ise kuantum fiziği olmadan çalışmaz."
+            },
+            {
+              "type": "multi",
+              "question": "1900 başında klasik fiziğin açıklamakta zorlandığı temel deneysel sorunlar hangileriydi?",
+              "answers": [
+                "Sıcak cisimlerin yaydığı ışığın tayfı (morötesi felaket)",
+                "Işık hızının Dünya'nın hareketinden etkilenmeden hep aynı ölçülmesi",
+                "Bazı metallerden kırmızı ışıkla elektron kopmazken mor ışıkla kopması"
+              ],
+              "distractors": [
+                "Elmanın ağaçtan yere düşme süresinin hesaplanması",
+                "Sıcak kahvenin soğuk odada soğuması"
+              ],
+              "explanation": "Siyah cisim ışıması, fotoelektrik etki ve ışık hızının sabitliği, kuantum ile görelilik devrimlerinin doğrudan tetikleyicisi oldu."
+            },
+            {
+              "type": "match",
+              "question": "Fizikteki büyük soruları, onları açıklayan ana alanla eşleştir.",
+              "pairs": [
+                [
+                  "Işık hızına yakın hızlarda zamanın akışı",
+                  "Özel Görelilik"
+                ],
+                [
+                  "Dev kütlelerin ve kara deliklerin çekimi",
+                  "Genel Görelilik"
+                ],
+                [
+                  "Atom içi enerji basamakları ve fotonlar",
+                  "Kuantum Mekaniği"
+                ],
+                [
+                  "Isının yönü ve makinelerin verimi",
+                  "Termodinamik"
+                ]
+              ],
+              "explanation": "Her fizik dalı doğanın belirli bir ölçek ve koşul kümesini en net biçimde açıklar."
+            },
+            {
+              "type": "fill",
+              "text": "Çok hızlı hareketleri ve uzay-zamanı {{görelilik}} kuramı açıklarken, atom ve atom altı dünyanın kurallarını {{kuantum}} mekaniği belirler.",
+              "distractors": [
+                "akustik",
+                "jeoloji",
+                "optik"
+              ],
+              "explanation": "Görelilik ve kuantum mekaniği, 20. yüzyılda doğan modern fiziğin iki ana direğidir."
+            },
+            {
+              "type": "order",
+              "question": "Fizik tarihindeki bu dört büyük dönüm noktasını gerçekleşme sırasına göre eskiden yeniye diz.",
+              "items": [
+                "Newton'un hareket ve kütleçekimi yasaları",
+                "Termodinamik yasaları ve Maxwell'in ışık dalgaları",
+                "Planck'ın enerji paketleri (kuantum) fikri (1900)",
+                "Einstein'ın Özel Görelilik kuramı (1905)"
+              ],
+              "explanation": "Klasik mekanik ve elektromanyetizma 17.-19. yüzyıllarda olgunlaştı; 1900'de kuantum ve 1905'te görelilik modern fiziği başlattı."
+            },
+            {
+              "type": "type",
+              "question": "Atom ve atom altı ölçeklerde enerjinin kesikli paketler hâlinde davrandığını açıklayan modern fizik dalının ilk kelimesi nedir?",
+              "answer": "kuantum",
+              "accept": [
+                "Kuantum"
+              ],
+              "explanation": "Latince 'ne kadar' ya da 'paket' anlamına gelen kuantum sözcüğü, atom ölçeğindeki kesikli fizik kuramına adını verir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Klasik fizik ile modern fizik arasındaki ilişki nasıldır?",
+              "back": "Modern fizik (görelilik ve kuantum), klasik fiziği çöpe atmaz; günlük hız ve boyutlarda klasik fiziğe indirgenen daha kapsamlı bir çerçeve sunar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Işık Hızı ve Özel Görelilik Sezgisi",
+      "description": "Referans çerçeveleri, ışık hızının herkese göre sabitliği, zamanın yavaşlaması, uzunluk büzülmesi, ikizler paradoksu ve E = mc².",
+      "emoji": "🚀",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Referans Çerçevesi ve Işık Hızının Sabitliği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hız kime göre ölçülür?",
+              "body": "Bir cismin hızı her zaman seçilen **referans çerçevesine** bağlıdır. Saatte $100\\text{ km}$ hızla giden trende öne doğru $10\\text{ km/sa}$ hızla bir top fırlatırsan, perondaki gözlemci topu $110\\text{ km/sa}$ hızla görür. Günlük hayatımızdaki yavaş hızlarda hızlar basitçe toplanır.",
+              "example": "Trende karşında oturan arkadaşın sana göre hareketsizdir, ama dışarıdaki ağaçlara göre saatte 100 km hızla gider."
+            },
+            {
+              "type": "choice",
+              "question": "$80\\text{ km/sa}$ hızla ilerleyen bir otobüsün içinde yürüyen bir yolcu, otobüsün gidiş yönünde $5\\text{ km/sa}$ hızla ilerliyor. Kaldırımda duran bir kişi bu yolcuyu yaklaşık hangi hızla hareket ediyor görür?",
+              "answer": "$85\\text{ km/sa}$",
+              "distractors": [
+                "$75\\text{ km/sa}$",
+                "$5\\text{ km/sa}$",
+                "$400\\text{ km/sa}$"
+              ],
+              "explanation": "Düşük günlük hızlarda aynı yöndeki hareketlerin hızları toplanır: $80 + 5 = 85\\text{ km/sa}$."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Boşluktaki ışık hızı yaklaşık olarak saniyede $300\\,000\\text{ km}$'dir ve evrendeki hız sınırını oluşturur.",
+              "answer": true,
+              "explanation": "Işık boşlukta $c \\approx 300\\,000\\text{ km/s}$ hızla ilerler; kütleli hiçbir cisim bu hıza ulaşamaz veya onu aşamaz."
+            },
+            {
+              "type": "number",
+              "question": "Dünya'dan $600\\,000\\text{ km}$ uzaktaki bir uzay aracına gönderilen radyo sinyali ($c = 300\\,000\\text{ km/s}$) araca kaç saniyede ulaşır?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "s",
+              "hint": "Süre = Mesafe $\\div$ Işık hızı formülünü kullan.",
+              "solution": "1. Mesafe $x = 600\\,000\\text{ km}$, hız $c = 300\\,000\\text{ km/s}$\n2. $t = \\frac{x}{c} = \\frac{600\\,000}{300\\,000} = 2\\text{ s}$",
+              "explanation": "Radyo sinyali de bir elektromanyetik dalgadır ve boşlukta saniyede $300\\,000\\text{ km}$ yol alır; bu yüzden $600\\,000\\text{ km}$'yi $2$ saniyede geçer."
+            },
+            {
+              "type": "info",
+              "title": "Işık hızı toplama kuralını kırar",
+              "body": "1905'te Albert Einstein **Özel Görelilik** kuramını iki temel ilke üzerine kurdu: fizik yasaları sabit hızla giden tüm gözlemciler için aynıdır ve boşluktaki **ışık hızı** ($c \\approx 300\\,000\\text{ km/s}$) kaynağın ya da gözlemcinin hızından bağımsız olarak herkes için aynı ölçülür.",
+              "example": "Işık hızının yarısıyla sana yaklaşan bir uzay gemisinin fenerinden çıkan ışığı $1,5c$ değil, yine tam $c$ hızıyla ölçersin!"
+            },
+            {
+              "type": "choice",
+              "question": "Işık hızının yarısıyla ($0,5c$) sana doğru uçan bir uzay gemisi ön farını yakıyor. Sen bu far ışığının hızını ne olarak ölçersin?",
+              "answer": "Tam olarak $c$",
+              "distractors": [
+                "$1,5c$",
+                "$0,5c$",
+                "$2c$"
+              ],
+              "explanation": "Özel göreliliğe göre ışık hızı gözlemci veya kaynağın hızıyla toplanmaz; her gözlemci ışığı yine $c$ hızıyla ölçer."
+            },
+            {
+              "type": "number",
+              "question": "Güneş ile Dünya arası yaklaşık $150\\,000\\,000\\text{ km}$'dir. Güneş'ten çıkan bir ışık demeti ($c = 300\\,000\\text{ km/s}$) Dünya'ya yaklaşık kaç saniyede ulaşır?",
+              "answer": 500,
+              "tolerance": 0,
+              "unit": "s",
+              "hint": "$150\\,000\\,000$ sayısını $300\\,000$'e böl (beşer sıfır sadeleştir: $1500 \\div 3$).",
+              "solution": "1. $t = \\frac{150\\,000\\,000\\text{ km}}{300\\,000\\text{ km/s}}$\n2. Beşer sıfır sadeleşince $t = \\frac{1500}{3} = 500\\text{ s}$ (yaklaşık 8,3 dakika).",
+              "explanation": "Güneş'e baktığımızda aslında onun yaklaşık 500 saniye (8 dakika 20 saniye) önceki hâlini görürüz."
+            },
+            {
+              "type": "fill",
+              "text": "Özel göreliliğe göre boşluktaki ışık hızı {{gözlemcinin}} hareketinden bağımsız olarak her zaman {{sabittir}}.",
+              "distractors": [
+                "sıcaklığa göre artar",
+                "sıfırlanır",
+                "gezegene göre"
+              ],
+              "explanation": "İster duruyor ol ister çok hızlı bir roketle ışığa doğru git, ölçeceğin ışık hızı her zaman $c$'dir."
+            },
+            {
+              "type": "multi",
+              "question": "Özel göreliliğin temel ilkeleri hakkında aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Fizik yasaları sabit hızla giden tüm referans çerçevelerinde aynıdır.",
+                "Boşlukta ışık hızı herkes için yaklaşık $300\\,000\\text{ km/s}$'dir.",
+                "Kütleli hiçbir cisim ışık hızına ulaşamaz."
+              ],
+              "distractors": [
+                "Hızlı giden gemiden çıkan ışık $c$'den daha hızlı gider.",
+                "Evrende tüm hareketlerin ölçüldüğü tek bir mutlak durgun merkez vardır."
+              ],
+              "explanation": "Özel görelilik mutlak durgun bir uzay olmadığını, fizik yasalarının ve ışık hızının tüm eylemsiz gözlemciler için aynı olduğunu söyler."
+            },
+            {
+              "type": "choice",
+              "question": "1. Üniteden hatırlayalım: Uzay boşluğunda bir radyo sinyali ile bir gama ışını yarışsa hangisi hedefe daha önce ulaşır?",
+              "answer": "İkisi de aynı anda ulaşır; çünkü tüm elektromanyetik dalgalar boşlukta $c$ hızıyla gider.",
+              "distractors": [
+                "Gama ışını daha yüksek enerjili olduğu için 10 kat hızlı ulaşır.",
+                "Radyo dalgası uzun dalga boylu olduğu için daha hızlı ulaşır.",
+                "Radyo dalgası boşlukta hiç yayılamaz."
+              ],
+              "explanation": "Dalga boyları ve enerjileri çok farklı olsa da tüm elektromanyetik dalgalar boşlukta aynı $c$ ışık hızıyla ilerler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Özel Görelilik kuramının iki temel ilkesi nedir?",
+              "back": "1) Fizik yasaları sabit hızla hareket eden tüm gözlemciler için aynıdır. 2) Boşluktaki ışık hızı ($c$) herkes için aynıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Hareket Eden Saatler Neden Yavaşlar?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Işık saati düşünce deneyi",
+              "body": "Işık hızı herkese göre aynı kalmak zorundaysa, zamanın kendisi esnemelidir! Hareketli bir trende tavandan tabana sekip duran bir **ışık saati** hayal et. Trendeki yolcu ışığı dikey gidip geliyor görür; ama perondaki gözlemci tren ilerlediği için ışığın daha uzun, çapraz bir zikzak çizdiğini görür.",
+              "example": "Aynı sabit $c$ hızıyla daha uzun bir çapraz yolu gitmek daha çok süre alır; demek ki dışarıdan bakınca trenin saati yavaşlar!"
+            },
+            {
+              "type": "choice",
+              "question": "Hareketli bir uzay gemisindeki ışık saatine dışarıdan bakan bir gözlemci, ışığın izlediği yolu nasıl görür?",
+              "answer": "Gemideki yolcunun gördüğünden daha uzun ve çapraz bir yol olarak",
+              "distractors": [
+                "Gemideki yolcunun gördüğünden daha kısa bir yol olarak",
+                "Işığın tamamen durduğunu görerek",
+                "Işığın $2c$ hızına çıkıp yolu kısaltması olarak"
+              ],
+              "explanation": "Gemi ileri doğru hareket ettiği için ışığın aynalar arasında katettiği çapraz yol dikey yoldan uzundur; hız $c$ sabit kaldığından süre uzar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Zaman genişlemesi yalnızca mekanik saatlerin yaylarının bozulmasından değil, zamanın akışının kendisinden kaynaklanır.",
+              "answer": true,
+              "explanation": "Atom saatleri, kalp atışı ve yaşlanma dahil tüm fiziksel ve biyolojik süreçler hareketli çerçevede dış gözlemciye göre aynı oranda yavaşlar."
+            },
+            {
+              "type": "info",
+              "title": "Zaman genişlemesi ve Lorentz faktörü",
+              "body": "Hareketli bir saatin dış gözlemciye göre yavaşlamasına **zaman genişlemesi** denir. Yavaşlama miktarını Lorentz faktörü $\\gamma$ belirler:\n\n$$t = \\gamma \\cdot t_0, \\qquad \\gamma = \\frac{1}{\\sqrt{1 - (v/c)^2}}$$\n\nGünlük hızlarda $\\gamma$ neredeyse $1$'dir; bu yüzden farkı hissetmeyiz. Hız $c$'ye yaklaştıkça $\\gamma$ hızla büyür.",
+              "example": "Eğer bir gemi $\\gamma = 2$ olacak kadar hızlı giderse, gemide geçen 1 saat Dünya'da 2 saat olarak ölçülür."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre zaman genişlemesi faktörü $\\gamma$, hızın hangi bölgesinde keskin biçimde yükselmeye başlar?",
+              "answer": "Işık hızına yaklaşıldıkça ($v/c > 0,7$ bölgesinde)",
+              "distractors": [
+                "Çok düşük hızlarda ($v/c < 0,2$ bölgesinde)",
+                "Tüm hızlarda tam düz ve sabit bir çizgi olarak",
+                "Yalnızca cisim durduğunda ($v/c = 0$ noktasında)"
+              ],
+              "explanation": "Grafik $v/c = 0,5$'e kadar $1$'e oldukça yakın kalır; ancak $v/c > 0,7$ sonrası hızla dikleşerek zaman yavaşlamasını çok belirgin kılar.",
+              "chart": {
+                "type": "function",
+                "title": "Hıza Göre Zaman Genişlemesi Faktörü (γ)",
+                "fn": "1/sqrt(1-x^2)",
+                "from": 0,
+                "to": 0.95,
+                "x": "Hız oranı (v/c)",
+                "y": "Faktör (γ)"
+              }
+            },
+            {
+              "type": "number",
+              "question": "Çok hızlı bir uzay gemisinde Lorentz faktörü $\\gamma = 2$ olsun. Astronotun kendi saatine göre yolculuk $t_0 = 5\\text{ yıl}$ sürerse, Dünya'daki saatlere göre kaç yıl geçmiş olur?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "yıl",
+              "hint": "$t = \\gamma \\cdot t_0$ bağıntısında $\\gamma = 2$ ve $t_0 = 5$ değerlerini çarp.",
+              "solution": "1. Formül: $t = \\gamma \\cdot t_0$\n2. Değerleri koy: $t = 2 \\cdot 5 = 10\\text{ yıl}$",
+              "explanation": "Dünya'daki gözlemciye göre hareketli aracın saati yarı hızda işler; bu yüzden uzay aracında 5 yıl geçerken Dünya'da 10 yıl geçer."
+            },
+            {
+              "type": "match",
+              "question": "Zaman genişlemesindeki sembol ve kavramları anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "$t_0$",
+                  "Saatin yanında duran gözlemcinin ölçtüğü öz zaman"
+                ],
+                [
+                  "$t$",
+                  "Saatin hareket ettiğini gören gözlemcinin ölçtüğü süre"
+                ],
+                [
+                  "$\\gamma$",
+                  "Hıza bağlı zaman genişlemesi faktörü"
+                ],
+                [
+                  "$v/c$",
+                  "Cismin hızının ışık hızına oranı"
+                ]
+              ],
+              "explanation": "Öz zaman ($t_0$) her zaman en kısa süredir; dış gözlemcinin ölçtüğü süre $t = \\gamma \\cdot t_0$ daha uzundur."
+            },
+            {
+              "type": "fill",
+              "text": "Günlük hayatta uçakla seyahat ederken zaman genişlemesini fark edemeyiz; çünkü uçağın hızı {{ışık hızından}} çok küçüktür ve $\\gamma$ faktörü neredeyse {{1}} değerindedir.",
+              "distractors": [
+                "ses hızından",
+                "100",
+                "sıfır"
+              ],
+              "explanation": "Yolcu uçaklarında $v/c$ milyarda bir düzeyindedir; zaman farkı ancak ultra hassas atom saatleriyle ölçülebilir."
+            },
+            {
+              "type": "build",
+              "question": "Dış gözlemcinin ölçtüğü süreyi ($t$) veren zaman genişlemesi formülünü kur.",
+              "answer": [
+                "$t$",
+                "=",
+                "$\\gamma$",
+                "$\\cdot$",
+                "$t_0$"
+              ],
+              "distractors": [
+                "+",
+                "-"
+              ],
+              "explanation": "Dış gözlemcinin ölçtüğü zaman ($t$), öz zamanın ($t_0$) Lorentz faktörü ($\\gamma$) ile çarpımına eşittir."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlayalım: Zaman genişlemesinin ortaya çıkmasının temel nedeni hangi evrensel gerçektir?",
+              "answer": "Boşluktaki ışık hızının tüm gözlemciler için sabit olması",
+              "distractors": [
+                "Uzayda sürtünmenin saatleri yavaşlatması",
+                "Sıcaklığın uzayda düşmesi",
+                "Işığın hızlandıkça durması"
+              ],
+              "explanation": "Işık hızı $c$'nin herkes için aynı kalabilmesi için zaman ve mesafe ölçümleri gözlemciye göre değişir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Zaman genişlemesi kısaca ne demektir?",
+              "back": "Sana göre yüksek hızla hareket eden bir saat, kendi saatine kıyasla daha yavaş işler ($t = \\gamma \\cdot t_0$)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Uzunluk Büzülmesi ve İkizler Paradoksu",
+          "context": "İki ikiz kardeşten Ayşe Dünya'da kalırken, Deniz ışık hızına yakın çok yüksek bir hızla uzak bir yıldıza gidip geri dönüyor. Yolculuk sırasında Ayşe, Deniz'in uzay gemisini hareket doğrultusunda daha kısa ve saatini daha yavaş ölçüyor. Deniz ise kendi gemisinin içinde her şeyin normal olduğunu, ancak geri döndüğünde Ayşe'nin kendisinden belirgin biçimde daha fazla yaşlandığını görüyor.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Hareket yönünde kısalan uzay",
+              "body": "Özel görelilik yalnızca zamanı değil, mesafeyi de etkiler! Çok hızlı hareket eden bir cisim, dışarıdaki gözlemciye göre yalnızca **hareket doğrultusunda** kısalmış ölçülür:\n\n$$L = \\frac{L_0}{\\gamma}$$\n\nBuna **uzunluk büzülmesi** denir. Cismin genişliği veya yüksekliği (harekete dik boyutları) değişmez.",
+              "example": "Durgun boyu 100 m olan bir roket çok yüksek hızla yanından geçerken daha kısa görünür, ama çapı aynı kalır."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka metnine göre Deniz'in uzay aracı yatay doğrultuda ışık hızına yakın uçarken, Dünya'daki Ayşe aracın hangi boyutunu kısalmış ölçer?",
+              "answer": "Yalnızca hareket doğrultusundaki uzunluğunu",
+              "distractors": [
+                "Yalnızca hareket yönüne dik yüksekliğini",
+                "Hiçbir boyutunu; uzunluk asla değişmez",
+                "Aracın yalnızca arka motor kısmını"
+              ],
+              "explanation": "Uzunluk büzülmesi yalnızca hız vektörünün doğrultusunda gerçekleşir; harekete dik yönler değişmez."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çok hızlı giden bir uzay aracının içindeki astronot, kendi kolunun ve aracının büzülüp ezildiğini hisseder.",
+              "answer": false,
+              "explanation": "Astronot kendi referans çerçevesinde durgundur; bu yüzden aracı, cetveli ve bedeni kendisine tamamen normal boyda görünür."
+            },
+            {
+              "type": "number",
+              "question": "Durgun boyu $L_0 = 100\\text{ m}$ olan bir uzay aracı, $\\gamma = 2$ değerini verecek kadar yüksek bir hızla hareket ediyor. Dünya'daki bir gözlemci aracın boyunu kaç metre ölçer?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "m",
+              "hint": "Uzunluk büzülmesi formülü: $L = \\frac{L_0}{\\gamma}$.",
+              "solution": "1. Formül: $L = \\frac{L_0}{\\gamma}$\n2. Değerleri koy: $L = \\frac{100}{2} = 50\\text{ m}$",
+              "explanation": "Lorentz faktörü $2$ olduğunda hareket doğrultusundaki uzunluk yarıya iner."
+            },
+            {
+              "type": "info",
+              "title": "İkizler paradoksu nasıl çözülür?",
+              "body": "İlk bakışta bir çelişki gibi görünür: Ayşe'ye göre Deniz hareket ettiği için Deniz genç kalmalı; peki Deniz'e göre de Ayşe uzaklaşıyor, öyleyse kim daha genç? Çelişki yoktur! Çünkü Deniz yıldıza varıp geri dönebilmek için **yavaşlayıp ivmelenmek** ve referans çerçevesi değiştirmek zorundadır. Simetri bu noktada bozulur.",
+              "example": "İki kardeş buluştuğunda roketle gidip dönen Deniz gerçekten daha gençtir; bu etki parçacık hızlandırıcılarında her gün doğrulanır."
+            },
+            {
+              "type": "choice",
+              "question": "İkizler paradoksunda iki kardeş arasındaki simetriyi bozan ve Deniz'in daha genç dönmesini sağlayan temel fiziksel fark nedir?",
+              "answer": "Deniz'in geri dönmek için ivmelenip referans çerçevesini değiştirmesi",
+              "distractors": [
+                "Uzayda oksijen olmadığı için yaşlanmanın durması",
+                "Ayşe'nin Dünya'da ışık hızından hızlı dönmesi",
+                "Deniz'in saatini yolculuk sırasında kapatması"
+              ],
+              "explanation": "Ayşe tek bir çerçevede kalırken Deniz hızlanma, yavaşlama ve dönüş ivmelerine maruz kalır; bu yüzden iki yol uzay-zamanda özdeş değildir."
+            },
+            {
+              "type": "multi",
+              "question": "Vaka metni ve uzunluk büzülmesine göre Deniz'in yolculuğu için hangileri doğrudur?",
+              "answers": [
+                "Deniz Dünya'ya döndüğünde ikizi Ayşe'den daha gençtir.",
+                "Deniz'e göre hedef yıldız ile Dünya arası mesafe büzülüp kısalmış görünür.",
+                "Deniz kendi gemisinin içindeki saatin normal işlediğini görür."
+              ],
+              "distractors": [
+                "İkisi buluştuğunda yaşları mutlaka tam eşit çıkar.",
+                "Aracın yüksekliği de hareket yönündeki uzunluğuyla aynı oranda kısalır."
+              ],
+              "explanation": "Dünya'dakiler Deniz'in saatinin yavaşladığını, Deniz ise gideceği yıldız mesafesinin kısaldığını söyler; ikisi de aynı yaş farkında anlaşır!"
+            },
+            {
+              "type": "categorize",
+              "question": "Durumları, uzay gemisindeki Deniz'in gözlemleri ve Dünya'daki Ayşe'nin gözlemleri olarak grupla.",
+              "categories": [
+                {
+                  "name": "Gemideki Deniz gözler",
+                  "items": [
+                    "Kendi saatinin normal hızda akması",
+                    "Hedef yıldıza mesafenin kısalması",
+                    "Dönüş manevrasında koltuğa bastıran ivme"
+                  ]
+                },
+                {
+                  "name": "Dünya'daki Ayşe gözler",
+                  "items": [
+                    "Deniz'in gemisinin hareket yönünde kısalması",
+                    "Deniz'in saatinin yavaş işlemesi",
+                    "Yolculuğun daha fazla Dünya yılı sürmesi"
+                  ]
+                }
+              ],
+              "explanation": "İki gözlemci zaman ve mesafeyi farklı bölüşse de, buluştuklarında Deniz'in daha genç olduğu konusunda tam bir uyum vardır."
+            },
+            {
+              "type": "fill",
+              "text": "Çok yüksek hızla hareket eden bir cismin hareket doğrultusunda kısalmasına {{uzunluk büzülmesi}} denir; ikizler paradoksunda ise simetriyi bozan olay geri dönüşteki {{ivmelenmedir}}.",
+              "distractors": [
+                "ısı iletimi",
+                "renk değişimi",
+                "entropi artışı"
+              ],
+              "explanation": "Uzunluk büzülmesi zaman genişlemesinin ayrılmaz eşidir; ikizler paradoksu ise dönüş ivmelenmesiyle çözülür."
+            },
+            {
+              "type": "type",
+              "question": "İkizler paradoksunda uzay gemisindeki kardeşin geri dönebilmek için hızını ve yönünü değiştirirken yaşadığı fiziksel büyüklük (tek kelime) nedir?",
+              "answer": "ivme",
+              "accept": [
+                "İvme",
+                "ivmelenme",
+                "İvmelenme"
+              ],
+              "explanation": "Yön ve hız değişimi ivme gerektirir; ivme hisseden gözlemci tek bir sabit hızlı çerçevede kalmamıştır."
+            },
+            {
+              "type": "flashcard",
+              "front": "İkizler paradoksunda uzay yolculuğuna çıkıp dönen ikiz neden daha genç kalır?",
+              "back": "Dönüş yapabilmek için ivmelenip farklı referans çerçevelerine geçtiği için uzay-zamanda daha kısa öz zamanlı bir yol izler."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "E = mc²: Kütle ve Enerji Eşdeğerliği",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kütlenin içinde saklı dev enerji",
+              "body": "Einstein'ın en ünlü denklemi $E = m \\cdot c^2$, **kütlenin** aslında son derece yoğunlaşmış bir **enerji** biçimi olduğunu söyler. Buradaki $c^2$ çarpanı çok büyüktür ($9 \\times 10^{16}\\text{ m}^2/\\text{s}^2$). Bu yüzden minicik bir kütle bile devasa bir enerjiye eşdeğerdir.",
+              "example": "Yalnızca 1 gram maddenin tamamı enerjiye dönüşebilse, büyük bir şehrin günlerce kullanacağı enerjiyi üretirdi."
+            },
+            {
+              "type": "choice",
+              "question": "$E = m \\cdot c^2$ denkleminde çok küçük bir kütlenin bile muazzam bir enerjiye karşılık gelmesinin matematiksel sebebi nedir?",
+              "answer": "Işık hızının karesi ($c^2$) çarpanının olağanüstü büyük olması",
+              "distractors": [
+                "Kütlenin her zaman ışık hızıyla bölünmesi",
+                "Enerjinin yalnızca sıcak maddelerde bulunması",
+                "$c$ harfinin cismin ağırlığını temsil etmesi"
+              ],
+              "explanation": "$c \\approx 3 \\times 10^8\\text{ m/s}$ olduğundan karesi $c^2 \\approx 9 \\times 10^{16}$ gibi dev bir çarpandır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kütle ve enerji birbirine dönüşebilir; ancak toplam kütle-enerji miktarı evrende korunur.",
+              "answer": true,
+              "explanation": "Modern fizikte enerjinin korunumu yasası kütleyi de içine alarak kütle-enerjinin korunumu şeklinde genelleşir."
+            },
+            {
+              "type": "build",
+              "question": "Einstein'ın kütle-enerji eşdeğerliği denklemini kur.",
+              "answer": [
+                "$E$",
+                "=",
+                "$m$",
+                "$\\cdot$",
+                "$c^2$"
+              ],
+              "distractors": [
+                "$\\div$",
+                "+"
+              ],
+              "explanation": "Durgun kütle enerjisi $E$, kütle ($m$) ile ışık hızının karesinin ($c^2$) çarpımına eşittir."
+            },
+            {
+              "type": "info",
+              "title": "Güneş nasıl milyarlarca yıldır parlıyor?",
+              "body": "Kömür yakılsaydı Güneş birkaç bin yılda sönerdi. Oysa Güneş'in çekirdeğinde hidrojen çekirdekleri birleşip helyuma dönüşür (**nükleer füzyon**). Oluşan helyum, başlangıçtaki hidrojenlerden çok az daha hafiftir. Kaybolan o minik kütle $E = m \\cdot c^2$ uyarınca doğrudan ışığa ve ısıya dönüşür!",
+              "example": "Güneş her saniye yaklaşık 4 milyon ton kütlesini enerjiye dönüştürerek tüm güneş sistemini aydınlatır."
+            },
+            {
+              "type": "number",
+              "question": "Tamamen enerjiye dönüşen $1\\text{ gram}$ kütle yaklaşık $90\\text{ trilyon J}$ enerji açığa çıkarır. Buna göre $2\\text{ gram}$ kütle tamamen enerjiye dönüşse kaç trilyon joule enerji elde edilir?",
+              "answer": 180,
+              "tolerance": 0,
+              "unit": "trilyon J",
+              "hint": "Enerji kütleyle doğru orantılıdır: $E = m \\cdot c^2$ ilişkisinde kütle 2 katına çıkarsa enerji de 2 katına çıkar.",
+              "solution": "1. $E$, kütle $m$ ile doğru orantılıdır.\n2. $1\\text{ g} \\to 90\\text{ trilyon J}$\n3. $2\\text{ g} \\to 2 \\cdot 90 = 180\\text{ trilyon J}$",
+              "explanation": "$c^2$ sabit olduğundan kütle iki katına çıktığında açığa çıkan enerji de iki katına çıkar."
+            },
+            {
+              "type": "choice",
+              "question": "Güneş'in çekirdeğinde hidrojenin helyuma dönüşmesi sırasında toplam kütleye ne olur?",
+              "answer": "Çok küçük bir kısmı eksilir ve ışınım enerjisine dönüşür.",
+              "distractors": [
+                "Helyum çekirdeği başlangıçtan daha ağır hâle gelir.",
+                "Kütlenin tamamı bir anda yok olur ve geriye madde kalmaz.",
+                "Kütle hiç değişmez; enerji boşluktan gelir."
+              ],
+              "explanation": "Füzyon tepkimesinde ortaya çıkan kütle farkı $E = m \\cdot c^2$ bağıntısıyla ısı ve ışık enerjisi olarak yayılır."
+            },
+            {
+              "type": "match",
+              "question": "Enerji dönüşümü örneklerini temel fiziksel süreçleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Güneş'in hidrojeni helyuma çevirmesi",
+                  "Nükleer füzyon (kütle farkından dev enerji)"
+                ],
+                [
+                  "Nükleer santralde uranyumun bölünmesi",
+                  "Nükleer fisyon (çekirdek bölünmesi)"
+                ],
+                [
+                  "Ocakta doğal gazın yanması",
+                  "Kimyasal bağ değişimi (çok küçük kütle farkı)"
+                ],
+                [
+                  "$E = m \\cdot c^2$",
+                  "Kütle ile enerjinin eşdeğerliği"
+                ]
+              ],
+              "explanation": "Hem kimyasal hem nükleer tepkimelerde enerji değişimi kütleyle ilişkilidir; ancak nükleer süreçlerde dönüşen kütle oranı milyonlarca kat daha büyüktür."
+            },
+            {
+              "type": "fill",
+              "text": "Güneş'in enerji kaynağı hidrojen çekirdeklerinin helyuma dönüştüğü {{füzyon}} sürecidir; bu süreçte eksilen küçük {{kütle}} doğrudan enerjiye dönüşür.",
+              "distractors": [
+                "donma",
+                "basınç",
+                "sürtünme"
+              ],
+              "explanation": "Yıldızların milyarlarca yıl parlamasını sağlayan mekanizma füzyon ve kütle-enerji eşdeğerliğidir."
+            },
+            {
+              "type": "order",
+              "question": "Aynı 1 kilogram yakıttan elde edilebilecek enerji miktarını en azdan en çoğa doğru sırala.",
+              "items": [
+                "Kömürün kimyasal yanması",
+                "Uranyumun nükleer fisyonu",
+                "Hidrojenin nükleer füzyonu",
+                "Kütlenin %100 enerjiye dönüşümü"
+              ],
+              "explanation": "Kimyasal tepkimeler kütlenin milyarda birinden bile azını enerjiye çevirirken, fisyon binde birini, füzyon yaklaşık %0,7'sini enerjiye dönüştürür."
+            },
+            {
+              "type": "flashcard",
+              "front": "E = mc² formülü fiziksel olarak ne anlatır?",
+              "back": "Kütle ve enerji aynı madalyonun iki yüzüdür; $c^2$ çok büyük olduğu için küçücük bir kütle bile devasa enerjiye karşılık gelir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Kütleçekimi, Uzay-Zaman ve Genel Görelilik",
+      "description": "Düşen asansör ve eşdeğerlik ilkesi, bükülen uzay-zaman örtüsü, kara delikler, olay ufku ve günlük hayatta GPS uydularındaki görelilik.",
+      "emoji": "🕳️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Düşen Asansör ve Eşdeğerlik İlkesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Einstein'ın en mutlu düşüncesi",
+              "body": "Özel görelilik sabit hızlı hareketi inceler. Einstein 1915'te kütleçekimini ve ivmeyi içine alan **Genel Görelilik** kuramını geliştirdi. Çıkış noktası ünlü bir düşünce deneyiydi: Halatı kopmuş serbest düşen bir asansördeki kişi, bıraktığı anahtarla birlikte aynı hızla düşer ve kendi ağırlığını hissetmez!",
+              "example": "Uluslararası Uzay İstasyonu'ndaki astronotların havada süzülmesinin sebebi yerçekiminin sıfır olması değil, Dünya çevresinde sürekli serbest düşüşte olmalarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Uluslararası Uzay İstasyonu'ndaki astronotlar neden ağırlıksız gibi havada süzülür?",
+              "answer": "İstasyon ve astronotlar Dünya çevresinde birlikte sürekli serbest düşüş hâlinde olduğu için",
+              "distractors": [
+                "İstasyonun yüksekliğinde Dünya'nın kütleçekimi tamamen sıfır olduğu için",
+                "İstasyon ışık hızından daha hızlı uçtuğu için",
+                "Astronotların kütlesi uzayda sıfıra düştüğü için"
+              ],
+              "explanation": "400 km yükseklikte Dünya'nın çekimi hâlâ yüzeydekinin yaklaşık %88'idir; ağırlıksızlık hissi kesintisiz serbest düşüşten kaynaklanır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Penceresiz kapalı bir kabinde, Dünya yüzeyinde durmak ile uzay boşluğunda $9,8\\text{ m/s}^2$ ivmeyle yukarı hızlanmak yerel deneylerle ayırt edilemez.",
+              "answer": true,
+              "explanation": "Eşdeğerlik ilkesi tam olarak bunu söyler: homojen bir kütleçekimi alanı ile düzgün ivmelenen bir çerçeve yerel olarak özdeştir."
+            },
+            {
+              "type": "categorize",
+              "question": "Verilen durumları, kabin içindeki kişinin ağırlık hissetmesi veya ağırlıksızlık hissetmesi bakımından grupla.",
+              "categories": [
+                {
+                  "name": "Ağırlık hissedilir",
+                  "items": [
+                    "Dünya yüzeyinde duran asansör",
+                    "Uzay boşluğunda yukarı ivmelenen roket",
+                    "Fırlatma anında hızlanan uzay aracı"
+                  ]
+                },
+                {
+                  "name": "Ağırlıksızlık hissedilir",
+                  "items": [
+                    "Serbest düşen asansör",
+                    "Yörüngede dönen uzay istasyonu",
+                    "Motorları kapalı, uzay boşluğunda süzülen kapsül"
+                  ]
+                }
+              ],
+              "explanation": "Eşdeğerlik ilkesine göre yukarı ivmelenmek kütleçekimi gibi ağırlık oluştururken, serbest düşüş ağırlıksızlık yaratır."
+            },
+            {
+              "type": "info",
+              "title": "İvmelenen roketten ışığın bükülmesine",
+              "body": "**Eşdeğerlik ilkesi** şaşırtıcı bir sonuca yol açar: Yukarı doğru hızlanan bir roketin bir duvarından karşı duvara yatay fener tutarsan, ışık karşıya varana dek roket yükseldiği için ışık yere doğru eğilmiş gibi vurur. İvme ile kütleçekimi eşdeğerse, **kütleçekimi de ışığı bükmelidir**!",
+              "example": "Einstein daha tek bir gözlem yapılmadan yalnızca asansör düşünce deneyiyle yıldız ışığının Güneş yakınında büküleceğini öngördü."
+            },
+            {
+              "type": "choice",
+              "question": "Uzay boşluğunda yukarı doğru hızlanan penceresiz bir roketin içinde yan duvardan karşı duvara yatay olarak tutulan lazer ışığı nasıl görünür?",
+              "answer": "Karşı duvara doğru hafifçe aşağı bükülmüş bir yay çizer.",
+              "distractors": [
+                "Tamamen geriye dönüp fenerin içine girer.",
+                "Roketin tavanına doğru yukarı kıvrılır.",
+                "Karşı duvara ulaşmadan havada donup kalır."
+              ],
+              "explanation": "Işık yatay giderken roket yukarı hızlandığı için karşı duvarda daha alt bir noktaya çarpar; bu da kütleçekiminin ışığı bükmesine eşdeğerdir."
+            },
+            {
+              "type": "multi",
+              "question": "Eşdeğerlik ilkesinin temel sonuçları arasında hangileri yer alır?",
+              "answers": [
+                "Serbest düşüş ile ağırlıksız boşluk yerel deneylerde ayırt edilemez.",
+                "Kütleçekimi, kütlesiz ışık ışınlarının yolunu da büker.",
+                "Düzgün ivmelenen bir roketin tabanı yapay yerçekimi hissi yaratır."
+              ],
+              "distractors": [
+                "Ağır cisimler havasız ortamda hafif cisimlerden her zaman daha hızlı düşer.",
+                "Genel görelilik yalnızca sabit hızla hareket eden cisimler için geçerlidir."
+              ],
+              "explanation": "Eşdeğerlik ilkesi ivme ile kütleçekimi arasında köprü kurar ve ışığın kütleçekiminde bükülmesini öngörür."
+            },
+            {
+              "type": "fill",
+              "text": "Einstein'ın {{eşdeğerlik}} ilkesine göre, serbest düşen bir kabinde cisimler {{ağırlıksız}} gibi davranır.",
+              "distractors": [
+                "entropi",
+                "hareketsiz",
+                "manyetik"
+              ],
+              "explanation": "Kabin ve içindeki tüm nesneler aynı ivmeyle düştüğünden birbirlerine göre ağırlıksız görünürler."
+            },
+            {
+              "type": "match",
+              "question": "Genel göreliliğe giden temel kavramları karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Eşdeğerlik ilkesi",
+                  "İvme ile kütleçekiminin yerel olarak ayırt edilememesi"
+                ],
+                [
+                  "Serbest düşüş",
+                  "Yalnızca kütleçekimi etkisindeki ağırlıksız hareket"
+                ],
+                [
+                  "Özel Görelilik",
+                  "Sabit hızlı çerçeveler ve ışık hızının sabitliği"
+                ],
+                [
+                  "Genel Görelilik",
+                  "İvme ve kütleçekimini kapsayan uzay-zaman kuramı"
+                ]
+              ],
+              "explanation": "Genel görelilik, özel göreliliği ivmeli hareketi ve kütleçekimini içerecek biçimde genişletir."
+            },
+            {
+              "type": "choice",
+              "question": "2. Üniteden hatırlayalım: İkizler paradoksunda uzay yolculuğu yapan kardeşin Dünya'da kalandan farklı bir deneyim yaşamasının sebebi neydi?",
+              "answer": "Dönüş için ivmelenip hızını ve yönünü değiştirmesi",
+              "distractors": [
+                "Işık hızının uzayda yarıya düşmesi",
+                "Dünya'nın kendi ekseninde dönmeyi bırakması",
+                "Uzayda entropinin sıfır olması"
+              ],
+              "explanation": "Sabit hızlı hareket göreli olsa da ivmelenme (koltuğa bastırma hissi) kabin içinden hissedilebilen gerçek bir fiziksel farktır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Einstein'ın eşdeğerlik ilkesi kısaca ne söyler?",
+              "back": "Penceresiz bir kabinde duran bir gözlemci, kütleçekimi altında durmakla uzayda aynı ivmeyle yukarı hızlanmayı yerel deneylerle ayırt edemez."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Bükülen Uzay-Zaman Örtüsü ve Işığın Bükülmesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kütleçekimi bir kuvvet değil, geometridir",
+              "body": "Newton, kütleçekimini iki cisim arasındaki görünmez bir çekme kuvveti saymıştı. Genel göreliliğe göre ise **kütle, uzay-zaman dokusunu büker**; diğer cisimler de bu bükülmüş geometride en düz yolları izler. Tıpkı gergin bir trambolinin ortasına konan ağır bowling topunun yüzeyi çökertip yuvarlanan bilyenin yolunu saptırması gibi!",
+              "example": "Dünya, Güneş tarafından görünmez bir iple çekilmez; Güneş'in büktüğü uzay-zaman geometrisinde doğal yörüngesini izler."
+            },
+            {
+              "type": "choice",
+              "question": "Genel görelilikte trambolin üzerindeki ağır top ve etrafında dönen bilye benzetmesinde gergin trambolin örtüsü neyi temsil eder?",
+              "answer": "Uzay-zaman dokusunu",
+              "distractors": [
+                "Elektromanyetik tayfı",
+                "Atmosferdeki hava basıncını",
+                "Atomun enerji basamaklarını"
+              ],
+              "explanation": "Benzetmede ağır top büyük kütleyi (örneğin Güneş'i), çöküntülü gergin örtü ise bükülen uzay-zaman dokusunu temsil eder."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Genel göreliliğe göre kütle, uzay-zamanın nasıl büküleceğini söyler; uzay-zaman da maddenin nasıl hareket edeceğini belirler.",
+              "answer": true,
+              "explanation": "Fizikçi John Wheeler'ın meşhur özeti budur: madde uzay-zamanı büker, bükülmüş uzay-zaman da madde ve ışığa yol gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Newton ve Einstein'ın kütleçekimi bakış açılarını doğru özelliklerle eşleştir.",
+              "pairs": [
+                [
+                  "Newton kütleçekimi",
+                  "Kütleler arasında anlık işleyen çekme kuvveti"
+                ],
+                [
+                  "Einstein genel göreliliği",
+                  "Kütlenin uzay-zaman dokusunu bükmesi"
+                ],
+                [
+                  "Kütleçekimsel mercekleme",
+                  "Dev galaksilerin arka plandaki ışığı mercek gibi bükmesi"
+                ],
+                [
+                  "1919 Güneş tutulması",
+                  "Güneş yakınından geçen yıldız ışığının büküldüğünün kanıtı"
+                ]
+              ],
+              "explanation": "1919'da Arthur Eddington'ın Güneş tutulması gözlemi, Einstein'ın öngördüğü ışık bükülmesini doğrulayarak genel göreliliği tüm dünyaya kanıtladı."
+            },
+            {
+              "type": "info",
+              "title": "1919 Güneş tutulması ve kozmik mercekler",
+              "body": "Güneş'in güçlü kütlesi yakınından geçen uzak yıldız ışığını büktüğü için, 1919 tam Güneş tutulmasında Güneş'in kenarındaki yıldızlar gerçek konumlarından hafifçe kaymış göründü. Çok daha büyük ölçekte dev galaksi kümeleri, arkalarındaki uzak galaksilerin ışığını bükerek **kütleçekimsel mercek** gibi büyütür ve yaylara dönüştürür.",
+              "example": "Uzay teleskoplarında dev galaksilerin çevresinde görülen parlak ışık halkaları (Einstein halkaları) kütleçekimsel merceklemenin ürünüdür."
+            },
+            {
+              "type": "choice",
+              "question": "1919 tam Güneş tutulmasında gökbilimcilerin genel göreliliği doğrulamak için gözlemlediği olay neydi?",
+              "answer": "Güneş'in kenarından geçen uzak yıldız ışığının bükülerek yıldızların konumunun kaymış görünmesi",
+              "distractors": [
+                "Ay'ın kütlesinin tutulma sırasında yarıya inmesi",
+                "Güneş ışığının boşlukta hızının iki katına çıkması",
+                "Tutulma anında Dünya'da entropinin tersine dönmesi"
+              ],
+              "explanation": "Güneş karardığında kenarındaki yıldızlar görünür hâle geldi ve konumlarındaki kayma tam Einstein'ın hesapladığı değer çıktı."
+            },
+            {
+              "type": "order",
+              "question": "Aşağıdaki gök cisimlerini çevrelerindeki uzay-zamanı bükme şiddetine göre en azdan en çoğa doğru sırala.",
+              "items": [
+                "Küçük bir asteroit",
+                "Dünya",
+                "Güneş",
+                "Aşırı yoğun bir nötron yıldızı"
+              ],
+              "explanation": "Kütle ve yoğunluk arttıkça uzay-zamanın bükülmesi şiddetlenir; nötron yıldızları Güneş'ten bile ağır kütleyi şehir boyutuna sıkıştırır."
+            },
+            {
+              "type": "fill",
+              "text": "Dev bir galaksi kümesinin arkasındaki uzak bir galaksiden gelen ışığı büküp büyütmesine {{kütleçekimsel mercekleme}} denir; bu olay ışığın bükülen {{uzay-zaman}} boyunca ilerlediğini kanıtlar.",
+              "distractors": [
+                "fotoelektrik etki",
+                "hava akımı",
+                "ısı iletimi"
+              ],
+              "explanation": "Kütleçekimsel mercekleme, gökbilimcilerin normalde göremeyeceğimiz kadar uzak galaksileri incelemesini sağlayan doğal bir uzay teleskobudur."
+            },
+            {
+              "type": "multi",
+              "question": "Genel görelilikte uzay-zaman ve ışık hakkında hangileri doğrudur?",
+              "answers": [
+                "Kütlesiz olmasına rağmen ışık da bükülmüş uzay-zamanı izlediği için sapar.",
+                "Kütle ne kadar büyük ve yoğunsa uzay-zaman bükülmesi o kadar güçlü olur.",
+                "1919 Güneş tutulması gözlemleri kuramın ilk büyük deneysel zaferidir."
+              ],
+              "distractors": [
+                "Uzay-zaman bükülmesi yalnızca Dünya üzerinde geçerlidir.",
+                "Işığın bükülmesi, fotonların yavaşlayıp durmasından kaynaklanır."
+              ],
+              "explanation": "Işık yerel olarak hep $c$ hızıyla gider; ancak izlediği uzay-zaman dokusu büyük kütleler tarafından büküldüğü için yolu eğrilir."
+            },
+            {
+              "type": "type",
+              "question": "Genel görelilikte kütlenin bükerek kütleçekimini oluşturduğu, üç boyutlu uzay ile zamanın birleşimi olan dört boyutlu doku nedir?",
+              "answer": "uzay-zaman",
+              "accept": [
+                "Uzay-zaman",
+                "uzay zaman",
+                "Uzay zaman",
+                "uzayzaman"
+              ],
+              "explanation": "Görelilik kuramında uzay ve zaman birbirinden ayrı değil, tek bir dört boyutlu uzay-zaman dokusudur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Genel göreliliğe göre gezegenler Güneş etrafında neden yörüngede döner?",
+              "back": "Güneş'in büyük kütlesi çevresindeki uzay-zaman dokusunu büker; gezegenler de bu bükülmüş geometride en doğal yollarını (jeodezikleri) izler."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kara Delikler ve Olay Ufku",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Işığın bile kaçamadığı bölge",
+              "body": "Güneş'ten çok daha ağır bir yıldız yakıtını tükettiğinde kendi çekimine dayanamayıp içine çöker. Madde o kadar küçük bir hacme sıkışır ki uzay-zaman bükülmesi aşırı şiddetlenir ve belirli bir sınırdan sonra **ışık bile kaçamaz**. Bu olağanüstü gök cismine **kara delik** denir.",
+              "example": "Samanyolu galaksimizin merkezinde Güneş'in yaklaşık 4 milyon katı kütleye sahip dev bir kara delik (Sagittarius A*) bulunur."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kara deliğin çevresinde, içeri giren maddenin ve ışığın artık geri dönemediği sınıra ne ad verilir?",
+              "answer": "Olay ufku",
+              "distractors": [
+                "Eşik frekansı",
+                "Isıl denge sınırı",
+                "Elektromanyetik tayf"
+              ],
+              "explanation": "Olay ufku, kara delik çevresindeki geri dönüşü olmayan sınırdır; bu sınırın içinden dışarıya ışık ya da bilgi çıkamaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Güneş aniden aynı kütleye sahip bir kara deliğe dönüşseydi, Dünya bir elektrik süpürgesi gibi hemen içine çekilip yutulurdu.",
+              "answer": false,
+              "explanation": "Kara delikler elektrik süpürgesi değildir! Kütle değişmediği için Dünya'nın uzaklığındaki kütleçekimi aynı kalır ve Dünya yörüngesinde dönmeye devam ederdi (yalnızca karanlık ve soğuk olurdu)."
+            },
+            {
+              "type": "match",
+              "question": "Kara deliklerle ilgili kavramları doğru açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Olay ufku",
+                  "Işığın bile dışarı çıkamadığı geri dönüşsüz sınır"
+                ],
+                [
+                  "Schwarzschild yarıçapı",
+                  "Olay ufkunun merkezden olan uzaklığı"
+                ],
+                [
+                  "Kütleçekimsel zaman yavaşlaması",
+                  "Kara deliğe yaklaştıkça dış gözlemciye göre saatin yavaşlaması"
+                ],
+                [
+                  "Yığılma diski",
+                  "Kara deliğin çevresinde dönerek ısınıp parlayan gaz halkası"
+                ]
+              ],
+              "explanation": "Kara deliğin kendisi ışık yaymasa da çevresinde sürtünerek aşırı ısınan yığılma diski çok parlak ışıma yapar; teleskoplar bu sayede onu görüntüler."
+            },
+            {
+              "type": "info",
+              "title": "Kütleçekimi zamanı da yavaşlatır",
+              "body": "Genel göreliliğin en çarpıcı öngörülerinden biri **kütleçekimsel zaman genişlemesidir**: güçlü kütleçekimi alanında zaman, uzaktaki zayıf çekimli bölgeye göre daha yavaş akar. Bir kara deliğin olay ufkuna yaklaşan bir astronotun saati, uzaktan izleyen gözlemciye göre giderek yavaşlar ve ufukta neredeyse durmuş gibi görünür.",
+              "example": "Olay ufku yarıçapı kütleyle doğru orantılıdır: 1 Güneş kütlesi için yaklaşık $3\\text{ km}$, 2 Güneş kütlesi için $6\\text{ km}$'dir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir kara deliğin olay ufkuna doğru yaklaşan bir saati çok uzaktan teleskopla izleyen gözlemci ne görür?",
+              "answer": "Saatin gittikçe daha yavaş işlediğini",
+              "distractors": [
+                "Saatin sonsuz hızla ileri sardığını",
+                "Saatin yerçekiminden hiç etkilenmediğini",
+                "Saatin geri doğru çalışmaya başladığını"
+              ],
+              "explanation": "Kütleçekimi güçlendikçe uzaktaki gözlemciye göre zamanın akışı belirgin biçimde yavaşlar."
+            },
+            {
+              "type": "number",
+              "question": "Bir kara deliğin olay ufku yarıçapı kütlesiyle doğru orantılıdır. $1$ Güneş kütlesi için bu yarıçap yaklaşık $3\\text{ km}$ olduğuna göre, $10$ Güneş kütleli bir kara deliğin olay ufku yarıçapı kaç kilometre olur?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "km",
+              "hint": "Kütle 10 katına çıkınca olay ufku yarıçapı da 10 katına çıkar.",
+              "solution": "1. $1$ Güneş kütlesi $\\to 3\\text{ km}$\n2. $10$ Güneş kütlesi $\\to 10 \\cdot 3 = 30\\text{ km}$",
+              "explanation": "Schwarzschild yarıçapı kütleyle doğrudan orantılıdır; $10$ Güneş kütleli bir yıldız yalnızca $30\\text{ km}$ yarıçaplı bir küreye sıkıştığında kara deliğe dönüşür."
+            },
+            {
+              "type": "fill",
+              "text": "Çok ağır bir yıldız yakıtını tüketip içine çöktüğünde oluşan ve {{olay ufku}} içinden ışığın bile kaçamadığı gök cismine {{kara delik}} denir.",
+              "distractors": [
+                "kuyruklu yıldız",
+                "atmosfer",
+                "bulutsu"
+              ],
+              "explanation": "Olay ufku bir katı yüzey değil, uzay-zamandaki geri dönüşsüz geometrik sınırdır."
+            },
+            {
+              "type": "multi",
+              "question": "Kara delikler hakkında bilimsel olarak doğru olan ifadeleri seç.",
+              "answers": [
+                "Yeterince uzakta, aynı kütleli sıradan bir yıldızla aynı kütleçekimini uygularlar.",
+                "Çevrelerindeki aşırı ısınmış gaz diski ve ışık bükülmesi sayesinde gözlemlenebilirler.",
+                "Yakınlarında zaman, uzaktaki boşluğa kıyasla daha yavaş akar."
+              ],
+              "distractors": [
+                "Evrendeki tüm gezegenleri anında içine çeken dev süpürgelerdir.",
+                "Kütleleri sıfırdır ve yalnızca boşluktan oluşurlar."
+              ],
+              "explanation": "Kara delikler çok yoğun kütlelerdir; uzak mesafeden normal yıldız gibi çekerler ve doğrudan ışık yaymasalar da çevrelerindeki etkilerle tespit edilirler."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlayalım: Bir kara deliğin hemen arkasındaki yıldızların ışığının halka gibi bükülerek görünmesi hangi genel görelilik etkisidir?",
+              "answer": "Kütleçekimsel mercekleme",
+              "distractors": [
+                "Isıl genleşme",
+                "Fotoelektrik etki",
+                "Ses yankılanması"
+              ],
+              "explanation": "Kara delik gibi aşırı yoğun kütleler arkalarındaki ışığı güçlü biçimde bükerek belirgin kütleçekimsel mercekleme oluşturur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kara deliğin olay ufku neyi ifade eder?",
+              "back": "Kara deliğin çevresinde, içine geçildikten sonra ışığın dahi dışarı kaçamadığı geri dönüşsüz uzay-zaman sınırıdır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Günlük Hayatta Görelilik: GPS Uyduları",
+          "context": "Telefonundaki harita uygulaması, yerden yaklaşık 20 000 km yükseklikte saniyede yaklaşık 3,9 km hızla dönen GPS uydularından gelen radyo sinyallerinin varış sürelerini ölçer. Sinyaller ışık hızıyla ($300\\,000\\text{ km/s}$) geldiği için, uydudaki atom saatlerinde saniyenin milyonda biri (1 mikrosaniye) kadarlık bir kayma bile konumda yaklaşık 300 metrelik hataya yol açar.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "GPS uydusunda iki görelilik etkisi yarışır",
+              "body": "GPS uydularındaki atom saatleri Dünya'daki saatlerle tam aynı hızda işlemez; iki görelilik etkisi zıt yönde çalışır:\n- **Özel görelilik** (uydunun yüksek hızı): Saati günde $7\\text{ mikrosaniye}$ **yavaşlatır**.\n- **Genel görelilik** (yüksekte daha zayıf kütleçekimi): Saati günde $45\\text{ mikrosaniye}$ **hızlandırır**.",
+              "example": "Genel görelilik etkisi özel görelilik etkisinden daha baskın çıkar; uydu saati yer saatine göre her gün ileri gider!"
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre GPS uydu saati, iki görelilik etkisinin birleşimi sonucunda yerdeki saate göre her gün net kaç mikrosaniye ileri gider?",
+              "answer": 38,
+              "tolerance": 0,
+              "unit": "mikrosaniye",
+              "hint": "Grafikteki 'Net Fark' sütununu oku ($+45 - 7$).",
+              "solution": "1. Genel görelilik (hızlanma): $+45\\text{ mikrosaniye/gün}$\n2. Özel görelilik (yavaşlama): $-7\\text{ mikrosaniye/gün}$\n3. Net fark: $45 - 7 = 38\\text{ mikrosaniye/gün}$",
+              "explanation": "Kütleçekiminin zayıflamasından gelen $+45$ mikrosaniyelik hızlanma, hızdan gelen $-7$ mikrosaniyelik yavaşlamayı aşar ve net $+38$ mikrosaniye fark oluşur.",
+              "chart": {
+                "type": "bar",
+                "title": "GPS Uydusunda Günlük Zaman Sapması (mikrosaniye/gün)",
+                "labels": [
+                  "Özel Görelilik (Hız)",
+                  "Genel Görelilik (Çekim)",
+                  "Net Fark"
+                ],
+                "values": [
+                  -7,
+                  45,
+                  38
+                ],
+                "x": "Görelilik Etkisi",
+                "y": "Günlük Sapma (μs)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "GPS sisteminde görelilik düzeltmeleri yapılmasaydı konum doğruluğu hiç etkilenmezdi, çünkü mikrosaniye çok küçük bir süredir.",
+              "answer": false,
+              "explanation": "Işık 1 mikrosaniyede 300 metre yol alır! Günde 38 mikrosaniyelik sapma, her gün yaklaşık 11 km konum hatası birikmesine neden olur."
+            },
+            {
+              "type": "categorize",
+              "question": "GPS uydu saati üzerindeki fiziksel etkenleri saati yavaşlatan ve saati hızlandıran etkenler olarak ayır.",
+              "categories": [
+                {
+                  "name": "Saati yavaşlatır",
+                  "items": [
+                    "Uydunun yörüngedeki yüksek hızı",
+                    "Özel görelilik zaman genişlemesi",
+                    "Daha güçlü kütleçekimi (Dünya yüzeyine inmek)"
+                  ]
+                },
+                {
+                  "name": "Saati hızlandırır",
+                  "items": [
+                    "20 000 km yükseklikteki zayıf kütleçekimi",
+                    "Genel görelilik kütleçekimsel zaman farkı",
+                    "Dünya'nın kütleçekim çukurundan uzaklaşmak"
+                  ]
+                }
+              ],
+              "explanation": "Yüksek hız ve güçlü kütleçekimi saatleri yavaşlatır; yüksek irtifadaki daha zayıf kütleçekimi ise yer saatine göre saati hızlandırır."
+            },
+            {
+              "type": "info",
+              "title": "Cebindeki görelilik laboratuvarı",
+              "body": "GPS uydularının saatleri Dünya'dan fırlatılmadan önce bu günlük $+38\\text{ mikrosaniyelik}$ kaymayı tam telafi edecek şekilde hafifçe yavaş ayarlanır. Bu görelilik düzeltmesi olmasaydı harita uygulaman her gün yaklaşık **$11\\text{ km}$** daha fazla sapar ve bir hafta içinde kullanılmaz hâle gelirdi!",
+              "example": "Navigasyonla yol tarifi her açtığında hem Özel hem Genel Görelilik denklemleri arka planda senin için çalışır."
+            },
+            {
+              "type": "number",
+              "question": "Görelilik düzeltmesi kapatılan bir GPS sistemi her gün yaklaşık $11\\text{ km}$ ek konum hatası biriktiriyor. Bu durumda $3$ gün sonunda toplam konum hatası kaç kilometreye ulaşır?",
+              "answer": 33,
+              "tolerance": 0,
+              "unit": "km",
+              "hint": "Günlük hatayı gün sayısıyla çarp: $11 \\cdot 3$.",
+              "solution": "1. Günlük konum hatası: $11\\text{ km/gün}$\n2. 3 günlük toplam hata: $11 \\cdot 3 = 33\\text{ km}$",
+              "explanation": "Saniyenin milyonda biri gibi minik görünen zaman farkları ışık hızıyla çarpıldığında kilometrelerce navigasyon hatasına dönüşür."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka metnine göre GPS uydusunun gönderdiği sinyalde $1\\text{ mikrosaniye}$ zaman hatası yaklaşık $300\\text{ m}$ konum hatasına yol açar. Bunun sebebi nedir?",
+              "answer": "Radyo sinyallerinin ışık hızıyla ($300\\,000\\text{ km/s}$) ilerlemesi",
+              "distractors": [
+                "Sinyallerin ses hızıyla ilerlemesi",
+                "Uyduların atmosfer sürtünmesiyle durması",
+                "Telefon pilinin sinyal hızını değiştirmesi"
+              ],
+              "explanation": "Konum hesabı $\\text{Mesafe} = c \\cdot t$ bağıntısıyla yapılır; $c$ çok büyük olduğundan minik bir $t$ hatası yüzlerce metre sapma yaratır."
+            },
+            {
+              "type": "fill",
+              "text": "GPS uydularında hızlı hareketten doğan {{özel görelilik}} saati yavaşlatırken, yüksekteki zayıf çekimden doğan {{genel görelilik}} saati daha fazla hızlandırır.",
+              "distractors": [
+                "termodinamik",
+                "sürtünme kuvveti",
+                "fotoelektrik etki"
+              ],
+              "explanation": "GPS, özel ve genel göreliliğin aynı cihaz içinde birlikte ve günlük olarak test edildiği en ünlü teknolojidir."
+            },
+            {
+              "type": "build",
+              "question": "GPS uydusunda günlük net zaman farkını (mikrosaniye cinsinden) veren hesabı kur.",
+              "answer": [
+                "$+45$",
+                "$-$",
+                "$7$",
+                "$=$",
+                "$+38$"
+              ],
+              "distractors": [
+                "$+$",
+                "$+52$"
+              ],
+              "explanation": "Genel görelilikten gelen $+45\\text{ mikrosaniye}$ hızlanmadan özel görelilikten gelen $7\\text{ mikrosaniye}$ yavaşlama çıkarılınca net $+38\\text{ mikrosaniye}$ elde edilir."
+            },
+            {
+              "type": "multi",
+              "question": "2. ve 3. Üniteleri birleştirerek düşün: Görelilik kuramının gerçek hayatta doğrulanan sonuçları hangileridir?",
+              "answers": [
+                "GPS uydu saatlerinin görelilik düzeltmesine ihtiyaç duyması",
+                "1919 Güneş tutulmasında yıldız ışığının büküldüğünün görülmesi",
+                "Güneş'in $E = m \\cdot c^2$ ile kütle farkını enerjiye çevirerek parlaması"
+              ],
+              "distractors": [
+                "Işık hızının boşlukta gözlemciye göre iki katına çıkabilmesi",
+                "Kara deliklerin uzaktaki tüm gezegenleri anında yutması"
+              ],
+              "explanation": "Görelilik yalnızca soyut bir kuram değil; GPS, astronomi gözlemleri ve nükleer enerji süreçleriyle her gün doğrulanan bir bilimdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "GPS uydularındaki saatler neden Dünya'daki saatlerden günde 38 mikrosaniye ileri gider?",
+              "back": "Zayıf kütleçekimi saati $+45$ mikrosaniye hızlandırır, uydu hızı $-7$ mikrosaniye yavaşlatır; net fark $+38$ mikrosaniyedir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Fotonlar, Atom ve Dalga-Parçacık İkiliği",
+      "description": "Enerji paketleri olarak fotonlar, fotoelektrik etki, Bohr'un enerji basamakları, madde dalgaları ve ünlü çift yarık deneyi.",
+      "emoji": "⚛️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Fotonlar ve Fotoelektrik Etki",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Işık enerji paketlerinden oluşur: Foton",
+              "body": "1900'de Max Planck enerjinin kesikli paketler hâlinde aktarıldığını öne sürdü. 1905'te Einstein, ışığın **foton** denen enerji paketlerinden oluştuğunu açıkladı. Tek bir fotonun enerjisi ışığın frekansı ($f$) ile doğru orantılıdır:\n\n$$E = h \\cdot f$$\n\nBurada $h$ çok küçük bir doğa sabiti olan **Planck sabitidir**.",
+              "example": "Mor ışığın frekansı kırmızı ışıktan yüksek olduğu için tek bir mor foton, tek bir kırmızı fotondan daha fazla enerji taşır."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre eşik enerjisi $2,2\\text{ eV}$ olan bu metal yüzeyinden elektron koparabilen en düşük enerjili ışık rengi hangisidir?",
+              "answer": "Yeşil",
+              "distractors": [
+                "Kırmızı",
+                "Sarı",
+                "Mor"
+              ],
+              "explanation": "Kırmızı ($1,8\\text{ eV}$) ve sarı ($2,1\\text{ eV}$) metalin $2,2\\text{ eV}$ eşiğinin altında kalır; eşiği geçen ilk (en düşük enerjili) renk $2,3\\text{ eV}$ ile yeşildir.",
+              "chart": {
+                "type": "line",
+                "title": "Işık Rengine Göre Foton Enerjisi ve Metal Eşiği (eV)",
+                "labels": [
+                  "Kırmızı",
+                  "Sarı",
+                  "Yeşil",
+                  "Mavi",
+                  "Mor"
+                ],
+                "series": [
+                  {
+                    "name": "Foton enerjisi",
+                    "values": [
+                      1.8,
+                      2.1,
+                      2.3,
+                      2.7,
+                      3.1
+                    ]
+                  },
+                  {
+                    "name": "Metal eşik enerjisi",
+                    "values": [
+                      2.2,
+                      2.2,
+                      2.2,
+                      2.2,
+                      2.2
+                    ]
+                  }
+                ],
+                "x": "Işık Rengi",
+                "y": "Enerji (eV)"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Fotoelektrik etkide, eşik enerjisinin altında kalan kırmızı ışığın parlaklığını (şiddetini) 10 kat artırmak metalden elektron kopmasını başlatır.",
+              "answer": false,
+              "explanation": "Parlaklığı artırmak yalnızca daha fazla kırmızı foton gönderir; ama tek bir fotonun enerjisi eşiği aşmadığı sürece hiçbir elektron kopmaz."
+            },
+            {
+              "type": "build",
+              "question": "Tek bir fotonun enerjisini frekansına bağlayan Planck-Einstein formülünü kur.",
+              "answer": [
+                "$E$",
+                "=",
+                "$h$",
+                "$\\cdot$",
+                "$f$"
+              ],
+              "distractors": [
+                "$\\div$",
+                "+"
+              ],
+              "explanation": "Bir fotonun enerjisi ($E$), Planck sabiti ($h$) ile ışığın frekansının ($f$) çarpımına eşittir."
+            },
+            {
+              "type": "info",
+              "title": "Neden kırmızı yetmez de mor koparır?",
+              "body": "Bir metalden elektron koparabilmek (**fotoelektrik etki**) için tek bir fotonun enerjisi metalin **eşik enerjisini** aşmalıdır. Bunu bir otomat makinesine benzet: 10 TL'lik bir ürüne yalnızca 10 TL'lik madeni para kabul ediliyorsa, binlerce 5 TL'lik atsan da ürün düşmez! Güneş panelleri ve otomatik kapı sensörleri bu ilkeyle çalışır.",
+              "example": "Eşik aşılınca ışığın parlaklığını artırmak kopan elektron sayısını artırır; frekansı artırmak ise kopan elektronların hızını artırır."
+            },
+            {
+              "type": "number",
+              "question": "Foton enerjisi frekansla doğru orantılıdır ($E = h \\cdot f$). Frekansı $f$ olan bir fotonun enerjisi $2\\text{ eV}$ ise, frekansı $3f$ olan bir fotonun enerjisi kaç elektronvolt (eV) olur?",
+              "answer": 6,
+              "tolerance": 0,
+              "unit": "eV",
+              "hint": "Frekans 3 katına çıkarsa foton enerjisi de 3 katına çıkar.",
+              "solution": "1. $E = h \\cdot f = 2\\text{ eV}$\n2. Yeni frekans $3f \\implies E_{\\text{yeni}} = h \\cdot (3f) = 3 \\cdot (h \\cdot f)$\n3. $E_{\\text{yeni}} = 3 \\cdot 2 = 6\\text{ eV}$",
+              "explanation": "Planck sabiti $h$ değişmediğinden frekansı 3 katına çıkarmak foton başına enerjiyi 3 katına çıkarır."
+            },
+            {
+              "type": "match",
+              "question": "Fotoelektrik etkideki temel kavramları etkileriyle eşleştir.",
+              "pairs": [
+                [
+                  "Foton",
+                  "Işığın $E = h \\cdot f$ enerjili temel paketi"
+                ],
+                [
+                  "Eşik enerjisi",
+                  "Metalden elektron koparmak için gereken en az enerji"
+                ],
+                [
+                  "Işık frekansını artırmak",
+                  "Foton başına enerjiyi artırmak"
+                ],
+                [
+                  "Eşik üstü ışıkta parlaklığı artırmak",
+                  "Saniyede kopan elektron sayısını artırmak"
+                ]
+              ],
+              "explanation": "Frekans tek tek fotonların enerjisini belirlerken, ışık şiddeti (parlaklık) gönderilen foton sayısını belirler."
+            },
+            {
+              "type": "fill",
+              "text": "Fotoelektrik etki, ışığın yalnızca sürekli bir dalga değil, {{foton}} adı verilen kesikli enerji paketleri hâlinde davrandığını kanıtlar; her paketin enerjisi ışığın {{frekansına}} bağlıdır.",
+              "distractors": [
+                "proton",
+                "sıcaklığına",
+                "kütlesine"
+              ],
+              "explanation": "Einstein, fotoelektrik etkiyi foton kavramıyla açıkladığı çalışmasıyla 1921 Nobel Fizik Ödülü'nü kazanmıştır."
+            },
+            {
+              "type": "multi",
+              "question": "Fotoelektrik etki ve fotonlar hakkında aşağıdakilerden hangileri doğrudur?",
+              "answers": [
+                "Güneş panellerinin elektrik üretmesinde temel rol oynar.",
+                "Klasik dalga kuramı, neden eşik frekansı olduğunu açıklayamamıştır.",
+                "Mor fotonun enerjisi kırmızı fotonun enerjisinden yüksektir."
+              ],
+              "distractors": [
+                "Işığın parlaklığı artınca tek bir fotonun frekansı da artar.",
+                "Fotonlar yalnızca radyo dalgalarında bulunur, görünür ışıkta yoktur."
+              ],
+              "explanation": "Fotoelektrik etki, kuantum devriminin en somut deneysel kanıtlarından biridir ve modern sensörlerin temelidir."
+            },
+            {
+              "type": "choice",
+              "question": "1. Üniteden hatırlayalım: Mor fotonun kırmızı fotondan daha yüksek enerjili olmasının dalga boyuyla ilişkisi nedir?",
+              "answer": "Mor ışığın dalga boyu daha kısa, dolayısıyla frekansı daha yüksektir.",
+              "distractors": [
+                "Mor ışığın dalga boyu daha uzun ve hızı daha yüksektir.",
+                "Kırmızı ışığın boşluktaki hızı daha düşüktür.",
+                "Dalga boyu ile frekans arasında hiçbir ilişki yoktur."
+              ],
+              "explanation": "$c = \\lambda \\cdot f$ olduğu için dalga boyu kısaldıkça frekans artar; $E = h \\cdot f$ gereği foton enerjisi de yükselir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Fotoelektrik etkide kırmızı ışık parlak olsa bile neden bazen hiç elektron koparamaz?",
+              "back": "Çünkü elektron koparmak tek bir fotonun enerjisine bağlıdır; kırmızı fotonun enerjisi metalin eşik enerjisinden küçükse sayıca çok olması yetmez."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Bohr Atomu ve Kesikli Enerji Basamakları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Atomun merdiven basamakları",
+              "body": "Klasik fiziğe göre çekirdek etrafında dönen bir elektron sürekli enerji kaybedip saniyenin milyarda birinde çekirdeğe düşmeliydi! 1913'te Niels Bohr bu krizi çözdü: Atomdaki elektronlar her yerde bulunamaz; yalnızca belirli **kesikli enerji basamaklarında** (seviyelerinde) durabilir — tıpkı bir merdivenin basamakları gibi, iki basamak arasında havada kalamazlar.",
+              "example": "Elektron bir alt basamaktan üst basamağa çıkmak için tam aradaki fark kadar enerji soğurmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bohr atom modeline göre bir elektron atom içinde hangi enerjilere sahip olabilir?",
+              "answer": "Yalnızca belirli, kesikli enerji basamaklarının değerlerine",
+              "distractors": [
+                "Sıfırdan sonsuza kadar kesintisiz her enerji değerine",
+                "Yalnızca dışarıdan ısıtıldığında sahip olduğu sıcaklığa",
+                "Çekirdeğin içine düşerken kazandığı rastgele değerlere"
+              ],
+              "explanation": "Atomdaki enerji seviyeleri kuantumludur (kesiklidir); elektron iki seviye arasındaki ara değerlerde bulunamaz."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir elektron yüksek bir enerji basamağından daha düşük bir enerji basamağına indiğinde, iki basamak arasındaki fark kadar enerjiye sahip bir foton yayar.",
+              "answer": true,
+              "explanation": "Enerjinin korunumu gereği elektronun kaybettiği enerji farkı $\\Delta E = E_{\\text{üst}} - E_{\\text{alt}}$ tek bir foton olarak dışarı salınır."
+            },
+            {
+              "type": "number",
+              "question": "Bir atomda üst enerji basamağı $5\\text{ eV}$, alt enerji basamağı $2\\text{ eV}$ olsun. Elektron üst basamaktan alt basamağa indiğinde yayılan fotonun enerjisi kaç elektronvolt (eV) olur?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "eV",
+              "hint": "Yayılan fotonun enerjisi iki basamak arasındaki farktır: $E_{\\text{üst}} - E_{\\text{alt}}$.",
+              "solution": "1. $\\Delta E = E_{\\text{üst}} - E_{\\text{alt}}$\n2. $\\Delta E = 5 - 2 = 3\\text{ eV}$",
+              "explanation": "Yayılan foton, elektronun iki basamak arasında kaybettiği $3\\text{ eV}$'lik enerji farkını taşır."
+            },
+            {
+              "type": "info",
+              "title": "Neon ışıkları ve elementlerin parmak izi",
+              "body": "Her elementin kendine özgü bir enerji basamağı düzeni vardır. Elektrikle uyarılan gaz atomları alt basamağa inerken yalnızca belirli renklerde foton yayar: **neon** tabelalar turuncu-kırmızı, **sodyum** sokak lambaları sarı parlar. Bu parlak çizgiler elementlerin **ışık parmak izidir**; gökbilimciler milyarlarca ışık yılı uzaktaki yıldızların bile hangi elementlerden oluştuğunu bu çizgilerden okur!",
+              "example": "Helyum elementi Dünya'da bulunmadan önce, Güneş ışığındaki özel çizgi tayfı sayesinde keşfedildi."
+            },
+            {
+              "type": "order",
+              "question": "Bir neon lambadaki atomun ışık yayma sürecini başlangıçtan sona doğru sırala.",
+              "items": [
+                "Elektrik akımı gaz atomundaki elektrona enerji verir.",
+                "Elektron daha yüksek bir enerji basamağına sıçrar.",
+                "Elektron kısa süre sonra daha düşük bir basamağa geri iner.",
+                "Basamak farkına eşit enerjide belirli renkte bir foton yayılır."
+              ],
+              "explanation": "Önce uyarılma (enerji alma) gerçekleşir; ardından elektron alt basamağa dönerken o elemente özgü renkte ışık fotonu salar."
+            },
+            {
+              "type": "match",
+              "question": "Atom spektrumu ve Bohr modeli kavramlarını örnekleriyle eşleştir.",
+              "pairs": [
+                [
+                  "Kesikli enerji basamağı",
+                  "Elektronun yalnızca belirli enerji seviyelerinde bulunması"
+                ],
+                [
+                  "Çizgi tayfı",
+                  "Her elemente özgü parlak renk çizgileri (parmak izi)"
+                ],
+                [
+                  "Foton soğurulması",
+                  "Elektronun ışık alarak üst basamağa çıkması"
+                ],
+                [
+                  "Foton yayılması",
+                  "Elektronun alt basamağa inerek ışık salması"
+                ]
+              ],
+              "explanation": "Soğurma ve yayılma birbirinin tersidir ve her ikisi de elementin benzersiz basamak aralıklarıyla sınırlıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Her elementin enerji basamakları farklı olduğundan yaydığı renk çizgileri o elementin {{parmak izi}} gibidir; gökbilimciler uzaktaki {{yıldızların}} bileşimini bu ışık çizgilerinden anlar.",
+              "distractors": [
+                "ağırlığı",
+                "rüzgarların",
+                "bulutların"
+              ],
+              "explanation": "Spektroskopi sayesinde elimizle dokunamadığımız yıldız ve galaksilerin kimyasal yapısını yüksek kesinlikle ölçebiliriz."
+            },
+            {
+              "type": "categorize",
+              "question": "Atomik süreçleri, foton soğurulması (enerji alma) ve foton yayılması (ışık salma) olarak sınıflandır.",
+              "categories": [
+                {
+                  "name": "Foton soğurulması",
+                  "items": [
+                    "Elektronun alt basamaktan üst basamağa çıkması",
+                    "Atomun uygun enerjili ışığı yutması",
+                    "Yıldız ışığında karanlık soğurma çizgileri oluşması"
+                  ]
+                },
+                {
+                  "name": "Foton yayılması",
+                  "items": [
+                    "Elektronun üst basamaktan alt basamağa inmesi",
+                    "Neon lambanın turuncu-kırmızı parlaması",
+                    "Sodyum lambasının karakteristik sarı ışık vermesi"
+                  ]
+                }
+              ],
+              "explanation": "Üst basamağa çıkış enerji soğurmayı, alt basamağa iniş ise enerji farkı kadar foton yaymayı gerektirir."
+            },
+            {
+              "type": "type",
+              "question": "Elektron bir üst enerji basamağından alt basamağa indiğinde yaydığı ışık paketine tek kelimeyle ne ad verilir?",
+              "answer": "foton",
+              "accept": [
+                "Foton"
+              ],
+              "explanation": "Enerji basamakları arasındaki geçişlerde alınan veya salınan ışık paketlerine foton denir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gökbilimciler milyarlarca kilometre uzaktaki bir yıldızda hangi elementlerin bulunduğunu nasıl anlar?",
+              "back": "Her elementin enerji basamakları benzersizdir; yıldızdan gelen ışığın çizgi tayfı incelenerek elementlerin ışık parmak izleri okunur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Elektronların Dalga Doğası: Madde Dalgaları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ya madde parçacıkları da dalgaysa?",
+              "body": "Işık hem dalga (girişim) hem parçacık (foton) gibi davranabiliyorsa, doğada bir simetri olabilir mi? 1924'te Louis de Broglie cüretkâr bir öneri sundu: Hareket eden elektronlar ve tüm parçacıklar da bir **dalga boyuna** sahiptir:\n\n$$\\lambda = \\frac{h}{p} = \\frac{h}{m \\cdot v}$$\n\nMomentum ($p = m \\cdot v$) büyüdükçe dalga boyu küçülür.",
+              "example": "Üç yıl sonra elektron demetlerinin tıpkı X-ışınları gibi kristallerden kırınıma uğradığı deneyle kanıtlandı!"
+            },
+            {
+              "type": "choice",
+              "question": "Louis de Broglie'nin madde dalgaları fikrine göre, aynı hızla giden bir elektron ile bir futbol topundan hangisinin dalga boyu daha büyüktür?",
+              "answer": "Elektronun (çünkü kütlesi çok daha küçüktür)",
+              "distractors": [
+                "Futbol topunun (çünkü boyutu daha büyüktür)",
+                "İkisinin dalga boyu mutlaka eşittir",
+                "Elektronların dalga boyu yoktur, yalnızca ışığın vardır"
+              ],
+              "explanation": "$\\lambda = \\frac{h}{m \\cdot v}$ bağıntısında kütle ($m$) paydadadır; elektronun kütlesi minik olduğu için dalga boyu ölçülebilir ölçektedir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Günlük hayatta yürürken kendi dalga özelliğimizi fark etmememizin nedeni, kütlenin çok büyük ve Planck sabiti $h$'nin çok küçük olması yüzünden dalga boyumuzun ölçülemeyecek kadar minik çıkmasıdır.",
+              "answer": true,
+              "explanation": "Yürüyen bir insanın de Broglie dalga boyu bir atom çekirdeğinden bile trilyonlarca kat küçüktür; bu yüzden makro cisimler saf parçacık gibi görünür."
+            },
+            {
+              "type": "match",
+              "question": "Dalga-parçacık ikiliğiyle ilgili kavramları karşılıklarıyla eşleştir.",
+              "pairs": [
+                [
+                  "de Broglie dalga boyu",
+                  "Hareketli parçacıklara eşlik eden $\\lambda = h/p$ dalgası"
+                ],
+                [
+                  "Momentum ($p$)",
+                  "Kütle ile hızın çarpımı ($m \\cdot v$)"
+                ],
+                [
+                  "Elektron mikroskobu",
+                  "Kısa dalga boylu elektronlarla virüs ve atom görüntüleme"
+                ],
+                [
+                  "Dalga-parçacık ikiliği",
+                  "Işık ve maddenin hem dalga hem parçacık özelliği sergilemesi"
+                ]
+              ],
+              "explanation": "Elektronlar hızlandırıldığında dalga boyları görünür ışıktan binlerce kat kısalır; elektron mikroskopları bu sayede çok yüksek çözünürlük sunar."
+            },
+            {
+              "type": "info",
+              "title": "Elektron mikroskopları nasıl bu kadar net görür?",
+              "body": "Bir mikroskop, kullandığı dalganın dalga boyundan çok daha küçük nesneleri net gösteremez. Görünür ışığın dalga boyu yaklaşık $500\\text{ nm}$ olduğundan sıradan optik mikroskoplar virüsleri seçemez. **Elektron mikroskopları** ise hızlandırılmış elektronların çok kısa madde dalga boyunu kullanarak virüsleri ve hatta atom dizilimlerini görüntüler!",
+              "example": "Biyoloji ve malzeme bilimindeki en keskin nano-görüntüler, elektronların dalga doğası sayesinde elde edilir."
+            },
+            {
+              "type": "number",
+              "question": "de Broglie formülüne göre ($\\lambda = \\frac{h}{m \\cdot v}$) hız arttıkça dalga boyu ters orantılı olarak kısalır. Bir elektronun dalga boyu $12\\text{ birim}$ iken hızı $3$ katına çıkarılırsa yeni dalga boyu kaç birim olur?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "birim",
+              "hint": "Hız 3 katına çıkınca dalga boyu 3'te 1'ine iner: $12 \\div 3$.",
+              "solution": "1. $\\lambda = \\frac{h}{m \\cdot v}$ olduğu için hız ile dalga boyu ters orantılıdır.\n2. Hız $3$ katına çıkınca $\\lambda_{\\text{yeni}} = \\frac{12}{3} = 4\\text{ birim}$",
+              "explanation": "Daha hızlı elektronların momentumu daha büyük, dolayısıyla dalga boyu daha kısadır; elektron mikroskopları bu yüzden elektronları yüksek voltajla hızlandırır."
+            },
+            {
+              "type": "multi",
+              "question": "Madde dalgaları ve elektron mikroskopları hakkında hangileri doğrudur?",
+              "answers": [
+                "Elektronlar uygun deneylerde dalga gibi kırınım ve girişim oluşturur.",
+                "Bir parçacığın hızı arttıkça de Broglie dalga boyu kısalır.",
+                "Elektron mikroskopları görünür ışık mikroskoplarından çok daha küçük yapıları gösterebilir."
+              ],
+              "distractors": [
+                "Yalnızca kütlesiz parçacıklar dalga özelliği gösterebilir.",
+                "Kütle arttıkça madde dalga boyu da büyür."
+              ],
+              "explanation": "Hem ışık hem madde ikili doğaya sahiptir; kütlesi küçük olan atom altı parçacıklarda dalga davranışı deneyle açıkça gözlenir."
+            },
+            {
+              "type": "fill",
+              "text": "de Broglie ilişkisine göre bir parçacığın {{momentumu}} arttıkça eşlik eden madde dalgasının {{dalga boyu}} kısalır.",
+              "distractors": [
+                "rengi",
+                "sıcaklığı",
+                "kütlesi"
+              ],
+              "explanation": "$\\lambda = h/p$ bağıntısı momentum ile dalga boyunun ters orantılı olduğunu gösterir."
+            },
+            {
+              "type": "order",
+              "question": "Hepsi aynı hızla hareket eden aşağıdaki nesneleri, de Broglie dalga boyu en büyükten en küçüğe doğru sırala.",
+              "items": [
+                "Elektron",
+                "Proton",
+                "Su molekülü",
+                "Futbol topu"
+              ],
+              "explanation": "Aynı hızda kütlesi en küçük olan elektronun dalga boyu en büyük, kütlesi dev olan futbol topunun dalga boyu en küçüktür."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlayalım: de Broglie'nin elektron dalgası fikri, Bohr atomundaki kesikli enerji basamaklarını nasıl anlamlı kılar?",
+              "answer": "Çekirdek etrafına yalnızca tam sayıda elektron dalgasının sığabildiği kararlı basamaklar izinli olur.",
+              "distractors": [
+                "Elektronlar dalga olunca çekirdeğin içine düşer.",
+                "Atomun kütlesi tamamen sıfıra iner.",
+                "Tüm elementler yalnızca aynı tek renkte ışık yayar."
+              ],
+              "explanation": "Tıpkı bir gitar telinde yalnızca belirli tam titreşim modlarının oluşabilmesi gibi, atomda da elektron dalgasının kendi üzerine tam oturduğu basamaklar kararlıdır!"
+            },
+            {
+              "type": "flashcard",
+              "front": "Elektron mikroskopları neden sıradan ışık mikroskoplarından çok daha küçük yapıları görebilir?",
+              "back": "Hızlandırılmış elektronların de Broglie dalga boyu görünür ışıktan binlerce kat daha kısadır; kısa dalga boyu çok daha yüksek çözünürlük sağlar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Ünlü Çift Yarık Deneyi Sezgisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bilyeler mi, su dalgaları mı?",
+              "body": "Önünde iki dar yarık bulunan bir levhaya küçük bilyeler atarsan arka ekranda yarıkların hizasında yalnızca **iki şerit** oluşur. Aynı yarıklara su dalgaları gönderirsen yarıkların arkasında dalgalar üst üste binip birbirini güçlendirir ve söndürür; ekranda çok sayıda aydınlık-karanlık şeritten oluşan bir **girişim deseni** belirir.",
+              "example": "Girişim deseni, bir olayın dalga doğasını kanıtlayan en belirgin imzadır."
+            },
+            {
+              "type": "choice",
+              "question": "İki dar yarıktan geçirilen su dalgalarının arka ekranda çoklu tepe ve çukur şeritleri oluşturmasına ne ad verilir?",
+              "answer": "Girişim deseni",
+              "distractors": [
+                "Zaman genişlemesi",
+                "Fotoelektrik eşik",
+                "Isıl denge"
+              ],
+              "explanation": "İki yarıktan çıkan dalgalar bazı noktalarda birbirini güçlendirir, bazı noktalarda sönümler; bu çok şeritli yapıya girişim deseni denir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Elektronlar çift yarığa teker teker gönderildiğinde bile uzun süre sonunda arka ekranda dalgalara özgü girişim deseni oluşur.",
+              "answer": true,
+              "explanation": "Her elektron ekrana tek bir nokta olarak çarpsa da binlerce elektron biriktiğinde aydınlık-karanlık girişim şeritleri ortaya çıkar."
+            },
+            {
+              "type": "categorize",
+              "question": "Çift yarık deneyindeki gözlemleri parçacık benzeri ve dalga benzeri davranış olarak sınıflandır.",
+              "categories": [
+                {
+                  "name": "Parçacık benzeri davranış",
+                  "items": [
+                    "Tek bir elektronun ekranda tek bir nokta bırakması",
+                    "Hangi yarıktan geçtiği izlenince yalnızca iki şerit oluşması",
+                    "Klasik bilyelerin yarık hizasında birikmesi"
+                  ]
+                },
+                {
+                  "name": "Dalga benzeri davranış",
+                  "items": [
+                    "İzleme yokken çoklu aydınlık-karanlık girişim şeritleri oluşması",
+                    "Olasılık genliklerinin birbirini güçlendirmesi veya sönümlemesi",
+                    "Tek elektronun iki yarıktan birden olasılık dalgası gibi geçmesi"
+                  ]
+                }
+              ],
+              "explanation": "Kuantum dünyasında elektron yol alırken olasılık dalgası gibi girişim yapar, ekranda tespit edilirken ise tek bir nokta olarak belirir."
+            },
+            {
+              "type": "info",
+              "title": "İzlersen desen kaybolur!",
+              "body": "Çift yarık deneyinin en akıl almaz anı şudur: Elektronun hangi yarıktan geçtiğini görmek için yarıkların yanına bir **dedektör** koyarsak, elektron artık iki yarıktan birden geçiyormuş gibi davranmaz. Arka ekrandaki girişim şeritleri anında **kaybolur** ve sıradan bilyeler gibi yalnızca **iki şerit** oluşur!",
+              "example": "Burada bilinci değil, fiziksel ölçüm etkileşimini kastediyoruz: hangi yol bilgisini almak dalga girişimini bozar."
+            },
+            {
+              "type": "choice",
+              "question": "Tek tek gönderilen elektronların hangi yarıktan geçtiğini belirleyen bir dedektör çalıştırıldığında arka ekranda ne gözlenir?",
+              "answer": "Girişim deseni kaybolur ve yarıkların karşısında yalnızca iki şerit oluşur.",
+              "distractors": [
+                "Girişim şeritlerinin sayısı iki katına çıkar.",
+                "Elektronlar yarıklardan hiç geçemez.",
+                "Elektronlar ışık hızını aşarak geri döner."
+              ],
+              "explanation": "Elektronun yolunu belirleyen fiziksel ölçüm, iki yol arasındaki dalga girişimini yok eder ve parçacık benzeri iki şeritli dağılıma yol açar."
+            },
+            {
+              "type": "order",
+              "question": "Dedektör kapalıyken yapılan tek elektronlu çift yarık deneyinde gözlenen aşamaları sıraya diz.",
+              "items": [
+                "Elektron tabancası tek bir elektron fırlatır.",
+                "Elektron iki yarıktan birden bir olasılık dalgası olarak geçer.",
+                "Ekranda tek ve keskin bir parlak nokta belirir.",
+                "Binlerce elektron biriktikçe aydınlık-karanlık girişim şeritleri ortaya çıkar."
+              ],
+              "explanation": "Her tekil tespit noktasaldır; ancak bu noktaların nerelere düşme olasılığının yüksek olduğunu dalga girişimi belirler."
+            },
+            {
+              "type": "fill",
+              "text": "Çift yarık deneyinde elektronların hangi yarıktan geçtiği ölçülmediğinde ekranda {{girişim}} deseni oluşur; yol bilgisi ölçüldüğünde ise yalnızca {{iki şerit}} görülür.",
+              "distractors": [
+                "gökkuşağı",
+                "tek nokta",
+                "dairesel gölge"
+              ],
+              "explanation": "Yol bilgisini ölçmek ile girişim desenini görmek birbirini dışlayan (tamamlayıcı) iki kuantum özelliğidir."
+            },
+            {
+              "type": "multi",
+              "question": "Çift yarık deneyi bize kuantum dünyası hakkında hangi temel dersleri verir?",
+              "answers": [
+                "Tek bir elektron bile kendi olasılık dalgasıyla girişim yapabilir.",
+                "Fiziksel ölçüm, incelenen kuantum sisteminin sonucunu kökten değiştirebilir.",
+                "Elektron ne yalnızca klasik bir bilyedir ne de yalnızca klasik bir su dalgasıdır."
+              ],
+              "distractors": [
+                "Girişim deseni yalnızca elektronlar havada birbirine çarptığı için oluşur.",
+                "Dedektör çalışırken girişim deseni daha da parlaklaşır."
+              ],
+              "explanation": "Richard Feynman, çift yarık deneyinin kuantum mekaniğinin tüm kalbini ve gizemini tek başına özetlediğini söylemiştir."
+            },
+            {
+              "type": "choice",
+              "question": "Bu ünitenin ilk dersinden hatırlayalım: Fotoelektrik etkide ışığın hangi yönü öne çıkarken, çift yarık deneyinde ışığın hangi yönü öne çıkar?",
+              "answer": "Fotoelektrik etkide parçacık (foton) yönü, çift yarık deneyinde dalga (girişim) yönü öne çıkar.",
+              "distractors": [
+                "Her iki deneyde de ışık yalnızca klasik bilye gibi davranır.",
+                "Fotoelektrik etkide dalga yönü, çift yarıkta yalnızca ısı yönü öne çıkar.",
+                "Her iki deney de ışığın hızının değiştiğini gösterir."
+              ],
+              "explanation": "Hangi deneyi kurduğumuza bağlı olarak doğa ışığın ve maddenin parçacık ya da dalga yüzünü sergiler."
+            },
+            {
+              "type": "flashcard",
+              "front": "Çift yarık deneyinde elektronların hangi yarıktan geçtiğini ölçen dedektör açılınca neden girişim deseni kaybolur?",
+              "back": "Yol bilgisini elde eden fiziksel etkileşim elektronun iki yarıktan geçen olasılık dalgaları arasındaki girişimi bozar ve sonuç iki şeride döner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Belirsizlik, Dolaşıklık ve Kuantum Teknolojileri",
+      "description": "Heisenberg belirsizlik ilkesi, süperpozisyon ve kuantum olasılık, kuantum dolaşıklığın gerçek anlamı ve modern kuantum teknolojileri.",
+      "emoji": "🔬",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Heisenberg Belirsizlik İlkesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Konum ve momentum arasındaki doğa sınırı",
+              "body": "1927'de Werner Heisenberg, kuantum dünyasının en temel kurallarından birini keşfetti: Bir parçacığın hem **konumunu** ($x$) hem de **momentumunu** ($p$) aynı anda sınırsız kesinlikle bilmek imkânsızdır:\n\n$$\\Delta x \\cdot \\Delta p \\ge \\text{sabit}$$\n\nKonum belirsizliğini ($\\Delta x$) ne kadar küçültürsen, momentum belirsizliği ($\\Delta p$) en az o oranda büyür.",
+              "example": "Bir elektronu çok dar bir aralığa sıkıştırdığında, hangi hızla fırlayacağı o kadar belirsizleşir."
+            },
+            {
+              "type": "choice",
+              "question": "Heisenberg belirsizlik ilkesine göre bir elektronun konumunu çok daha dar bir bölgede kesinleştirirsek momentumuyla ilgili ne olur?",
+              "answer": "Momentumundaki belirsizlik kaçınılmaz olarak büyür.",
+              "distractors": [
+                "Momentumundaki belirsizlik de sıfıra iner.",
+                "Elektronun kütlesi sıfırlanır.",
+                "Elektronun enerjisi tamamen kaybolur."
+              ],
+              "explanation": "$\\Delta x \\cdot \\Delta p$ çarpımının bir alt sınırı olduğundan $\\Delta x$ küçüldükçe $\\Delta p$ büyümek zorundadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Teknoloji yeterince gelişip kusursuz mikroskoplar üretildiğinde bir elektronun hem konumunu hem momentumunu aynı anda sıfır hatayla ölçebiliriz.",
+              "answer": false,
+              "explanation": "Belirsizlik ilkesi cihazlarımızın beceriksizliği ya da ölçüm kusuru değildir; parçacığın dalga doğasından gelen kırılmaz bir doğa yasasıdır."
+            },
+            {
+              "type": "match",
+              "question": "Belirsizlik ilkesindeki temel öğeleri anlamlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "$\\Delta x$",
+                  "Parçacığın konumundaki belirsizlik aralığı"
+                ],
+                [
+                  "$\\Delta p$",
+                  "Parçacığın momentumundaki (hızındaki) belirsizlik aralığı"
+                ],
+                [
+                  "Dalga paketi",
+                  "Hem konumu hem dalga boyu sınırlı birleşik dalga"
+                ],
+                [
+                  "Belirsizlik ilkesi",
+                  "Konum ve momentumun aynı anda tam keskin olamaması"
+                ]
+              ],
+              "explanation": "Klasik bir nokta parçacığın aksine kuantum parçacığı bir dalga paketi gibi davrandığından konum ve momentum arasında doğal bir denge vardır."
+            },
+            {
+              "type": "info",
+              "title": "Ölçüm kusuru değil, dalganın doğası",
+              "body": "Bu ilkeyi anlamanın en güzel yolu bir **ses dalgasıdır**: Uzun süre çalan bir flüt notasının frekansını (hangi nota olduğunu) net duyarsın ama tam hangi an olduğunu söyleyemezsin. Çok kısa bir el çırpışının ise zamanı kesindir ama tek bir net notası yoktur! Parçacıklar da dalga doğası taşıdığı için aynı kurala uyar.",
+              "example": "Ayrıca belirsizlik ilkesi atomun neden çökmediğini de açıklar: elektron çekirdeğe çok sıkışsa momentumu ve enerjisi aşırı büyür!"
+            },
+            {
+              "type": "choice",
+              "question": "Belirsizlik ilkesi uyarınca bir parçacığın konum belirsizliği ($\\Delta x$) yarıya indirilirse, momentum belirsizliğinin ($\\Delta p$) alabileceği en küçük değer nasıl değişir?",
+              "answer": "En az 2 katına çıkar.",
+              "distractors": [
+                "Yarıya iner.",
+                "Hiç değişmez.",
+                "Sıfır olur."
+              ],
+              "explanation": "$\\Delta x \\cdot \\Delta p \\ge \\text{sabit}$ olduğundan $\\Delta x$ yarıya inerse çarpımın sabit sınırını korumak için $\\Delta p$ en az 2 katına çıkmalıdır."
+            },
+            {
+              "type": "number",
+              "question": "Basitleştirilmiş bir modelde konum ve momentum belirsizliklerinin çarpımı en az $12$ birim olsun ($\\Delta x \\cdot \\Delta p \\ge 12$). Konum belirsizliği $\\Delta x = 3$ birim olarak belirlenirse, momentum belirsizliği $\\Delta p$ en az kaç birim olmalıdır?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "birim",
+              "hint": "$3 \\cdot \\Delta p \\ge 12$ eşitsizliğinde 12'yi 3'e böl.",
+              "solution": "1. $\\Delta x \\cdot \\Delta p \\ge 12$\n2. $3 \\cdot \\Delta p \\ge 12$\n3. $\\Delta p \\ge \\frac{12}{3} = 4\\text{ birim}$",
+              "explanation": "Konum belirsizliği daraltıldıkça momentum belirsizliğinin minimum değeri ters orantılı biçimde yükselir."
+            },
+            {
+              "type": "fill",
+              "text": "Heisenberg belirsizlik ilkesi ölçüm aletlerinin yetersizliğinden değil, maddenin {{dalga}} doğasından kaynaklanan temel bir {{doğa yasasıdır}}.",
+              "distractors": [
+                "sıcaklık",
+                "mühendislik hatasıdır",
+                "optik yanılsamadır"
+              ],
+              "explanation": "Evrendeki en mükemmel cihaz bile bu kuantum sınırının altına inemez."
+            },
+            {
+              "type": "multi",
+              "question": "Heisenberg belirsizlik ilkesi hakkında doğru olan ifadeleri seç.",
+              "answers": [
+                "Bir parçacığın konumu ve momentumu aynı anda tam kesinlikle belirlenemez.",
+                "Ses dalgasındaki süre-nota dengesi bu ilkeye iyi bir günlük benzetmedir.",
+                "Atomlardaki elektronların çekirdeğin içine sıkışıp kalmamasında rol oynar."
+              ],
+              "distractors": [
+                "Yalnızca çok eski laboratuvar cihazları için geçerlidir.",
+                "Günlük hayattaki otomobillerin hız göstergesini bozar."
+              ],
+              "explanation": "Otomobillerin kütlesi çok büyük olduğu için kuantum belirsizliği fark edilemez; ancak atom ölçeğinde belirleyicidir."
+            },
+            {
+              "type": "choice",
+              "question": "4. Üniteden hatırlayalım: Çift yarık deneyinde elektronun hangi yarıktan geçtiğini tespit etmek için yarığı çok daraltıp konumunu kesinleştirirsek neden girişim bozulur?",
+              "answer": "Konum kesinleşince elektronun momentumunda belirsiz bir sapma doğar ve dalga girişimi bozulur.",
+              "distractors": [
+                "Elektron yarığın içinde donup kalır.",
+                "Işık hızı yarığın içinde sıfıra düşer.",
+                "Elektronun elektrik yükü artı olur."
+              ],
+              "explanation": "Çift yarıkta yol bilgisi almakla girişim desenini kaybetmek, Heisenberg belirsizlik ilkesinin doğrudan bir yansımasıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Heisenberg belirsizlik ilkesi bir ölçüm aleti kusuru mudur?",
+              "back": "Hayır; parçacıkların dalga doğasından kaynaklanan ve konum ile momentumun aynı anda sınırsız kesinlikle var olmasını yasaklayan temel bir doğa yasasıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Süperpozisyon, Olasılık ve Schrödinger'in Kedisi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kuantum doğa olasılıklarla konuşur",
+              "body": "Klasik fizikte başlangıç koşullarını bilirsen geleceği kesin hesaplarsın. Kuantum mekaniği ise tek tek olayları **olasılıklarla** öngörür. Örneğin radyoaktif bir çekirdeğin tam hangi saniyede bozunacağını bilemeyiz; ama çok sayıda çekirdeğin yarısının bozunması için gereken **yarı ömür** ($T$) süresini kusursuz biliriz.",
+              "example": "Her bir yarı ömür ($T$) geçtikçe bozunmadan kalan radyoaktif çekirdek sayısı tam yarıya düşer."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre başlangıçta $800$ radyoaktif çekirdek varken, $3$ yarı ömür ($3T$) sonunda kaç çekirdek bozunmadan kalır?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "çekirdek",
+              "hint": "Grafikte yatay eksende '3 T' noktasına karşılık gelen değeri oku (her adımda 2'ye bölünür).",
+              "solution": "1. Başlangıç ($0$): $800$\n2. $1T$ sonra: $800 \\div 2 = 400$\n3. $2T$ sonra: $400 \\div 2 = 200$\n4. $3T$ sonra: $200 \\div 2 = 100$ çekirdek",
+              "explanation": "Her yarı ömürde kalan çekirdek sayısı yarıya iner; grafikte $3T$ noktasında $100$ çekirdek kaldığı açıkça görülür.",
+              "chart": {
+                "type": "line",
+                "title": "Radyoaktif Çekirdek Sayısının Yarılanma Sürelerine Göre Azalması",
+                "labels": [
+                  "0",
+                  "1 T",
+                  "2 T",
+                  "3 T",
+                  "4 T"
+                ],
+                "series": [
+                  {
+                    "name": "Kalan çekirdek",
+                    "values": [
+                      800,
+                      400,
+                      200,
+                      100,
+                      50
+                    ]
+                  }
+                ],
+                "x": "Geçen Süre (Yarı Ömür)",
+                "y": "Kalan Çekirdek Sayısı"
+              }
+            },
+            {
+              "type": "truefalse",
+              "statement": "Tek bir radyoaktif atomun tam olarak hangi milisaniyede bozunacağını bugünün fiziğiyle kesin olarak hesaplayabiliriz.",
+              "answer": false,
+              "explanation": "Radyoaktif bozunma özünde olasılıksal bir kuantum sürecidir; tek bir çekirdeğin bozunma anı öngörülemez, yalnızca bozunma olasılığı bilinir."
+            },
+            {
+              "type": "choice",
+              "question": "Erwin Schrödinger 1935'te ünlü 'kedi düşünce deneyini' asıl olarak neyi vurgulamak için ortaya atmıştır?",
+              "answer": "Atom ölçeğindeki süperpozisyon kavramını makroskopik nesnelere (bir kediye) uygulamanın yarattığı yorum tuhaflığını tartışmak için",
+              "distractors": [
+                "Kedilerin radyoaktif ışımadan hiç etkilenmediğini kanıtlamak için",
+                "Klasik fiziğin tamamen yeterli olduğunu göstermek için",
+                "Işık hızının kutu içinde azaldığını ölçmek için"
+              ],
+              "explanation": "Schrödinger, tek bir radyoaktif atomun bozunma süperpozisyonunu hayali bir kediye bağlayarak kuantum ölçüm probleminin derinliğini sorguladı."
+            },
+            {
+              "type": "info",
+              "title": "Süperpozisyon ve Schrödinger'in kedisi",
+              "body": "Bir kuantum sistemi ölçülene dek birden fazla olası durumun birleşiminde, yani **süperpozisyon** hâlinde bulunabilir. Schrödinger hayali bir kutuda tek bir radyoaktif atomun bozunmasını bir kedinin durumuna bağladı. Kutu açılmadan atom bozunmuş ve bozunmamış durumların süperpozisyonundadır; gerçek dünyada ise çevreyle etkileşim (**eşevresizlik**) büyük cisimlerin bu tuhaflığını hızla yok eder.",
+              "example": "Mikro ölçekte elektronlar ve fotonlar laboratuvarda her gün süperpozisyon hâlinde tutulabilir."
+            },
+            {
+              "type": "number",
+              "question": "Başlangıçta $400$ radyoaktif çekirdek bulunan bir örnekte $2$ yarı ömür geçtikten sonra kaç çekirdek bozunmadan kalır?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "çekirdek",
+              "hint": "Başlangıç sayısını arka arkaya iki kez 2'ye böl.",
+              "solution": "1. Başlangıç: $400$ çekirdek\n2. 1. yarı ömür sonunda: $400 \\div 2 = 200$\n3. 2. yarı ömür sonunda: $200 \\div 2 = 100$ çekirdek",
+              "explanation": "İki yarı ömür sonunda başlangıç miktarının dörtte biri ($1/4$) bozunmadan kalır."
+            },
+            {
+              "type": "match",
+              "question": "Kuantum olasılık ve süperpozisyon kavramlarını doğru tanımlarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Süperpozisyon",
+                  "Ölçüm öncesinde birden fazla kuantum durumunun birleşimi"
+                ],
+                [
+                  "Yarı ömür ($T$)",
+                  "Radyoaktif çekirdeklerin yarısının bozunması için geçen süre"
+                ],
+                [
+                  "Eşevresizlik",
+                  "Çevreyle etkileşimin makro cisimlerde süperpozisyonu bozması"
+                ],
+                [
+                  "Ölçüm sonucu",
+                  "Olasılık dağılımından tek bir kesin sonucun elde edilmesi"
+                ]
+              ],
+              "explanation": "Süperpozisyon mikro dünyada deneylerle doğrulanır; büyük cisimler çevreyle sürekli çarpıştığı için eşevresizlik nedeniyle klasik görünür."
+            },
+            {
+              "type": "fill",
+              "text": "Bir kuantum parçacığının ölçüm yapılmadan önce olası durumların bir birleşiminde bulunmasına {{süperpozisyon}} denir; radyoaktif çekirdeklerin yarısının bozunma süresi ise {{yarı ömür}} olarak adlandırılır.",
+              "distractors": [
+                "entropi",
+                "ışık yılı",
+                "eşik frekansı"
+              ],
+              "explanation": "Süperpozisyon ve olasılıksal bozunma, kuantum dünyasını klasik makine saatinden ayıran en temel özelliklerdir."
+            },
+            {
+              "type": "type",
+              "question": "Bir kuantum sisteminin ölçülene dek birden fazla olası durumun birleşiminde bulunmasını anlatan tek kelimelik terim nedir?",
+              "answer": "süperpozisyon",
+              "accept": [
+                "Süperpozisyon",
+                "superpozisyon",
+                "Superpozisyon"
+              ],
+              "explanation": "Süperpozisyon, hem çift yarık deneyinin hem de modern kuantum bilgisayarlarının temel yapı taşıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Önceki dersten hatırlayalım: Heisenberg belirsizlik ilkesi ile radyoaktif bozunmanın olasılıksal doğasının ortak mesajı nedir?",
+              "answer": "Kuantum ölçeğinde doğanın temel kuralları mutlak kesinlik değil, olasılık ve sınır ilkeleri içerir.",
+              "distractors": [
+                "Fizik deneyleri hiçbir şey öngöremez ve tamamen rastgeledir.",
+                "Daha hızlı bilgisayarlar tüm kuantum belirsizliklerini sıfırlayabilir.",
+                "Enerji ve kütle kuantum dünyasında korunmaz."
+              ],
+              "explanation": "Kuantum kuramı tekil olaylarda olasılık verirken, çok sayıda olayın istatistiksel ortalamalarını (yarı ömür ve girişim desenleri gibi) olağanüstü hassasiyetle öngörür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gerçek hayatta neden masalar veya kediler aynı anda iki farklı durumda görünmez?",
+              "back": "Makroskopik cisimler çevrelerindeki hava molekülleri ve ışık fotonlarıyla sürekli etkileşir; bu eşevresizlik (dekoherans) süperpozisyonu anında bozar."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Kuantum Dolaşıklık: Korelasyon ve Işık Hızı Sınırı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki parçacık, tek bir kuantum hikâyesi",
+              "body": "İki parçacık özel bir etkileşimle **dolaşık** hâle getirildiğinde, artık iki ayrı parçacık gibi değil, **tek bir ortak kuantum durumuyla** tanımlanırlar. Birbirlerinden kilometrelerce uzağa gitseler bile birinin ölçüm sonucu bilindiğinde diğerinin ölçüm sonucu da anında kesinleşir.",
+              "example": "Dolaşık iki fotondan biri dikey polarizasyonla ölçülürse, uzak istasyondaki eşi aynı anda yatay polarizasyonla ölçülür."
+            },
+            {
+              "type": "choice",
+              "question": "İki parçacığın kuantum dolaşık olması ne anlama gelir?",
+              "answer": "Aralarındaki mesafeden bağımsız olarak tek bir ortak kuantum durumu paylaşmaları ve ölçümlerinin güçlü korelasyon göstermesi",
+              "distractors": [
+                "Fiziksel bir iple birbirlerine bağlanmış olmaları",
+                "Aralarında ışıktan hızlı radyo sinyali göndermeleri",
+                "Kütlelerinin toplanıp iki katına çıkması"
+              ],
+              "explanation": "Dolaşıklık parçacıklar arasında gizli bir sinyal değil, kuantum durumlarının ayrılmaz bir bütün olarak korelasyon göstermesidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Kuantum dolaşıklık sayesinde Mars'taki bir astronota ışık hızından daha hızlı anlık yazılı mesaj gönderilebilir.",
+              "answer": false,
+              "explanation": "Hayır! Her iki taraftaki tekil ölçüm sonuçları tamamen rastgele görünür; bilgi aktarmak için iki tarafın sonuçlarını klasik bir iletişim kanalıyla (en fazla ışık hızında) karşılaştırması gerekir."
+            },
+            {
+              "type": "match",
+              "question": "Kuantum dolaşıklıkla ilgili kavramları doğru açıklamalarıyla eşleştir.",
+              "pairs": [
+                [
+                  "Kuantum dolaşıklık",
+                  "Uzak parçacıkların ortak kuantum durumu ve güçlü korelasyonu"
+                ],
+                [
+                  "Bell testleri",
+                  "Dolaşıklığın gizli klasik kopyalardan ibaret olmadığını kanıtlayan deneyler"
+                ],
+                [
+                  "Klasik kanal",
+                  "İki istasyonun sonuçlarını karşılaştırmak için kullandığı sinyal yolu"
+                ],
+                [
+                  "Kuantum anahtar dağıtımı",
+                  "Dolaşıklık ve kuantum ölçümle dinlenmeye karşı güvenli şifreleme"
+                ]
+              ],
+              "explanation": "2022 Nobel Fizik Ödülü, Bell eşitsizliği deneyleriyle kuantum dolaşıklığın gerçekliğini kanıtlayan bilim insanlarına verilmiştir."
+            },
+            {
+              "type": "info",
+              "title": "Neden ışıktan hızlı mesaj gönderilemez?",
+              "body": "Einstein dolaşıklığa 'uzaktan ürkütücü etki' demişti; ama deneyler (Bell testleri) dolaşıklığın gerçekten var olduğunu kanıtladı. Peki özel görelilik bozuluyor mu? Hayır! Çünkü A istasyonundaki kişi kendi ölçümlerine bakınca **rastgele** 0 ve 1'ler görür; B'nin ne ölçtüğünü öğrenmesi ve korelasyonu görmesi için en fazla ışık hızıyla gelen klasik bir haberleşmeye ihtiyacı vardır.",
+              "example": "Bir çift eldiveni kutulara koymaktan daha tuhaf olsa da, dolaşıklık ışıktan hızlı telefon yapmaya izin vermez."
+            },
+            {
+              "type": "choice",
+              "question": "Dolaşık foton çiftlerini alan iki uzak laboratuvar (A ve B), ölçümleri arasındaki kuantum korelasyonunu nasıl fark edebilir?",
+              "answer": "Ölçüm kayıtlarını klasik bir iletişim kanalıyla birbirlerine gönderip karşılaştırdıklarında",
+              "distractors": [
+                "Yalnızca kendi tekil ekranlarına bakıp karşı tarafın mesajını doğrudan okuyarak",
+                "Fotonları ısıtıp sıcaklığını ölçerek",
+                "Hiç ölçüm yapmadan bekleyerek"
+              ],
+              "explanation": "Tek başına bakıldığında her iki tarafın sonuçları rastgeledir; şaşırtıcı kuantum korelasyonu ancak iki tarafın kayıtları yan yana konduğunda ortaya çıkar."
+            },
+            {
+              "type": "multi",
+              "question": "Kuantum dolaşıklık hakkında bilimsel olarak doğru olan ifadeleri seç.",
+              "answers": [
+                "Laboratuvar ve uydu deneyleriyle (Bell testleri) defalarca doğrulanmıştır.",
+                "Özel göreliliğin ışık hızı bilgi sınırını ihlal etmez.",
+                "Kuantum şifreleme ve kuantum bilgisayarlar için kritik bir kaynaktır."
+              ],
+              "distractors": [
+                "Galaksiler arasında anlık (ışıktan hızlı) internet kurmayı sağlar.",
+                "Yalnızca kâğıt üzerinde kalmış, hiç deneylenmemiş bir tahmindir."
+              ],
+              "explanation": "Dolaşıklık hem deneysel bir gerçektir hem de ışıktan hızlı iletişim yasağıyla tamamen uyumludur."
+            },
+            {
+              "type": "fill",
+              "text": "Kuantum dolaşıklık uzak parçacıklar arasında güçlü bir {{korelasyon}} yaratır; ancak tekil sonuçlar rastgele olduğundan {{ışıktan hızlı}} mesaj göndermek mümkün değildir.",
+              "distractors": [
+                "sürtünme",
+                "ses hızında",
+                "kütle artışı"
+              ],
+              "explanation": "Korelasyon ile bilgi iletimi farklı şeylerdir; dolaşıklık güçlü korelasyon sağlar ama bilgi aktarımını hızlandıramaz."
+            },
+            {
+              "type": "order",
+              "question": "Uzak iki istasyon arasında yapılan bir kuantum dolaşıklık deneyinin adımlarını sıraya diz.",
+              "items": [
+                "Özel bir kristal içinde dolaşık bir foton çifti üretilir.",
+                "İki foton fiber kablo veya uzaydan zıt istasyonlara gönderilir.",
+                "İki istasyonda birbirinden bağımsız ölçümler kaydedilir.",
+                "Kayıtlar klasik iletişim kanalıyla karşılaştırılarak korelasyon doğrulanır."
+              ],
+              "explanation": "Çin'in Micius uydusu bu adımları 1200 km mesafede başarıyla gerçekleştirerek uzaydan dolaşıklık dağıttı."
+            },
+            {
+              "type": "choice",
+              "question": "2. Üniteden hatırlayalım: Kuantum dolaşıklıkla anlık mesaj gönderilememesi, modern fiziğin hangi temel kuralını korur?",
+              "answer": "Bilgi ve etkinin boşluktaki ışık hızından ($c$) daha hızlı iletilememesi kuralını",
+              "distractors": [
+                "Isının soğuktan sıcağa akması kuralını",
+                "Elektronların çekirdeğe düşmesi kuralını",
+                "Bütün cisimlerin aynı hızla dönmesi kuralını"
+              ],
+              "explanation": "Özel görelilik ile kuantum mekaniği bu noktada barış içindedir: dolaşıklık ışıktan hızlı sinyal aktarımına izin vermez."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kuantum dolaşıklık neden ışık hızı sınırını ihlal etmez?",
+              "back": "Çünkü her gözlemci kendi tarafında rastgele sonuçlar görür; korelasyon ancak iki taraf sonuçlarını en fazla ışık hızında çalışan klasik bir kanalla karşılaştırdığında anlaşılır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Vaka İncelemesi: Modern Yaşamda Kuantum Teknolojileri",
+          "context": "Bir araştırma hastanesinin teknoloji envanterini inceliyorsun: Göz ameliyatında kullanılan hassas lazer, koridoru aydınlatan LED lambalar, doktorun bilgisayarındaki milyarlarca transistör, zararlı X-ışını kullanmadan beyin görüntüsü alan MR (Manyetik Rezonans) cihazı ve araştırma biriminde test edilen kübit tabanlı kuantum işlemci prototipi. Hepsi sıradan cihazlar gibi görünse de her biri bu kursta öğrendiğin modern fizik ilkeleriyle çalışır.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İlk kuantum devrimi zaten cebinde!",
+              "body": "Kuantum fiziği yalnızca uzak laboratuvarlarda değildir. **Lazer** ve **LED** lambalar, atom ve yarı iletkenlerdeki kesikli enerji basamakları arasındaki foton geçişleriyle çalışır. Telefonundaki ve bilgisayarındaki milyarlarca **transistör** ise yarı iletkenlerde elektronların dalga doğası ve kuantum enerji bantları sayesinde akımı saniyede milyarlarca kez açıp kapatır.",
+              "example": "Bir akıllı telefon işlemcisinde tırnak büyüklüğünde bir yongaya on milyardan fazla kuantum tabanlı transistör sığdırılır."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka metnindeki hastanede koridoru aydınlatan LED lambalar ve göz ameliyatı lazerleri temel olarak hangi kuantum ilkesine dayanır?",
+              "answer": "Elektronların kesikli enerji basamakları arasında geçerken belirli enerjili fotonlar yaymasına",
+              "distractors": [
+                "Işık hızının cam içinde iki katına çıkmasına",
+                "Kara deliklerin olay ufkundan enerji çekilmesine",
+                "Sürtünmeyle tellerin akkor hâline kadar ısıtılmasına"
+              ],
+              "explanation": "Eski akkor ampuller telin ısınmasıyla enerjiyi ısıya ziyan ederken, LED ve lazer doğrudan kuantum enerji basamakları arasındaki foton geçişiyle verimli ışık üretir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "MR (Manyetik Rezonans) cihazları, röntgen cihazları gibi yüksek enerjili X-ışınları göndererek kemik görüntüsü alır.",
+              "answer": false,
+              "explanation": "MR cihazları zararlı X-ışını kullanmaz; güçlü manyetik alan ve düşük enerjili radyo dalgalarıyla atom çekirdeklerinin kuantum spin özelliğini ölçer."
+            },
+            {
+              "type": "match",
+              "question": "Vaka metnindeki ve kurstaki modern teknolojileri dayandıkları temel fizik ilkesiyle eşleştir.",
+              "pairs": [
+                [
+                  "LED ve Lazer",
+                  "Kesikli enerji basamakları ve foton yayılması"
+                ],
+                [
+                  "Transistör (Çip)",
+                  "Yarı iletkenlerde elektron dalgaları ve enerji bantları"
+                ],
+                [
+                  "MR Cihazı",
+                  "Atom çekirdeğinin kuantum spini ve radyo dalgaları"
+                ],
+                [
+                  "Kuantum Bilgisayar",
+                  "Kübit süperpozisyonu ve kuantum dolaşıklık"
+                ],
+                [
+                  "GPS Navigasyon",
+                  "Özel ve genel görelilik zaman düzeltmeleri"
+                ]
+              ],
+              "explanation": "Modern dünyanın iletişim, sağlık, enerji ve bilişim altyapısı doğrudan görelilik ve kuantum fiziği üzerine kuruludur."
+            },
+            {
+              "type": "info",
+              "title": "MR cihazı ve ikinci kuantum devrimi: Kübitler",
+              "body": "**MR cihazı**, vücuttaki hidrojen çekirdeklerinin **spin** denen kuantum özelliğini güçlü mıknatıs ve radyo dalgalarıyla okuyarak yumuşak dokuları güvenle görüntüler. Geleceğin **kuantum bilgisayarları** ise yalnızca 0 veya 1 tutan klasik bitler yerine, 0 ve 1'in süperpozisyonunda bulunabilen **kübitler** ve dolaşıklık kullanır. $n$ kübit aynı anda $2^n$ temel durumu temsil edebilir!",
+              "example": "Kuantum bilgisayarlar her işte değil; yeni ilaç molekülleri simülasyonu ve karmaşık optimizasyon gibi özel problemlerde dev hızlanma hedefler."
+            },
+            {
+              "type": "categorize",
+              "question": "Modern teknolojileri, 1. nesil kuantum teknolojileri (lazer, çip, MR), 2. nesil kuantum teknolojileri (kübit, dolaşıklık) ve görelilik teknolojisi olarak ayır.",
+              "categories": [
+                {
+                  "name": "1. Nesil Kuantum",
+                  "items": [
+                    "LED ve lazer sistemleri",
+                    "Akıllı telefon transistörleri",
+                    "Hastane MR görüntüleme cihazı"
+                  ]
+                },
+                {
+                  "name": "2. Nesil Kuantum",
+                  "items": [
+                    "Kübit tabanlı kuantum işlemci",
+                    "Dolaşıklık kullanan kuantum şifreleme"
+                  ]
+                },
+                {
+                  "name": "Görelilik Uygulaması",
+                  "items": [
+                    "GPS uydu konumlandırma saatleri"
+                  ]
+                }
+              ],
+              "explanation": "1. nesil kuantum teknolojileri günlük hayatımızın her yerindedir; 2. nesil teknolojiler ise tek tek süperpozisyon ve dolaşıklığı doğrudan kontrol eder."
+            },
+            {
+              "type": "multi",
+              "question": "Vaka metnindeki kübit tabanlı kuantum bilgisayar prototipi hakkında hangileri doğrudur?",
+              "answers": [
+                "Kübitler ölçüm öncesi 0 ve 1 durumlarının süperpozisyonunda bulunabilir.",
+                "Birden fazla kübit birbirine dolaşık hâle getirilerek birlikte işlenebilir.",
+                "Çevre gürültüsüne (eşevresizliğe) çok duyarlı olduğundan aşırı soğukta çalıştırılır."
+              ],
+              "distractors": [
+                "Bütün günlük görevlerde klasik bilgisayarları tamamen gereksiz kılar.",
+                "Kübitler yalnızca klasik elektrik anahtarlarının daha küçük hâlidir."
+              ],
+              "explanation": "Kuantum bilgisayarlar klasik bilgisayarların yerini tamamen almaz; molekül modelleme ve özel algoritmalarda onlara eşlik eden güçlü hızlandırıcılardır."
+            },
+            {
+              "type": "number",
+              "question": "Bir klasik bit yalnızca $0$ veya $1$ değerini tutarken, $n$ adet kübit aynı anda $2^n$ farklı temel durumun süperpozisyonunda bulunabilir. Buna göre $4$ kübit kaç farklı temel durumu aynı anda temsil edebilir?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "durum",
+              "hint": "$2^4 = 2 \\cdot 2 \\cdot 2 \\cdot 2$ işlemini hesapla.",
+              "solution": "1. Temel durum sayısı = $2^n$\n2. $n = 4$ için: $2^4 = 2 \\cdot 2 \\cdot 2 \\cdot 2 = 16$ durum",
+              "explanation": "Her yeni kübit eklendiğinde temsil edilebilen kuantum durum uzayı 2 katına çıkar ($2, 4, 8, 16, 32, \\dots$)."
+            },
+            {
+              "type": "fill",
+              "text": "Klasik bilgisayarlar {{bit}} kullanırken kuantum bilgisayarlar süperpozisyon özelliğine sahip {{kübit}} birimini kullanır; hastanelerdeki {{MR}} cihazları ise atom çekirdeklerinin spin özelliğinden yararlanır.",
+              "distractors": [
+                "foton",
+                "kelvin",
+                "kilovat"
+              ],
+              "explanation": "Kursta öğrendiğin tüm temel kavramlar — enerji basamakları, dalgalar, spin, süperpozisyon ve dolaşıklık — bugünün ve yarının teknolojilerine hayat verir."
+            },
+            {
+              "type": "build",
+              "question": "n adet kübitin aynı anda temsil edebileceği temel durum sayısını veren ifadeyi kur.",
+              "answer": [
+                "Durum sayısı",
+                "=",
+                "$2^n$"
+              ],
+              "distractors": [
+                "$2 \\cdot n$",
+                "$n + 2$"
+              ],
+              "explanation": "Kübit sayısı $n$ arttıkça durum sayısı doğrusal ($2n$) değil, üstel ($2^n$) olarak büyür."
+            },
+            {
+              "type": "flashcard",
+              "front": "Klasik bit ile kuantum bilgisayarındaki kübit arasındaki temel fark nedir?",
+              "back": "Klasik bit her an yalnızca 0 veya 1 olabilir; kübit ise ölçülene kadar 0 ve 1'in süperpozisyonunda bulunabilir ve diğer kübitlerle dolaşık olabilir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
