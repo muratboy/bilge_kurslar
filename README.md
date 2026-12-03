@@ -7,9 +7,9 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 ## Dizin Yapısı
 
 - [`en/beginner/`](en/beginner/) — İngilizce başlangıç kursları (3 kurs)
-- [`tr/temel/`](tr/temel/) — Türkçe temel seviye kurslar ve paketler (16 kurs + 1 paket)
-- [`tr/orta/`](tr/orta/) — Türkçe orta seviye kurslar (10 kurs)
-- [`tr/ileri/`](tr/ileri/) — Türkçe ileri seviye 3 kısımlık yoğun paketler (5 paket)
+- [`tr/temel/`](tr/temel/) — Türkçe temel seviye kurslar ve paketler (17 kurs + 1 paket)
+- [`tr/orta/`](tr/orta/) — Türkçe orta seviye kurslar (11 kurs)
+- [`tr/ileri/`](tr/ileri/) — Türkçe ileri seviye 3 kısımlık yoğun paketler (6 paket)
 
 ## Kurslar
 
@@ -45,6 +45,7 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 | 📈 | **İstatistik ve Veri Bilimi: Temel Seviye** | [`tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json`](tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Grafik okuma ve ortalama-medyan seçiminden yayılım ölçülerine, çan eğrisine, korelasyona ve yanıltıcı veri tuzaklarına başlangıç. |
 | 💡 | **Makine Öğrenmesi ve Yapay Zekâ: Temel Seviye** | [`tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json`](tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Kural tabanlı koddan veriden öğrenmeye, sınıflandırma ve karar ağaçlarından ezberleme tuzağına, sinir ağlarına ve sorumlu yapay zekâya giriş. |
 | 🔭 | **Modern Fizik, Görelilik ve Kuantum: Temel Seviye** | [`tr/temel/kuantum-ve-modern-fizik-temel.bilge.json`](tr/temel/kuantum-ve-modern-fizik-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Isı ve entropiden ışık hızına, zamanın yavaşlamasından kara deliklere, fotonlardan çift yarık deneyine ve kuantum teknolojilerine giriş. |
+| 🛒 | **Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketiciye Giriş (Temel Seviye)** | [`tr/temel/gida-ve-ilac-katki-maddeleri-temel.bilge.json`](tr/temel/gida-ve-ilac-katki-maddeleri-temel.bilge.json) | 5 ünite · 20 ders · 220 adım | Market etiketi ve E-kodu okumaktan koruyuculara, tatlandırıcılara, ilaç yardımcı maddelerine ve sağlıklı alışveriş alışkanlıklarına sıfırdan başlangıç. |
 | 🦴 | **İnsan Vücudu** *(3 kursluk paket)* | [`tr/temel/insan-vucudu.bilge-paket.json`](tr/temel/insan-vucudu.bilge-paket.json) | 3 kurs · 12 ünite · 36 ders · 288 adım | Hücreden bağışıklığa insan vücudu: *Hareket ve Dolaşım*, *Enerji ve Denge*, *Kontrol ve Savunma*. |
 
 #### Orta Seviye Kurslar ([`tr/orta/`](tr/orta/))
@@ -61,6 +62,7 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 | ⚗️ | **Organik Kimya ve Metabolik Biyokimya** | [`tr/orta/organik-kimya-ve-biyokimya.bilge.json`](tr/orta/organik-kimya-ve-biyokimya.bilge.json) | 5 ünite · 20 ders · 240 adım | Hibritleşme, stereokimya ve `SN1/SN2` mekanizmalarından karbonil-enolat tepkimelerine, enzim kinetiğine ve merkezi metabolizmaya yolculuk. |
 | ✍️ | **İleri Türkçe Dil Bilimi ve Retorik** | [`tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json`](tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json) | 5 ünite · 20 ders · 240 adım | Ses ve biçim bilimi inceliklerinden sözdizimi, anlatım bozukluğu, noktalama mühendisliği, edimbilim ve ikna edici retoriğe derinleşme. |
 | 🖥️ | **Bilgisayar Sistemleri, Ağlar ve Dağıtık Mimari** | [`tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json`](tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json) | 5 ünite · 20 ders · 240 adım | İşletim sistemleri, sanal bellek ve önbellek hiyerarşisinden TCP/TLS ağlarına, B+Tree/LSM-Tree motorlarına ve Raft konsensüsüne sistem tasarımı. |
+| 🏷️ | **Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketici Rehberi (Orta Seviye)** | [`tr/orta/gida-ve-ilac-katki-maddeleri-orta.bilge.json`](tr/orta/gida-ve-ilac-katki-maddeleri-orta.bilge.json) | 5 ünite · 20 ders · 240 adım | E-kodları, koruyucular, tatlandırıcılar, gıda etiketleri ve ilaç yardımcı maddelerini (eksipiyan) bilimsel risk ölçütleriyle okuma ve sağlıklı tüketici kararları. |
 
 #### İleri Seviye Kapsamlı Paketler ([`tr/ileri/`](tr/ileri/))
 
@@ -71,6 +73,7 @@ Bu depo, **Bilge** öğrenme uygulamasında doğrudan açılıp oynanabilen, dil
 | 📊 | **İleri İstatistik ve Çıkarımsal Analiz** *(3 kursluk paket)* | [`tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json`](tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Dağılımlar, Örnekleme ve Olabilirlik*, *Hipotez Testleri, Güç ve Deney Tasarımı*, *Regresyon, Nedensellik ve Bayesçi Çıkarım*. |
 | 🤖 | **Makine Öğrenmesi ve Derin Öğrenme** *(3 kursluk paket)* | [`tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json`](tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Denetimli Öğrenme ve Düzenlileştirme*, *Ağaç Toplulukları, Çekirdekler ve Kümeleme*, *Sinir Ağları, Geri Yayılım ve Öz-Dikkat*. |
 | ⚛️ | **Görelilik, Termodinamik ve Kuantum Fiziği** *(3 kursluk paket)* | [`tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json`](tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *İstatistiksel Termodinamik ve Entropi*, *Özel ve Genel Görelilik*, *Kuantum Mekaniği ve Dolaşıklık*. |
+| 🧪 | **Gıda ve İlaç Katkı Maddeleri: Toksikoloji, Formülasyon ve Risk Analizi** *(3 kursluk paket)* | [`tr/ileri/gida-ve-ilac-katki-maddeleri.bilge-paket.json`](tr/ileri/gida-ve-ilac-katki-maddeleri.bilge-paket.json) | 3 kurs · 12 ünite · 48 ders · 720 adım | *Toksikoloji, Risk Analizi ve Mevzuat*, *Gıda Katkı Kimyası, Mikrobiyota ve İşleme Etkileri*, *Farmasötik Eksipiyanlar, Salım ve Tüketici Risk Yönetimi*. |
 
 ## Bilge’de Nasıl Açılır?
 

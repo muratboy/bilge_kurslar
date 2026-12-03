@@ -1,0 +1,2897 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "gida-ve-ilac-katki-maddeleri-orta",
+  "title": "Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketici Rehberi (Orta Seviye)",
+  "description": "E-kodları, koruyucular, tatlandırıcılar, gıda etiketleri ve ilaç yardımcı maddelerini (eksipiyan) bilimsel risk ölçütleriyle okuyarak bilinçli ve sağlıklı tüketici kararları alma kursu.",
+  "emoji": "🏷️",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Gıda Etiketleri, E-Kodları ve Bilimsel Güvenlik Ölçütleri",
+    "Koruyucular, Antioksidanlar ve Renklendiriciler",
+    "Tatlandırıcılar, Kıvam Vericiler ve Lezzet Artırıcılar",
+    "İlaç Yardımcı Maddeleri (Eksipiyanlar) ve Prospektüs Okuma",
+    "Bilinçli Tüketici Karar Sistemi ve Gerçek Hayat Vakaları"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Gıda Etiketleri, E-Kodları ve Bilimsel Güvenlik Ölçütleri",
+      "description": "İçindekiler listesini okuma, E-kodu sınıflarını tanıma, NOAEL/ADI hesaplarıyla doz-risk ilişkisi kurma ve NOVA sınıflandırmasıyla beslenme örüntüsünü değerlendirme.",
+      "emoji": "🏷️",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İçindekiler Listesi, E-Kodları ve Etiket Tuzakları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İçindekiler Listesi ve Azalan Ağırlık Sırası",
+              "body": "Türk Gıda Kodeksi ve AB kurallarına göre içindekiler listesi, üretimde kullanılan ağırlığa göre **en çoktan en aza** doğru sıralanır. İlk üç bileşen ürünün ana gövdesini oluşturur. Katkı maddeleri ise etikette mutlaka **fonksiyonel sınıf adı** ile birlikte kimyasal adları veya **E-kodları** yazılarak belirtilir.",
+              "example": "Bir meyveli yoğurt etiketinde 'Pastörize süt, şeker, çilek (%4), kıvam artırıcı: pektin (E440)' yazıyorsa üründe şeker çilekten daha fazladır."
+            },
+            {
+              "type": "choice",
+              "context": "Meyveli Atıştırmalık Bar Etiketi — İçindekiler: Glikoz şurubu, buğday unu, bitkisel yağ, şeker, kurutulmuş elma (%6), kıvam artırıcı (E440), antioksidan (E300).",
+              "question": "Verilen etikete göre bu atıştırmalık barda ağırlıkça en fazla bulunan bileşen hangisidir?",
+              "answer": "Glikoz şurubu",
+              "distractors": [
+                "Kurutulmuş elma",
+                "Buğday unu",
+                "Antioksidan (E300)"
+              ],
+              "explanation": "İçindekiler listesi azalan ağırlık sırasıyla yazıldığı için ilk sırada yer alan glikoz şurubu üründe kütlece en fazla bulunan bileşendir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İçindekiler listesinin en sonunda yer alan bir bileşen, üründe ağırlıkça en az miktarda kullanılan bileşendir.",
+              "answer": true,
+              "explanation": "Etiket mevzuatı gereği bileşenler ağırlıkça azalan sırada yazılır; bu nedenle listenin sonundaki bileşenler en düşük oranda bulunur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir gıda etiketindeki E-kodu tam olarak ne anlama gelir?",
+              "back": "Avrupa Gıda Güvenliği Otoritesi (EFSA) ve Türk Gıda Kodeksi tarafından güvenlik değerlendirmesinden geçip belirli limitlerde kullanımına onay verilen katkı maddelerinin standart kodudur. E harfi Avrupa (Europe) kaynaklı sınıflandırmayı gösterir; maddenin yapay olduğu anlamına gelmez."
+            },
+            {
+              "type": "info",
+              "title": "Doğal E-Kodları ve Pazarlama İddiaları",
+              "body": "Her E-kodu yapay değildir: **E300** askorbik asit (C vitamini), **E160a** havuçtaki beta-karoten, **E100** zerdeçaldaki kurkumindir. Öte yandan ambalaj ön yüzündeki 'koruyucu içermez' veya 'ilave şeker içermez' gibi ifadeler ürünün tamamen katkısız ya da düşük şekerli olduğunu garanti etmez; karar arka etiketten verilmelidir.",
+              "example": "'Koruyucu içermez' yazan bir cips bolca tuz, aroma verici ve renklendirici içerebilir; 'ilave şekersiz' meyve barı yoğun hurma veya üzüm suyu konsantresiyle yüksek şeker taşıyabilir."
+            },
+            {
+              "type": "match",
+              "question": "Aşağıdaki E-kodlarını ve etiket ifadelerini doğru karşılıklarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "E300",
+                  "Askorbik asit (C vitamini)"
+                ],
+                [
+                  "E160a",
+                  "Beta-karoten (doğal turuncu pigment)"
+                ],
+                [
+                  "Koruyucu içermez",
+                  "Başka katkı sınıfları veya yüksek şeker/tuz bulunabilir"
+                ],
+                [
+                  "İlave şeker içermez",
+                  "Meyve konsantresi kaynaklı yüksek doğal şeker içerebilir"
+                ]
+              ],
+              "explanation": "E300 ve E160a doğal vitamin/pigment örnekleridir; ön yüz iddiaları ise yalnızca belirli bir kapsamı ifade eder ve arka etiketle doğrulanmalıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Etiket okumaya ilişkin ifadeleri 'Bilimsel Gerçek' ve 'Pazarlama Yanılgısı' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Bilimsel Gerçek",
+                  "items": [
+                    "E-kodu, maddenin güvenlik değerlendirmesinden geçtiğini gösterir",
+                    "İlk üç bileşen ürünün ana kütlesini belirler",
+                    "Doğal bileşenler de E-koduyla listelenebilir"
+                  ]
+                },
+                {
+                  "name": "Pazarlama Yanılgısı",
+                  "items": [
+                    "Koruyucusuz yazan her ürün katkısız ve sağlıklıdır",
+                    "E-kodu taşıyan tüm maddeler sentetik zehirdir",
+                    "Ön yüzdeki doğal görseli içeriğin oranını kanıtlar"
+                  ]
+                }
+              ],
+              "explanation": "Bilinçli tüketici ambalaj ön yüzündeki sloganlara değil, arka yüzdeki içindekiler listesine ve besin değerleri tablosuna bakar."
+            },
+            {
+              "type": "multi",
+              "question": "Ön yüzünde 'Doğal Aromalı ve Koruyucu İçermez' yazan bir içeceğin arka etiketinde aşağıdakilerden hangilerini kontrol etmek anlamlıdır?",
+              "answers": [
+                "İçindekiler listesinin ilk üç sırasında şeker veya glikoz şurubu olup olmadığını",
+                "100 mL başına toplam şeker ve enerji miktarını",
+                "Koruyucu dışında boya, asitlik düzenleyici veya tatlandırıcı bulunup bulunmadığını"
+              ],
+              "distractors": [
+                "Ambalaj renginin yeşil tonlarda olup olmadığını",
+                "Üründe E300 varsa C vitamini içerdiği için tamamen şekersiz sayılacağını"
+              ],
+              "explanation": "Koruyucu olmaması üründe yüksek şeker, boya veya başka katkı sınıfları bulunmayacağı anlamına gelmez; ilk üç bileşen ve 100 mL besin tablosu incelenmelidir."
+            },
+            {
+              "type": "info",
+              "title": "Zorunlu Alerjen Vurgusu ve İz Miktar Uyarısı",
+              "body": "Türk Gıda Kodeksi'ne göre **14 temel alerjen** (glütenli tahıllar, süt, yumurta, soya, yer fıstığı, sert kabuklu yemişler, susam, kereviz, hardal, balık, kabuklular, yumuşakçalar, acı bakla ve sülfitler) içindekilerde **kalın** veya farklı puntoyla vurgulanır. 'İz miktarda içerebilir' ifadesi ise ortak üretim hattından çapraz bulaşma olasılığını bildirir.",
+              "example": "Ağır yer fıstığı alerjisi olan bir tüketici için 'İz miktarda yer fıstığı içerebilir' uyarısı dikkate alınması gereken ciddi bir güvenlik bilgisidir."
+            },
+            {
+              "type": "fill",
+              "text": "Gıda etiketlerinde içindekiler listesi {{azalan ağırlık}} sırasına göre yazılır ve {{E300}} kodu doğal bir antioksidan olan askorbik asidi (C vitamini) gösterir.",
+              "distractors": [
+                "artan kalori",
+                "E250",
+                "alfabetik"
+              ],
+              "explanation": "Mevzuat gereği bileşenler en yüksek ağırlıktan en düşüğe sıralanır; E300 ise askorbik asidin (C vitamini) kodudur."
+            },
+            {
+              "type": "order",
+              "question": "Market rafında paketli bir gıdayı incelerken izleyeceğiniz bilinçli etiket okuma adımlarını mantıklı sıraya dizin.",
+              "items": [
+                "Ambalaj ön yüzündeki pazarlama sloganlarına mesafeli yaklaşın",
+                "Arka yüzdeki içindekiler listesinin ilk üç bileşenini kontrol edin",
+                "Katkı sınıflarını, E-kodlarını ve kalın yazılı alerjenleri inceleyin",
+                "Besin değerleri tablosunda 100 g başına şeker, tuz ve lif değerlerini kıyaslayın"
+              ],
+              "explanation": "Ön yüz iddiasından uzaklaşıp içindekiler, alerjen/katkı taraması ve 100 g besin tablosu sırasıyla ilerlemek en nesnel değerlendirmeyi sağlar."
+            },
+            {
+              "type": "type",
+              "question": "Askorbik asidin (C vitamini) Avrupa ve Türk Gıda Kodeksindeki standart E-kodu nedir?",
+              "answer": "E300",
+              "accept": [
+                "e300",
+                "E 300",
+                "e 300"
+              ],
+              "explanation": "C vitamini yani askorbik asit, antioksidan sınıfında yer alır ve E300 koduyla gösterilir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "E-Kodu Sınıfları ve Teknolojik Görevleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "E100, E200 ve E300 Sınıfları",
+              "body": "E-kodlarının yüzler basamağı katkının ana işlevini hızla anlamayı sağlar: **E100–E199** renklendiriciler (görünüm), **E200–E299** koruyucular (küf ve bakteri kontrolü), **E300–E399** ise antioksidanlar ve asitlik düzenleyicilerdir (yağ acılaşmasını ve meyve kararmasını önleme). Kodu ezberlemek yerine sınıf mantığını bilmek etiket okumayı çok kolaylaştırır.",
+              "example": "Bir meyve suyunda E202 görürseniz koruyucu, E300 görürseniz antioksidan, E160a görürseniz renklendirici olduğunu hemen anlarsınız."
+            },
+            {
+              "type": "choice",
+              "question": "Bir salça veya reçel etiketinde 'E202' kodunu gören bilinçli bir tüketici, bu katkının hangi temel teknolojik sınıfta olduğunu anlar?",
+              "answer": "Koruyucu",
+              "distractors": [
+                "Renklendirici",
+                "Lezzet artırıcı",
+                "Tatlandırıcı"
+              ],
+              "explanation": "E200–E299 aralığı koruyuculara ayrılmıştır; E202 (potasyum sorbat) küf ve maya üremesini önleyen yaygın bir koruyucudur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste öğrendiğimiz üzere, bir maddenin E-kodu taşıması onun mutlaka laboratuvarda sentezlenmiş yapay bir bileşik olduğu anlamına gelir.",
+              "answer": false,
+              "explanation": "E-kodları doğal kaynaklı pek çok maddeyi de kapsar; örneğin E100 (kurkumin), E160a (beta-karoten) ve E300 (askorbik asit) doğal kökenlidir."
+            },
+            {
+              "type": "match",
+              "question": "E-kodu aralıklarını temel teknolojik görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "E100–E199",
+                  "Renklendiriciler"
+                ],
+                [
+                  "E200–E299",
+                  "Mikrobiyal koruyucular"
+                ],
+                [
+                  "E300–E399",
+                  "Antioksidanlar ve asitlik düzenleyiciler"
+                ],
+                [
+                  "E400–E499",
+                  "Kıvam artırıcılar, emülgatörler ve stabilizatörler"
+                ]
+              ],
+              "explanation": "Yüzlük aralıkları tanımak, yüzlerce kodu tek tek ezberlemeden etiketteki katkının işlevini anında çözmenizi sağlar."
+            },
+            {
+              "type": "info",
+              "title": "E400, E600 ve E900 Sınıfları",
+              "body": "**E400–E499** kıvam artırıcı, jelleştirici ve emülgatörleri (ör. E440 pektin, E412 guar gam); **E600–E699** lezzet artırıcıları (ör. E621 MSG); **E900–E999** ise parlatıcı, itici gaz ve tatlandırıcıları (ör. E951 aspartam, E960 steviol glikozit) kapsar. Bazı katkılar (ör. E322 lesitin) birden fazla teknolojik görev üstlenebilir.",
+              "example": "E322 lesitin çikolatada emülgatör olarak su-yağ dengesini sağlarken bitkisel yağlarda antioksidan destek de sunabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 E-kodunu ait oldukları geniş işlev grubuna göre sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Renk ve Koruma (E100–E299)",
+                  "items": [
+                    "E160a (Beta-karoten)",
+                    "E211 (Sodyum benzoat)"
+                  ]
+                },
+                {
+                  "name": "Antioksidan ve Doku (E300–E499)",
+                  "items": [
+                    "E300 (Askorbik asit)",
+                    "E440 (Pektin)"
+                  ]
+                },
+                {
+                  "name": "Lezzet ve Tatlandırma (E600–E999)",
+                  "items": [
+                    "E621 (Monosodyum glutamat)",
+                    "E951 (Aspartam)"
+                  ]
+                }
+              ],
+              "explanation": "E-kodlarının ilk rakamı işlev grubunu gösterir: 1–2 renk ve koruma, 3–4 antioksidan/doku, 6 lezzet artırıcı ve 9 (950–969) tatlandırıcıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gıda etiketinde katkının sadece E-kodu değil fonksiyonel sınıfı da neden yazılır?",
+              "back": "Tüketicinin maddenin üründe hangi amaçla kullanıldığını doğrudan anlaması için mevzuat fonksiyonel sınıf adını zorunlu kılar. Örneğin 'Kıvam artırıcı: E412' ifadesi, E412'yi bilmeyen bir tüketicinin bile katkının işlevini kavramasını sağlar."
+            },
+            {
+              "type": "multi",
+              "question": "E400–E499 grubundaki kıvam artırıcı, stabilizatör ve emülgatörlerin gıdalardaki başlıca görevleri nelerdir?",
+              "answers": [
+                "Su ve yağ gibi karışmayan fazların homojen kalmasını sağlamak",
+                "Reçel, yoğurt ve soslarda istenen kıvam ve dokuyu korumak",
+                "Raf ömrü boyunca ürünün sulanmasını veya çökelmesini önlemek"
+              ],
+              "distractors": [
+                "Gıdadaki zararlı bakterileri tamamen yok ederek sterilizasyon sağlamak",
+                "Ürüne sofra şekerinden 500 kat daha yoğun tatlılık vermek"
+              ],
+              "explanation": "E400 grubu temel olarak fiziksel yapı, doku ve homojenlik sağlar; mikrobiyal sterilizasyon veya yoğun tatlandırma görevleri başka sınıflara aittir."
+            },
+            {
+              "type": "info",
+              "title": "Temiz Etiket (Clean Label) ve İsim Değiştirme",
+              "body": "Bazı üreticiler tüketicilerin E-kodlarından çekinmesi nedeniyle kod yerine maddenin adını yazar: 'E322' yerine **ayçiçeği lesitini**, 'E300' yerine **askorbik asit** veya 'E250' yerine doğal nitrit kaynağı **kereviz suyu ekstraktı** gibi. Ancak adın değişmesi molekülün kimyasal yapısını ve vücuttaki etkisini değiştirmez.",
+              "example": "Bir etiket 'E-kodu yok' izlenimi verse de 'asitlik düzenleyici: sitrik asit' yazması E330 ile birebir aynı maddedir."
+            },
+            {
+              "type": "fill",
+              "text": "E600–E699 aralığındaki katkılar {{lezzet artırıcı}} olarak görev yaparken, E950–E969 aralığındaki katkılar {{tatlandırıcı}} sınıfında yer alır.",
+              "distractors": [
+                "renklendirici",
+                "koruyucu",
+                "emülgatör"
+              ],
+              "explanation": "E600 serisi umami gibi tat algısını güçlendiren lezzet artırıcıları, E900 serisi içindeki E950–E969 grubu ise tatlandırıcıları temsil eder."
+            },
+            {
+              "type": "build",
+              "question": "Türk Gıda Kodeksi'ne uygun bir katkı maddesi etiket gösterimini doğru sırayla oluşturun.",
+              "answer": [
+                "Antioksidan",
+                ":",
+                "Askorbik asit",
+                "(E300)"
+              ],
+              "distractors": [
+                "İlaç Etken Maddesi",
+                "Yasaklı Kod"
+              ],
+              "explanation": "Yasal gösterimde önce fonksiyonel sınıf adı (Antioksidan), ardından maddenin özel adı veya E-kodu (Askorbik asit / E300) yer alır."
+            },
+            {
+              "type": "type",
+              "question": "Gıdalarda küf, maya ve bakteri üremesini baskılayarak bozulmayı geciktiren E200–E299 katkı sınıfına ne ad verilir?",
+              "answer": "Koruyucu",
+              "accept": [
+                "koruyucu",
+                "koruyucular",
+                "koruyucu madde",
+                "koruyucu maddeler"
+              ],
+              "explanation": "E200–E299 grubu koruyucular (mikrobiyal koruyucular) sınıfıdır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Doz Zehri Yapar: NOAEL, ADI ve Vücut Ağırlığı Hesabı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tehlike vs Risk ve 100 Kat Güvenlik Faktörü",
+              "body": "Toksikolojinin temel kuralı **'doz zehri yapar'** ilkesidir; su veya sofra tuzu bile aşırı dozda zararlıdır. Bilim insanları deneylerde olumsuz etki görülmeyen en yüksek dozu (**NOAEL**) belirler ve genellikle **100 kat güvenlik faktörüne** bölerek **ADI** (Kabul Edilebilir Günlük Alım) sınırını hesaplar: $\\text{ADI} = \\frac{\\text{NOAEL}}{100}$.",
+              "example": "NOAEL $500\\text{ mg/kg/gün}$ bulunursa $\\text{ADI} = 500 / 100 = 5\\text{ mg/kg/gün}$ olarak tanımlanır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir gıda katkısı için hayvan çalışmalarında gözlenebilir olumsuz etki görülmeyen en yüksek düzey (NOAEL) $1500\\text{ mg/kg/gün}$ belirlenmiştir. Standart $100$ kat güvenlik katsayısıyla ADI kaç $\\text{mg/kg/gün}$ olur?",
+              "answer": "$15$",
+              "distractors": [
+                "$150$",
+                "$1.5$",
+                "$1500$"
+              ],
+              "explanation": "Standart toksikolojik hesapta $\\text{ADI} = \\frac{\\text{NOAEL}}{100} = \\frac{1500}{100} = 15\\text{ mg/kg/gün}$ bulunur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir katkı maddesinin günlük ADI sınırını tek bir özel günde hafifçe aşmak anında akut zehirlenme meydana getirir.",
+              "answer": false,
+              "explanation": "ADI, ömür boyu her gün alındığında belirgin sağlık riski oluşturmayan düzeyi ifade eder ve geniş bir güvenlik katsayısı içerir; tek günlük hafif aşım akut zehirlenme demek değildir, ancak sürekli aşmamak hedeflenir."
+            },
+            {
+              "type": "flashcard",
+              "front": "ADI hesabındaki 100 kat güvenlik katsayısı hangi iki 10 katlık emniyet payından oluşur?",
+              "back": "İlk 10 katlık faktör hayvan deneylerinden insana geçişteki türler arası farkı, ikinci 10 katlık faktör ise insanlar arasındaki yaş, genetik ve sağlık durumuna bağlı bireysel duyarlılık farklarını güvence altına alır ($10 \\times 10 = 100$)."
+            },
+            {
+              "type": "info",
+              "title": "Vücut Ağırlığına Göre Günlük ADI Limiti",
+              "body": "ADI değeri kilogram vücut ağırlığı başına ($\\text{mg/kg/gün}$) verilir. Kişisel günlük üst sınır, $\\text{ADI} \\times \\text{Vücut Ağırlığı (kg)}$ ile bulunur. Çocukların vücut ağırlığı yetişkinlere kıyasla çok daha düşük olduğundan, aynı büyüklükteki bir içecek veya atıştırmalık çocuklarda günlük ADI sınırının çok daha büyük bir yüzdesini doldurur.",
+              "example": "ADI $5\\text{ mg/kg/gün}$ olan bir koruyucuda $20\\text{ kg}$'lık bir çocuğun limiti $100\\text{ mg}$, $80\\text{ kg}$'lık yetişkinin limiti $400\\text{ mg}$'dır."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "line",
+                "title": "Vücut Ağırlığına Göre Günlük Sodyum Benzoat (E211) ADI Üst Sınırı",
+                "labels": [
+                  "15 kg",
+                  "25 kg",
+                  "40 kg",
+                  "60 kg",
+                  "80 kg"
+                ],
+                "values": [
+                  75,
+                  125,
+                  200,
+                  300,
+                  400
+                ],
+                "x": "Vücut Ağırlığı",
+                "y": "Günlük ADI Limiti (mg)"
+              },
+              "question": "Grafiğe göre sodyum benzoat (E211, $\\text{ADI} = 5\\text{ mg/kg/gün}$) için $25\\text{ kg}$ ağırlığındaki bir çocuğun günlük kabul edilebilir üst sınırı kaç mg'dır?",
+              "answer": "$125\\text{ mg}$",
+              "distractors": [
+                "$75\\text{ mg}$",
+                "$200\\text{ mg}$",
+                "$300\\text{ mg}$"
+              ],
+              "explanation": "Grafikte $25\\text{ kg}$ noktasına karşılık gelen değer $125\\text{ mg}$'dır ($5\\text{ mg/kg} \\times 25\\text{ kg} = 125\\text{ mg}$)."
+            },
+            {
+              "type": "number",
+              "question": "Sodyum benzoat (E211) için EFSA ADI değeri $5\\text{ mg/kg/gün}$'dür. Vücut ağırlığı $60\\text{ kg}$ olan bir yetişkinin günlük sodyum benzoat ADI üst sınırı kaç mg'dır?",
+              "answer": 300,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "ADI değerini kilogram cinsinden vücut ağırlığı ile çarpın.",
+              "solution": "Günlük Limit = ADI × Vücut Ağırlığı\nGünlük Limit = 5 mg/kg × 60 kg\nGünlük Limit = 300 mg",
+              "explanation": "$5\\text{ mg/kg/gün} \\times 60\\text{ kg} = 300\\text{ mg/gün}$ olarak hesaplanır."
+            },
+            {
+              "type": "multi",
+              "question": "Önceki dersteki E211 koruyucusundan $40\\text{ mg}$ içeren aynı meyveli içeceği tüketen $20\\text{ kg}$'lık bir çocuk ile $80\\text{ kg}$'lık bir yetişkin kıyaslandığında hangileri doğrudur?",
+              "answers": [
+                "Çocuğun günlük E211 limiti ($100\\text{ mg}$) yetişkinin ($400\\text{ mg}$) dörtte biridir",
+                "Tek bir içecek çocuğun günlük ADI sınırının %40'ını doldururken yetişkinin yalnızca %10'unu doldurur",
+                "Çocuklarda porsiyon kontrolü ve paketli içecek sıklığı bu nedenle daha kritiktir"
+              ],
+              "distractors": [
+                "İkisi de aynı içeceği içtiği için günlük ADI yüzdeleri tamamen eşittir",
+                "Yetişkinin ağırlığı fazla olduğu için ADI sınırına çocuktan daha hızlı ulaşır"
+              ],
+              "explanation": "ADI vücut ağırlığına oranlandığı için $20\\text{ kg}$'lık çocukta $40/100 = \\%40$, $80\\text{ kg}$'lık yetişkinde $40/400 = \\%10$ maruziyet oluşur."
+            },
+            {
+              "type": "info",
+              "title": "Kümülatif Maruziyet ve Beslenme Çeşitliliği",
+              "body": "Gerçek yaşamda tek bir üründen değil, gün boyunca tüketilen tüm yiyecek ve içeceklerden aynı katkıyı alabiliriz (**kümülatif maruziyet**). Bu nedenle tek bir atıştırmalık limitin altında kalsa da gün boyu aynı tip paketli ürünleri tekrar tekrar tüketmek toplam alımı hızla yükseltir; çeşitli beslenme en doğal korumadır.",
+              "example": "Aynı koruyucuyu içeren gazlı içecek, meyveli sos ve turşunun aynı gün büyük porsiyonlarda tüketilmesi toplam maruziyeti birleştirir."
+            },
+            {
+              "type": "fill",
+              "text": "Ömür boyu her gün güvenle alınabilecek üst sınır olan {{ADI}}, hayvan deneylerindeki {{NOAEL}} değerinin standart olarak $100$ güvenlik katsayısına bölünmesiyle elde edilir.",
+              "distractors": [
+                "NOVA",
+                "pH",
+                "kalori"
+              ],
+              "explanation": "ADI (Kabul Edilebilir Günlük Alım), gözlenebilir olumsuz etki görülmeyen düzey olan NOAEL'in tipik olarak 100'e bölünmesiyle belirlenir."
+            },
+            {
+              "type": "build",
+              "question": "Bir bireyin günlük kabul edilebilir katkı alım sınırını (mg) veren formülü doğru sırayla oluşturun.",
+              "answer": [
+                "Günlük Limit (mg)",
+                "=",
+                "ADI (mg/kg)",
+                "×",
+                "Vücut Ağırlığı (kg)"
+              ],
+              "distractors": [
+                "÷",
+                "Boy Uzunluğu (cm)"
+              ],
+              "explanation": "Kişisel günlük üst sınır, $\\text{mg/kg}$ cinsinden ADI ile kilogram cinsinden vücut ağırlığının çarpımına eşittir."
+            },
+            {
+              "type": "number",
+              "question": "Aspartam (E951) için EFSA ADI değeri $40\\text{ mg/kg/gün}$'dür. $25\\text{ kg}$ ağırlığındaki bir çocuk $100\\text{ mg}$ aspartam içeren bir içecek tükettiğinde günlük ADI üst sınırının yüzde kaçını kullanmış olur?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Önce 25 kg için günlük ADI üst sınırını mg cinsinden bulun, sonra 100 mg'ın bu limite oranını yüzdeye çevirin.",
+              "solution": "Günlük ADI Limiti = 40 mg/kg × 25 kg = 1000 mg\nKullanılan Oran = (100 / 1000) × 100\nSonuç = %10",
+              "explanation": "$25\\text{ kg}$ ağırlığındaki çocuk için sınır $1000\\text{ mg}$'dır; $100\\text{ mg}$ alım bu sınırın $\\%10$'una karşılık gelir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "NOVA Sınıflandırması ve Ultra İşlenmiş Gıdalar (UPF)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "NOVA Sınıflandırmasının Dört Grubu",
+              "body": "**NOVA sınıflandırması**, gıdaları besin ögelerinden çok endüstriyel işlenme derecesine göre dört gruba ayırır: **Grup 1** işlenmemiş/az işlenmiş gıdalar (taze meyve, süt, baklagil); **Grup 2** mutfak malzemeleri (zeytinyağı, tuz, şeker); **Grup 3** geleneksel işlenmiş gıdalar (peynir, ekşi mayalı ekmek, salamura zeytin); **Grup 4** ultra işlenmiş gıdalar (**UPF**).",
+              "example": "Çiğ süt pastörize edildiğinde Grup 1'de kalır; peynire dönüştüğünde Grup 3 olur; aromalı, boyalı ve kıvam artırıcılı peynir sosu ise Grup 4'tür."
+            },
+            {
+              "type": "choice",
+              "question": "NOVA sınıflandırmasına göre aşağıdaki ürünlerden hangisi Grup 1 (işlenmemiş veya minimal işlenmiş gıda) örneğidir?",
+              "answer": "Sadece ayıklanıp dondurulmuş sade bezelye",
+              "distractors": [
+                "Aromalı, renklendiricili ve emülgatörlü meyveli sütlü tatlı",
+                "Soğuk sıkım zeytinyağı",
+                "Tuz ve su ile konserve edilmiş nohut"
+              ],
+              "explanation": "Yıkama, ayıklama, dondurma ve pastörizasyon minimal işlemlerdir ve gıdayı Grup 1'de tutar. Zeytinyağı Grup 2, tuzlu konserve nohut Grup 3, aromalı tatlı ise Grup 4'tür."
+            },
+            {
+              "type": "match",
+              "question": "NOVA gruplarını uygun market örnekleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "NOVA Grup 1 (Minimal işlenmiş)",
+                  "Taze elma ve pastörize sade süt"
+                ],
+                [
+                  "NOVA Grup 2 (Mutfak malzemeleri)",
+                  "Sızma zeytinyağı ve sofra tuzu"
+                ],
+                [
+                  "NOVA Grup 3 (İşlenmiş gıdalar)",
+                  "Sade salamura beyaz peynir ve tam buğday ekmeği"
+                ],
+                [
+                  "NOVA Grup 4 (Ultra işlenmiş / UPF)",
+                  "Aromalı mısır cipsi ve gazlı kolalı içecek"
+                ]
+              ],
+              "explanation": "NOVA grupları ham gıdadan ev mutfağı malzemelerine, oradan geleneksel işlenmiş gıdalara ve endüstriyel formülasyonlu UPF ürünlere doğru ilerler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derslerden bildiğimiz gibi, bir gıdanın dondurulması veya pastörize edilmesi onu otomatik olarak NOVA Grup 4 (ultra işlenmiş) kategorisine sokar.",
+              "answer": false,
+              "explanation": "Dondurma, kurutma, öğütme ve pastörizasyon gibi güvenliği ve saklamayı sağlayan temel fiziksel işlemler gıdayı Grup 1 (minimal işlenmiş) içinde tutar."
+            },
+            {
+              "type": "info",
+              "title": "Ultra İşlenmiş Gıdaları (UPF) Nasıl Tanırız?",
+              "body": "Ultra işlenmiş gıdaların etiketinde ev mutfağında bulunmayan bileşenler dikkat çeker: **glikoz-fruktoz şurubu**, hidrolize protein, modifiye nişasta ile renk, tat ve dokuyu yapay olarak çekici kılan kozmetik katkılar (aroma vericiler, boyalar, emülgatörler). Bu ürünlerin çoğu yüksek enerji yoğunluğu, fazla tuz/şeker ve düşük lif içerir.",
+              "example": "Bir ürünün içindekiler listesi çok uzunsa ve mutfağınızda hiç kullanmadığınız endüstriyel şurup ile aromalar baskınsa büyük olasılıkla NOVA Grup 4'tür."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 gıdayı 'NOVA Grup 1–3 (Daha Az İşlenmiş)' ve 'NOVA Grup 4 (Ultra İşlenmiş / UPF)' şeklinde ayırın.",
+              "categories": [
+                {
+                  "name": "NOVA Grup 1–3 (Daha Az İşlenmiş)",
+                  "items": [
+                    "Sade süzme yoğurt",
+                    "Sadece tuz ve suyla fermente zeytin",
+                    "Yulaf ezmesi (sade)"
+                  ]
+                },
+                {
+                  "name": "NOVA Grup 4 (Ultra İşlenmiş / UPF)",
+                  "items": [
+                    "Aromalı, boyalı hazır puding",
+                    "Emülgatörlü ve aroma vericili paketli kek",
+                    "Şekerli ve fosforik asitli kolalı içecek"
+                  ]
+                }
+              ],
+              "explanation": "Sade yoğurt ve yulaf Grup 1, geleneksel salamura zeytin Grup 3'tür; aroma, boya ve endüstriyel formülasyon içeren diğer üç ürün Grup 4'tür."
+            },
+            {
+              "type": "multi",
+              "question": "Gözlemsel ve klinik beslenme çalışmalarına göre ultra işlenmiş gıdaların yüksek tüketiminin kronik hastalık riskleriyle ilişkilendirilmesinin başlıca nedenleri hangileridir?",
+              "answers": [
+                "Genellikle yüksek serbest şeker, tuz ve doymuş yağ profiline sahip olmaları",
+                "Yumuşak doku ve düşük lif nedeniyle daha hızlı yenilip aşırı kalori alımını kolaylaştırmaları",
+                "Sebze, meyve, baklagil gibi besleyici tam gıdaların yerini almaları"
+              ],
+              "distractors": [
+                "İçlerinde tek bir C vitamini (E300) kodu bulunmasının doğrudan zehir oluşturması",
+                "Soğuk zincirde taşınmalarının vitaminleri tamamen toksine dönüştürmesi"
+              ],
+              "explanation": "UPF'lerin sağlık etkisi tek bir onaylı katkıdan ziyade zayıf besin profili, yüksek enerji yoğunluğu, aşırı yeme eğilimi ve tam gıdaları dışlama örüntüsüyle açıklanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tek tek E-kodu avcılığı yapmak yerine neden beslenme örüntüsüne ve besin profiline birlikte bakmalıyız?",
+              "back": "Çünkü sağlık sonuçlarını belirleyen asıl etken, güvenli bir E300 kodu değil, günlük beslenmedeki toplam şeker, tuz, doymuş yağ, lif, taze gıda oranı ve porsiyon dengesidir. 'E-kodsuz' ama bol şekerli bir tatlı da beslenme açısından zayıf olabilir."
+            },
+            {
+              "type": "info",
+              "title": "Her NOVA 4 Ürünü Aynı Değildir",
+              "body": "NOVA faydalı bir tarama aracıdır ancak tüm Grup 4 ürünleri besinsel açıdan eşit değildir. Örneğin vitaminle zenginleştirilmiş şekersiz tam tahıllı kahvaltılık gevrek veya özel tıbbi bebek maması teknik olarak Grup 4 sayılsa da şekerli meşrubatla aynı kefeye konmaz. İşlenme düzeyi ile **100 g besin tablosu** birlikte değerlendirilmelidir.",
+              "example": "İki paketli ekmek kıyaslanırken hem kısa içindekiler listesine hem de 100 g başına yüksek lif ve düşük tuz oranına bakmak en sağlıklı yöntemdir."
+            },
+            {
+              "type": "fill",
+              "text": "NOVA sınıflandırmasında ev mutfağında bulunmayan endüstriyel şuruplar ve aroma vericilerle üretilen ürünlere {{ultra işlenmiş}} gıda denir; zeytinyağı ve tereyağı ise {{mutfak malzemeleri}} (Grup 2) kategorisinde yer alır.",
+              "distractors": [
+                "minimal işlenmiş",
+                "ham tahıl",
+                "organik katkı"
+              ],
+              "explanation": "Grup 4 ultra işlenmiş gıdaları (UPF), Grup 2 ise yemek hazırlamada kullanılan yağ, tuz ve şeker gibi işlenmiş mutfak malzemelerini kapsar."
+            },
+            {
+              "type": "order",
+              "question": "Badem bazlı dört ürünü NOVA Grup 1'den Grup 4'e doğru (en az işlenmişten en çok işlenmişe) sıralayın.",
+              "items": [
+                "Çiğ kabuksuz sade badem (Grup 1)",
+                "Soğuk sıkım saf badem yağı (Grup 2)",
+                "Sadece tuz eklenerek kavrulmuş badem (Grup 3)",
+                "Glikoz şurubu, aroma ve emülgatörlü çikolata kaplı badem barı (Grup 4)"
+              ],
+              "explanation": "Çiğ badem Grup 1, elde edilen saf yağ Grup 2, tuzla basitçe işlenen badem Grup 3, endüstriyel şurup ve katkılı bar ise Grup 4'tür."
+            },
+            {
+              "type": "number",
+              "question": "Günlük $2000\\text{ kcal}$ enerji alan bir birey, enerjisinin $\\%45$'ini ultra işlenmiş gıdalardan karşılarken bilinçli alışverişle bu oranı $\\%15$'e düşürüyor. Ultra işlenmiş gıdalardan gelen günlük enerji kaç kcal azalmıştır?",
+              "answer": 600,
+              "tolerance": 0,
+              "unit": "kcal",
+              "hint": "Yüzde puan düşüşünü (45 - 15) toplam 2000 kcal ile çarpın.",
+              "solution": "Oran farkı = %45 - %15 = %30\nAzalan enerji = 2000 kcal × 0.30\nAzalan enerji = 600 kcal",
+              "explanation": "Günlük $2000\\text{ kcal}$'nin $\\%45$'i $900\\text{ kcal}$, $\\%15$'i $300\\text{ kcal}$'dir; fark $600\\text{ kcal}$ azalmadır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Koruyucular, Antioksidanlar ve Renklendiriciler",
+      "description": "Mikrobiyal koruyucularla gıda güvenliği dengesi, işlenmiş etlerde nitrit-nitrozamin kimyası, antioksidanlar ile sülfit duyarlılığı ve doğal pigmentler karşısında Southampton Altılısı boyaları.",
+      "emoji": "🧪",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Mikrobiyal Koruyucular ve Gıda Güvenliği Dengesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Mikrobiyal Koruyucular Neden Kullanılır?",
+              "body": "**E200–E299** aralığındaki koruyucular, gıdalarda küf, maya ve patojen bakteri üremesini baskılayarak gıda zehirlenmelerini ve israfı azaltır. Market raflarında en sık karşılaşılan üç koruyucu **potasyum sorbat (E202)**, **sodyum benzoat (E211)** ve unlu mamullerde küf önleyici **kalsiyum propiyonattır (E282)**.",
+              "example": "Asidik meyveli soslarda E202 veya E211 maya üremesini durdururken, paketli tost ekmeğinde E282 küflenmeyi geciktirir."
+            },
+            {
+              "type": "choice",
+              "question": "Paketli dilimlenmiş ekmek ve unlu mamullerde özellikle küf ve bakteri kaynaklı bozulmayı önlemek için en sık kullanılan koruyucu hangisidir?",
+              "answer": "Kalsiyum propiyonat (E282)",
+              "distractors": [
+                "Askorbik asit (E300)",
+                "Beta-karoten (E160a)",
+                "Monosodyum glutamat (E621)"
+              ],
+              "explanation": "Kalsiyum propiyonat (E282), ekmek hamurundaki mayayı bozmadan küf ve 'ipçiklenme' (rope) yapan bakterilerin üremesini baskılar."
+            },
+            {
+              "type": "match",
+              "question": "Üç yaygın mikrobiyal koruyucuyu tipik kullanım alanlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Potasyum sorbat (E202)",
+                  "Peynir, reçel, sos ve meyveli içeceklerde küf-maya önleyici"
+                ],
+                [
+                  "Sodyum benzoat (E211)",
+                  "Asidik gazlı içecekler, turşular ve şuruplarda koruyucu"
+                ],
+                [
+                  "Kalsiyum propiyonat (E282)",
+                  "Paketli ekmek ve unlu mamullerde küf önleyici"
+                ]
+              ],
+              "explanation": "Her koruyucu belirli bir pH aralığında ve mikroorganizma grubuna karşı en yüksek etkinliği gösterdiği için farklı ürünlerde tercih edilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Mikrobiyal koruyucu içermeyen bir sos açıldıktan sonra oda sıcaklığında bekletildiğinde, küf toksini ve bakteri üremesi açısından çok daha hızlı bozulur.",
+              "answer": true,
+              "explanation": "Koruyucu olmaması ürünü mikrobiyal gelişime açık bırakır; bu nedenle koruyucusuz ürünler açıldıktan sonra mutlaka soğukta saklanmalı ve hızla tüketilmelidir."
+            },
+            {
+              "type": "info",
+              "title": "Risk–Fayda Dengesi: Küf Toksini vs Koruyucu",
+              "body": "Bozulmuş veya küflenmiş gıdalardaki **mikotoksinler** (ör. aflatoksin) ve patojen bakteriler, EFSA limitleri içinde kullanılan E202 veya E282'den çok daha büyük sağlık riski oluşturur. Ancak asidik içeceklerde **sodyum benzoat (E211)** ile yüksek **askorbik asit (E300)** birleşip ısıya ve ışığa maruz kalırsa eser miktarda benzen oluşabileceğinden üreticiler bu ikiliden kaçınır.",
+              "example": "Asidik içecekleri güneş altında veya sıcak araç bagajında uzun süre bekletmemek, hem lezzet hem kimyasal kararlılık açısından pratik bir önlemdir."
+            },
+            {
+              "type": "multi",
+              "question": "Sodyum benzoat (E211) ve potasyum sorbat (E202) hakkında aşağıdakilerden hangileri bilimsel olarak doğrudur?",
+              "answers": [
+                "Her ikisi de asidik ortamlarda mikroorganizma üremesini daha etkili baskılar",
+                "EFSA güncel değerlendirmesinde potasyum sorbatın grup ADI değeri ($11\\text{ mg/kg/gün}$) sodyum benzoatın ($5\\text{ mg/kg/gün}$) üzerindedir",
+                "Yasal limitler içinde kullanıldıklarında gıda kaynaklı bozulma ve toksin riskini azaltırlar"
+              ],
+              "distractors": [
+                "İkisi de yalnızca renklendirici olarak kullanılır ve küflere etki etmez",
+                "Vücutta ömür boyu depolanarak hiç atılamazlar"
+              ],
+              "explanation": "Sorbatlar yağ asitleri gibi $\\text{CO}_2$ ve suya, benzoatlar ise hippurik asit olarak idrarla atılır; ikisi de düşük pH'ta en etkin koruyuculardır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ifadeleri 'Koruyucu Olmadan Artan Mikrobiyal Riskler' ve 'Koruyucu Kullanımında Dikkat Noktaları' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Koruyucu Olmadan Artan Riskler",
+                  "items": [
+                    "Yumuşak gıdalarda gözle görülmeyen küf hifleri ve mikotoksin oluşumu",
+                    "Açılmış kavanoz soslarda hızlı maya ve bakteri çoğalması",
+                    "Gıda israfının ve bozulmaya bağlı zehirlenme olasılığının artması"
+                  ]
+                },
+                {
+                  "name": "Koruyucu Kullanımında Dikkat Noktaları",
+                  "items": [
+                    "E211 ile E300 birlikteliğinin yüksek ısı ve ışığa maruz kalmaması",
+                    "Düşük vücut ağırlıklı çocuklarda günlük ADI sınırının gözetilmesi",
+                    "Koruyucunun soğuk zincir ve hijyen kurallarının yerine geçmemesi"
+                  ]
+                }
+              ],
+              "explanation": "Gıda güvenliği dengesi hem koruyucusuz bozulma tehlikesini hem de uygun doz, saklama ve formülasyon kurallarını birlikte ele alır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Üstü hafifçe küflenmiş ekmek, yoğurt veya salçanın sadece küflü kısmını sıyırıp kalanını yemek neden güvenli değildir?",
+              "back": "Yumuşak ve nemli gıdalarda küfün çıplak gözle görülen yüzeyi yalnızca buzdağının tepesidir; mikroskobik küf iplikçikleri (hifler) ve salgıladıkları ısıya dayanıklı mikotoksinler ürünün derinliklerine hızla yayılır. Bu tür yumuşak gıdalar küflendiğinde tamamen atılmalıdır."
+            },
+            {
+              "type": "info",
+              "title": "Koruyucusuz Ürünlerde Tüketici Hijyeni",
+              "body": "Ünite 1'de gördüğümüz gibi 'koruyucu içermez' yazısı tek başına güvenlik garantisi değildir; sorumluluğu üreticiden tüketicinin mutfağına aktarır. Açılan kavanozlara daima **temiz ve kuru kaşık** batırmak, kapağı sıkıca kapatıp $+4^\\circ\\text{C}$ buzdolabında tutmak ve etiketteki 'açıldıktan sonra tüketim süresi'ne uymak esastır.",
+              "example": "Ev yapımı veya koruyucusuz domates salçası açıldıktan sonra oda sıcaklığında bırakılırsa birkaç gün içinde yüzey küflenmesi başlar."
+            },
+            {
+              "type": "fill",
+              "text": "Paketli ekmeklerde küf oluşumunu önlemek için yaygın olarak {{kalsiyum propiyonat}} (E282) kullanılırken, asidik içecek ve soslarda {{potasyum sorbat}} (E202) veya sodyum benzoat (E211) tercih edilir.",
+              "distractors": [
+                "beta-karoten",
+                "pektin",
+                "aspartam"
+              ],
+              "explanation": "E282 unlu mamullerin, E202 ve E211 ise asidik içecek, reçel ve sosların başlıca mikrobiyal koruyucularıdır."
+            },
+            {
+              "type": "order",
+              "question": "Koruyucusuz bir cam kavanoz domates sosunu güvenle kullanmak için izlenmesi gereken tüketici adımlarını sıralayın.",
+              "items": [
+                "Satın alırken kapağın vakum emniyet düğmesinin çökük olduğunu kontrol edin",
+                "Kapağı açtıktan sonra her kullanımda temiz ve kuru kaşıkla servis yapın",
+                "Kullandıktan hemen sonra kapağı kapatıp buzdolabına kaldırın",
+                "Etiketteki açıldıktan sonraki gün sınırını aşarsa veya koku/küf oluşursa ürünü atın"
+              ],
+              "explanation": "Vakum kontrolü, çapraz bulaşmayı önleme, soğuk saklama ve süre takibi koruyucusuz gıdalarda güvenliği sağlar."
+            },
+            {
+              "type": "number",
+              "question": "Ünite 1'deki ADI hesabını hatırlayalım: Potasyum sorbat (E202) için EFSA grup ADI değeri $11\\text{ mg/kg/gün}$'dür. $50\\text{ kg}$ ağırlığındaki bir bireyin günlük sorbat üst sınırı kaç mg'dır?",
+              "answer": 550,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "EFSA grup ADI değerini vücut ağırlığıyla çarpın.",
+              "solution": "Günlük Limit = ADI × Vücut Ağırlığı\nGünlük Limit = 11 mg/kg × 50 kg\nGünlük Limit = 550 mg",
+              "explanation": "$11\\text{ mg/kg/gün} \\times 50\\text{ kg} = 550\\text{ mg/gün}$ olarak hesaplanır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Nitrit, Nitratlar ve İşlenmiş Etlerde Pişirme Kimyası",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "E249–E252 ve Botulizm Koruması",
+              "body": "**Nitritler** (E249 potasyum nitrit, E250 sodyum nitrit) ve **nitratlar** (E251 sodyum nitrat, E252 potasyum nitrat), sucuk, salam, sosis ve pastırma gibi işlenmiş etlerde ölümcül felç yapan ***Clostridium botulinum*** bakterisinin spor gelişimini durdurur. Ayrıca kürlenmiş etin karakteristik pembe rengini ve oksidasyona karşı aromasını korurlar.",
+              "example": "Oksijensiz vakumlu et paketleri *Clostridium botulinum* için uygun ortam sunduğundan nitrit kullanımı hayati bir gıda güvenliği bariyeri oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "İşlenmiş et ürünlerinde sodyum nitrit (E250) kullanılmasının birincil gıda güvenliği amacı nedir?",
+              "answer": "Ölümcül botulizme yol açan Clostridium botulinum gelişimini önlemek",
+              "distractors": [
+                "Ete yüksek lif ve C vitamini kazandırmak",
+                "Etin içindeki tüm doymuş yağları yok etmek",
+                "Ürünü NOVA Grup 1 kategorisine taşımak"
+              ],
+              "explanation": "Sodyum nitritin temel güvenlik görevi *Clostridium botulinum* sporlarının çoğalmasını ve botulinum toksini üretmesini engellemektir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir sucuk veya jambon etiketinde 'E250 içermez, doğal kereviz suyu ekstraktı ile kürlenmiştir' yazması, ürünün hiç nitrit veya nitrat içermediği anlamına gelir.",
+              "answer": false,
+              "explanation": "Kereviz ve pancar ekstraktı doğal olarak yüksek nitrat içerir ve fermantasyonla nitrite dönüşür; dolayısıyla kimyasal tepkime ve pişirme riski açısından E250 ile aynı davranışı gösterir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Nitrit içeren işlenmiş etlerin yüksek ısıda kızartılması neden bilimsel olarak sakıncalıdır?",
+              "back": "Yüksek pişirme sıcaklıklarında (özellikle 130°C'nin üzerinde tavada kızartma veya kömür ızgarada) nitrit, et proteinlerindeki sekonder aminlerle tepkimeye girerek kanserojen potansiyele sahip nitrozamin bileşiklerini oluşturabilir."
+            },
+            {
+              "type": "info",
+              "title": "Askorbat Kalkanı ve IARC Değerlendirmesi",
+              "body": "Üreticiler nitritli etlere genellikle **askorbik asit (E300)** veya **sodyum askorbat (E301)** ekler; C vitamini nitriti indirgeyerek **nitrozamin** oluşumunu belirgin biçimde baskılar. Dünya Sağlık Örgütü'ne bağlı IARC, yüksek ve düzenli işlenmiş et tüketimini kolorektal kanser riskiyle ilişkili (Grup 1) olarak değerlendirdiğinden tüketim sıklığı ve pişirme sıcaklığı kritiktir.",
+              "example": "Aynı sosisi yüksek ateşte yakarak kızartmak yerine kısa süreli haşlamak ve yanında C vitamininden zengin bol salata tüketmek maruziyeti azaltır."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "bar",
+                "title": "Pişirme Yöntemine Göre Nitritli Ette Örnek Göreli Nitrozamin İndeksi (100°C = 10)",
+                "labels": [
+                  "Haşlama (100°C)",
+                  "Fırın (140°C)",
+                  "Tava (180°C)",
+                  "Yüksek Kızartma (220°C+)"
+                ],
+                "values": [
+                  10,
+                  25,
+                  70,
+                  145
+                ],
+                "x": "Pişirme Yöntemi ve Sıcaklık",
+                "y": "Göreli Nitrozamin İndeksi"
+              },
+              "question": "Grafikteki örnek göreli verilere göre, nitritli işlenmiş eti yüksek kızartma ($220^\\circ\\text{C}+$) ile pişirmek, haşlamaya ($100^\\circ\\text{C}$) kıyasla nitrozamin indeksini kaç katına çıkarmaktadır?",
+              "answer": "$14.5$ katına",
+              "distractors": [
+                "$2.5$ katına",
+                "$7.0$ katına",
+                "$10.0$ katına"
+              ],
+              "explanation": "Grafikte haşlama ($100^\\circ\\text{C}$) indeksi $10$, yüksek kızartma ($220^\\circ\\text{C}+$) indeksi $145$'tir; $145 / 10 = 14.5$ kat artış görülür."
+            },
+            {
+              "type": "multi",
+              "question": "Nitritli işlenmiş etlerin olası sağlık risklerini azaltmak için tüketici düzeyinde uygulanabilecek kanıta dayalı önlemler hangileridir?",
+              "answers": [
+                "İşlenmiş etleri günlük alışkanlık yerine seyrek ve küçük porsiyonlarda tüketmek",
+                "Yakarak kızartma ve kömür ızgara yerine daha düşük ısılı pişirme yöntemleri seçmek",
+                "Öğünde C vitamini ve polifenolden zengin taze sebze-salata bulundurmak"
+              ],
+              "distractors": [
+                "Kereviz ekstraktlı işlenmiş etleri 'nitritsiz' sayıp yüksek ateşte sınırsız kızartmak",
+                "Nitritin uçması için işlenmiş eti oda sıcaklığında günlerce bekletmek"
+              ],
+              "explanation": "Tüketim sıklığını azaltmak, yüksek sıcaklıkta yakmamak ve C vitamini (askorbat) desteği almak nitrozamin riskini azaltan bilimsel stratejilerdir."
+            },
+            {
+              "type": "match",
+              "question": "İşlenmiş et kimyasındaki kavramları rolleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "E250 (Sodyum nitrit)",
+                  "Botulizmi önleyen ve kürleme rengini veren koruyucu"
+                ],
+                [
+                  "Clostridium botulinum",
+                  "Oksijensiz ortamda ölümcül toksin üretebilen bakteri"
+                ],
+                [
+                  "Nitrozamin",
+                  "Yüksek ısıda nitrit ve amin tepkimesiyle oluşan riskli bileşik"
+                ],
+                [
+                  "E300 / E301 (Askorbat)",
+                  "Nitrozamin oluşumunu baskılayan antioksidan kalkan"
+                ]
+              ],
+              "explanation": "İşlenmiş ette E250 botulizmi durdurur, E300/E301 nitrozamin oluşumunu frenler, yüksek ısı ise nitrozamin riskini büyütür."
+            },
+            {
+              "type": "info",
+              "title": "Sebzelerdeki Doğal Nitrat Neden Farklıdır?",
+              "body": "EFSA, nitritler (E249–E250) için **$0.07\\text{ mg/kg/gün}$**, nitratlar (E251–E252) için **$3.7\\text{ mg/kg/gün}$** ADI belirlemiştir. Ispanak, roka ve pancar yüksek doğal nitrat içerir; ancak bu sebzeler yüksek **C vitamini**, polifenol ve düşük amin içeriğiyle nitrozamin oluşumunu baskılar ve dengeli beslenmede kalp-damar sağlığını destekler.",
+              "example": "Aynı nitrat miktarı taze roka salatasında faydalı besin matriksiyle gelirken, yüksek ateşte yanmış işlenmiş ette riskli bileşikler oluşturabilir."
+            },
+            {
+              "type": "fill",
+              "text": "İşlenmiş etlerde {{sodyum nitrit}} ölümcül *Clostridium botulinum* bakterisini önler; ancak yüksek ısıda kızartıldığında et aminleriyle tepkimeye girerek {{nitrozamin}} oluşumuna zemin hazırlar.",
+              "distractors": [
+                "kalsiyum propiyonat",
+                "pektin",
+                "karamel"
+              ],
+              "explanation": "E250 (sodyum nitrit) botulizm koruması sağlar; yüksek sıcaklıkta sekonder aminlerle tepkimesi ise nitrozamin üretir."
+            },
+            {
+              "type": "order",
+              "question": "İşlenmiş etlerin yanlış pişirilmesiyle nitrozamin oluşma sürecini doğru sıraya dizin.",
+              "items": [
+                "Et ürününe kürleme ve botulizm koruması için nitrit (E250) eklenir",
+                "Ürün tavada veya ızgarada yüksek sıcaklığa (180°C üzeri) maruz bırakılır",
+                "Nitrit türevleri et proteinlerindeki sekonder aminlerle kimyasal tepkimeye girer",
+                "Kanserojen potansiyelli nitrozamin bileşikleri meydana gelir"
+              ],
+              "explanation": "Önce kürleme ile nitrit eklenir, ardından yüksek ısı tepkimeyi hızlandırarak aminlerle nitrozamin oluşturur."
+            },
+            {
+              "type": "number",
+              "question": "Nitrit iyonu (E249–E250) için EFSA ADI değeri $0.07\\text{ mg/kg/gün}$'dür. $70\\text{ kg}$ ağırlığındaki bir yetişkinin günlük nitrit ADI üst sınırı kaç mg'dır?",
+              "answer": 4.9,
+              "tolerance": 0.01,
+              "unit": "mg",
+              "hint": "0.07 mg/kg değerini 70 kg vücut ağırlığıyla çarpın.",
+              "solution": "Günlük Nitrit Limiti = ADI × Vücut Ağırlığı\nGünlük Nitrit Limiti = 0.07 mg/kg × 70 kg\nGünlük Nitrit Limiti = 4.9 mg",
+              "explanation": "$0.07 \\times 70 = 4.9\\text{ mg/gün}$ bulunur; nitritin ADI değeri sorbat veya benzoatla kıyaslandığında oldukça dardır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Antioksidanlar ve Sülfit Duyarlılığı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Oksidasyonu Durduran Antioksidanlar",
+              "body": "**Antioksidanlar (E300–E399)**, gıdalardaki yağların oksijenle tepkimeye girip acılaşmasını ve meyvelerin esmerleşmesini önler. Doğal kökenli başlıca örnekler **askorbik asit (E300)** ve E vitamini ailesinden **tokoferollerdir (E306)**. Sentetik fenolik antioksidanlar arasında ise özellikle yağlı atıştırmalıklarda kullanılan **BHA (E320)** ve **BHT (E321)** bulunur.",
+              "example": "Kuruyemiş veya bitkisel yağ içeren ürünlerde E306 tokoferol eklenmesi, yağın bozulup acı tat oluşturmasını geciktirir."
+            },
+            {
+              "type": "choice",
+              "question": "Bitkisel yağlarda ve kuruyemişli atıştırmalıklarda yağın acılaşmasını önlemek için kullanılan E306 kodlu antioksidan hangi vitamin grubundandır?",
+              "answer": "Tokoferol (E vitamini)",
+              "distractors": [
+                "Askorbik asit (C vitamini)",
+                "Tiamin (B1 vitamini)",
+                "Kobalamin (B12 vitamini)"
+              ],
+              "explanation": "E306, yağda çözünen doğal E vitamini bileşikleri olan tokoferolce zengin ekstraktı temsil eder."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 antioksidanı 'Doğal Kökenli Antioksidanlar' ve 'Sentetik Fenolik Antioksidanlar' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Doğal Kökenli Antioksidanlar",
+                  "items": [
+                    "E300 (Askorbik asit)",
+                    "E306 (Tokoferol ekstraktı)",
+                    "E392 (Biberiye ekstraktı)"
+                  ]
+                },
+                {
+                  "name": "Sentetik Fenolik Antioksidanlar",
+                  "items": [
+                    "E320 (BHA)",
+                    "E321 (BHT)",
+                    "E310 (Propil gallat)"
+                  ]
+                }
+              ],
+              "explanation": "E300, E306 ve E392 doğal vitamin/bitki kaynaklı antioksidanlar; E320 (BHA), E321 (BHT) ve E310 (propil gallat) ise sentetik antioksidanlardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Önceki derste işlediğimiz askorbik asit (E300), yalnızca elma gibi meyvelerin kararmasını önler ve işlenmiş etlerde nitrozamin oluşumu üzerinde hiçbir etkisi yoktur.",
+              "answer": false,
+              "explanation": "E300 (askorbik asit) ve E301 (sodyum askorbat) işlenmiş etlerde nitriti indirgeyerek nitrozamin oluşumunu belirgin şekilde azaltır."
+            },
+            {
+              "type": "info",
+              "title": "Kuru Meyvelerde Sülfitler (E220–E228) ve Astım Uyarısı",
+              "body": "**Kükürt dioksit (E220)** ve **sülfitler (E221–E228)** hem koruyucu hem renk koruyucu antioksidandır; özellikle kuru kayısı, kuru üzüm, şarap ve patates ürünlerinde kullanılır. Sağlıklı çoğu kişi sülfitleri güvenle metabolize eder; ancak **astımlı** bireylerin bir kısmında (özellikle ağır astımda) nefes darlığı ve bronkospazmı tetikleyebilir.",
+              "example": "Türk Gıda Kodeksi'ne göre 10 mg/kg veya 10 mg/L üzeri sülfit içeren ürünlerde sülfitler 14 zorunlu alerjen arasında kalın yazılır."
+            },
+            {
+              "type": "choice",
+              "question": "Türk Gıda Kodeksi ve AB etiketleme mevzuatına göre, kükürt dioksit ve sülfitlerin (E220–E228) etikette zorunlu alerjen olarak vurgulanma eşiği nedir?",
+              "answer": "10 mg/kg veya 10 mg/L üzeri",
+              "distractors": [
+                "500 mg/kg veya 500 mg/L üzeri",
+                "1000 mg/kg veya 1000 mg/L üzeri",
+                "Yalnızca üründe %10'u aştığında"
+              ],
+              "explanation": "Sülfitler 10 mg/kg (katı) veya 10 mg/L (sıvı) düzeyinin üzerindeyse duyarlı ve astımlı bireyleri korumak için alerjen olarak vurgulanmak zorundadır."
+            },
+            {
+              "type": "multi",
+              "question": "Sülfit duyarlılığı bulunan astımlı bir tüketicinin market alışverişinde özellikle etiketini kontrol etmesi gereken ürünler hangileridir?",
+              "answers": [
+                "Parlak turuncu renkli kükürtlenmiş kuru kayısı ve sarı kuru üzüm",
+                "Şişelenmiş şarap, bazı sirke türleri ve meyve şıraları",
+                "Dondurulmuş veya kurutulmuş hazır patates ürünleri"
+              ],
+              "distractors": [
+                "Yıkanmış taze kabuklu elma",
+                "Katkısız sade içme suyu"
+              ],
+              "explanation": "Kuru meyveler, şarap/bazı sirkeler ve işlenmiş patates ürünleri sülfitlerin (E220–E228) en sık kullanıldığı gıda gruplarıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Parlak sarı-turuncu kuru kayısı ile koyu kahverengi gün kurusu kayısı arasındaki temel fark nedir?",
+              "back": "Parlak turuncu kuru kayısı, kurutma sırasında renginin kararmasını ve bozulmasını önlemek için kükürt dioksit (E220) ile kükürtlenmiştir. Koyu kahverengi gün kurusu kayısı ise kükürt kullanılmadan kurutulduğu için doğal enzimatik esmerleşme geçirmiştir; sülfit duyarlılığı olanlar için gün kurusu güvenli tercihtir."
+            },
+            {
+              "type": "info",
+              "title": "BHA/BHT Limitleri ve Sülfitlerin Tiamin Etkisi",
+              "body": "EFSA, **BHA (E320)** ve **BHT (E321)** için dar günlük kullanım limitleri belirlemiştir; modern gıda sanayisinde pek çok marka bunların yerine **tokoferol (E306)** veya **biberiye ekstraktı (E392)** kullanmaktadır. Ayrıca sülfitler **B1 vitaminini (tiamin)** parçaladığı için taze et gibi temel B1 kaynaklarında sülfit kullanımına izin verilmez.",
+              "example": "Bir cips veya krakerde antioksidan olarak BHA/BHT yerine E306 tokoferol veya biberiye ekstraktı seçilmesi temiz etiket tercihlerine örnektir."
+            },
+            {
+              "type": "fill",
+              "text": "Kükürt dioksit ve sülfitler (E220–E228) bir gıdada {{10 mg/kg}} eşiğinin üzerindeyse, özellikle duyarlı astım hastalarını uyarmak için etikette {{alerjen}} olarak kalın vurgulanır.",
+              "distractors": [
+                "1000 mg/kg",
+                "vitamin",
+                "tatlandırıcı"
+              ],
+              "explanation": "10 mg/kg (veya 10 mg/L) sülfit eşiği aşıldığında sülfitler 14 zorunlu alerjen kuralı kapsamında vurgulanır."
+            },
+            {
+              "type": "build",
+              "question": "Sülfit duyarlılığı olan astımlı bir tüketicinin kuru meyve seçerken uygulayacağı pratik kuralı oluşturun.",
+              "answer": [
+                "Kuru meyve etiketinde",
+                "E220–E228 veya sülfit",
+                "uyarısını görürsen",
+                "kükürtsüz gün kurusu seç"
+              ],
+              "distractors": [
+                "sadece parlak rengine bak",
+                "mutlaka BHA eklenmiş ürünü al"
+              ],
+              "explanation": "Sülfit duyarlılığında E220–E228 ve kalın sülfit uyarısı taranmalı, kükürtsüz (gün kurusu) ürünler tercih edilmelidir."
+            },
+            {
+              "type": "type",
+              "question": "Sülfitlerin (E220–E228) özellikle bronkospazm ve nefes darlığını tetikleyebildiği kronik solunum hastalığı hangisidir?",
+              "answer": "Astım",
+              "accept": [
+                "astım",
+                "astim",
+                "astım hastalığı"
+              ],
+              "explanation": "Sülfit duyarlılığı en belirgin şekilde astımlı bireylerin bir alt grubunda bronkospazma yol açabilir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Renklendiriciler: Doğal Pigmentler ve Southampton Altılısı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğal Pigmentler ve Renklendiricilerin Amacı",
+              "body": "**Renklendiriciler (E100–E199)** işleme sırasında solan rengi dengelemek veya ürüne görsel çekicilik vermek için kullanılır; besin değeri veya mikrobiyal güvenlik eklemezler. Doğal kökenli başlıca pigmentler **kurkumin (E100)**, **klorofil (E140)**, **beta-karoten (E160a)** ve kırmızı pancardan elde edilen **betanindir (E162)**.",
+              "example": "Çilekli yoğurdun pembe rengi sentetik boya yerine pancar kökü kırmızısı (E162) ile verilebilir."
+            },
+            {
+              "type": "match",
+              "question": "Doğal renklendirici E-kodlarını bitkisel kaynaklarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "E100 (Kurkumin)",
+                  "Zerdeçal kökü (sarı pigment)"
+                ],
+                [
+                  "E140 (Klorofil)",
+                  "Yeşil yapraklı bitkiler (yeşil pigment)"
+                ],
+                [
+                  "E160a (Beta-karoten)",
+                  "Havuç ve turuncu sebzeler (turuncu pigment)"
+                ],
+                [
+                  "E162 (Betanin)",
+                  "Kırmızı pancar (kırmızı-pembe pigment)"
+                ]
+              ],
+              "explanation": "E100, E140, E160a ve E162 mutfaktan tanıdığımız bitkisel pigmentlerin standart E-kodlarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Gıdalarda kullanılan sentetik renklendiricilerin teknolojik işlevi hakkında en doğru ifade hangisidir?",
+              "answer": "Yalnızca görsel görünümü değiştirir; gıda güvenliği veya besleyici değer sağlamaz",
+              "distractors": [
+                "Gıdadaki küf ve bakteri üremesini koruyucular gibi durdurur",
+                "Ürünlerin protein ve lif oranını belirgin biçimde artırır",
+                "Yağların oksidasyonla acılaşmasını tamamen engeller"
+              ],
+              "explanation": "Renklendiriciler kozmetik işlev taşır; koruma, antioksidan etki veya besleyici katkı sağlamadıkları için özellikle çocuk ürünlerinde gereksiz maruziyetten kaçınmak kolaydır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bu ünitenin ilk dersindeki koruyucular gibi, renklendiriciler de gıdada tehlikeli bakteri üremesini önlemek için zorunlu olarak eklenir.",
+              "answer": false,
+              "explanation": "Mikrobiyal güvenliği sağlayanlar koruyuculardır (E200–E299); renklendiriciler (E100–E199) yalnızca görsel amaçlıdır."
+            },
+            {
+              "type": "info",
+              "title": "Southampton Altılısı ve Zorunlu Çocuk Uyarısı",
+              "body": "2007 Southampton araştırmasının ardından AB ve Türk Gıda Kodeksi, altı sentetik boya için özel etiket uyarısı zorunluluğu getirdi: **E102 (tartrazin)**, **E104 (kinolin sarısı)**, **E110 (gün batımı sarısı FCF)**, **E122 (azorubin)**, **E124 (ponso 4R)** ve **E129 (allura kırmızısı AC)**. Bu boyaları içeren gıdalarda çocukların aktivite ve dikkatleri üzerine olumsuz etki uyarısı yazılmalıdır.",
+              "example": "Bu zorunlu uyarı pek çok şekerleme ve içecek markasını doğal pancar, havuç ve zerdeçal pigmentlerine geçmeye teşvik etmiştir."
+            },
+            {
+              "type": "choice",
+              "context": "Renkli Yumuşak Şekerleme Etiketi — İçindekiler: Glikoz şurubu, şeker, su, sığır jelatini, asitlik düzenleyici (E330), aroma vericiler, renklendiriciler (E102, E129).",
+              "question": "Verilen şekerleme etiketinde E102 ve E129 renklendiricileri nedeniyle Türk Gıda Kodeksi ve AB mevzuatına göre yer alması zorunlu uyarı hangisidir?",
+              "answer": "Çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir",
+              "distractors": [
+                "Aşırı tüketimi laksatif etki yaratabilir",
+                "Fenilalanin kaynağı içerir",
+                "Yalnızca 10 mg/kg üzerinde sülfit alerjeni içerir"
+              ],
+              "explanation": "E102 (tartrazin) ve E129 (allura kırmızısı AC) Southampton Altılısı üyesidir ve etikette çocukların aktivite ve dikkatleri üzerine olumsuz etki uyarısı gerektirir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 renklendiriciyi 'Doğal Kaynaklı Pigmentler' ve 'Southampton Altılısı (Zorunlu Uyarılı Sentetikler)' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Doğal Kaynaklı Pigmentler",
+                  "items": [
+                    "E100 (Kurkumin)",
+                    "E140 (Klorofil)",
+                    "E162 (Pancar kırmızısı)"
+                  ]
+                },
+                {
+                  "name": "Southampton Altılısı (Zorunlu Uyarılı)",
+                  "items": [
+                    "E102 (Tartrazin)",
+                    "E110 (Gün batımı sarısı FCF)",
+                    "E129 (Allura kırmızısı AC)"
+                  ]
+                }
+              ],
+              "explanation": "E100, E140 ve E162 bitkisel doğal pigmentlerdir; E102, E110 ve E129 ise zorunlu çocuk dikkat/aktivite uyarısı taşıyan Southampton Altılısı boyalarıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Southampton Altılısı (E102, E104, E110, E122, E124, E129) ile ilgili bilimsel ve yasal gerçekler hangileridir?",
+              "answers": [
+                "Bu boyaları içeren gıdalarda çocukların aktivite ve dikkatleri üzerine olumsuz etki uyarısı zorunludur",
+                "Etkisi her çocukta aynı değildir; bazı çocuklarda duyarlılık görülürken bazılarında fark edilmeyebilir",
+                "Besin değeri sunmadıkları için çocuk ürünlerinde doğal pigmentli veya boyasız alternatifleri seçmek pratiktir"
+              ],
+              "distractors": [
+                "Tüm çocuklar tek bir lokmada kesin olarak akut zehirlenme geçirir",
+                "Türkiye'de bu boyalar için hiçbir etiketleme kuralı yoktur"
+              ],
+              "explanation": "Mevzuat önleyici bilgilendirme amacıyla uyarıyı zorunlu kılar; bireysel duyarlılık değişken olsa da kozmetik katkılarda boyasız veya doğal pigmentli ürün seçmek akılcıdır."
+            },
+            {
+              "type": "info",
+              "title": "Dinamik Bilim: Titanyum Dioksit (E171) Örneği",
+              "body": "Eskiden sakız ve şekerleme kaplamalarında parlak beyaz renk veren **titanyum dioksit (E171)**, EFSA'nın 2021 değerlendirmesinde genotoksisite şüphesinin dışlanamaması üzerine AB'de ve Türkiye'de gıdalarda yasaklandı. Bu karar, gıda katkı güvenliğinin durağan olmadığını; yeni bilimsel veriler çıktıkça kurumların izinleri güncelleyip geri çekebildiğini gösterir.",
+              "example": "Bir katkının geçmişte onaylı olması sonsuza dek denetimsiz kalacağı anlamına gelmez; EFSA ve Türk Gıda Kodeksi düzenli yeniden değerlendirme yapar."
+            },
+            {
+              "type": "fill",
+              "text": "AB ve Türk Gıda Kodeksi, {{E102}} (tartrazin) ve E129 gibi Southampton Altılısı boyalarını içeren gıdalarda çocukların {{aktivite ve dikkatleri}} üzerine olumsuz etki uyarısını zorunlu tutar.",
+              "distractors": [
+                "E162",
+                "boy uzaması",
+                "E300"
+              ],
+              "explanation": "Southampton Altılısı (E102, E104, E110, E122, E124, E129) etikette çocukların aktivite ve dikkatleri üzerine olumsuz etki uyarısını gerektirir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Titanyum dioksit (E171) gıdalarda neden yasaklandı ve bu örnek tüketiciye ne öğretir?",
+              "back": "EFSA 2021 yeniden değerlendirmesinde E171 nanopartiküllerinin genotoksisite (DNA hasarı) riskini dışlayamadığı için maddenin gıda katkısı olarak artık güvenli kabul edilemeyeceğini bildirdi; ardından AB ve Türkiye gıdalarda E171'i yasakladı. Bu süreç, gıda otoritelerinin yeni kanıtlarla kararlarını güncelleyen canlı bir güvenlik sistemi işlettiğini gösterir."
+            },
+            {
+              "type": "type",
+              "question": "Zerdeçaldan elde edilen doğal sarı gıda renklendiricisi kurkuminin E-kodu nedir?",
+              "answer": "E100",
+              "accept": [
+                "e100",
+                "E 100",
+                "e 100"
+              ],
+              "explanation": "Kurkumin, E-kodu listesinin en başındaki doğal renklendiricidir ve E100 koduyla gösterilir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Tatlandırıcılar, Kıvam Vericiler ve Lezzet Artırıcılar",
+      "description": "Yüksek yoğunluklu tatlandırıcılar ve PKU uyarısı, şeker alkollerinde ozmotik laksatif kuralı, emülgatör ve kıvam vericiler, MSG kanıtları ile böbrek sağlığında gizli inorganik fosfatlar.",
+      "emoji": "🥤",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Yüksek Yoğunluklu Tatlandırıcılar, PKU Uyarısı ve ADI",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yüksek Yoğunluklu Tatlandırıcılar Nasıl Çalışır?",
+              "body": "**Yüksek yoğunluklu tatlandırıcılar** (E950–E960) sofra şekerinden $200$ ila $600$ kat daha tatlıdır; çok küçük miligram dozlarında tatlılık verip neredeyse sıfır kalori sağlarlar. En yaygınları **aspartam (E951)**, **sukraloz (E955)**, **asesülfam-K (E950)** ve *Stevia* yapraklarından elde edilen **steviol glikozitlerdir (E960)**.",
+              "example": "Bir kutu diyet içeceği tatlandırmak için yaklaşık 35 g sofra şekeri yerine yalnızca 100–180 mg aspartam veya tatlandırıcı karışımı yeterlidir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki yüksek yoğunluklu tatlandırıcılardan hangisi *Stevia rebaudiana* bitkisinin yapraklarından elde edilen bitkisel kökenli katkıdır?",
+              "answer": "Steviol glikozitler (E960)",
+              "distractors": [
+                "Aspartam (E951)",
+                "Sukraloz (E955)",
+                "Asesülfam-K (E950)"
+              ],
+              "explanation": "Steviol glikozitler (E960) stevia bitkisi yapraklarından elde edilir; aspartam, sukraloz ve asesülfam-K ise sentetik tatlandırıcılardır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Aspartam (E951) içeren gıdaların etiketindeki 'Fenilalanin kaynağı içerir' uyarısı, yalnızca genel gıda alerjisi olan kişileri uyarmak için yazılır.",
+              "answer": false,
+              "explanation": "Bu zorunlu uyarı, fenilalanin amino asidini parçalayamayan kalıtsal **fenilketonüri (PKU)** hastalarını korumak için konmuştur; aspartam sindirildiğinde fenilalanin açığa çıkarır."
+            },
+            {
+              "type": "match",
+              "question": "Dört yüksek yoğunluklu tatlandırıcıyı belirleyici özellikleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Aspartam (E951)",
+                  "Isıya dayanıksızdır; PKU için fenilalanin uyarısı zorunludur"
+                ],
+                [
+                  "Sukraloz (E955)",
+                  "Şekerden yaklaşık 600 kat tatlıdır; pişirme ısısına daha dayanıklıdır"
+                ],
+                [
+                  "Asesülfam-K (E950)",
+                  "Tat profilini dengelemek için sıkça diğer tatlandırıcılarla karıştırılır"
+                ],
+                [
+                  "Steviol glikozitler (E960)",
+                  "Bitkisel kökenlidir; EFSA ADI değeri 4 mg/kg/gün'dür"
+                ]
+              ],
+              "explanation": "Her tatlandırıcı ısı kararlılığı, tat profili, köken ve ADI değeri bakımından kendine özgü özellikler taşır."
+            },
+            {
+              "type": "info",
+              "title": "EFSA ve JECFA Güncel ADI Karşılaştırması",
+              "body": "Güncel EFSA ve JECFA değerlendirmelerine göre günlük ADI üst sınırları **aspartam (E951)** için $40\\text{ mg/kg}$, **sukraloz (E955)** için $15\\text{ mg/kg}$, güncellenen **asesülfam-K (E950)** için $15\\text{ mg/kg}$ ve **steviol glikozitler (E960)** için $4\\text{ mg/kg}$'dır (steviol eşdeğeri). Daha düşük ADI 'daha tehlikeli' demek değildir; kullanım dozları da buna paralel düşüktür.",
+              "example": "Steviol glikozitlerin ADI'si $4\\text{ mg/kg}$ olsa da gıdalarda çok küçük miktarlarda kullanıldığı için normal tüketimde sınırın oldukça altında kalınır."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "bar",
+                "title": "Yüksek Yoğunluklu Tatlandırıcıların Güncel EFSA/JECFA ADI Değerleri",
+                "labels": [
+                  "Aspartam (E951)",
+                  "Sukraloz (E955)",
+                  "Asesülfam-K (E950)",
+                  "Steviol Glikozit (E960)"
+                ],
+                "values": [
+                  40,
+                  15,
+                  15,
+                  4
+                ],
+                "x": "Tatlandırıcı",
+                "y": "ADI (mg/kg/gün)"
+              },
+              "question": "Grafiğe göre güncel EFSA/JECFA ADI değeri en yüksek ve en düşük olan tatlandırıcı çifti hangisidir?",
+              "answer": "En yüksek Aspartam (40), en düşük Steviol Glikozit (4)",
+              "distractors": [
+                "En yüksek Sukraloz (15), en düşük Asesülfam-K (15)",
+                "En yüksek Steviol Glikozit (4), en düşük Aspartam (40)",
+                "En yüksek Aspartam (40), en düşük Sukraloz (15)"
+              ],
+              "explanation": "Grafikte Aspartam (E951) $40\\text{ mg/kg/gün}$ ile en yüksek, Steviol Glikozit (E960) ise $4\\text{ mg/kg/gün}$ ile en düşük ADI değerine sahiptir."
+            },
+            {
+              "type": "number",
+              "question": "Ünite 1'deki ADI hesabını uygulayalım: Steviol glikozitler (E960) için EFSA ADI değeri $4\\text{ mg/kg/gün}$'dür. $65\\text{ kg}$ ağırlığındaki bir yetişkinin günlük steviol eşdeğeri ADI üst sınırı kaç mg'dır?",
+              "answer": 260,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "ADI (4 mg/kg) ile vücut ağırlığını (65 kg) çarpın.",
+              "solution": "Günlük Limit = ADI × Vücut Ağırlığı\nGünlük Limit = 4 mg/kg × 65 kg\nGünlük Limit = 260 mg",
+              "explanation": "$4\\text{ mg/kg/gün} \\times 65\\text{ kg} = 260\\text{ mg/gün}$ olarak hesaplanır."
+            },
+            {
+              "type": "multi",
+              "question": "Yüksek yoğunluklu tatlandırıcıların dengeli ve bilimsel kullanımı hakkında hangileri doğrudur?",
+              "answers": [
+                "Onaylı ADI sınırları içinde tüketildiklerinde sağlıklı bireyler için EFSA ve JECFA tarafından güvenli kabul edilirler",
+                "PKU tanılı bireyler aspartam (E951) içeren tüm gıda ve ilaçlardan kaçınmalıdır",
+                "DSÖ uzun vadede kilo kontrolü için tek başına tatlandırıcı içeceklere bel bağlamak yerine genel tatlılık alışkanlığını ve serbest şekeri azaltmayı önerir"
+              ],
+              "distractors": [
+                "Bir tatlandırıcının bitkisel kökenli olması ADI sınırı bulunmadığı anlamına gelir",
+                "Diyet içecek tüketmek su içmenin tamamen yerini alabilir"
+              ],
+              "explanation": "Güvenlik limitleri içinde kalmak önemlidir; ayrıca kilo ve metabolik sağlık için su ve şekersiz doğal içecekler birincil tercih olmalıdır."
+            },
+            {
+              "type": "info",
+              "title": "IARC Grup 2B ile JECFA ADI Arasındaki Fark",
+              "body": "2023'te IARC aspartamı sınırlı kanıta dayanan **Grup 2B ('olası kanserojen')** sınıfına koyarken, JECFA aynı gün mevcut **$40\\text{ mg/kg/gün}$ ADI sınırının güvenli** olduğunu teyit etti. IARC yalnızca 'herhangi bir koşulda tehlike potansiyeli var mı?' sorusuna bakar; JECFA ve EFSA ise gerçek tüketim dozundaki riski hesaplar.",
+              "example": "Aynı Grup 2B listesinde aloe vera ekstraktı ve bazı turşu türleri de yer alır; bu nedenle tehlike sınıfı ile günlük risk dozu karıştırılmamalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Aspartam (E951) vücutta fenilalanin açığa çıkardığı için kalıtsal {{fenilketonüri}} hastalarını korumak amacıyla etikette zorunlu {{fenilalanin kaynağı}} uyarısı taşır.",
+              "distractors": [
+                "çölyak",
+                "laksatif etki",
+                "sülfit"
+              ],
+              "explanation": "Fenilketonüri (PKU) hastaları fenilalanini metabolize edemediği için aspartam etiketlerinde 'Fenilalanin kaynağı içerir' uyarısı yasal zorunluluktur."
+            },
+            {
+              "type": "flashcard",
+              "front": "IARC tehlike sınıflaması ile EFSA/JECFA risk değerlendirmesi arasındaki temel fark nedir?",
+              "back": "IARC bir etkenin herhangi bir düzeyde kanserle ilişkili olma kanıt gücünü (tehlike/hazard) sınıflandırır ancak gerçek tüketim dozunu hesaplamaz. EFSA ve JECFA ise insanların günlük tüketim miktarlarına göre gerçek risk değerlendirmesi yapıp güvenli ADI üst sınırını belirler."
+            },
+            {
+              "type": "number",
+              "question": "$60\\text{ kg}$ ağırlığındaki bir birey için aspartam ADI değeri $40\\text{ mg/kg/gün}$'dür. Bir kutu diyet içecekte $160\\text{ mg}$ aspartam bulunduğuna göre, bu bireyin günlük ADI üst sınırına ulaşması için aynı gün kaç kutu içmesi gerekir?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "kutu",
+              "hint": "Önce 60 kg × 40 mg/kg ile günlük limiti bulun, sonra 160 mg'a bölün.",
+              "solution": "Günlük ADI Limiti = 40 mg/kg × 60 kg = 2400 mg\nKutu Sayısı = 2400 mg / 160 mg\nKutu Sayısı = 15 kutu",
+              "explanation": "Günlük $2400\\text{ mg}$ sınırına ulaşmak için $160\\text{ mg}$ aspartam içeren içecekten günde $15$ kutu tüketmek gerekir; yine de su tüketimi önceliklidir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Şeker Alkolleri (Polioller): Diş Sağlığı ve Ozmotik Etki",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Polioller Alkol İçermez: Sorbitol, Ksilitol ve Eritritol",
+              "body": "**Şeker alkolleri (polioller)** içeceklerdeki etanolü içermez; kimyasal yapıları nedeniyle bu adla anılırlar. Başlıcaları **sorbitol (E420)**, **ksilitol (E967)**, **maltitol (E965)** ve **eritritoldür (E968)**. Sofra şekerine kıyasla daha düşük kalori ve daha hafif kan şekeri (glisemik) artışı verirler; ayrıca ağız bakterilerince aside çevrilmediklerinden **diş çürüğü** oluşturmazlar.",
+              "example": "Şekersiz sakızlar ve boğaz pastilleri genellikle sorbitol (E420) veya ksilitol (E967) ile tatlandırılır."
+            },
+            {
+              "type": "choice",
+              "question": "Şekersiz sakızlarda sıkça kullanılan ve ağız bakterileri tarafından çürük yapıcı aside dönüştürülemediği için diş sağlığını destekleyen şeker alkolü hangisidir?",
+              "answer": "Ksilitol (E967)",
+              "distractors": [
+                "Sodyum benzoat (E211)",
+                "Tartrazin (E102)",
+                "Fosforik asit (E338)"
+              ],
+              "explanation": "Ksilitol (E967) bakterilerce fermente edilip asit oluşturmaz ve plak bakterilerinin tutunmasını azaltarak diş dostu sakızlarda yaygın kullanılır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Şeker alkolleri (polioller) etanol içerdiği için çocukların veya araç kullanacak yetişkinlerin tüketmesi sakıncalıdır.",
+              "answer": false,
+              "explanation": "Polioller kimyasal adındaki 'alkol' sözcüğüne rağmen alkollü içeceklerdeki etanolü içermez; karbonhidrat türevleridir."
+            },
+            {
+              "type": "match",
+              "question": "Dört yaygın poliolü belirleyici özellikleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Sorbitol (E420)",
+                  "İnce bağırsakta yavaş emilir; aşırı alımda şişkinlik ve ishal yapabilir"
+                ],
+                [
+                  "Ksilitol (E967)",
+                  "Diş dostu sakızlarda yaygındır; köpekler için ciddi toksiktir"
+                ],
+                [
+                  "Eritritol (E968)",
+                  "Neredeyse sıfır kaloridir; çoğunluğu emilip değişmeden idrarla atılır"
+                ],
+                [
+                  "Maltitol (E965)",
+                  "Şekersiz çikolatalarda yaygındır; sıfır glisemik yanıt vermez"
+                ]
+              ],
+              "explanation": "Polioller benzer ailede olsa da emilim oranları, glisemik etkileri ve sindirim toleransları birbirinden belirgin şekilde farklıdır."
+            },
+            {
+              "type": "info",
+              "title": "Ozmotik Etki ve %10 Laksatif Etiket Kuralı",
+              "body": "Sorbitol, maltitol ve ksilitol ince bağırsakta yalnızca kısmen emilir. Emilemeyen kısım kalın bağırsağa ulaşınca **ozmotik etkiyle** bağırsak içine su çeker ve bakterilerce fermente edilir; bu da gaz, kramp ve ishale yol açar. AB ve Türk Gıda Kodeksi'ne göre **%10'dan fazla ilave poliol** içeren gıdalarda **'Aşırı tüketimi laksatif etki yaratabilir'** uyarısı zorunludur.",
+              "example": "Bir kutu sorbitol bazlı şekersiz nane şekerini kısa sürede bitirmek pek çok kişide karın şişkinliği ve ishale neden olur."
+            },
+            {
+              "type": "choice",
+              "context": "Şekersiz Nane Pastili Etiketi — İçindekiler: Tatlandırıcı (%68 Sorbitol E420, %0.2 Sukraloz E955), nane aroması, topaklanma önleyici (magnezyum stearat). Uyarı: Aşırı tüketimi laksatif etki yaratabilir.",
+              "question": "Bu şekersiz pastilden kısa sürede 25 adet tüketen bir kişide karın krampları ve sulu dışkılama görülmesinin temel mekanizması nedir?",
+              "answer": "İnce bağırsakta tam emilemeyen sorbitolün kalın bağırsakta su çekmesi (ozmotik etki) ve fermente olması",
+              "distractors": [
+                "Sukralozun midede etanole dönüşerek akut zehirlenme yapması",
+                "Nane aromasının bağırsak enzimlerini kalıcı olarak yok etmesi",
+                "Sorbitolün kan şekerini aniden aşırı yükseltmesi"
+              ],
+              "explanation": "Etikette %68 oranında bulunan sorbitol kısmen emilir; yüksek dozda kalın bağırsakta ozmotik su tutulumu ve bakteriyel fermantasyonla laksatif etki gösterir."
+            },
+            {
+              "type": "categorize",
+              "question": "Önceki dersle birleştirerek 6 tatlandırıcıyı 'Yüksek Yoğunluklu Tatlandırıcılar' ve 'Şeker Alkolleri (Polioller)' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Yüksek Yoğunluklu Tatlandırıcılar",
+                  "items": [
+                    "Aspartam (E951)",
+                    "Sukraloz (E955)",
+                    "Steviol glikozitler (E960)"
+                  ]
+                },
+                {
+                  "name": "Şeker Alkolleri (Polioller)",
+                  "items": [
+                    "Sorbitol (E420)",
+                    "Ksilitol (E967)",
+                    "Eritritol (E968)"
+                  ]
+                }
+              ],
+              "explanation": "Aspartam, sukraloz ve steviol glikozitler miligram dozlu yüksek yoğunluklu tatlandırıcılar; sorbitol, ksilitol ve eritritol ise gram düzeyinde kullanılan poliollerdir."
+            },
+            {
+              "type": "multi",
+              "question": "Poliol içeren 'şekersiz' paketli gıdalar hakkında hangi ifadeler doğrudur?",
+              "answers": [
+                "Üründe kütlece %10'dan fazla ilave poliol varsa laksatif etki uyarısı yasal olarak zorunludur",
+                "İrritabl bağırsak sendromu (IBS) gibi hassas bağırsak durumlarında düşük miktarlarda bile gaz ve şişkinliği artırabilirler",
+                "Şekersiz çikolatalardaki maltitol hâlâ kalori ve bir miktar kan şekeri yükselişi içerir"
+              ],
+              "distractors": [
+                "Tamamı kesinlikle sıfır kalori olduğundan sınırsız miktarda tüketilebilir",
+                "Etanol içerdikleri için alerjen olarak kalın harfle yazılırlar"
+              ],
+              "explanation": "'Şekersiz' etiketi sınırsız tüketim izni değildir; poliollerin ozmotik etkisi, IBS duyarlılığı ve maltitol gibi türlerin kalori/glisemik payı gözetilmelidir."
+            },
+            {
+              "type": "info",
+              "title": "Eritritol ADI Güncellemesi ve Evcil Hayvan Uyarısı",
+              "body": "Eritritolün (E968) yaklaşık %90'ı ince bağırsaktan emilip idrarla atıldığı için diğer poliollerden daha az gaz yapar; yine de EFSA (2023) laksatif etkiye karşı **$0.5\\text{ g/kg/gün}$** ADI belirlemiştir. Pratik bir ev güvenliği notu: **Ksilitol (E967)** insanlar için güvenliyken **köpeklerde** ani insülin salımı ve ağır hipoglisemiye yol açtığından evcil hayvanlardan uzak tutulmalıdır.",
+              "example": "Şekersiz ksilitollü sakızların veya şekerlemelerin köpeklerin erişemeyeceği yerde saklanması hayati önem taşır."
+            },
+            {
+              "type": "fill",
+              "text": "Türk Gıda Kodeksi'ne göre kütlece {{%10}}'dan fazla ilave poliol içeren ürünlerin etiketinde aşırı tüketimin {{laksatif}} etki yaratabileceği uyarısı yer almalıdır.",
+              "distractors": [
+                "%50",
+                "alerjen",
+                "uyku"
+              ],
+              "explanation": "Kütlece %10 poliol eşiği aşıldığında tüketiciyi ozmotik ishal ve şişkinliğe karşı bilgilendiren laksatif uyarısı zorunludur."
+            },
+            {
+              "type": "order",
+              "question": "Yüksek miktarda sorbitol (E420) tüketildiğinde sindirim sisteminde gelişen ozmotik süreci sıraya dizin.",
+              "items": [
+                "Sorbitol ince bağırsakta yalnızca kısmen emilir",
+                "Emilemeyen sorbitol molekülleri kalın bağırsağa ulaşır",
+                "Ozmotik basınçla bağırsak boşluğuna su çekilir ve bakteriyel fermantasyon başlar",
+                "Karında gaz, şişkinlik ve laksatif (ishal) etki ortaya çıkar"
+              ],
+              "explanation": "Poliollerin laksatif etkisi zehirlenmeden değil, yavaş emilim sonucu kalın bağırsakta ozmotik su çekmesi ve fermantasyondan kaynaklanır."
+            },
+            {
+              "type": "number",
+              "question": "EFSA'nın 2023 değerlendirmesinde eritritol (E968) için laksatif etkiye dayalı belirlediği ADI değeri $0.5\\text{ g/kg/gün}$'dür. $70\\text{ kg}$ ağırlığındaki bir yetişkin için bu günlük üst sınır kaç gramdır?",
+              "answer": 35,
+              "tolerance": 0,
+              "unit": "g",
+              "hint": "0.5 g/kg değerini 70 kg ile çarpın.",
+              "solution": "Günlük Eritritol Limiti = 0.5 g/kg × 70 kg\nGünlük Eritritol Limiti = 35 g",
+              "explanation": "$0.5\\text{ g/kg/gün} \\times 70\\text{ kg} = 35\\text{ g/gün}$ olarak bulunur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Emülgatörler, Stabilizatörler ve Kıvam Vericiler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Su ve Yağı Buluşturan Emülgatörler",
+              "body": "Su ve yağ doğal olarak birbirinden ayrılır. **Emülgatörler**, bir ucu suyu seven (**hidrofilik**), diğer ucu yağı seven (**lipofilik**) yapılarıyla yağ damlacıklarını su içinde asılı tutar. En yaygın iki emülgatör **lesitin (E322)** (soya, ayçiçeği veya yumurta kaynaklı) ile **yağ asitlerinin mono- ve digliseritleridir (E471)**.",
+              "example": "Evde mayonez yaparken yumurta sarısındaki doğal lesitin, zeytinyağı ile limon suyunun pürüzsüzce bütünleşmesini sağlar."
+            },
+            {
+              "type": "choice",
+              "question": "Çikolatada kakao yağının ayrışmasını önlemek ve akışkan kıvamı korumak için en sık kullanılan emülgatör hangisidir?",
+              "answer": "Lesitin (E322)",
+              "distractors": [
+                "Sodyum nitrit (E250)",
+                "Kalsiyum propiyonat (E282)",
+                "Asesülfam-K (E950)"
+              ],
+              "explanation": "Soya veya ayçiçeği lesitini (E322), çikolatanın homojen akışkanlığını koruyan en yaygın doğal kökenli emülgatördür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Pektin (E440), elma ve turunçgil kabuklarında doğal olarak bulunan çözünür bir diyet lifi türüdür.",
+              "answer": true,
+              "explanation": "Pektin (E440) meyve hücre duvarlarında doğal olarak yer alır ve reçel ile marmelatlarda jelleşmeyi sağlayan güvenli bir polisakkarittir."
+            },
+            {
+              "type": "match",
+              "question": "Dört yaygın doku ve kıvam katkısını kökeni ve göreviyle eşleştirin.",
+              "pairs": [
+                [
+                  "Lesitin (E322)",
+                  "Soya, ayçiçeği veya yumurta kaynaklı emülgatör"
+                ],
+                [
+                  "Pektin (E440)",
+                  "Elma ve turunçgil kabuğu kaynaklı reçel jelleştiricisi"
+                ],
+                [
+                  "Guar gam (E412)",
+                  "Baklagil tohumundan elde edilen doğal kıvam artırıcı"
+                ],
+                [
+                  "Ksantan gam (E415)",
+                  "Fermantasyonla üretilen, glütensiz hamurlara esneklik veren kıvam verici"
+                ]
+              ],
+              "explanation": "Bu dört katkı da gıdada pürüzsüz doku, kıvam ve yapısal stabilite sağlamak amacıyla kullanılır."
+            },
+            {
+              "type": "info",
+              "title": "Karagenan (E407) ve Bağırsak Araştırmaları",
+              "body": "**Karagenan (E407)** kırmızı deniz yosunlarından elde edilir; çikolatalı süt, puding ve dondurmada çökelmeyi önler. Gıda sınıfı yüksek molekül ağırlıklı karagenan EFSA ve JECFA tarafından onaylıdır. Ancak son yıllarda bazı sentetik emülgatörler (**karboksimetil selüloz E466**, **polisorbat 80 E433**) ve karagenanın hassas bağırsak mukus tabakası üzerindeki olası etkileri bilimsel araştırmalarda incelenmektedir.",
+              "example": "İnflamatuar bağırsak hastalığı veya hassas bağırsağı olan bazı bireyler çok emülgatörlü ultra işlenmiş ürünleri azalttığında rahatlama hissedebilir."
+            },
+            {
+              "type": "multi",
+              "question": "Ünite 1'deki NOVA yaklaşımıyla birlikte değerlendirildiğinde, emülgatör ve kıvam vericiler hakkında bilimsel ve dengeli tüketici tutumu hangilerini içerir?",
+              "answers": [
+                "Onaylı gıda katkıları yasal sınırlar içinde genel toplum için güvenli değerlendirilse de yoğun emülgatörlü UPF ürünlerini temel besin yapmamak",
+                "Hassas bağırsak veya inflamatuar bağırsak yakınması varsa E407, E433, E466 gibi katkıları yoğun içeren ürünleri kişisel toleransa göre gözlemlemek",
+                "Pektin (E440) veya guar gam (E412) gibi çözünür lif bazlı kıvam vericileri sentetik koruyucularla aynı kefeye koymamak"
+              ],
+              "distractors": [
+                "İçinde E440 pektin bulunan ev yapımı reçeli zehirli sayıp tamamen yasaklamak",
+                "Tüm emülgatörlerin insan bağırsağını tek porsiyonda deldiğini varsaymak"
+              ],
+              "explanation": "Dengeli yaklaşım hem panikçi genellemelerden kaçınır hem de ultra işlenmiş ürün sıklığını azaltıp kişisel sindirim duyarlılığını dikkate alır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 katkı maddesini 'Emülgatörler' ve 'Kıvam Artırıcı / Jelleştirici Polisakkaritler' şeklinde sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Emülgatörler",
+                  "items": [
+                    "Lesitin (E322)",
+                    "Mono- ve digliseritler (E471)",
+                    "Polisorbat 80 (E433)"
+                  ]
+                },
+                {
+                  "name": "Kıvam Artırıcı / Jelleştiriciler",
+                  "items": [
+                    "Pektin (E440)",
+                    "Guar gam (E412)",
+                    "Ksantan gam (E415)"
+                  ]
+                }
+              ],
+              "explanation": "E322, E471 ve E433 su-yağ arayüzünde çalışan emülgatörler; E440, E412 ve E415 ise suyu bağlayarak kıvam ve jel oluşturan polisakkaritlerdir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Soya lesitini (E322) içeren bir çikolata soya alerjisi olan tüketiciler açısından nasıl okunmalıdır?",
+              "back": "Etikette 'soya' alerjen kuralı gereği kalın yazılır. İleri derecede rafine soya lesitininde alerjen protein kalıntısı son derece düşüktür ve pek çok hafif duyarlı birey tolere edebilir; ancak ağır soya alerjisi olanlar hekimine danışmalı veya ayçiçeği lesitini içeren alternatifleri seçmelidir."
+            },
+            {
+              "type": "info",
+              "title": "E471 Kaynağı: Bitkisel mi, Hayvansal mı?",
+              "body": "**E471 (yağ asitlerinin mono- ve digliseritleri)** kimyasal olarak hem bitkisel yağlardan hem de hayvansal yağlardan üretilebilir; sadece 'E471' yazısı kaynağı tek başına açıklamaz. Bu nedenle vegan, vejetaryen veya helal beslenme hassasiyeti olan tüketiciler ambalajdaki bitkisel kaynak beyanını, vegan/helal sertifikasını veya üretici bilgisini kontrol etmelidir.",
+              "example": "Bir bisküvi etiketinde 'emülgatör (yağ asitlerinin mono- ve digliseritleri — bitkisel kaynaklı)' ifadesi kaynağı netleştirir."
+            },
+            {
+              "type": "fill",
+              "text": "Su ve yağ fazlarının ayrışmasını engelleyen çift uçlu moleküllere {{emülgatör}} denir; kırmızı deniz yosunlarından elde edilen jelleştirici ve stabilizatör katkı ise {{karagenan}} (E407) olarak adlandırılır.",
+              "distractors": [
+                "renklendirici",
+                "aspartam",
+                "nitrit"
+              ],
+              "explanation": "Emülgatörler su-yağ karışımlarını kararlı tutar; karagenan (E407) ise kırmızı deniz yosunu kaynaklı bir stabilizatör ve jelleştiricidir."
+            },
+            {
+              "type": "build",
+              "question": "Bir emülgatörün sos veya mayonez içinde nasıl çalıştığını gösteren mantık sırasını oluşturun.",
+              "answer": [
+                "Hidrofilik uç suya tutunur",
+                "Lipofilik uç yağ damlacığına bağlanır",
+                "Yağ damlacıkları su içinde asılı kalır",
+                "Ayrışmayan homojen karışım oluşur"
+              ],
+              "distractors": [
+                "Su hızla buharlaşır",
+                "Yağ şekere dönüşür"
+              ],
+              "explanation": "Emülgatör molekülleri su seven ve yağ seven iki ucuyla köprü kurarak yağ damlacıklarının birleşip yüzeye çıkmasını önler."
+            },
+            {
+              "type": "type",
+              "question": "Elma ve turunçgil kabuklarından elde edilen, reçel ve marmelatlarda jelleşme sağlayan E440 kodlu kıvam vericinin adı nedir?",
+              "answer": "Pektin",
+              "accept": [
+                "pektin"
+              ],
+              "explanation": "E440 kodu doğal meyve lifi olan pektini temsil eder."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Lezzet Artırıcılar, Sitrik Asit ve Gizli İnorganik Fosfatlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "MSG (E621) ve Bilimsel Kanıtlar",
+              "body": "**Monosodyum glutamat (MSG, E621)**, domates, mantar, et suyu ve eski peynirlerde doğal olarak bulunan glutamik asidin sodyum tuzudur; beşinci temel tat olan **umami** algısını güçlendirir. EFSA (2017) glutamatlar için **$30\\text{ mg/kg/gün}$** grup ADI belirlemiştir. Kontrollü plasebo çalışmalarında genel toplumda kalıcı bir 'MSG toksisitesi' kanıtlanmamıştır; aç karnına çok yüksek dozlarda nadir geçici duyarlılık görülebilir.",
+              "example": "MSG'de yaklaşık %12 sodyum bulunur (sofra tuzunda %39); asıl dikkat edilmesi gereken nokta MSG'nin genelde yüksek tuzlu ve ultra işlenmiş ürünlerde yer almasıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Monosodyum glutamat (MSG, E621) hakkında çift-kör kontrollü çalışmaların ve EFSA değerlendirmesinin temel bilimsel sonucu nedir?",
+              "answer": "Doğal gıdalardaki glutamik asitle kimyasal olarak aynıdır; genel toplumda 30 mg/kg/gün ADI içinde güvenlidir",
+              "distractors": [
+                "Tüm tüketicilerde tek bir çorba kasesiyle kalıcı beyin hasarı oluşturur",
+                "Avrupa Birliği ve Türkiye'de kullanımı tamamen yasaklanmıştır",
+                "Limon suyundaki sitrik asitle aynı asitlik düzenleyici sınıfındadır"
+              ],
+              "explanation": "MSG'deki glutamat vücutta domates veya peynirden gelen glutamatla aynı şekilde işlenir; EFSA grup ADI sınırı 30 mg/kg/gün'dür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Sitrik asit (E330) tehlikeli bir kanserojen olarak tespit edildiği için paketli gıdalarda yasaklanmıştır.",
+              "answer": false,
+              "explanation": "Bu, internette sık dolaşan bir efsanedir! Sitrik asit (E330) limon ve turunçgillerde doğal olarak bulunur ve insan hücrelerinin temel enerji döngüsünde (Krebs / sitrik asit döngüsü) bile görev alan son derece güvenli bir asitlik düzenleyicidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir ürünün ön yüzünde MSG eklenmemiştir yazmasına rağmen içindekilerde maya ekstraktı veya hidrolize bitkisel protein bulunması ne anlama gelir?",
+              "back": "Maya ekstraktı ve hidrolize bitkisel protein doğal olarak yüksek oranda serbest glutamat içerir. Üretici saf E621 (MSG) eklemeden aynı umami lezzet artışını bu bileşenlerle sağlayabilir; kimyasal olarak vücuda giren serbest glutamat aynıdır."
+            },
+            {
+              "type": "info",
+              "title": "Gizli Risk: İnorganik Fosfat Katkıları (E338–E452)",
+              "body": "Pek çok tüketicinin gözden kaçırdığı gerçek risk **inorganik fosfat katkılarıdır**: **E338** (fosforik asit — kolalı içecekler), **E339–E341** ve **E450–E452** (polifosfatlar — eritme peynir, işlenmiş et, hazır hamurlar). Doğal bitkisel fosforun yalnızca **%20–40**'ı, hayvansal fosforun **%40–60**'ı emilirken, inorganik fosfat katkıların **%90–100**'ü bağırsaktan hızla kana geçer!",
+              "example": "Beslenme tablosunda fosfor miktarı genellikle yazmadığı için eritme peynir ve kolalı içecek etiketlerinde E338–E452 kodlarını aramak çok önemlidir."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "bar",
+                "title": "Fosfat Kaynaklarına Göre Ortalama Bağırsak Emilim Oranı (%)",
+                "labels": [
+                  "Bitkisel (Baklagil/Tahıl)",
+                  "Hayvansal (Et/Süt)",
+                  "İnorganik Katkı (E338–E452)"
+                ],
+                "values": [
+                  30,
+                  55,
+                  95
+                ],
+                "x": "Fosfat Kaynağı",
+                "y": "Ortalama Emilim (%)"
+              },
+              "question": "Grafikteki ortalama emilim oranlarına göre $300\\text{ mg}$ bitkisel fosfat ile $300\\text{ mg}$ inorganik fosfat katkısı (E338–E452) kıyaslandığında, kana geçen fosfor miktarları arasındaki fark kaç mg'dır?",
+              "answer": "$195\\text{ mg}$",
+              "distractors": [
+                "$90\\text{ mg}$",
+                "$120\\text{ mg}$",
+                "$285\\text{ mg}$"
+              ],
+              "explanation": "Bitkisel kaynaktan $300 \\times 0.30 = 90\\text{ mg}$, inorganik katkıdan $300 \\times 0.95 = 285\\text{ mg}$ fosfor emilir; fark $285 - 90 = 195\\text{ mg}$'dır."
+            },
+            {
+              "type": "multi",
+              "question": "İnorganik fosfat katkıları (E338–E452) hakkında hangi ifadeler bilimsel olarak doğrudur?",
+              "answers": [
+                "Kronik böbrek hastalığında (KBH) kanda fosfor birikimini ve damar kireçlenmesi riskini hızlandırabilirler",
+                "Besin tablosunda fosfor değeri zorunlu olmadığından içindekiler listesinde 'fosf-' kökü ve E338–E452 kodları taranmalıdır",
+                "EFSA'nın sağlıklı bireyler için belirlediği $40\\text{ mg/kg/gün}$ fosfat ADI'si orta-ileri evre böbrek yetmezliği olan hastaları güvenceye almaz"
+              ],
+              "distractors": [
+                "Kuru fasulyedeki doğal fosfatla birebir aynı düşük oranda (%30) emilirler",
+                "Yalnızca taze sebze ve meyvelerde bulundukları için paketli gıdalarda rastlanmazlar"
+              ],
+              "explanation": "İnorganik fosfatlar neredeyse tamamen emildiğinden özellikle böbrek fonksiyonu azalmış kişilerde en önemli gizli katkı yüklerinden biridir."
+            },
+            {
+              "type": "match",
+              "question": "Ünite 1 ve bu dersteki dört katkıyı kimyasal kimliği ve tüketici notuyla eşleştirin.",
+              "pairs": [
+                [
+                  "E621 (MSG)",
+                  "Umami lezzet artırıcı; EFSA grup ADI 30 mg/kg/gün"
+                ],
+                [
+                  "E330 (Sitrik asit)",
+                  "Güvenli doğal asitlik düzenleyici; kanserojen iddiası efsanedir"
+                ],
+                [
+                  "E338 (Fosforik asit)",
+                  "Kolalı içeceklerde asitlik düzenleyici; yüksek emilimli inorganik fosfat"
+                ],
+                [
+                  "E450–E452 (Polifosfatlar)",
+                  "Eritme peynir ve işlenmiş ette su tutucu; KBH hastaları kaçınmalıdır"
+                ]
+              ],
+              "explanation": "Efsaneleşen E330 ve abartılan E621 ile gerçek klinik öneme sahip E338–E452 inorganik fosfatlarını ayırmak bilinçli etiket okumanın özüdür."
+            },
+            {
+              "type": "info",
+              "title": "Böbrek Sağlığı İçin Pratik Fosfat Taraması",
+              "body": "EFSA sağlıklı yetişkinler için tüm kaynaklardan toplam fosfat ADI'sini **$40\\text{ mg/kg/gün}$** (fosfor olarak) belirlemiş, ancak bu düzeyin orta-ileri böbrek yetmezliği olanları korumadığını açıkça vurgulamıştır. Böbrek hassasiyeti olan bireyler etiketlerde **E338, E339, E340, E341, E450, E451, E452** kodlarını ve 'fosfat' sözcüğünü gördüklerinde taze, katkısız alternatife yönelmelidir.",
+              "example": "Eritme üçgen peynir yerine sade beyaz peynir veya lor, kolalı içecek yerine su/ayran seçmek günlük inorganik fosfat yükünü keskin biçimde düşürür."
+            },
+            {
+              "type": "fill",
+              "text": "MSG (E621) beşinci temel tat olan {{umami}} algısını güçlendirirken, böbrek hastalarının özellikle takip etmesi gereken {{inorganik fosfat}} katkıları (E338–E452) bağırsaktan yaklaşık %90–100 oranında emilir.",
+              "distractors": [
+                "ekşi",
+                "pektin",
+                "sitrik asit"
+              ],
+              "explanation": "MSG umami lezzetini artırır; E338–E452 kodlu inorganik fosfatlar ise yüksek emilimleri nedeniyle özellikle böbrek sağlığında kritik önem taşır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 ürün ve katkıyı 'İnorganik Fosfat Açısından Dikkat Gerektirenler' ve 'Düşük Fosfat Riskli / Güvenli Seçenekler' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "İnorganik Fosfat Açısından Dikkat",
+                  "items": [
+                    "Fosforik asitli kolalı içecek (E338)",
+                    "Polifosfatlı eritme tost peyniri (E452)",
+                    "Difosfat eklenmiş işlenmiş salam (E450)"
+                  ]
+                },
+                {
+                  "name": "Düşük Fosfat Riskli / Güvenli",
+                  "items": [
+                    "Sitrik asit (E330) içeren maden suyu",
+                    "Katkısız sade taze yoğurt",
+                    "Evde haşlanmış kuru fasulye"
+                  ]
+                }
+              ],
+              "explanation": "E338, E450 ve E452 yüksek emilimli inorganik fosfat kaynaklarıdır; sitrik asit fosfat içermez, kuru fasulyedeki doğal fosfat ise fitat nedeniyle düşük emilimlidir."
+            },
+            {
+              "type": "number",
+              "question": "Bir öğünde eritme peynir ve kolalı içecekten toplam $400\\text{ mg}$ inorganik fosfat (emilim $\\%95$) alınırken, başka bir öğünde $400\\text{ mg}$ bitkisel kaynaklı fosfat (emilim $\\%30$) alınıyor. İki öğün arasında kana emilen fosfor miktarı farkı kaç mg'dır?",
+              "answer": 260,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Her iki kaynak için 400 mg × emilim oranını hesaplayıp farkını alın.",
+              "solution": "İnorganik emilim = 400 × 0.95 = 380 mg\nBitkisel emilim = 400 × 0.30 = 120 mg\nFark = 380 - 120 = 260 mg",
+              "explanation": "Aynı $400\\text{ mg}$ fosfordan inorganik katkı $380\\text{ mg}$, bitkisel kaynak ise yalnızca $120\\text{ mg}$ kana geçer; fark $260\\text{ mg}$'dır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "İlaç Yardımcı Maddeleri (Eksipiyanlar) ve Prospektüs Okuma",
+      "description": "Etkin madde ile yardımcı maddelerin işlevleri, enterik ve uzatılmış salım tabletlerinin ezilmeme nedenleri, göz damlası ve şurup koruyucuları ile Kullanma Talimatı'nda gizli sodyum ve alerjen taraması.",
+      "emoji": "💊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Etkin Madde vs Yardımcı Madde (Eksipiyan)",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Eksipiyanlar Neden Etkisiz Değil İşlevseldir?",
+              "body": "Bir tablet ağırlığının büyük kısmı tedavi edici **etkin maddeden (API)** değil **yardımcı maddelerden (eksipiyan)** oluşur. Eksipiyanlar farmakolojik tedavi yapmaz; ancak $5\\text{ mg}$'lık küçücük bir etkin maddeyi yutulabilir tablete dönüştürür, midede doğru sürede parçalanmasını ve raf ömrü boyunca bozulmamasını sağlar. Hassas bireylerde klinik önem taşıyabildiklerinden 'etkisiz' değil **işlevseldirler**.",
+              "example": "Tek bir $5\\text{ mg}$ tansiyon ilacı tableti yaklaşık $150\\text{ mg}$ gelir; kalan $145\\text{ mg}$ dolgu, bağlayıcı, dağıtıcı ve kaydırıcıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Etkin madde dozu yalnızca $5\\text{ mg}$ olan bir ilacın parmakla tutulup yutulabilir bir $150\\text{ mg}$ tablet hâline getirilmesini sağlayan eksipiyan grubu hangisidir?",
+              "answer": "Dolgu maddesi (diluent)",
+              "distractors": [
+                "Antimikrobiyal koruyucu",
+                "Renklendirici pigment",
+                "Aroma verici"
+              ],
+              "explanation": "Laktoz monohidrat veya mikrokristalin selüloz gibi dolgu maddeleri (diluent) çok düşük dozlu etkin maddelere yeterli hacim kazandırır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İlaç yardımcı maddeleri (eksipiyanlar) farmakolojik olarak 'etkisiz' sayıldıkları için hiçbir hastada alerji, intolerans veya istenmeyen etki oluşturmazlar.",
+              "answer": false,
+              "explanation": "Eksipiyanlar tedavi edici olmasa da bazı hassas gruplarda (ör. laktoz/fruktoz intoleransı, fıstık/soya alerjisi, yüksek sodyum duyarlılığı, yenidoğanlar) klinik etki gösterebilir."
+            },
+            {
+              "type": "match",
+              "question": "Dört temel tablet yardımcı madde sınıfını farmasötik görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Dolgu (laktoz, mikrokristalin selüloz)",
+                  "Küçük dozlu etkin maddeye yeterli tablet hacmi kazandırır"
+                ],
+                [
+                  "Bağlayıcı (povidon, HPMC)",
+                  "Toz taneciklerini birleştirerek tablete mekanik dayanıklılık verir"
+                ],
+                [
+                  "Dağıtıcı / Disintegrant (kroskarmelloz)",
+                  "Su çekip şişerek tabletin midede hızla parçalanmasını sağlar"
+                ],
+                [
+                  "Kaydırıcı (magnezyum stearat)",
+                  "Üretimde toz karışımının baskı kalıplarına yapışmasını önler"
+                ]
+              ],
+              "explanation": "Dolgu hacim verir, bağlayıcı tableti bir arada tutar, dağıtıcı midede parçalanmayı başlatır ve kaydırıcı düzgün tablet basımını mümkün kılar."
+            },
+            {
+              "type": "info",
+              "title": "Magnezyum Stearat ve Güvenli İlaç Kararı",
+              "body": "**Magnezyum stearat** tablet ve kapsüllerde en yaygın kaydırıcıdır; genellikle toplam ağırlığın yalnızca $\\%0.25$–$\\%1$'i kadar kullanılır ve bu dozlarda insan sağlığına veya ilaç emilimine genel bir zararı kanıtlanmamıştır. Yardımcı madde hassasiyetinden şüphelendiğinizde **reçeteli ilacınızı asla kendi başınıza kesmeyin**; farklı eksipiyanlı eşdeğer seçeneği hekim veya eczacınızla değerlendirin.",
+              "example": "Ağır laktoz hassasiyeti olan bir hasta, hekim ve eczacısıyla görüşerek laktoz yerine mikrokristalin selüloz içeren eşdeğer bir markaya geçebilir."
+            },
+            {
+              "type": "multi",
+              "question": "Yardımcı maddelerin (eksipiyanların) ilaç formülasyonlarındaki temel işlevleri hangileridir?",
+              "answers": [
+                "Etkin maddenin üretimde homojen dozlanması ve tablete basılmasını sağlamak",
+                "Tabletin yutulduktan sonra doğru bölgede ve sürede çözünmesini düzenlemek",
+                "Etkin maddeyi nem, ışık ve mikrobiyal bozulmaya karşı raf ömrü boyunca korumak"
+              ],
+              "distractors": [
+                "Etkin maddenin yerine geçerek hastalığı tek başına tedavi etmek",
+                "Tüm ilaçları hiçbir alerji riski taşımayacak biçimde sterilize etmek"
+              ],
+              "explanation": "Eksipiyanlar doğrudan tedavi etmez; ancak doz doğruluğu, stabilite, salım kontrolü ve hasta uyumu için vazgeçilmez teknolojik bileşenlerdir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 maddeyi 'Etkin Madde (API)' ve 'İlaç Yardımcı Maddesi (Eksipiyan)' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Etkin Madde (API)",
+                  "items": [
+                    "Parasetamol",
+                    "İbuprofen",
+                    "Omeprazol"
+                  ]
+                },
+                {
+                  "name": "Yardımcı Madde (Eksipiyan)",
+                  "items": [
+                    "Magnezyum stearat",
+                    "Mikrokristalin selüloz",
+                    "Kroskarmelloz sodyum"
+                  ]
+                }
+              ],
+              "explanation": "Parasetamol, ibuprofen ve omeprazol tedavi edici etkin maddelerdir; magnezyum stearat (kaydırıcı), mikrokristalin selüloz (dolgu) ve kroskarmelloz sodyum (dağıtıcı) eksipiyanlardır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ünite 1 ve 3'te gördüğümüz gıda katkılarından hangileri ilaç yardımcı maddesi olarak da karşımıza çıkabilir?",
+              "back": "Sitrik asit (E330), sorbitol (E420), lesitin (E322), sodyum benzoat (E211) ve bazı renklendiriciler (ör. E102, E110) hem gıdalarda hem ilaçlarda kullanılabilir; ancak ilaçlardaki saflık, doz ve etiketleme kuralları TİTCK ve EMA ilaç mevzuatıyla ayrıca denetlenir."
+            },
+            {
+              "type": "info",
+              "title": "Eşdeğer (Jenerik) İlaçlarda Eksipiyan Farkı",
+              "body": "TİTCK onaylı **eşdeğer (jenerik) ilaçlar**, orijinal ilaçla birebir aynı etkin maddeyi aynı miktarda içerir ve biyoeşdeğerlik testinden geçer. Ancak dolgu, kaplama veya renklendirici gibi **yardımcı maddeleri farklı olabilir**. Bilinen bir eksipiyan alerjiniz veya intoleransınız varsa marka değişiminde Kullanma Talimatı'nın yardımcı maddeler listesini eczacınızla kontrol etmelisiniz.",
+              "example": "Aynı etkin maddenin bir markası laktoz içerirken başka bir eşdeğer markası mannitol veya selüloz bazlı üretilmiş olabilir."
+            },
+            {
+              "type": "fill",
+              "text": "Tabletin midede sıvıyla temas edince şişerek hızla parçalanmasını sağlayan yardımcı maddelere {{dağıtıcı}}, tozların üretim kalıplarına yapışmasını önleyen magnezyum stearat gibi maddelere ise {{kaydırıcı}} denir.",
+              "distractors": [
+                "etkin madde",
+                "koruyucu",
+                "tatlandırıcı"
+              ],
+              "explanation": "Dağıtıcılar (disintegrant) tabletin midede dağılmasını hızlandırır; kaydırıcılar (lubricant) tablet basım sürecinde sürtünme ve yapışmayı önler."
+            },
+            {
+              "type": "order",
+              "question": "Standart (hemen salımlı) bir tabletin yutulduktan sonra kana karışmasına kadar izlediği fiziksel aşamaları sıraya dizin.",
+              "items": [
+                "Tablet bir bardak suyla yutulur ve mide sıvısıyla temas eder",
+                "Dağıtıcı (disintegrant) su çekip şişerek tableti küçük parçalara ayırır",
+                "Etkin madde mide-bağırsak sıvısında çözünür hâle geçer",
+                "Çözünen etkin madde bağırsak duvarından kana emilir"
+              ],
+              "explanation": "Katı tabletin önce dağılması, sonra etkin maddenin çözünmesi ve ardından emilmesi gerekir; eksipiyanlar ilk iki aşamayı doğrudan yönetir."
+            },
+            {
+              "type": "type",
+              "question": "Bir ilaçta doğrudan tedavi edici farmakolojik etkiyi oluşturan ana bileşene ne ad verilir?",
+              "answer": "Etkin madde",
+              "accept": [
+                "etkin madde",
+                "etken madde",
+                "API",
+                "aktif madde"
+              ],
+              "explanation": "İlaçta tedavi edici etkiyi sağlayan ana moleküle etkin madde (veya etken madde / API) denir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Tablet Kaplamaları ve Salım Teknolojileri: Neden Ezilmemeli?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Enterik (Mideye Dirençli) Kaplama Nasıl Çalışır?",
+              "body": "**Enterik kaplama (gastro-rezistan)**, midenin kuvvetli asidik ortamında çözünmeyen, ancak ince bağırsağın daha nötr/alkali ortamında çözünen özel polimer tabakadır. İki temel amaçla kullanılır: mide mukozasını tahriş eden ilaçları (ör. enterik aspirin, diklofenak) mideden korumalı geçirmek veya mide asidinde bozulan ilaçları (ör. omeprazol) sağlam şekilde bağırsağa ulaştırmak.",
+              "example": "Enterik kaplı bir tablet kırılır veya ezilirse koruyucu polimer kalkan yırtılır; ya mide tahrişi artar ya da ilaç asitte bozulup etkisizleşir."
+            },
+            {
+              "type": "choice",
+              "question": "Mide asidinde kolayca bozulan omeprazol etkin maddesini içeren enterik kaplı bir tablet çiğnenir veya ezilirse en olası sonuç nedir?",
+              "answer": "Enterik kalkan bozulduğu için etkin madde mide asidinde parçalanır ve tedavinin etkinliği belirgin biçimde düşer",
+              "distractors": [
+                "İlaç çok daha hızlı etki edip iki kat güçlü koruma sağlar",
+                "Tabletin içindeki yardımcı maddeler mide asidini tamamen nötralize eder",
+                "Herhangi bir fark oluşmaz çünkü kaplama yalnızca renk içindir"
+              ],
+              "explanation": "Omeprazol gibi proton pompası inhibitörleri asitte hızla parçalanır; enterik kaplama bozulursa etkin madde bağırsağa ulaşamadan etkisizleşir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Üzerinde bölme çizgisi (çentik) bulunan her tablet mutlaka iki eşit doza bölünerek alınabilir.",
+              "answer": false,
+              "explanation": "Bazı çentikler yalnızca tabletin yutulmasını kolaylaştırmak içindir ve iki yarım eşit doz garantisi vermez; bölünebilirlik mutlaka Kullanma Talimatı'ndan doğrulanmalıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Uzatılmış salım (XR, SR, MR, Retard) tabletleri standart tabletlere göre hangi klinik avantajı sağlar?",
+              "back": "Özel polimer matriks veya zar teknolojisiyle etkin maddeyi 12 ila 24 saat boyunca yavaş ve dengeli hızda salarlar. Böylece kandaki ilaç düzeyinin ani yükselip düşmesini azaltır, yan etkileri hafifletir ve günde 1–2 dozla tedavi uyumunu kolaylaştırırlar."
+            },
+            {
+              "type": "info",
+              "title": "Uzatılmış Salım (XR/SR/MR) ve Doz Boşalması Tehlikesi",
+              "body": "**XR, SR, MR, CR veya Retard** kısaltmalı tabletler 12–24 saatlik etkin maddeyi tek tablette taşır. Bu tabletler kırılır, ezilir veya çiğnenirse salım mekanizması çöker ve saatlere yayılması gereken tüm doz dakikalar içinde kana boşalır (**doz boşalması / dose dumping**). Sonuç; ani tansiyon düşüklüğü, kalp ritim bozukluğu veya ciddi aşırı doz toksisitesi olabilir.",
+              "example": "Günde tek doz alınan 24 saatlik bir tansiyon veya ağrı kesici XR tabletin ezilmesi, bir anda üç-dört normal tablet yutmak gibi tehlikeli bir tepe düzeyi oluşturur."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "line",
+                "title": "Bütün XR Tablet vs Ezilmiş XR Tablette Kandaki İlaç Düzeyi",
+                "labels": [
+                  "0 sa",
+                  "2 sa",
+                  "4 sa",
+                  "8 sa",
+                  "12 sa",
+                  "16 sa"
+                ],
+                "series": [
+                  {
+                    "name": "Bütün XR Tablet (Güvenli Salım)",
+                    "values": [
+                      0,
+                      3,
+                      5,
+                      5,
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "name": "Ezilmiş XR (Doz Boşalması)",
+                    "values": [
+                      0,
+                      15,
+                      7,
+                      2,
+                      1,
+                      0
+                    ]
+                  }
+                ],
+                "x": "Zaman (Saat)",
+                "y": "Kan Düzeyi (mg/L)"
+              },
+              "question": "Grafiğe göre ezilerek alınan XR tabletin 2. saatteki tepe kan düzeyi ($15\\text{ mg/L}$), bütün alınan XR tabletin 2. saatteki kan düzeyinin ($3\\text{ mg/L}$) kaç katına çıkmaktadır?",
+              "answer": "$5$ katına",
+              "distractors": [
+                "$2$ katına",
+                "$3$ katına",
+                "$12$ katına"
+              ],
+              "explanation": "2. saatte ezilmiş XR $15\\text{ mg/L}$, bütün XR $3\\text{ mg/L}$'dir ($15 / 3 = 5$ kat). Ayrıca ezilmiş doz 8. saatten sonra hızla düşerek günün geri kalanında etkisiz kalır."
+            },
+            {
+              "type": "match",
+              "question": "İlaç kutularında görülen salım ve kaplama terimlerini anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Enterik / Gastro-rezistan",
+                  "Mide asidinde çözünmez; ince bağırsakta açılır"
+                ],
+                [
+                  "XR / SR / MR / Retard",
+                  "Etkin maddeyi saatler boyunca kontrollü ve yavaş salar"
+                ],
+                [
+                  "Film kaplı tablet",
+                  "Acı tadı maskeler, nemden korur ve yutmayı kolaylaştırır"
+                ],
+                [
+                  "Orodispersibl (ODT)",
+                  "Ağızda tükürükle hızla dağılır; yutma güçlüğünde kolaylık sağlar"
+                ]
+              ],
+              "explanation": "Kutu üzerindeki bu kısaltmalar tabletin nasıl alınacağını doğrudan belirler; özellikle enterik ve XR/SR/MR formları ezilmemelidir."
+            },
+            {
+              "type": "multi",
+              "question": "Yutma güçlüğü yaşayan bir hasta, kendisine reçete edilen uzatılmış salımlı (XR) veya enterik kaplı bir tablet için hangi adımları izlemelidir?",
+              "answers": [
+                "Tableti ezmeden veya kırmadan önce hekimine ya da eczacısına danışmak",
+                "Aynı etkin maddenin şurup, ağızda dağılan (ODT) veya bölünebilir bir formu olup olmadığını sormak",
+                "Kullanma Talimatı'ndaki 'bütün olarak bir bardak suyla yutunuz' uyarısına uymak"
+              ],
+              "distractors": [
+                "Tableti havanda toz hâline getirip sıcak çayla karıştırmak",
+                "Yutamadığı için hekimine haber vermeden tedaviyi tamamen bırakmak"
+              ],
+              "explanation": "Yutma güçlüğünde çözüm tableti rastgele ezmek ya da ilacı kesmek değil, hekim ve eczacıyla uygun alternatif formülasyona geçmektir."
+            },
+            {
+              "type": "info",
+              "title": "Kapsüller Açılabilir mi? İstisnalar ve Kural",
+              "body": "Bazı özel kapsüller (ör. belirli enterik kaplı mikropellet içeren kapsüller) Kullanma Talimatı'nda açıkça izin verilmişse açılıp içindeki küçük tanecikler **çiğnenmeden** elma püresi gibi hafif asidik yumuşak bir gıdayla yutulabilir. Ancak bu genel bir kural değildir; yalnızca KT'de yazılı izin ve eczacı onayı varsa uygulanmalıdır.",
+              "example": "İki benzer görünen kapsülden biri açılıp tanecikleri çiğnenmeden yutulabilirken diğeri kesinlikle açılmamalıdır; belirleyici kaynak her zaman KT'dir."
+            },
+            {
+              "type": "fill",
+              "text": "Uzatılmış salımlı (XR/SR) bir tabletin ezilmesiyle tüm günlük dozun bir anda kana boşalmasına {{doz boşalması}} denir; mide asidinden etkilenmeden ince bağırsakta çözünen kaplama ise {{enterik kaplama}} olarak adlandırılır.",
+              "distractors": [
+                "ozmotik etki",
+                "emülsifikasyon",
+                "pastörizasyon"
+              ],
+              "explanation": "Doz boşalması (dose dumping) XR formların ezilmesindeki en ciddi risktir; enterik kaplama ise mide asidine dirençli polimer tabakadır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 ilaç kullanım davranışını 'Güvenli Uygulama' ve 'Riskli / Kaçınılması Gereken Uygulama' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Güvenli Uygulama",
+                  "items": [
+                    "Enterik tableti bütün hâlde bir bardak suyla yutmak",
+                    "Çentikli tabletin bölünebilirliğini Kullanma Talimatı'ndan doğrulamak",
+                    "Yutma güçlüğü varsa eczacıdan sıvı veya ODT alternatifi sormak"
+                  ]
+                },
+                {
+                  "name": "Riskli / Kaçınılması Gereken",
+                  "items": [
+                    "Uzatılmış salımlı (SR/XR) tableti ezip suya karıştırmak",
+                    "Enterik kaplı omeprazol tabletini ikiye kırıp çiğnemek",
+                    "Bütün kapsüllerin açılıp içindeki tozun ezilebileceğini varsaymak"
+                  ]
+                }
+              ],
+              "explanation": "Özel kaplama ve salım mekanizmalarına mekanik zarar vermek ilacın hem etkinliğini hem güvenliğini bozar."
+            },
+            {
+              "type": "type",
+              "question": "Uzatılmış salımlı (XR/SR) bir tablet ezilip yutulduğunda saatlere yayılması gereken etkin maddenin bir anda kana karışması olayına ne ad verilir?",
+              "answer": "Doz boşalması",
+              "accept": [
+                "doz boşalması",
+                "doz bosalmasi",
+                "dose dumping"
+              ],
+              "explanation": "Kontrollü salım mekanizmasının bozulmasıyla tüm dozun aniden salınmasına doz boşalması (dose dumping) denir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Şuruplar, Kremler ve Göz/Burun Damlalarında Koruyucular",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Çok Dozlu Damlalarda Benzalkonyum Klorür (BAK)",
+              "body": "Çok dozlu göz damlaları, burun spreyleri, şuruplar ve kremler her açılışta bakteri veya mantar bulaşma riski taşır; bu yüzden koruyucu içerirler. Göz ve burun damlalarında en sık kullanılan koruyucu **benzalkonyum klorürdür (BAK)**. Kısa süreli tedavilerde yararlıdır; ancak glokom gibi **kronik günlük kullanımda** gözyaşı filmini bozup göz kuruluğunu ve tahrişi artırabilir.",
+              "example": "Aylarca her gün BAK içeren göz damlası kullanan bir hastada yanma, batma ve kızarıklık geliştiğinde hekim koruyucusuz forma geçişi değerlendirebilir."
+            },
+            {
+              "type": "choice",
+              "question": "Glokom veya kronik kuru göz nedeniyle uzun süre her gün çok dozlu göz damlası kullanan bir hastada benzalkonyum klorür (BAK) hangi soruna yol açabilir?",
+              "answer": "Gözyaşı film tabakasının bozulması, göz yüzeyi tahrişi ve kuruluk artışı",
+              "distractors": [
+                "Kanda ani şeker düşüklüğü (hipoglisemi)",
+                "Mide asidinin tamamen durması",
+                "Diş minesinde kalıcı çürük oluşumu"
+              ],
+              "explanation": "BAK deterjan benzeri yüzey aktif yapısıyla mikropları öldürürken uzun süreli yoğun kullanımda gözyaşı lipid tabakasını ve göz yüzeyi hücrelerini de tahriş edebilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yumuşak kontakt lens kullananlar, benzalkonyum klorür (BAK) içeren bir göz damlasını lensleri gözdeyken güvenle damlatabilir.",
+              "answer": false,
+              "explanation": "BAK yumuşak kontakt lenslerin yapısında birikerek renk değişimine ve uzun süreli kornea tahrişine yol açabilir; lens çıkarılmalı ve damlatma sonrası en az 15 dakika beklenmelidir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Uzun süreli göz damlası kullanıp BAK kaynaklı tahriş yaşayan bir hasta hekim veya eczacısıyla hangi alternatifi görüşebilir?",
+              "back": "Koruyucusuz tek dozluk (monodoz) flakonlar veya tek yönlü valf/filtre teknolojisi sayesinde koruyucu gerektirmeyen özel çok dozlu damlalık sistemleri değerlendirilebilir. Reçeteli glokom damlası asla kendi başına bırakılmamalıdır."
+            },
+            {
+              "type": "info",
+              "title": "Yenidoğanlarda Kritik İki Uyarı: Benzil Alkol ve Propilen Glikol",
+              "body": "Bazı enjeksiyonluk ve sıvı ilaçlarda koruyucu olarak bulunan **benzil alkol**, karaciğer metabolizması henüz olgunlaşmamış **yenidoğanlarda** (özellikle prematürelerde) birikerek ağır metabolik asidoz ve solunum yetmezliğiyle seyreden **gasping sendromuna** yol açabilir. Çözücü olarak kullanılan **propilen glikol** de bebeklerde yüksek kümülatif dozlarda asidoz ve sinir sistemi baskılanması nedeniyle yaşa bağlı EMA sınırlarına tabidir.",
+              "example": "EMA ve TİTCK kuralları gereği benzil alkol içeren ilaçların KT Bölüm 2'sinde yenidoğanlara (ilk 4 hafta) yönelik açık uyarılar bulunur."
+            },
+            {
+              "type": "choice",
+              "question": "EMA ve TİTCK kılavuzlarına göre yenidoğanlarda (ilk 4 hafta) karaciğer metabolizması olgunlaşmadığı için yüksek dozlarda 'gasping sendromu' riski taşıyan yardımcı madde hangisidir?",
+              "answer": "Benzil alkol",
+              "distractors": [
+                "Mikrokristalin selüloz",
+                "Pektin",
+                "Kurkumin"
+              ],
+              "explanation": "Benzil alkol yenidoğanlarda hızla benzoik asitten hippurik aside dönüştürülemediği için birikip ağır metabolik asidoz (gasping sendromu) riski oluşturur."
+            },
+            {
+              "type": "match",
+              "question": "Sıvı, topikal ve oftalmik ilaçlardaki dört koruyucu/çözücüyü klinik uyarı profiliyle eşleştirin.",
+              "pairs": [
+                [
+                  "Benzalkonyum klorür (BAK)",
+                  "Kronik göz damlasında kuruluk ve yumuşak kontakt lenste birikme"
+                ],
+                [
+                  "Benzil alkol",
+                  "Yenidoğanlarda ağır metabolik asidoz (gasping sendromu) riski"
+                ],
+                [
+                  "Propilen glikol",
+                  "Küçük bebeklerde yüksek kümülatif dozlarda asidoz ve SSS uyarısı"
+                ],
+                [
+                  "Parabenler (E218 / E216)",
+                  "Kremlerde/şuruplarda nadir de olsa gecikmeli alerjik deri reaksiyonu"
+                ]
+              ],
+              "explanation": "Her eksipiyanın riski kullanım yoluna (göz, deri, enjeksiyon, ağız) ve hastanın yaşına (özellikle yenidoğan) göre farklılık gösterir."
+            },
+            {
+              "type": "multi",
+              "question": "Ünite 2'deki gıda koruyucuları bilgisiyle birlikte değerlendirildiğinde, sıvı ve topikal ilaç koruyucuları hakkında hangileri doğrudur?",
+              "answers": [
+                "Çok dozlu damla ve şuruplarda koruyucular ciddi bakteri/mantar enfeksiyonlarını önlemek için kritik rol oynar",
+                "Koruyucusuz tek dozluk göz damlası flakonları açıldıktan sonra mikrobiyal bulaşma riski nedeniyle bekletilmeden atılmalıdır",
+                "Yenidoğan ve bebeklerde benzil alkol, propilen glikol ve sodyum benzoat için yaşa özel KT uyarılarına dikkat edilmelidir"
+              ],
+              "distractors": [
+                "İlaç koruyucularını tamamen ortadan kaldırmak için çok dozlu şuruplar aylarca buzdolabında sınırsız saklanabilir",
+                "Parabenler yalnızca tablet dolgu maddesi olarak kullanılır ve ciltte asla reaksiyon yapmaz"
+              ],
+              "explanation": "Koruyucular enfeksiyon önleme ile hassas grup (kronik göz kullanımı, yenidoğan, kontakt alerji) güvenliği arasında hassas bir denge kurar."
+            },
+            {
+              "type": "info",
+              "title": "Parabenler ve Çocuk Şuruplarında Sodyum Benzoat",
+              "body": "**Parabenler** (metil/propil parahidroksibenzoat) krem ve şuruplarda mantar ve bakterileri baskılar; bilinen başlıca klinik uyarısı nadir görülen **gecikmeli alerjik reaksiyonlardır** (kontakt dermatit). Çocuk şuruplarında gıdalardan tanıdığımız **sodyum benzoat (E211)** da kullanılabilir; yenidoğanlarda (ilk 4 hafta) bilirubin bağlanmasını etkileyebileceğinden sarılık açısından özel yenidoğan uyarısı taşır.",
+              "example": "Bir çocuk şurubunun Kullanma Talimatı'nda '4 haftalıktan küçük yenidoğanlarda sodyum benzoat sarılık riskini artırabilir' uyarısı bu nedenle yer alır."
+            },
+            {
+              "type": "fill",
+              "text": "Çok dozlu göz damlalarında yaygın kullanılan {{benzalkonyum klorür}} uzun süreli kullanımda göz kuruluğunu artırabilir; {{benzil alkol}} ise yenidoğanlarda ağır metabolik asidoz riski nedeniyle özel uyarı gerektirir.",
+              "distractors": [
+                "magnezyum stearat",
+                "pektin",
+                "sitrik asit"
+              ],
+              "explanation": "BAK kronik oftalmik kullanımda gözyaşı tahrişiyle, benzil alkol ise yenidoğanlarda gasping sendromu riskiyle bilinir."
+            },
+            {
+              "type": "order",
+              "question": "Benzalkonyum klorür (BAK) içeren bir göz damlasının yumuşak kontakt lens kullanan bir birey tarafından güvenli uygulanış sırasını dizin.",
+              "items": [
+                "Ellerinizi sabun ve suyla iyice yıkayıp temiz havluyla kurulayın",
+                "Damladan önce yumuşak kontakt lenslerinizi gözünüzden çıkarın",
+                "Damlalığın ucunu gözünüze veya kirpiklerinize değdirmeden ilacı damlatın",
+                "Lenslerinizi yeniden takmadan önce en az 15 dakika bekleyin"
+              ],
+              "explanation": "El hijyeni, lens çıkarma, damlalık ucunu kirletmeme ve 15 dakika bekleme kuralı hem enfeksiyonu hem BAK birikimini önler."
+            },
+            {
+              "type": "type",
+              "question": "Çok dozlu göz ve burun damlalarında en sık kullanılan, kronik kullanımda göz yüzeyi kuruluğunu artırabilen koruyucunun yaygın üç harfli kısaltması nedir?",
+              "answer": "BAK",
+              "accept": [
+                "bak",
+                "B.A.K.",
+                "benzalkonyum klorür",
+                "benzalkonyum klorur"
+              ],
+              "explanation": "Benzalkonyum klorür tıp ve eczacılık literatüründe kısaca BAK olarak adlandırılır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Kullanma Talimatı (KT) Okuma ve Efervesan Sodyum Yükü",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kullanma Talimatı'nda Yardımcı Maddeler Nerede Yazar?",
+              "body": "Türkiye'de TİTCK onaylı her ilaç kutusundan çıkan **Kullanma Talimatı (KT)** standart bir düzene sahiptir. Laktoz, sodyum, soya yağı, buğday nişastası veya boyalara dair hasta uyarıları **Bölüm 2** içindeki 'İçeriğinde bulunan bazı yardımcı maddeler hakkında önemli bilgiler' alt başlığında; tüm eksipiyanların eksiksiz listesi ise **Bölüm 6** ('Diğer bilgiler') içinde yer alır.",
+              "example": "Alerjisi veya tansiyon kısıtlaması olan bir hasta ilacı kullanmadan önce ilk olarak KT Bölüm 2'deki yardımcı madde uyarılarını okumalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ilacın içerdiği sodyum, laktoz, buğday nişastası veya azo boyalara bağlı hasta uyarıları Kullanma Talimatı'nın (KT) hangi bölümünde yer alır?",
+              "answer": "Bölüm 2 (Kullanmadan önce dikkat edilmesi gerekenler)",
+              "distractors": [
+                "Bölüm 1 (İlaç nedir ve ne için kullanılır)",
+                "Bölüm 5 (İlacın saklanması)",
+                "Yalnızca dış karton kutunun barkod alanında"
+              ],
+              "explanation": "KT Bölüm 2 yardımcı maddelerle ilgili kritik hasta uyarılarını sunar; Bölüm 6 ise tüm yardımcı maddelerin tam listesini verir."
+            },
+            {
+              "type": "match",
+              "question": "Kullanma Talimatı Bölüm 2'de sık rastlanan dört yardımcı madde uyarısını ilgili hassas grupla eşleştirin.",
+              "pairs": [
+                [
+                  "Laktoz monohidrat",
+                  "Kalıtsal galaktoz intoleransı veya ağır laktaz eksikliği"
+                ],
+                [
+                  "Buğday nişastası",
+                  "Buğday alerjisi olanlar (çölyakta genelde çok düşük glüten notu yer alır)"
+                ],
+                [
+                  "Soya yağı / Yer fıstığı yağı",
+                  "Yer fıstığı veya soya alerjisi bulunan hastalar"
+                ],
+                [
+                  "Tartrazin (E102) / Gün batımı sarısı (E110)",
+                  "Azo boya kaynaklı alerjik reaksiyon duyarlılığı"
+                ]
+              ],
+              "explanation": "EMA ve TİTCK eksipiyan rehberleri bu dört grup için KT Bölüm 2'de standartlaştırılmış açık hasta uyarıları zorunlu kılar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ünite 2'de öğrendiğimiz Southampton Altılısı boyalarından tartrazin (E102) ve gün batımı sarısı (E110), bazı ilaç kaplamalarında da kullanılabildiği için KT Bölüm 2'de alerjik reaksiyon uyarısı gerektirir.",
+              "answer": true,
+              "explanation": "E102 ve E110 gibi azo boyalar nadir de olsa duyarlı kişilerde alerjik reaksiyonlara yol açabildiğinden TİTCK/EMA kurallarına göre KT'de açıkça belirtilir."
+            },
+            {
+              "type": "info",
+              "title": "Efervesan Tabletlerde Gizli Sodyum Yükü",
+              "body": "Suda köpürerek eriyen **efervesan** ağrı kesici, C vitamini ve soğuk algınlığı tabletleri hızla çözünmek için bol miktarda **sodyum bikarbonat** içerir. Tek bir efervesan tablette genellikle **$300$–$500\\text{ mg}$ sodyum** bulunur! DSÖ sağlıklı yetişkinler için günlük toplam sodyum üst sınırını **$2000\\text{ mg}$** (yaklaşık $5\\text{ g}$ tuz) olarak belirlediğinden, günde $4$ efervesan tablet tek başına sınırın büyük kısmını doldurur.",
+              "example": "Tuz kısıtlaması yapan bir tansiyon hastasının efervesan ağrı kesici alması, farkında olmadan birkaç dilim tuzlu peynir ve turşu yemiş gibi sodyum yükler."
+            },
+            {
+              "type": "choice",
+              "chart": {
+                "type": "pie",
+                "title": "Günlük 2500 mg Sodyum Alımında Kaynak Payları (4 Efervesan Tablet Alan Bireyde, %)",
+                "labels": [
+                  "Efervesan Tabletler (4x400 mg)",
+                  "Paketli Gıdalar ve Ekmek",
+                  "Ev Yemeği Tuzu"
+                ],
+                "values": [
+                  64,
+                  24,
+                  12
+                ]
+              },
+              "question": "Grafiğe göre günde 4 adet efervesan tablet (toplam $1600\\text{ mg}$ sodyum) kullanan bu bireyin günlük $2500\\text{ mg}$ toplam sodyum alımının yüzde kaçı yalnızca efervesan tabletlerden gelmektedir?",
+              "answer": "%64",
+              "distractors": [
+                "%24",
+                "%12",
+                "%36"
+              ],
+              "explanation": "Pasta grafiğinde efervesan tabletlerin payı %64 ($1600 / 2500 \\times 100 = \\%64$) olarak görülmektedir; ev yemeği tuzu yalnızca %12'dir."
+            },
+            {
+              "type": "number",
+              "question": "Her birinde $415\\text{ mg}$ sodyum bulunan efervesan ağrı kesici tabletten günde $4$ adet alan bir yetişkin, yalnızca bu ilaçtan günde kaç mg sodyum almış olur?",
+              "answer": 1660,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Tablet başına sodyum miktarını günlük tablet sayısıyla çarpın.",
+              "solution": "Günlük İlaç Sodyumu = 415 mg × 4 tablet\nGünlük İlaç Sodyumu = 1660 mg",
+              "explanation": "$415 \\times 4 = 1660\\text{ mg}$ sodyum, tek başına DSÖ'nün $2000\\text{ mg}$ günlük sodyum üst sınırının %83'üne ulaşır."
+            },
+            {
+              "type": "multi",
+              "question": "Efervesan tabletlerdeki gizli sodyum yükü konusunda hangi değerlendirmeler doğrudur?",
+              "answers": [
+                "Hipertansiyon, kalp yetmezliği veya böbrek hastalığı nedeniyle tuz kısıtlaması olan bireylerde kan basıncı kontrolünü zorlaştırabilir",
+                "Hekim veya eczacıya danışarak aynı etkin maddenin düşük sodyumlu yutulabilir tablet eşdeğerine geçilebilir",
+                "KT Bölüm 2'de tablet başına mg cinsinden sodyum miktarı ve DSÖ sınırına oranı açıkça yazılır"
+              ],
+              "distractors": [
+                "Efervesan tablet suda köpürdüğünde tüm sodyum gaz olarak havaya uçar",
+                "Efervesan ilaçlar sağlıklı bireyler dahil herkes için kesinlikle yasaktır"
+              ],
+              "explanation": "Köpürerek çıkan gaz $\\text{CO}_2$'dir; sodyum iyonu suda çözünmüş hâlde tamamen vücuda alınır. Tuz kısıtlı hastalar düşük sodyumlu standart formu eczacı/hekimle seçmelidir."
+            },
+            {
+              "type": "info",
+              "title": "İlaçlardaki Laktoz Miktarı: Nüansı Bilmek",
+              "body": "Pek çok standart tablette dolgu olarak yalnızca **$100$–$300\\text{ mg}$ laktoz** bulunur; bir bardak sütteki yaklaşık $12.000\\text{ mg}$ laktozla kıyaslandığında bu miktar çok küçüktür ve hafif laktoz intoleransı olanların çoğu bunu yakınmasız tolere eder. Ancak **kalıtsal galaktoz intoleransı** veya ağır laktaz eksikliğinde önem kazanır; şüphede daima hekim ve eczacıya danışılmalıdır.",
+              "example": "Hafif süt şişkinliği yaşayan bir hasta, KT'de 'laktoz içerir' uyarısını görünce reçeteli kalp veya tiroit ilacını kendi başına bırakmamalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Kullanma Talimatı'nda yardımcı maddelere bağlı hasta uyarıları {{Bölüm 2}}'de yer alır; suda köpürerek eriyen {{efervesan}} tabletler yüksek sodyum içeriğiyle tuz kısıtlı hastalarda dikkat gerektirir.",
+              "distractors": [
+                "Bölüm 5",
+                "enterik",
+                "koruyucusuz"
+              ],
+              "explanation": "KT Bölüm 2 yardımcı madde uyarılarını içerir; efervesan tabletler ise tablet başına 300–500 mg'a varan sodyum yükü taşır."
+            },
+            {
+              "type": "build",
+              "question": "Hipertansiyonu olan bir bireyin soğuk algınlığı döneminde eczanede izlemesi gereken güvenli karar sırasını oluşturun.",
+              "answer": [
+                "KT Bölüm 2'de sodyum miktarını kontrol et",
+                "Efervesan yerine düşük sodyumlu yutulabilir formu sor",
+                "Tansiyon ilacını kendi başına kesme",
+                "Eczacı veya hekim önerisiyle ilerle"
+              ],
+              "distractors": [
+                "Efervesan tableti kırıp susuz yut",
+                "Tansiyon ilacına bir hafta ara ver"
+              ],
+              "explanation": "KT kontrolü, düşük sodyumlu eşdeğer sorma ve mevcut reçeteli tedaviyi hekim/eczacı onayı olmadan değiştirmeme en güvenli yaklaşımdır."
+            },
+            {
+              "type": "number",
+              "question": "DSÖ'nün sağlıklı yetişkinler için önerdiği günlük toplam sodyum üst sınırı $2000\\text{ mg}$'dır. Her biri $450\\text{ mg}$ sodyum içeren efervesan tabletten günde $4$ adet kullanan bir birey, DSÖ günlük sodyum sınırının yüzde kaçını tek başına bu ilaçla doldurmuş olur?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Önce 4 tabletin toplam sodyumunu bulun, sonra 2000 mg'a bölüp 100 ile çarpın.",
+              "solution": "Toplam İlaç Sodyumu = 450 mg × 4 = 1800 mg\nDSÖ Sınırına Oranı = (1800 / 2000) × 100\nSonuç = %90",
+              "explanation": "$1800\\text{ mg}$ sodyum, DSÖ'nün günlük $2000\\text{ mg}$ sodyum üst sınırının tam $\\%90$'ını tek başına doldurur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bilinçli Tüketici Karar Sistemi ve Gerçek Hayat Vakaları",
+      "description": "Katkı efsanelerini bilimsel kanıtlarla sınama, özel sağlık grupları için hızlı etiket kontrol listesi, gıda-katkı-ilaç etkileşimleri ve kapsamlı market-eczane vaka sentezi.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Efsane vs Bilimsel Kanıt: Katkı Yanılgılarını Sınama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Üç Büyük Tüketici Yanılgısı",
+              "body": "Sosyal medyada sık dolaşan üç temel yanılgı vardır: **'Tüm E-kodları zehirlidir'**, **'Doğal olan her zaman güvenlidir'** ve **'Şekersiz etiketli ürün sınırsız yenebilir'**. Bilimsel tüketici okuryazarlığı korku başlıkları yerine her zaman üç nesnel ölçütü sorgular: **maddenin kimliği**, **maruziyet dozu (ADI)** ve **kişisel duyarlılık**.",
+              "example": "Aynı E-kodu listesinde hem C vitamini (E300) hem de astımlılarda dikkat gerektiren kükürt dioksit (E220) bulunur; toptancı yargı yanıltır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 iddiayı 'Bilimsel Kanıtla Desteklenen' ve 'Yaygın Efsane / Yanılgı' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Bilimsel Kanıtla Desteklenen",
+                  "items": [
+                    "Yüksek ısıda kızartılan nitritli etlerde nitrozamin riski artar",
+                    "Efervesan tabletlerdeki sodyum tansiyon hastalarını etkileyebilir",
+                    "Kütlece %10 üstü poliol aşırı tüketimde laksatif etki yapabilir"
+                  ]
+                },
+                {
+                  "name": "Yaygın Efsane / Yanılgı",
+                  "items": [
+                    "Tüm E-kodları laboratuvarda üretilen kanserojen zehirlerdir",
+                    "Doğal kaynaklı maddeler hiçbir zaman toksik veya alerjik olmaz",
+                    "Sitrik asit (E330) tehlikeli bir zehir olduğu için yasaklanmıştır"
+                  ]
+                }
+              ],
+              "explanation": "Gerçek ve kanıtlanmış risklere odaklanmak, asılsız E-kodu paniğinden çok daha etkili bir sağlık koruması sağlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Doğal kaynaklı maddeler doğada üretildikleri için insan sağlığı açısından hiçbir zaman toksik veya alerjik risk oluşturmazlar.",
+              "answer": false,
+              "explanation": "Aflatoksin (küf toksini), botulinum toksini, yer fıstığı alerjeni ve zehirli mantarlar tamamen doğaldır ancak son derece ciddi sağlık riskleri taşır; güvenliği belirleyen köken değil kimya ve dozdur."
+            },
+            {
+              "type": "choice",
+              "question": "Ünite 3'ten hatırlayalım: İnternette zaman zaman 'kanserojen katkı' efsanesiyle paylaşılan, oysa limon suyunda doğal olarak bulunan ve hücre enerji döngüsünde yer alan E330 kodlu madde hangisidir?",
+              "answer": "Sitrik asit",
+              "distractors": [
+                "Sodyum nitrit",
+                "Benzil alkol",
+                "Tartrazin"
+              ],
+              "explanation": "E330 sitrik asittir; narenciyede doğal olarak bulunur ve insan metabolizmasındaki Krebs (sitrik asit) döngüsünün temel bileşenidir."
+            },
+            {
+              "type": "info",
+              "title": "Kemofobi: Kimyasal Adından Korkma Yanılgısı",
+              "body": "**Kemofobi**, bir maddenin yalnızca bilimsel kimyasal adına veya E-koduna bakarak içeriğini ve dozunu incelemeden zararlı varsayma eğilimidir. Oysa sıradan bir taze elmanın içinde bile doğal olarak **askorbik asit (E300)**, **pektin (E440)**, **tokoferoller (E306)** ve **malik asit (E296)** bulunur. Önemli olan adın uzunluğu değil, bilimsel risk profilidir.",
+              "example": "Bir ürünün içinde 'sodyum klorür' yazması korkutucu görünse de bildiğimiz sofra tuzudur; önemli olan toplam günlük tuz miktarıdır."
+            },
+            {
+              "type": "match",
+              "question": "Dört yaygın tüketici efsanesini bilimsel düzeltmeleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Tüm E-kodları yapay zehirdir",
+                  "E300 (C vitamini), E160a (beta-karoten) ve E440 (pektin) doğaldır"
+                ],
+                [
+                  "Şekersiz ürün sınırsız tüketilebilir",
+                  "Polioller laksatif etki yapabilir; yağ ve kalori yüksek olabilir"
+                ],
+                [
+                  "Kereviz ekstraktlı et tamamen nitritsizdir",
+                  "Doğal nitrat/nitrit kaynağıdır; yüksek ısı pişirme kuralı geçerlidir"
+                ],
+                [
+                  "İlaç yardımcı maddeleri tamamen etkisizdir",
+                  "Sodyum, BAK veya benzil alkol hassas gruplarda klinik etki yapabilir"
+                ]
+              ],
+              "explanation": "Bu dört ünite boyunca öğrendiğimiz kanıtlar, hem aşırı korkuyu hem de aşırı kayıtsızlığı dengeleyen nesnel bir bakış açısı sunar."
+            },
+            {
+              "type": "multi",
+              "question": "Haber akışında 'Şok! Bu gıdada X katkısı bulundu' başlığını gören bilinçli bir tüketici hangi bilimsel soruları sormalıdır?",
+              "answers": [
+                "Bu maddenin EFSA, JECFA ve Türk Gıda Kodeksi'ndeki onay durumu ve ADI değeri nedir?",
+                "Normal bir porsiyondaki miktar günlük ADI sınırının yüzde kaçına karşılık geliyor?",
+                "Haberdeki çalışma insanlardaki gerçek tüketim dozunda mı, yoksa çok yüksek deneysel dozlarda mı yapılmış?"
+              ],
+              "distractors": [
+                "Kodu üç basamaklı olduğu için ürünü hiç araştırmadan hemen çöpe mi atmalıyım?",
+                "Ürünün fiyatı pahalıysa içindeki tüm bileşenler kesinlikle risksiz midir?"
+              ],
+              "explanation": "Onay durumu, gerçek porsiyonun ADI'ye oranı ve bilimsel çalışmanın doz/tasarım kalitesi, sansasyonel haberleri ayıklamanın en güvenilir yoludur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tehlike (hazard) ile risk (risk) kavramlarını bir tüketici örneğiyle nasıl ayırırız?",
+              "back": "Tehlike bir etkenin herhangi bir koşulda zarar verebilme potansiyelidir (ör. yüksek dozda su veya sofra tuzu bile ölümcül olabilir). Risk ise gerçek günlük tüketim dozunda ve koşullarında zarar oluşma olasılığıdır. Tüketici kararları yalnızca tehlikeye değil gerçek riske dayanmalıdır."
+            },
+            {
+              "type": "info",
+              "title": "'Şekersiz' ve 'Diyet' Ürünlerdeki Gizli Dengeler",
+              "body": "Ön yüzünde **'şekersiz'** yazan bir bisküvi veya çikolatada şekerin verdiği hacim ve lezzeti telafi etmek için doymuş yağ, rafine nişasta veya yüksek oranda **maltitol/sorbitol** artırılmış olabilir. Dolayısıyla şekersiz etiketi sınırsız porsiyon anlamına gelmez; arka yüzdeki $100\\text{ g}$ enerji, lif, yağ ve poliol uyarısı mutlaka okunmalıdır.",
+              "example": "Bazı şekersiz çikolataların 100 g kalorisi klasik çikolataya neredeyse eşittir ve fazla yendiğinde ozmotik şişkinlik yapabilir."
+            },
+            {
+              "type": "fill",
+              "text": "Kimyasal isimlerden veya E-kodlarından içerik ve dozunu incelemeden korkma tutumuna {{kemofobi}} denir; bilimsel karar daima madde kimliği, {{doz}} ve bireysel duyarlılığa dayanır.",
+              "distractors": [
+                "emülsiyon",
+                "ambalaj rengi",
+                "botulizm"
+              ],
+              "explanation": "Kemofobi yerine maddenin kimyasal kimliğini, günlük maruziyet dozunu (ADI) ve kişisel hassasiyetleri incelemek gerekir."
+            },
+            {
+              "type": "build",
+              "question": "Bir gıda veya ilaç katkısı hakkındaki iddiayı bilimsel olarak sınama adımlarını doğru sıraya dizin.",
+              "answer": [
+                "Maddenin gerçek adını ve sınıfını belirle",
+                "EFSA / TİTCK onayını ve ADI sınırını kontrol et",
+                "Porsiyon ve vücut ağırlığına göre maruziyeti tart",
+                "Kişisel alerji veya hastalık durumuna göre karar ver"
+              ],
+              "distractors": [
+                "Yalnızca sosyal medya yorumlarına güven",
+                "Tüm E-kodlu ürünleri koşulsuz reddet"
+              ],
+              "explanation": "Kimlik → otorite onayı ve ADI → gerçek maruziyet → kişisel profil sırası en sağlam bilimsel karar şablonudur."
+            },
+            {
+              "type": "type",
+              "question": "Kimyasal adlara veya E-kodlarına karşı bilimsel veriye dayanmayan önyargılı korku tutumuna ne ad verilir?",
+              "answer": "Kemofobi",
+              "accept": [
+                "kemofobi"
+              ],
+              "explanation": "Kemofobi, bir maddenin dozuna ve gerçek riskine bakmaksızın sırf kimyasal adına tepki gösterme yanılgısıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Özel Gruplar İçin Hızlı Etiket ve Prospektüs Kontrol Listesi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Risk Neden Her Birey İçin Aynı Değildir?",
+              "body": "Sağlıklı bir yetişkinin güvenle tükettiği bir gıda katkısı veya ilaç eksipiyanı, belirli bir yaşam evresinde ya da kronik hastalıkta ciddi sonuçlar doğurabilir. Bilinçli tüketici kontrol listesi yedi temel özel grubu merkeze alır: **bebek/küçük çocuk**, **gebelik**, **PKU**, **çölyak**, **sülfit-duyarlı astım**, **hipertansiyon** ve **kronik böbrek hastalığı (KBH)**.",
+              "example": "Aspartam sağlıklı yetişkinde ADI içinde güvenliyken PKU hastası için kesin yasaktır; efervesan sodyum hipertansiyonda kritik öncelik taşır."
+            },
+            {
+              "type": "match",
+              "question": "Beş özel tüketici grubunu öncelikli etiket veya Kullanma Talimatı kırmızı bayrağıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Fenilketonüri (PKU)",
+                  "Aspartam (E951) ve fenilalanin kaynağı uyarısı"
+                ],
+                [
+                  "Sülfit-duyarlı astım",
+                  "E220–E228 kükürt dioksit ve kalın sülfit vurgusu"
+                ],
+                [
+                  "Hipertansiyon",
+                  "Efervesan tablet sodyumu ve yüksek tuzlu işlenmiş gıdalar"
+                ],
+                [
+                  "Kronik böbrek hastalığı (KBH)",
+                  "E338–E452 yüksek emilimli inorganik fosfat katkıları"
+                ],
+                [
+                  "Yenidoğan (ilk 4 hafta)",
+                  "Benzil alkol ve yüksek propilen glikol içeren sıvı ilaçlar"
+                ]
+              ],
+              "explanation": "Her özel grubun kendine özgü kritik etiket tarama noktaları vardır; doğru kodları bilmek saniyeler içinde güvenli seçim yaptırır."
+            },
+            {
+              "type": "choice",
+              "context": "Ebeveyn Senaryosu: 22 kg ağırlığında, fenilketonüri (PKU) tanısı konmuş 6 yaşındaki bir çocuk için markette içecek ve eczanede ateş düşürücü şurup seçilecektir.",
+              "question": "Bu çocuğun ebeveyninin hem gıda etiketinde hem de şurup Kullanma Talimatı Bölüm 2'de kesinlikle kaçınması gereken bileşen hangisidir?",
+              "answer": "Aspartam (E951) / Fenilalanin kaynağı",
+              "distractors": [
+                "Askorbik asit (E300)",
+                "Pektin (E440)",
+                "Beta-karoten (E160a)"
+              ],
+              "explanation": "PKU hastaları fenilalanini metabolize edemediği için aspartam (E951) içeren tüm gıda ve ilaç formlarından (çiğneme tableti, şurup, toz) kesinlikle kaçınmalıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ünite 1 ve 2'de öğrendiğimiz gibi, çocuklara yönelik atıştırmalıklarda hem Southampton Altılısı (E102–E129) boyaları hem de düşük vücut ağırlığı nedeniyle ADI sınırına hızlı yaklaşma durumu birlikte gözetilmelidir.",
+              "answer": true,
+              "explanation": "Çocuklar daha düşük kiloda oldukları için aynı porsiyonda daha yüksek mg/kg maruziyet alırlar ve zorunlu çocuk dikkat/aktivite uyarısı taşıyan boyalardan kaçınmak kolaydır."
+            },
+            {
+              "type": "info",
+              "title": "Gebelik ve Çölyak İçin Özel Etiket Notları",
+              "body": "**Gebelikte** öncelik mikrobiyal gıda güvenliğidir (pastörize süt ürünleri, iyi pişmiş et); onaylı tatlandırıcılar ADI içinde kalsa da şekerli/kafeinli ultra işlenmiş içecekler sınırlandırılır. **Çölyak hastalığında** gıda etiketlerindeki kalın glüten vurgusu taranır; ilaç KT'lerindeki **buğday nişastası** ise çoğu kez çok düşük glüten eşiğinde olsa da çölyak notu ve buğday alerjisi ayrımı eczacıyla doğrulanır.",
+              "example": "Gebelikte pastörize edilmemiş peynirin listerya riski, onaylı bir antioksidan katkısından katbekat daha acil bir tehlikedir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 özel kontrol maddesini 'Gıda Etiketinde Öncelikli Takip' ve 'İlaç Kullanma Talimatında Öncelikli Takip' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Gıda Etiketinde Öncelikli Takip",
+                  "items": [
+                    "Kuru meyvede E220 kükürt dioksit vurgusu",
+                    "Eritme peynir ve kolada E338–E452 fosfat kodları",
+                    "Çocuk şekerlemesinde Southampton Altılısı (E102, E129)"
+                  ]
+                },
+                {
+                  "name": "İlaç KT'sinde Öncelikli Takip",
+                  "items": [
+                    "Yenidoğan için benzil alkol ve propilen glikol uyarısı",
+                    "Efervesan tablet başına mg cinsinden sodyum yükü",
+                    "Göz damlasında BAK ve 15 dakika kontakt lens uyarısı"
+                  ]
+                }
+              ],
+              "explanation": "Hem market rafı hem eczane kutusu için sistematik bir kontrol listesi tutmak kör noktaları ortadan kaldırır."
+            },
+            {
+              "type": "multi",
+              "question": "Kronik böbrek hastalığı (KBH) ve hipertansiyonu birlikte olan 68 yaşındaki bir birey için hem markette hem eczanede DOĞRU uygulamalar hangileridir?",
+              "answers": [
+                "Eritme peynir, işlenmiş et ve kolalı içeceklerdeki E338–E452 inorganik fosfat kodlarından kaçınmak",
+                "Ağrı kesici veya C vitamini gerektiğinde yüksek sodyumlu efervesan yerine eczacı/hekimle düşük sodyumlu form seçmek",
+                "Reçeteli tansiyon ve böbrek ilaçlarını kendi başına değiştirmeden hekim kontrolünde kullanmak"
+              ],
+              "distractors": [
+                "Yalnızca ev yemeğindeki tuzu kesip günde 4 efervesan tableti sınırsız içmek",
+                "Besin tablosunda fosfor yazmadığı için tüm eritme peynirleri fosforsuz kabul etmek"
+              ],
+              "explanation": "KBH ve hipertansiyon birlikteliğinde gizli inorganik fosfatlar ve efervesan sodyum en yüksek öncelikli iki etikettir."
+            },
+            {
+              "type": "flashcard",
+              "front": "İlaç Kullanma Talimatı'nda geçen buğday nişastası uyarısında çölyak hastalığı ile buğday alerjisi arasındaki fark nedir?",
+              "back": "EMA ve TİTCK rehberlerine göre farmasötik buğday nişastasındaki glüten miktarı genellikle son derece düşüktür ve KT'de 'çölyak hastalığı olanlar için güvenli kabul edilebilir' notu bulunabilir. Buna karşılık buğday alerjisi (IgE aracılı) olan hastalar buğday nişastası içeren ilacı kesinlikle kullanmamalıdır; her iki durumda da eczacı/hekim teyidi gerekir."
+            },
+            {
+              "type": "info",
+              "title": "0–3 Yaş Bebek ve Küçük Çocuk Gıdalarında Sıkı Kurallar",
+              "body": "Türk Gıda Kodeksi ve AB mevzuatı **0–3 yaş bebek ve küçük çocuk gıdaları** için yetişkin gıdalarından çok daha katı kurallar uygular: sentetik boyalar, yüksek yoğunluklu tatlandırıcılar ve pek çok koruyucu bu ürünlerde yasaktır. Bu nedenle küçük çocuklara yetişkinlere yönelik yoğun boyalı, tatlandırıcılı veya yüksek tuzlu paketli atıştırmalıklar verilmemelidir.",
+              "example": "Bir erişkin için onaylı olan aromalı diyet içecek veya boyalı jelibon, 2 yaşındaki bir çocuğun beslenmesinde yer almamalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Fenilketonüri (PKU) tanılı bireyler {{aspartam}} (E951) içeren ürünlerden kaçınmalı, kronik böbrek hastalığı olanlar ise bağırsaktan neredeyse tamamen emilen {{inorganik fosfat}} (E338–E452) katkılarını etiketlerden taramalıdır.",
+              "distractors": [
+                "sitrik asit",
+                "klorofil",
+                "pektin"
+              ],
+              "explanation": "PKU'da aspartam, kronik böbrek hastalığında ise E338–E452 inorganik fosfatlar en temel etiket kırmızı bayraklarıdır."
+            },
+            {
+              "type": "order",
+              "question": "Özel bir sağlık durumu olan tüketicinin yeni bir paketli gıda veya reçetesiz ürün almadan önce uygulayacağı 4 adımlı taramayı sıralayın.",
+              "items": [
+                "Kendi özel risk faktörünü (alerji, PKU, KBH, hipertansiyon, astım vb.) netleştir",
+                "Ön yüzdeki reklam sloganlarını atlayıp içindekiler listesine veya KT Bölüm 2'ye geç",
+                "Kişisel kırmızı bayrak kodlarını (E220, E338–E452, E951, sodyum, alerjen) tara",
+                "Şüphede kalırsan ürünü alma; ilaç söz konusuysa eczacı veya hekime danış"
+              ],
+              "explanation": "Kişisel profili merkeze alan bu 4 adımlı tarama hem hızlıdır hem de gereksiz kafa karışıklığını önler."
+            },
+            {
+              "type": "number",
+              "question": "Hipertansiyon nedeniyle hekimi tarafından günlük sodyum hedefi $1500\\text{ mg}$ olarak belirlenen bir hasta, her biri $375\\text{ mg}$ sodyum içeren efervesan tabletten günde $2$ adet alırsa günlük sodyum hedefinin yüzde kaçını yalnızca bu ilaçtan almış olur?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "2 tabletin toplam sodyumunu 1500 mg hedefine oranlayın.",
+              "solution": "İlaçtan Alınan Sodyum = 375 mg × 2 = 750 mg\nHedefe Oranı = (750 / 1500) × 100\nSonuç = %50",
+              "explanation": "$750\\text{ mg}$ sodyum, $1500\\text{ mg}$'lık günlük tansiyon hedefinin tam yarısını ($\\%50$) tek başına tüketir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Gıda–İlaç ve Katkı–İlaç Etkileşimleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Greyfurt Suyu ve CYP3A4 Enzimi Etkileşimi",
+              "body": "Gıdalar ve yardımcı maddeler ilaçların vücuttaki yolculuğunu doğrudan değiştirebilir. En bilinen örnek **greyfurt suyudur**: bağırsak duvarındaki **CYP3A4** enzimini baskılayarak bazı kolesterol ilaçlarının (ör. simvastatin, atorvastatin), kalsiyum kanal blokeri tansiyon ilaçlarının ve bağışıklık baskılayıcıların yıkımını azaltır; böylece ilacın kan düzeyi ve **yan etki/toksisite riski** tehlikeli biçimde yükselebilir.",
+              "example": "Greyfurtun CYP3A4 üzerindeki baskılayıcı etkisi 24 saat veya daha uzun sürebildiğinden ilacı birkaç saat ayrı içmek etkileşimi ortadan kaldırmaz."
+            },
+            {
+              "type": "choice",
+              "question": "Greyfurt suyunun belirli kolesterol ve tansiyon ilaçlarıyla klinik olarak önemli etkileşim yapmasının temel biyokimyasal mekanizması nedir?",
+              "answer": "Bağırsaktaki CYP3A4 enzimini baskılayarak ilacın parçalanmasını azaltması ve kan düzeyini aşırı yükseltmesi",
+              "distractors": [
+                "Mide asidini tamamen nötralize ederek tüm tabletleri çözünmez kılması",
+                "İçindeki E300 C vitamininin ilacı böbrekte taşa dönüştürmesi",
+                "İlacın tadını acılaştırarak yutulmasını zorlaştırması"
+              ],
+              "explanation": "Greyfurttaki furanokumarinler bağırsak CYP3A4 enzimini kalıcıya yakın baskılar; yıkılamayan ilaç kana normalden çok daha yüksek düzeyde geçer."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Greyfurt suyunu ilacı aldıktan 2 saat sonra içmek, CYP3A4 enzimi üzerinden gelişen gıda–ilaç etkileşimini tamamen önler.",
+              "answer": false,
+              "explanation": "Greyfurtun bağırsak CYP3A4 enzimini baskılama etkisi 24 saatten uzun sürebilir; bu nedenle etkileşimli ilaç kullanırken greyfurt ve greyfurt suyundan tamamen kaçınılmalıdır."
+            },
+            {
+              "type": "match",
+              "question": "Dört yaygın gıda/katkı–ilaç etkileşimini beklenen klinik sonucuyla eşleştirin.",
+              "pairs": [
+                [
+                  "Greyfurt suyu + belirli statinler",
+                  "CYP3A4 baskılanmasıyla ilaç kan düzeyi ve kas yan etkisi artışı"
+                ],
+                [
+                  "Yüksek sodyumlu efervesan + tansiyon ilacı",
+                  "Sodyum ve su tutulumuyla kan basıncı kontrolünün zayıflaması"
+                ],
+                [
+                  "Süt kalsiyumu / yüksek lif + tiroit veya bazı antibiyotikler",
+                  "Bağırsakta bağlanma sonucu ilaç emiliminin azalması"
+                ],
+                [
+                  "Alkol + ağrı kesici / sakinleştiriciler",
+                  "Karaciğer-mide hasarı veya merkezi sinir sistemi baskılanması artışı"
+                ]
+              ],
+              "explanation": "Etkileşimler iki yönde çalışır: kimi ilaç emilimini veya etkisini azaltırken kimi kan düzeyini ya da toksisiteyi tehlikeli biçimde yükseltir."
+            },
+            {
+              "type": "info",
+              "title": "Katkı–İlaç Birleşik Yükü: Sodyum ve Kümülatif Polioller",
+              "body": "Etkileşim yalnızca taze meyveyle sınırlı değildir. Hipertansiyon ilacı kullanan birinin grip döneminde yüksek sodyumlu **efervesan** soğuk algınlığı ilacı alması, tansiyon ilacının kan basıncını düşürücü etkisine ters çalışır. Benzer şekilde **irritabl bağırsak sendromlu (IBS)** bir bireyde şekersiz sakız ile **sorbitol içeren öksürük şurubunun** aynı gün alınması kümülatif poliol yüküyle şiddetli gaz ve ishali tetikleyebilir.",
+              "example": "Hem gıdadaki hem ilaçtaki yardımcı maddelerin toplam etkisini görmek, açıklanamayan yan etkileri çözmenin anahtarıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Ünite 3 ve 4 bilgileriyle birlikte düşünüldüğünde, hassas bağırsak (IBS) veya hipertansiyonu olan bireylerde birleşik katkı–ilaç yükünü yönetmek için hangileri doğrudur?",
+              "answers": [
+                "IBS'li bireylerde şekersiz gıdalar ile sorbitol/maltitol içeren şurupların kümülatif ozmotik yükü birlikte değerlendirilmelidir",
+                "Hipertansiyon hastaları reçetesiz soğuk algınlığı veya ağrı kesici alırken eczacıya tansiyon ilacı kullandığını bildirmelidir",
+                "Levotiroksin gibi tiroit ilaçları yüksek lifli kahvaltı veya kalsiyum/demir takviyeleriyle aynı anda değil KT'deki açlık aralığına uyarak alınmalıdır"
+              ],
+              "distractors": [
+                "Efervesan tabletlerdeki sodyum gıdadaki tuzdan farklı olduğu için tansiyon ilaçlarını hiç etkilemez",
+                "Sorbitol içeren şuruplar yalnızca ağızda emildiği için bağırsağa hiç ulaşmaz"
+              ],
+              "explanation": "Gıdalar, takviyeler ve reçetesiz ilaç eksipiyanları aynı vücutta birleşir; eczacıya tüm ürünleri bildirmek gizli etkileşimleri önler."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki 6 etkileşimi 'İlaç Emilimini veya Etkisini Azaltanlar' ve 'İlaç Toksisitesini veya Yan Etkisini Artıranlar' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Emilimi veya Etkisini Azaltanlar",
+                  "items": [
+                    "Yüksek lifli öğünle aynı anda levotiroksin almak",
+                    "Bol süt ve kalsiyumla tetrasiklin antibiyotiği yutmak",
+                    "Yüksek sodyumlu efervesanla tansiyon ilacı kullanmak"
+                  ]
+                },
+                {
+                  "name": "Toksisiteyi veya Yan Etkisini Artıranlar",
+                  "items": [
+                    "Greyfurt suyuyla simvastatin kullanmak",
+                    "Alkolle birlikte yüksek doz parasetamol almak",
+                    "Alkolle uzatılmış salımlı (XR) kapsül almak"
+                  ]
+                }
+              ],
+              "explanation": "Bazı eşleşmeler ilacın işe yaramasını engellerken (emilim/etki azalması), bazıları kan düzeyini veya organ yükünü tehlikeli biçimde artırır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Ünite 4'te öğrendiğimiz uzatılmış salımlı (XR) bir ilacın alkolle birlikte alınması neden ekstra tehlikelidir?",
+              "back": "Alkol, bazı uzatılmış salım tablet ve kapsüllerindeki kontrollü salım polimer matriksini hızla çözerek ilacın saatlere yayılması gereken tüm dozunu bir anda kana boşaltabilir (alkol kaynaklı doz boşalması / alcohol-induced dose dumping). Bu durum ciddi aşırı doz riskine yol açar."
+            },
+            {
+              "type": "info",
+              "title": "Varfarin ve K Vitamini: Yasak Değil Tutarlılık",
+              "body": "Gıda–ilaç etkileşimlerinde sık yapılan bir hata gereksiz katı yasaklardır. Örneğin kan sulandırıcı **varfarin** kullanan hastaların ıspanak veya brokoli gibi **K vitamininden** zengin sebzeleri tamamen yasaklaması değil, **her gün benzer ve tutarlı porsiyonlarda** tüketmesi önerilir; ani artış veya ani kesme INR dengesini bozar. En doğru rehber her zaman KT ve hekim/eczacı önerisidir.",
+              "example": "Kullanma Talimatı'nın 'Yiyecek ve içecek ile kullanılması' başlığı, ilacın aç mı tok mu alınacağını ve hangi içeceklerden kaçınılacağını açıkça yazar."
+            },
+            {
+              "type": "fill",
+              "text": "Greyfurt suyu bağırsaktaki {{CYP3A4}} enzimini baskılayarak bazı kolesterol ve tansiyon ilaçlarının kan düzeyini yükseltir; şekersiz pastillerle sorbitol içeren şurupların birlikte alınması ise kümülatif {{poliol}} yükünü artırır.",
+              "distractors": [
+                "NOAEL",
+                "pektin",
+                "beta-karoten"
+              ],
+              "explanation": "Greyfurt CYP3A4 enzimini inhibe eder; sorbitol ve diğer şeker alkolleri ise toplam poliol yükünü artırarak hassas bağırsakta yakınmaları tetikler."
+            },
+            {
+              "type": "build",
+              "question": "Yeni bir reçeteli ilaca başlarken gıda ve katkı etkileşimlerini yönetme akışını doğru sıraya dizin.",
+              "answer": [
+                "KT'deki yiyecek ve içecek ile kullanım bölümünü oku",
+                "Aç/tok saatini ve greyfurt/süt/alkol uyarılarını not et",
+                "Kullandığın takviye ve efervesanları eczacıya bildir",
+                "Beklenmeyen etki olursa hekime danışmadan dozu değiştirme"
+              ],
+              "distractors": [
+                "Tüm ilaçları mutlaka greyfurt suyuyla iç",
+                "Yeşil sebzeleri tamamen hayattan çıkar"
+              ],
+              "explanation": "Proaktif KT okuması, eczacı bilgilendirmesi ve hekim onayı olmadan doz değiştirmeme ilkesi etkileşim kazalarını önler."
+            },
+            {
+              "type": "type",
+              "question": "Greyfurt suyunun baskılayarak bazı kolesterol ve tansiyon ilaçlarının kan düzeyini tehlikeli biçimde artırabildiği bağırsak enziminin kodu nedir?",
+              "answer": "CYP3A4",
+              "accept": [
+                "cyp3a4",
+                "CYP 3A4",
+                "cyp 3a4"
+              ],
+              "explanation": "Greyfurt suyundaki bileşikler bağırsak duvarındaki CYP3A4 (sitokrom P450 3A4) enzimini baskılar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Kapsamlı Vaka Analizi: Market Sepeti ve Eczane Reçetesi Sentezi",
+          "context": "**Vaka Dosyası:** Aynı evdeki üç kişi market ve eczane etiketlerini inceliyor: **Ali (7 yaş, 25 kg, astım)**, **Ayşe (34 yaş, sağlıklı)** ve **Mehmet Bey (64 yaş, hipertansiyon ve evre 3 kronik böbrek hastalığı)**.\n- **Etiket A (Kuru Kayısı):** Kuru kayısı, koruyucu: **Kükürt dioksit (E220)**.\n- **Etiket B (Diyet Kola, 330 mL):** Su, karbondioksit, karamel (E150d), **fosforik asit (E338)**, **aspartam (E951, 100 mg/kutu)**, asesülfam-K (E950).\n- **Etiket C (Meyve Jölesi):** Glikoz şurubu, şeker, jelatin, sitrik asit (E330), **E102**, **E129**.\n- **İlaç D (Efervesan Ağrı Kesici KT):** Parasetamol 500 mg; yardımcı maddeler: **sodyum bikarbonat (400 mg sodyum/tablet)**, sorbitol (E420).",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bütünleşik Tüketici Sentezi: Aynı Etiket, Farklı Bireyler",
+              "body": "Bu son derste kurs boyunca öğrendiğiniz tüm araçları gerçek bir hane senaryosunda birleştiriyoruz. Üstteki **Vaka Dosyası**'nda üç gıda etiketi ile bir ilaç Kullanma Talimatı yer alıyor. Unutmayın: Hiçbir ürün tek boyutlu 'iyi' ya da 'kötü' değildir; doğru karar her zaman **yaş, ağırlık, sağlık durumu ve doz** bağlamında verilir.",
+              "example": "Etiket A'daki kükürt dioksit sağlıklı Ayşe için sorun yaratmayabilirken, astımlı 7 yaşındaki Ali için öncelikli uyarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka Dosyası'ndaki **Etiket A (Kükürt dioksit E220 içeren kuru kayısı)** hangi hane üyesi için en doğrudan solunum duyarlılığı riskini taşır?",
+              "answer": "Astımı bulunan 7 yaşındaki Ali",
+              "distractors": [
+                "Sağlıklı 34 yaşındaki Ayşe",
+                "Hiç kimse; E220 yalnızca renklendiricidir",
+                "Sadece Mehmet Bey; çünkü E220 yüksek sodyum içerir"
+              ],
+              "explanation": "Kükürt dioksit (E220) bir sülfit koruyucu/antioksidandır ve 10 mg/kg üzerinde alerjen vurgusu taşır; özellikle astımlı bireylerde (Ali) bronkospazmı tetikleyebilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Etiket C'deki (Meyve Jölesi) sitrik asit (E330), bu ürünün çocuklar açısından en tehlikeli ve kanserojen bileşenidir.",
+              "answer": false,
+              "explanation": "E330 (sitrik asit) son derece güvenli bir asitlik düzenleyicidir; Etiket C'deki gerçek dikkat noktaları ilk iki sıradaki glikoz şurubu/şeker (NOVA Grup 4) ile Southampton Altılısı boyaları olan E102 ve E129'dur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Etiket C (Meyve Jölesi) ambalajında E102 ve E129 nedeniyle hangi zorunlu uyarı yazmalıdır ve ilk iki bileşen ne anlatır?",
+              "back": "E102 (tartrazin) ve E129 (allura kırmızısı AC) Southampton Altılısı üyesi olduğundan etikette 'Çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir' uyarısı zorunludur. Ayrıca ilk iki sırada glikoz şurubu ve şeker bulunması ürünün ağırlıkça ağırlıklı olarak serbest şekerden oluşan bir NOVA Grup 4 ürünü olduğunu gösterir."
+            },
+            {
+              "type": "info",
+              "title": "Mehmet Bey İçin Çift Organ Koruması: Böbrek ve Tansiyon",
+              "body": "**Mehmet Bey** (64 yaş, hipertansiyon ve evre 3 KBH) için Vaka Dosyası'nda iki gizli yük öne çıkar: **Etiket B**'deki **fosforik asit (E338)** bağırsaktan %90–100 emilen inorganik fosfat kaynağı olarak böbrek fosfor dengesini zorlar; **İlaç D**'deki **efervesan sodyum ($400\\text{ mg/tablet}$)** ise tansiyon yükselmesine ve antihipertansif etkinin zayıflamasına yol açabilir.",
+              "example": "Mehmet Bey'in hem gıdadaki E338'i hem de ağrı kesicideki 400 mg sodyumu birlikte fark etmesi bütüncül sağlık okuryazarlığıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Mehmet Bey (hipertansiyon + evre 3 kronik böbrek hastalığı) için Vaka Dosyası'ndaki ürünlere yönelik DOĞRU tüketici kararları hangileridir?",
+              "answers": [
+                "Etiket B'deki E338 (inorganik fosfat) nedeniyle kolalı içecekleri düzenli tüketmekten kaçınmak",
+                "İlaç D yerine eczacı veya hekimle görüşerek düşük sodyumlu yutulabilir parasetamol tabletine geçmek",
+                "Mevcut reçeteli tansiyon ve böbrek ilaçlarını kendi başına kesmeden hekim takibinde sürdürmek"
+              ],
+              "distractors": [
+                "İlaç D suda köpürdüğü için sodyumu zararsız kabul edip günde 6 tablet kullanmak",
+                "Etiket B şekersiz olduğu için böbrek hastalarına tamamen sınırsız uygun saymak"
+              ],
+              "explanation": "Diyet koladaki E338 böbrek fosfor yükünü, efervesan tabletteki 400 mg sodyum ise kan basıncını olumsuz etkiler; çözüm akıllı alternatif seçmek ve eczacı/hekimle ilerlemektir."
+            },
+            {
+              "type": "match",
+              "question": "Vaka Dosyası'ndaki 4 ürünü en belirgin bilimsel etiket/KT bulgusuyla eşleştirin.",
+              "pairs": [
+                [
+                  "Etiket A (Kuru Kayısı)",
+                  "E220 sülfit alerjeni — astımlı Ali için bronkospazm riski"
+                ],
+                [
+                  "Etiket B (Diyet Kola)",
+                  "E338 inorganik fosfat (KBH uyarısı) ve E951 fenilalanin uyarısı"
+                ],
+                [
+                  "Etiket C (Meyve Jölesi)",
+                  "İlk sırada glikoz şurubu (NOVA 4) + E102/E129 çocuk uyarısı"
+                ],
+                [
+                  "İlaç D (Efervesan Tablet)",
+                  "Tablet başına 400 mg gizli sodyum yükü + sorbitol eksipiyanı"
+                ]
+              ],
+              "explanation": "Her ürünün kritik etiketi, kurs boyunca geliştirdiğimiz sistematik tarama çerçevesiyle anında ortaya çıkar."
+            },
+            {
+              "type": "number",
+              "question": "Vaka Dosyası'na göre Ali ($25\\text{ kg}$, PKU hastası değil) Etiket B'den $1$ kutu ($100\\text{ mg}$ aspartam) tüketirse, EFSA aspartam ADI üst sınırının ($40\\text{ mg/kg/gün}$) yüzde kaçını kullanmış olur?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "Ali için günlük limiti (25 × 40 mg) bulup 100 mg'ın buna yüzdesini hesaplayın.",
+              "solution": "Ali'nin Aspartam ADI Limiti = 40 mg/kg × 25 kg = 1000 mg\nKullanılan Oran = (100 / 1000) × 100\nSonuç = %10",
+              "explanation": "$25\\text{ kg}$ için günlük aspartam limiti $1000\\text{ mg}$'dır; $100\\text{ mg}$ alım sınırın $\\%10$'udur. Yine de 7 yaşındaki bir çocuk için kafeinli/fosforik asitli kolalı içecek yerine su veya süt/ayran tercih edilmelidir."
+            },
+            {
+              "type": "info",
+              "title": "Yasakçı Panik Değil, Akıllı Yerine Koyma (Smart Swap)",
+              "body": "Bilinçli tüketici kaygıyla marketten eli boş çıkmaz; **akıllı yerine koyma** yapar. Kükürtlü kayısı yerine **gün kurusu kayısı**, E102/E129'lu şekerli jöle yerine **taze meyve**, E338'li diyet kola yerine **su veya sade maden suyu**, $400\\text{ mg}$ sodyumlu efervesan yerine **eczacı/hekim onaylı standart düşük sodyumlu tablet** seçmek sürdürülebilir çözümdür.",
+              "example": "Bilinçli etiket okuma, hayatı kısıtlamak değil aynı zevk ve tedaviyi çok daha güvenli bir profile taşımaktır."
+            },
+            {
+              "type": "categorize",
+              "question": "Vaka Dosyası bağlamında aşağıdaki 6 ürünü 'Bu Hanede Özel Dikkat Gerektirenler' ve 'Akıllı ve Güvenli Alternatifler' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Bu Hanede Özel Dikkat Gerektirenler",
+                  "items": [
+                    "E220 kükürtlü kuru kayısı (astımlı Ali için)",
+                    "E338 fosforik asitli diyet kola (KBH'li Mehmet Bey için)",
+                    "400 mg sodyumlu efervesan ağrı kesici (Mehmet Bey için)"
+                  ]
+                },
+                {
+                  "name": "Akıllı ve Güvenli Alternatifler",
+                  "items": [
+                    "Kükürtsüz gün kurusu kayısı",
+                    "Taze meyve veya katkısız sade maden suyu",
+                    "Eczacı/hekim onaylı düşük sodyumlu yutulabilir tablet"
+                  ]
+                }
+              ],
+              "explanation": "Her yüksek riskli ürünün karşısında pratik, ulaşılabilir ve bilimsel olarak daha güvenli bir alternatif bulunur."
+            },
+            {
+              "type": "order",
+              "question": "Kursun tamamını özetleyen 5 adımlı Bilinçli Market & Eczane Karar Sistemini baştan sona sıralayın.",
+              "items": [
+                "Kullanıcının yaş, kilo, alerji ve kronik hastalık profilini netleştir",
+                "Gıdada ön yüz iddiasını geçip ilk üç bileşen ile NOVA işlenme düzeyine bak",
+                "Kritik kodları ve alerjenleri (E220, E338–E452, E951, E102–E129, poliol) tara",
+                "İlaçta KT Bölüm 2'yi (sodyum, koruyucu, alerjen) ve salım şeklini (XR/enterik) kontrol et",
+                "Akıllı alternatif seç; reçeteli ilaç değişikliklerinde mutlaka hekim veya eczacıya danış"
+              ],
+              "explanation": "Bu beş adımlı sistem hem gıda etiketlerinde hem de ilaç Kullanma Talimatları'nda bilimsel, dengeli ve güvenli kararlar almanızı sağlar."
+            },
+            {
+              "type": "number",
+              "question": "Mehmet Bey baş ağrısı için İlaç D'den ($400\\text{ mg}$ sodyum/tablet) bir günde $3$ tablet alırsa, DSÖ'nün sağlıklı yetişkinler için önerdiği günlük $2000\\text{ mg}$ toplam sodyum üst sınırının yüzde kaçını yalnızca bu efervesan tabletten almış olur?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "%",
+              "hint": "3 tabletin toplam sodyumunu (3 × 400 mg) hesaplayıp 2000 mg'a oranlayın.",
+              "solution": "İlaçtan Alınan Sodyum = 400 mg × 3 = 1200 mg\nDSÖ Sınırına Oranı = (1200 / 2000) × 100\nSonuç = %60",
+              "explanation": "Yalnızca $3$ efervesan tablet $1200\\text{ mg}$ sodyum yükleyerek DSÖ'nün günlük üst sınırının $\\%60$'ını doldurur; hipertansiyon ve KBH'li Mehmet Bey için hekim/eczacıyla düşük sodyumlu form seçimi kritiktir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

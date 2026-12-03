@@ -7,9 +7,9 @@ This repository contains **English** and **Turkish** courses and course bundles 
 ## Directory Structure
 
 - [`en/beginner/`](en/beginner/) — English beginner courses (3 courses)
-- [`tr/temel/`](tr/temel/) — Turkish beginner courses and bundle (16 courses + 1 bundle)
-- [`tr/orta/`](tr/orta/) — Turkish intermediate courses (10 courses)
-- [`tr/ileri/`](tr/ileri/) — Turkish advanced 3-part intensive bundles (5 bundles)
+- [`tr/temel/`](tr/temel/) — Turkish beginner courses and bundle (17 courses + 1 bundle)
+- [`tr/orta/`](tr/orta/) — Turkish intermediate courses (11 courses)
+- [`tr/ileri/`](tr/ileri/) — Turkish advanced 3-part intensive bundles (6 bundles)
 
 ## Courses
 
@@ -45,6 +45,7 @@ This repository contains **English** and **Turkish** courses and course bundles 
 | 📈 | **Statistics and Data Science: Beginner** (`İstatistik ve Veri Bilimi: Temel Seviye`) | [`tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json`](tr/temel/istatistik-ve-veri-bilimi-temel.bilge.json) | 5 units · 20 lessons · 220 steps | From reading charts and choosing mean vs. median to spread, the bell curve, correlation, and spotting misleading data traps. |
 | 💡 | **Machine Learning and AI: Beginner** (`Makine Öğrenmesi ve Yapay Zekâ: Temel Seviye`) | [`tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json`](tr/temel/makine-ogrenmesi-ve-yapay-zeka-temel.bilge.json) | 5 units · 20 lessons · 220 steps | From rule-based code to learning from data, classification, decision trees, overfitting, neural network intuition, and responsible AI. |
 | 🔭 | **Modern Physics, Relativity, and Quantum: Beginner** (`Modern Fizik, Görelilik ve Kuantum: Temel Seviye`) | [`tr/temel/kuantum-ve-modern-fizik-temel.bilge.json`](tr/temel/kuantum-ve-modern-fizik-temel.bilge.json) | 5 units · 20 lessons · 220 steps | From heat and entropy to the speed of light, time dilation, black holes, photons, the double-slit experiment, and quantum tech. |
+| 🛒 | **Food and Pharmaceutical Additives: Intro for Informed Consumers (Beginner)** (`Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketiciye Giriş (Temel Seviye)`) | [`tr/temel/gida-ve-ilac-katki-maddeleri-temel.bilge.json`](tr/temel/gida-ve-ilac-katki-maddeleri-temel.bilge.json) | 5 units · 20 lessons · 220 steps | Starting from scratch: reading food labels and E-numbers, preservatives, sweeteners, medicine excipients, and everyday healthy shopping habits. |
 | 🦴 | **The Human Body** (`İnsan Vücudu` · *3-course bundle*) | [`tr/temel/insan-vucudu.bilge-paket.json`](tr/temel/insan-vucudu.bilge-paket.json) | 3 courses · 12 units · 36 lessons · 288 steps | From cells to immunity across three courses: *Movement and Circulation*, *Energy and Balance*, *Control and Defense*. |
 
 #### Intermediate Courses ([`tr/orta/`](tr/orta/))
@@ -61,6 +62,7 @@ This repository contains **English** and **Turkish** courses and course bundles 
 | ⚗️ | **Organic Chemistry and Metabolic Biochemistry** (`Organik Kimya ve Metabolik Biyokimya`) | [`tr/orta/organik-kimya-ve-biyokimya.bilge.json`](tr/orta/organik-kimya-ve-biyokimya.bilge.json) | 5 units · 20 lessons · 240 steps | From hybridization, stereochemistry, and substitution/elimination mechanisms to carbonyl-enolate reactions, enzyme kinetics, and central metabolism. |
 | ✍️ | **Advanced Turkish Linguistics and Rhetoric** (`İleri Türkçe Dil Bilimi ve Retorik`) | [`tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json`](tr/orta/turkce-dil-bilimi-ve-retorik.bilge.json) | 5 units · 20 lessons · 240 steps | From Turkish phonology and morphology to syntax, stylistic clarity, punctuation precision, pragmatics, and logical rhetoric. |
 | 🖥️ | **Computer Systems, Networking, and Distributed Architecture** (`Bilgisayar Sistemleri, Ağlar ve Dağıtık Mimari`) | [`tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json`](tr/orta/sistem-mimarisi-ve-dagitik-sistemler.bilge.json) | 5 units · 20 lessons · 240 steps | From OS kernels, virtual memory, and cache hierarchies to TCP/TLS networking, B+Tree/LSM-Tree storage engines, and Raft consensus. |
+| 🏷️ | **Food and Pharmaceutical Additives: Informed Consumer Guide (Intermediate)** (`Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketici Rehberi (Orta Seviye)`) | [`tr/orta/gida-ve-ilac-katki-maddeleri-orta.bilge.json`](tr/orta/gida-ve-ilac-katki-maddeleri-orta.bilge.json) | 5 units · 20 lessons · 240 steps | Evidence-based guide to reading E-numbers, preservatives, sweeteners, food labels, and pharmaceutical excipients for healthier consumer choices. |
 
 #### Advanced Comprehensive Bundles ([`tr/ileri/`](tr/ileri/))
 
@@ -71,6 +73,7 @@ This repository contains **English** and **Turkish** courses and course bundles 
 | 📊 | **Advanced Statistics and Inferential Analysis** (`İleri İstatistik ve Çıkarımsal Analiz` · *3-course bundle*) | [`tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json`](tr/ileri/istatistik-ve-veri-bilimi.bilge-paket.json) | 3 courses · 12 units · 48 lessons · 720 steps | *Distributions, Sampling & Likelihood*, *Hypothesis Testing, Power & Experimental Design*, *Regression, Causality & Bayesian Inference*. |
 | 🤖 | **Machine Learning and Deep Learning** (`Makine Öğrenmesi ve Derin Öğrenme` · *3-course bundle*) | [`tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json`](tr/ileri/makine-ogrenmesi-ve-yapay-zeka.bilge-paket.json) | 3 courses · 12 units · 48 lessons · 720 steps | *Supervised Learning & Regularization*, *Tree Ensembles, Kernels & Clustering*, *Neural Networks, Backpropagation & Self-Attention*. |
 | ⚛️ | **Relativity, Thermodynamics, and Quantum Physics** (`Görelilik, Termodinamik ve Kuantum Fiziği` · *3-course bundle*) | [`tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json`](tr/ileri/kuantum-ve-modern-fizik.bilge-paket.json) | 3 courses · 12 units · 48 lessons · 720 steps | *Statistical Thermodynamics & Entropy*, *Special & General Relativity*, *Quantum Mechanics & Entanglement*. |
+| 🧪 | **Food and Pharmaceutical Additives: Toxicology, Formulation, and Risk Analysis** (`Gıda ve İlaç Katkı Maddeleri: Toksikoloji, Formülasyon ve Risk Analizi` · *3-course bundle*) | [`tr/ileri/gida-ve-ilac-katki-maddeleri.bilge-paket.json`](tr/ileri/gida-ve-ilac-katki-maddeleri.bilge-paket.json) | 3 courses · 12 units · 48 lessons · 720 steps | *Toxicology, Risk Analysis & Regulation*, *Food Additive Chemistry, Microbiota & Processing*, *Pharmaceutical Excipients, Release & Consumer Risk Management*. |
 
 ## How to Open in Bilge
 

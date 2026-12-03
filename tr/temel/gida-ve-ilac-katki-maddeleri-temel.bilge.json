@@ -1,0 +1,2682 @@
+{
+  "format": "bilge-course",
+  "version": 1,
+  "id": "gida-ve-ilac-katki-maddeleri-temel",
+  "title": "Gıda ve İlaç Katkı Maddeleri: Bilinçli Tüketiciye Giriş (Temel Seviye)",
+  "description": "Hiç ön bilgi gerektirmeden market etiketi ve E-kodu okumaktan koruyuculara, tatlandırıcılara, ilaç yardımcı maddelerine ve sağlıklı alışveriş alışkanlıklarına temel başlangıç.",
+  "emoji": "🛒",
+  "language": "tr",
+  "author": "Bilge",
+  "outline": [
+    "Market Etiketini Okumaya İlk Adım",
+    "Gıdalar Neden Katkı İçerir? Koruyucular, Renkler ve Kıvam",
+    "Tatlandırıcılar, Tuz, Lezzet ve Paketli Atıştırmalıklar",
+    "İlaç Kutularındaki Yardımcı Maddeler ve Kullanma Talimatı",
+    "Günlük Hayatta Bilinçli Tüketici Alışkanlıkları"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Market Etiketini Okumaya İlk Adım",
+      "description": "İçindekiler listesini en çoktan en aza okumayı, şekerin gizli adlarını yakalamayı, E-kodlarının gerçek anlamını öğrenmeyi ve ambalaj ön yüzündeki iddiaları bilinçli yorumlamayı keşfedin.",
+      "emoji": "🛒",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İçindekiler Listesinin Altın Kuralı ve Gizli Şekerler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Altın Kural: En Çoktan En Aza Sıralama",
+              "body": "Market raflarındaki her paketli gıdanın arkasında **İçindekiler** listesi bulunur. Türk Gıda Kodeksi'ne göre bu liste, üretimde kullanılan ağırlığa göre **en çoktan en aza** doğru sıralanır. İlk üç sırada ne yazıyorsa ürünün büyük bölümü ondan oluşur; en sondaki malzemeler ise en az miktarda bulunur.",
+              "example": "Bir meyveli yoğurtta 'Süt, şeker, çilek (%5)' yazıyorsa, o kapta şeker çilekten daha fazladır."
+            },
+            {
+              "type": "choice",
+              "context": "Meyveli Bisküvi — İçindekiler: Buğday unu, şeker, bitkisel yağ, kuru üzüm (%6), kabartıcı, tuz.",
+              "question": "Bu etikete göre bisküvide ağırlıkça en fazla bulunan ikinci malzeme hangisidir?",
+              "answer": "Şeker",
+              "distractors": [
+                "Buğday unu",
+                "Kuru üzüm",
+                "Tuz"
+              ],
+              "explanation": "İçindekiler listesi en çoktan en aza sıralanır. Birinci sırada buğday unu, ikinci sırada ise şeker vardır; en az bulunan ise tuzdur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İçindekiler listesinin en sonunda yazan malzeme, üründe ağırlıkça en az kullanılan bileşendir.",
+              "answer": true,
+              "explanation": "Etiketler azalan ağırlık sırasıyla yazıldığı için listenin sonundaki malzemeler üründe en küçük paya sahiptir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir ürünün ana malzemelerini 5 saniyede anlamanın en kolay yolu nedir?",
+              "back": "Arka yüzdeki İçindekiler listesinin ilk üç sırasına bakmak! Çünkü liste ağırlıkça en çoktan en aza yazılır ve ilk üç bileşen ürünün ana gövdesini oluşturur."
+            },
+            {
+              "type": "info",
+              "title": "Şekerin Etiketlerdeki Gizli Adları",
+              "body": "Etikette her zaman doğrudan 'şeker' yazmaz. **Glikoz şurubu**, **fruktoz şurubu**, **dekstroz**, **sakaroz**, **maltodekstrin** ve **konsantre meyve suyu** da birer şeker kaynağıdır. Bazen üreticiler birkaç farklı şeker türünü ayrı ayrı yazarak şekeri listenin daha alt sıralarına kaydırabilir.",
+              "example": "Bir tahıl barında 'glikoz şurubu, bal, elma suyu konsantresi' ayrı sıralarda yazsa da toplamları ürünün ana şeker yükünü oluşturur."
+            },
+            {
+              "type": "multi",
+              "question": "Aşağıdakilerden hangileri gıda etiketlerinde şekerin farklı adları arasında yer alır?",
+              "answers": [
+                "Glikoz şurubu",
+                "Fruktoz şurubu",
+                "Dekstroz",
+                "Konsantre meyve suyu"
+              ],
+              "distractors": [
+                "Pastörize süt",
+                "Tam buğday unu"
+              ],
+              "explanation": "Glikoz şurubu, fruktoz şurubu, dekstroz ve konsantre meyve suyu etikette şeker kaynağı olarak karşımıza çıkar; süt ve tam buğday unu ise temel gıdalardır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki etiket bileşenlerini 'Şeker Kaynağı' ve 'Temel Gıda Bileşeni' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Şeker Kaynağı",
+                  "items": [
+                    "Glikoz şurubu",
+                    "Dekstroz",
+                    "Üzüm suyu konsantresi"
+                  ]
+                },
+                {
+                  "name": "Temel Gıda Bileşeni",
+                  "items": [
+                    "Yulaf ezmesi",
+                    "Pastörize süt",
+                    "Kırmızı mercimek"
+                  ]
+                }
+              ],
+              "explanation": "Glikoz şurubu, dekstroz ve meyve suyu konsantresi ürüne şeker ekler; yulaf, süt ve mercimek ise temel gıdalardır."
+            },
+            {
+              "type": "fill",
+              "text": "İçindekiler listesi her zaman ağırlıkça {{en çoktan en aza}} sıralanır ve etiketteki {{glikoz şurubu}} ifadesi şekerin gizli adlarından biridir.",
+              "distractors": [
+                "alfabetik olarak",
+                "pastörize süt",
+                "en ucuzdan pahalıya"
+              ],
+              "explanation": "İçindekiler listesi daima azalan ağırlık sırasıyla yazılır; glikoz şurubu ise paketli gıdalarda sık görülen bir şeker kaynağıdır."
+            },
+            {
+              "type": "info",
+              "title": "100 Gram Tablosuyla Adil Kıyaslama",
+              "body": "Ambalajdaki besin değerleri tablosunda **100 g** sütunu, farklı markaları adil biçimde kıyaslamanızı sağlar. Şeker miktarını gözünüzde canlandırmak için pratik ölçü: **1 küp şeker yaklaşık 4 gramdır**. Yani 100 gramında 16 g şeker bulunan bir üründe yaklaşık 4 küp şeker vardır.",
+              "example": "Sade yoğurda evde taze çilek eklemek, hazır meyveli yoğurda göre çok daha az şekerle aynı keyfi verir."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre 100 g şekerli kahvaltılık gevrek, 100 g sade yoğurt ve çilekten kaç gram daha fazla şeker içerir?",
+              "chart": {
+                "type": "bar",
+                "title": "100 Gramlık 4 Kahvaltılık Seçenekte Toplam Şeker (g)",
+                "labels": [
+                  "Sade Yoğurt + Çilek",
+                  "Meyveli Yoğurt",
+                  "Kakaolu Puding",
+                  "Şekerli Gevrek"
+                ],
+                "values": [
+                  6,
+                  13,
+                  17,
+                  28
+                ],
+                "x": "Ürün",
+                "y": "Şeker (g / 100 g)"
+              },
+              "answer": 22,
+              "tolerance": 0,
+              "unit": "g",
+              "hint": "Grafikten şekerli gevrek (28 g) ile sade yoğurt + çilek (6 g) değerlerini çıkarın.",
+              "solution": "Şekerli gevrek = 28 g\nSade yoğurt + çilek = 6 g\nFark = 28 - 6 = 22 g",
+              "explanation": "Grafikte 100 g şekerli gevrekte 28 g, sade yoğurt ve çilekte ise 6 g şeker görülür; aradaki fark 22 gramdır (yaklaşık 5,5 küp şeker)."
+            },
+            {
+              "type": "order",
+              "question": "Market rafında iki kahvaltılık ürün arasında karar verirken izleyeceğiniz temel adımları sıraya dizin.",
+              "items": [
+                "Paketi çevirip arka yüzdeki İçindekiler listesini açın",
+                "İlk üç sırada şeker veya gizli şeker adları olup olmadığına bakın",
+                "Besin tablosunun 100 g sütununda iki ürünün şeker değerini kıyaslayın",
+                "İçeriği daha sade ve şekeri daha düşük olan ürünü sepetinize koyun"
+              ],
+              "explanation": "Önce ilk üç bileşene ve gizli şekerlere bakmak, ardından 100 g sütununu kıyaslamak en hızlı ve güvenilir market alışkanlığıdır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "E-Kodu Nedir? Gizli Şifre Değil, Güvenlik Kaydı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "E-Kodu Korkulacak Bir Şifre Değildir",
+              "body": "Etiketlerdeki **E-kodu**, Avrupa Gıda Güvenliği Otoritesi (EFSA) ve Türk Gıda Kodeksi tarafından güvenlik testlerinden geçirilip belirli limitlerde onaylanmış gıda katkı maddelerinin ortak kimlik numarasıdır. Başındaki **E harfi** Avrupa (*Europe*) kayıt sistemini gösterir; maddenin yapay veya zararlı olduğu anlamına gelmez.",
+              "example": "Farklı ülkelerde farklı isimlerle anılan aynı madde, E-kodu sayesinde Türkiye'de de Almanya'da da tek bakışta tanınır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir gıda etiketinde E-kodu görmek, o maddenin mutlaka yapay ve zararlı olduğu anlamına gelir.",
+              "answer": false,
+              "explanation": "Yanlış! E-kodu, maddenin güvenlik değerlendirmesinden geçtiğini gösteren standart Avrupa kayıt kodudur; birçok doğal vitamin ve bitki pigmenti de E-kodu taşır."
+            },
+            {
+              "type": "choice",
+              "question": "E-kodunun başındaki 'E' harfi neyi ifade eder?",
+              "answer": "Avrupa (Europe) güvenlik kayıt sistemini",
+              "distractors": [
+                "Maddenin yalnızca laboratuvarda üretildiğini",
+                "Ürünün yüksek enerji ve kalori içerdiğini",
+                "Maddenin alerjiye yol açan yasaklı bir içerik olduğunu"
+              ],
+              "explanation": "E harfi Avrupa (Europe) kaynaklı uluslararası standart numaralandırmayı ifade eder ve uluslararası şeffaflık sağlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "Üreticiler neden bazen maddenin uzun adı yerine E-kodu yazar?",
+              "back": "Etiketlerde yerden tasarruf etmek ve tüm Avrupa ile Türkiye'de aynı maddenin karışıklık olmadan tek bir standart kodla tanınmasını sağlamak için."
+            },
+            {
+              "type": "match",
+              "question": "Etiket okumayla ilgili temel kavramları doğru açıklamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "E-kodu",
+                  "Güvenlik değerlendirmesinden geçmiş katkının standart kodu"
+                ],
+                [
+                  "EFSA",
+                  "Avrupa Gıda Güvenliği Otoritesi"
+                ],
+                [
+                  "Türk Gıda Kodeksi",
+                  "Türkiye'deki gıda ve etiket kurallarını belirleyen mevzuat"
+                ],
+                [
+                  "İçindekiler sırası",
+                  "Bileşenlerin ağırlıkça en çoktan en aza dizilişi"
+                ]
+              ],
+              "explanation": "E-kodları EFSA ve Türk Gıda Kodeksi çerçevesinde düzenlenir; içindekiler listesi ise her zaman ağırlıkça azalan sırada yazılır."
+            },
+            {
+              "type": "info",
+              "title": "Mutfağımızdan Tanıdık Doğal E-Kodları",
+              "body": "Pek çok E-kodu doğal besinlerden gelir: **E300** portakaldaki **C vitamini** (askorbik asit), **E160a** havuçtaki **beta-karoten**, **E330** limondaki **sitrik asit**, **E100** zerdeçaldaki **kurkumin**dir. Katkılar etikette daima **görev adı** ve ardından kimyasal adı veya **E-kodu** yazılarak belirtilir.",
+              "example": "Bir meyve suyunda 'Antioksidan: E300' yazması, tazeliği korumak için C vitamini eklendiğini gösterir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir çikolatalı süt etiketinde ilk üç sırada 'Süt, şeker, kakao' yazıyorsa hangisi ağırlıkça en az miktarda bu üçlüde yer alır?",
+              "answer": "Kakao",
+              "distractors": [
+                "Süt",
+                "Şeker",
+                "Üçü de eşit miktardadır"
+              ],
+              "explanation": "İlk dersten hatırlayın: İçindekiler listesi en çoktan en aza sıralanır; bu üçlüde süt en fazla, kakao ise üçüncü sırada olduğundan en azdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki doğal maddeleri ve E-kodlarını doğru gruplara ayırın.",
+              "categories": [
+                {
+                  "name": "Vitamin veya Meyve Asidi Kökenli",
+                  "items": [
+                    "E300 (C vitamini)",
+                    "E330 (Limon asidi)"
+                  ]
+                },
+                {
+                  "name": "Doğal Bitki Rengi Kökenli",
+                  "items": [
+                    "E160a (Havuçtaki beta-karoten)",
+                    "E100 (Zerdeçaldaki kurkumin)"
+                  ]
+                }
+              ],
+              "explanation": "E300 (C vitamini) ve E330 (limon asidi) asit/vitamin kökenli; E160a ve E100 ise bitkisel doğal renk pigmentleridir."
+            },
+            {
+              "type": "fill",
+              "text": "Gıda etiketlerindeki {{E300}} kodu aslında {{C vitamini}} olup, {{E330}} kodu ise limonda doğal olarak bulunan sitrik asidi gösterir.",
+              "distractors": [
+                "yapay tatlandırıcı",
+                "E951"
+              ],
+              "explanation": "E300 askorbik asit (C vitamini), E330 ise limon ve turunçgillerdeki doğal sitrik asittir."
+            },
+            {
+              "type": "build",
+              "question": "Etikette bir katkı maddesinin yasal yazılış biçimini doğru sırayla birleştirin.",
+              "answer": [
+                "Görev adı (ör. Antioksidan)",
+                ":",
+                "Kimyasal ad veya E-kodu (ör. E300)"
+              ],
+              "distractors": [
+                "Yalnızca gizli fabrika numarası",
+                "Üreticinin sloganı"
+              ],
+              "explanation": "Mevzuata göre katkı maddeleri etikette önce işlevsel görev adıyla (antioksidan, koruyucu vb.), ardından özel adları veya E-kodlarıyla yazılır."
+            },
+            {
+              "type": "type",
+              "question": "Limonda doğal olarak bulunan sitrik asidin etiketteki E-kodu nedir?",
+              "answer": "E330",
+              "accept": [
+                "e330",
+                "E 330",
+                "e 330",
+                "330"
+              ],
+              "explanation": "Limon ve turunçgillerde doğal olarak bulunan sitrik asidin standart kodu E330'dur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "E-Kodu Ailelerine Basit Bakış",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Numaranın Başındaki Rakam Görevi Ele Verir",
+              "body": "Yüzlerce E-kodunu ezberlemenize hiç gerek yok! Kodun ilk rakamı katkının ne iş yaptığını hemen söyler: **E100'ler** renklendiriciler, **E200'ler** küf ve bakteriyi önleyen koruyucular, **E300'ler** kararmayı ve bayatlamayı geciktiren antioksidanlar ve asitlik düzenleyicilerdir.",
+              "example": "Pakette E202 gördüğünüzde 200'lü olduğu için bunun bir koruyucu olduğunu hemen tahmin edebilirsiniz."
+            },
+            {
+              "type": "choice",
+              "question": "Bir reçel kavanozunda 'E202' kodunu görüyorsanız bu madde hangi ana katkı ailesine aittir?",
+              "answer": "Koruyucular",
+              "distractors": [
+                "Renklendiriciler",
+                "Tatlandırıcılar",
+                "Kıvam artırıcılar"
+              ],
+              "explanation": "E200–E299 aralığı koruyucu maddeler ailesidir; E202 (potasyum sorbat) küf ve maya oluşumunu önler."
+            },
+            {
+              "type": "truefalse",
+              "statement": "E100 ile başlayan kodlar gıdalara renk vermek veya doğal rengini korumak amacıyla kullanılan renklendirici ailesindendir.",
+              "answer": true,
+              "explanation": "Doğru! E100–E199 arası tüm kodlar doğal veya yapay renklendiricileri ifade eder (ör. E100 kurkumin, E160a beta-karoten)."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Önceki derste öğrendiğimiz doğal E-kodlarından hangisi portakal ve biberde bulunan C vitaminini temsil eder?",
+              "answer": "E300",
+              "distractors": [
+                "E160a",
+                "E330",
+                "E100"
+              ],
+              "explanation": "E300 askorbik asit yani C vitaminidir; E330 limon asidi, E160a beta-karoten, E100 ise zerdeçaldaki kurkumindir."
+            },
+            {
+              "type": "info",
+              "title": "E400 Kıvam Ailesi ve E900 Tatlandırıcı Ailesi",
+              "body": "Diğer iki sık görülen aile ise **E400'ler** ve **E900'ler**dir. **E400 ailesi**, reçele kıvam veren veya soslarda su ile yağı bir arada tutan **kıvam artırıcılar ve emülgatörlerdir** (ör. E440 pektin). **E900 ailesi** (özellikle E950–E969) ise şekersiz ürünlerdeki **tatlandırıcıları** kapsar. Ayrıca **E600'ler** (ör. E621) lezzet artırıcılardır.",
+              "example": "Şekersiz sakızda E967 (ksilitol) görmek tatlandırıcı, dondurmada E412 (guar gam) görmek kıvam artırıcı kullanıldığını gösterir."
+            },
+            {
+              "type": "match",
+              "question": "E-kodu ailelerini temel görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "E100 ailesi",
+                  "Renklendiriciler"
+                ],
+                [
+                  "E200 ailesi",
+                  "Koruyucular"
+                ],
+                [
+                  "E300 ailesi",
+                  "Antioksidanlar ve asitlik düzenleyiciler"
+                ],
+                [
+                  "E900 ailesi",
+                  "Tatlandırıcılar ve parlatıcılar"
+                ]
+              ],
+              "explanation": "E100 renk, E200 koruma, E300 antioksidan/tazelik, E900 (özellikle E950–E969) tatlandırıcı ailesini gösterir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki E-kodlarını numara ailesine göre doğru gruba yerleştirin.",
+              "categories": [
+                {
+                  "name": "Renk ve Koruma (E100–E200)",
+                  "items": [
+                    "E160a (Beta-karoten)",
+                    "E202 (Potasyum sorbat)"
+                  ]
+                },
+                {
+                  "name": "Kıvam ve Tatlandırıcı (E400–E900)",
+                  "items": [
+                    "E440 (Pektin)",
+                    "E955 (Sukraloz)"
+                  ]
+                }
+              ],
+              "explanation": "E160a renklendirici (E100), E202 koruyucu (E200), E440 kıvam artırıcı (E400) ve E955 tatlandırıcı (E900) ailesindendir."
+            },
+            {
+              "type": "flashcard",
+              "front": "E400 ailesindeki katkı maddelerinin mutfaktaki temel görevi nedir?",
+              "back": "Kıvam vermek, jöleleştirmek (pektin gibi) veya su ile yağın ayrışmadan pürüzsüz kalmasını sağlamak (kıvam artırıcılar, stabilizatörler ve emülgatörler)."
+            },
+            {
+              "type": "info",
+              "title": "Etiketi 2 Saniyede Hızlı Tarama Pratiği",
+              "body": "Alışverişte her kodu ezbere bilmek zorunda değilsiniz. Etikette zaten önce **görev adı**, sonra kodu yazar: örneğin *'Antioksidan (E300)'* veya *'Kıvam artırıcı (E440)'*. Görev adına ve ilk rakama bakmak, o maddenin pakette neden bulunduğunu saniyeler içinde anlamanızı sağlar.",
+              "example": "Bir salça kavanozunda yalnızca 'Domates, tuz' görüyorsanız hiçbir E-kodu eklenmemiştir; limon suyu eklenmişse 'Asitlik düzenleyici (E330)' görebilirsiniz."
+            },
+            {
+              "type": "fill",
+              "text": "E-kodu sisteminde {{E400}} ailesi kıvam artırıcıları ve emülgatörleri, {{E900}} ailesi ise ağırlıklı olarak şekersiz ürünlerdeki tatlandırıcıları temsil eder.",
+              "distractors": [
+                "E100",
+                "E200"
+              ],
+              "explanation": "E400'ler kıvam ve doku düzenleyicileri, E900'ler (özellikle E950–E969) tatlandırıcıları gösterir."
+            },
+            {
+              "type": "type",
+              "question": "Gıdalarda küf ve bakteri üremesini önleyen koruyucular hangi yüzlük E-kodu ailesindedir? (ör. E100)",
+              "answer": "E200",
+              "accept": [
+                "e200",
+                "200",
+                "E200'ler",
+                "E200 ailesi"
+              ],
+              "explanation": "Koruyucu maddeler E200 ailesinde (E200–E299) yer alır."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "\"Doğal\", \"Katkısız\" ve \"Şeker İlavesiz\" İddiaları",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Ön Yüz Sloganları Neyi Söyler, Neyi Gizleyebilir?",
+              "body": "Ön yüz iddiaları tek başına karar verdirmez. **'Koruyucu içermez'** yazan üründe hâlâ bol şeker, tuz veya boya olabilir. **'Şeker ilavesiz'** sofra şekeri konmadığını söyler ama hurma veya meyve konsantresiyle şeker yine yüksek olabilir. **'Doğal aromalı'** veya meyve resmi de yüksek meyve yüzdesini garantilemez; arka yüzdeki yüzdeye bakılır.",
+              "example": "'Koruyucu içermez' yazan bir cips paketi bol tuz ve aroma verici içerebilir; karar mutlaka arka etiketten verilmelidir."
+            },
+            {
+              "type": "choice",
+              "context": "Meyveli Tahıl Barı — Ön yüz: 'Şeker İlavesiz! Koruyucu İçermez!' | Arka yüz: Hurma ezmesi, üzüm suyu konsantresi, yulaf, bitkisel yağ, doğal çilek aroması, çilek tozu (%1).",
+              "question": "Bu barın ön yüzü ile arka etiketi karşılaştırıldığında en doğru tüketici yorumu hangisidir?",
+              "answer": "Sofra şekeri eklenmese de hurma ve üzüm suyu konsantresi nedeniyle yoğun şeker içerir; çilek oranı çok düşüktür",
+              "distractors": [
+                "Şeker ilavesiz yazdığı için içinde hiç şeker yoktur",
+                "Koruyucu içermediği için sınırsız tüketilebilecek tamamen düşük kalorili bir üründür",
+                "Doğal çilek aroması yazdığı için yarısından fazlası taze çilektir"
+              ],
+              "explanation": "Hurma ezmesi ve üzüm suyu konsantresi ilk iki sırada olduğundan ürün doğal kaynaklı yüksek şeker taşır; ayrıca çilek oranı yalnızca %1'dir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Ön yüzünde 'Koruyucu içermez' yazan bir gıda, kesinlikle hiçbir katkı maddesi, boya veya yüksek tuz içermiyor demektir.",
+              "answer": false,
+              "explanation": "Yanlış! 'Koruyucu içermez' yalnızca E200 koruyucu sınıfının kullanılmadığını belirtir; üründe renklendirici, kıvam artırıcı, aroma veya yüksek tuz/şeker bulunabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Ön yüzünde kocaman çilek resmi ve 'Doğal Aromalı' yazan bir içeceğin arka etiketinde neleri kontrol etmelisiniz?",
+              "answers": [
+                "Gerçek meyve yüzdesinin kaç olduğunu (%2 mi, %30 mu?)",
+                "İlk üç sırada şeker veya glikoz şurubu bulunup bulunmadığını",
+                "100 mL başına toplam şeker miktarını"
+              ],
+              "distractors": [
+                "Paketin üzerindeki çilek çiziminin ne kadar parlak olduğunu",
+                "Ambalajın yeşil renkte basılıp basılmadığını"
+              ],
+              "explanation": "'Doğal aromalı' ifadesi yüksek gerçek meyve oranını garantilemez; meyve yüzdesi, ilk üç bileşen ve 100 mL şeker değeri kontrol edilmelidir."
+            },
+            {
+              "type": "match",
+              "question": "Ambalaj ön yüzündeki yaygın ifadeleri gerçek anlamlarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Koruyucu içermez",
+                  "Yalnızca koruyucu yok; şeker, tuz veya başka katkılar olabilir"
+                ],
+                [
+                  "Şeker ilavesiz",
+                  "Sofra şekeri eklenmemiş; meyve konsantresiyle şeker yüksek olabilir"
+                ],
+                [
+                  "Doğal aromalı",
+                  "Doğal kaynaklı koku/tat verici var; yüksek meyve garantisi değil"
+                ],
+                [
+                  "Az şekerli / şekersiz",
+                  "Besin tablosunda 100 g şeker ve tatlandırıcı kontrolü gerekir"
+                ]
+              ],
+              "explanation": "Ön yüz iddiaları belirli yasal sınırlarla tanımlı dar ifadelerdir; gerçek tablo her zaman arka yüzdeki içindekiler ve besin tablosundadır."
+            },
+            {
+              "type": "info",
+              "title": "Kalın Yazılı Alerjenler ve İz Miktar Uyarısı",
+              "body": "Arka etikette bazı kelimelerin **kalın (koyu)** veya BÜYÜK harfle yazıldığını fark etmişsinizdir. Türk Gıda Kodeksi'ne göre **süt, yumurta, glütenli tahıllar, yer fıstığı, fındık, soya, susam, balık** gibi 14 temel alerjen mutlaka vurgulanır. *'İz miktarda içerebilir'* uyarısı ise aynı fabrikadaki ortak üretim hattından bulaşma olasılığını bildirir.",
+              "example": "Ağır fıstık alerjisi olan bir çocuk için 'İz miktarda yer fıstığı içerebilir' yazısı mutlaka ciddiye alınmalıdır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar) Bir meyve suyunun arka yüzünde 'Antioksidan (E300)' görürseniz hangi E-kodu ailesi ve maddeyle karşılaşırsınız?",
+              "answer": "Antioksidan ailesi — C vitamini (askorbik asit)",
+              "distractors": [
+                "Renklendirici ailesi — yapay kırmızı boya",
+                "Tatlandırıcı ailesi — sukraloz",
+                "Koruyucu ailesi — nitrit"
+              ],
+              "explanation": "Ünitemizde öğrendiğimiz gibi E300 ailesi antioksidanlardır ve E300 doğrudan C vitaminini (askorbik asit) temsil eder."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki tüketici düşüncelerini 'Bilinçli Alışkanlık' ve 'Etiket Tuzağı' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Bilinçli Alışkanlık",
+                  "items": [
+                    "Ön yüzdeki slogandan sonra arka yüzdeki ilk üç bileşene bakmak",
+                    "Kalın yazılı alerjen ve iz miktar uyarılarını okumak",
+                    "Meyveli üründe gerçek meyve yüzdesini kontrol etmek"
+                  ]
+                },
+                {
+                  "name": "Etiket Tuzağı",
+                  "items": [
+                    "Koruyucusuz yazan her atıştırmalığı sağlıklı saymak",
+                    "Şeker ilavesiz meyve barını sıfır şekerli sanmak",
+                    "Ön yüzdeki meyve fotoğrafına bakıp arka etiketi okumamak"
+                  ]
+                }
+              ],
+              "explanation": "Bilinçli tüketici kararını süslü ön yüz görsellerinden değil, arka yüzdeki içindekiler, alerjen vurgusu ve besin değerlerinden verir."
+            },
+            {
+              "type": "fill",
+              "text": "Etiketlerde süt, yumurta ve fıstık gibi temel {{alerjenler}} kolayca fark edilmesi için {{kalın}} harflerle vurgulanır.",
+              "distractors": [
+                "kaloriler",
+                "silik",
+                "fiyatlar"
+              ],
+              "explanation": "Mevzuat gereği 14 temel alerjen içindekiler listesinde kalın veya farklı puntoyla belirgin biçimde yazılır."
+            },
+            {
+              "type": "build",
+              "question": "'İz miktarda fındık içerebilir' etiket uyarısının anlamını doğru parçalarla oluşturun.",
+              "answer": [
+                "Fındık tarifte doğrudan yoktur",
+                "ancak ortak üretim hattından",
+                "eser miktarda bulaşma riski vardır"
+              ],
+              "distractors": [
+                "ürün yarı yarıya fındık doludur",
+                "fındık alerjisi olanlar güvenle yiyebilir"
+              ],
+              "explanation": "'İz miktarda içerebilir' ifadesi, ürün tarifinde bulunmasa bile aynı tesiste işlenen alerjenin eser miktarda bulaşabileceğini alerjisi olan bireylere bildirir."
+            },
+            {
+              "type": "order",
+              "question": "Ünite 1 boyunca öğrendiğiniz 4 adımlı '15 Saniyede Arka Etiket Kontrolü' sırasını oluşturun.",
+              "items": [
+                "Ön yüzdeki 'doğal' veya 'koruyucusuz' iddialarına mesafeli yaklaşın",
+                "İlk üç bileşene ve gizli şeker adlarına göz atın",
+                "Katkıların görev adlarını, E-kodu ailelerini ve kalın yazılı alerjenleri tarayın",
+                "100 g tablosundan şeker değerini rakip ürünle kıyaslayıp karar verin"
+              ],
+              "explanation": "Bu 4 adımlı pratik tarama, hiçbir kimya bilgisi gerektirmeden market raflarında en doğru seçimi yapmanızı sağlar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Gıdalar Neden Katkı İçerir? Koruyucular, Renkler ve Kıvam",
+      "description": "Gıdaların neden bozulduğunu, koruyucuların ve nitritin güvenlik dengesini, doğal ve yapay renklendiricilerin farkını, ayrıca emülgatör ve kıvam vericilerin mutfak mantığını öğrenin.",
+      "emoji": "🧪",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Gıdalar Neden Bozulur? Koruyucuların Görevi",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Gıdalar Neden Bozulur ve Koruyucu Ne Yapar?",
+              "body": "Nemli ve besinli gıdalarda gözle göremediğimiz **küf, maya ve bakteriler** hızla çoğalır. Bozulmuş gıda hem israf yaratır hem de ciddi **gıda zehirlenmesine** yol açabilir. Eski çağlarda tuzlama, kurutma ve sirke kullanılırdı; günümüzde raflardaki bazı paketli gıdalarda bunlara ek olarak **E200 ailesi koruyucular** güvenli tazelik dengesini sağlar.",
+              "example": "Evde birkaç günde tüketeceğimiz taze yemekte koruyucuya gerek yoktur; ancak haftalarca rafta duran bir sos veya dilimli ekmekte küflenme önlenmelidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Gıdalara koruyucu eklenmesinin temel amaçlarından biri, gıda zehirlenmesine veya küflenmeye yol açan mikroorganizmaların üremesini engellemektir.",
+              "answer": true,
+              "explanation": "Doğru! Onaylı koruyucular zararlı bakteri, maya ve küflerin çoğalmasını yavaşlatarak hem tüketici güvenliğini korur hem de gıda israfını azaltır."
+            },
+            {
+              "type": "choice",
+              "question": "İnsanlık modern katkı maddelerinden çok önce gıdaları bozulmadan saklamak için hangi geleneksel yöntemleri kullanıyordu?",
+              "answer": "Tuzlama, güneşte kurutma, sirkeleme ve soğukta saklama",
+              "distractors": [
+                "Gıdaları günlerce sıcak ve nemli odada açık bırakma",
+                "Yalnızca parlak renklendirici ekleme",
+                "Gıdaları sürekli ılık suyun içinde bekletme"
+              ],
+              "explanation": "Tuzlama, kurutma ve sirke (asitlendirme) yüzyıllardır mikroorganizmaların üremesini durduran doğal koruma yöntemleridir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Koruyucu madde içermeyen taze bir gıda ile koruyucu içeren paketli bir gıda arasındaki temel fark nedir?",
+              "back": "Taze gıda kısa sürede ve soğukta tüketilmek üzere hazırlanır; paketli gıdada ise uzun yolculuk ve raf süresi boyunca küf veya bakteri ürememesi için gerektiğinde onaylı koruyucu (veya ısıl işlem/vakum) kullanılır."
+            },
+            {
+              "type": "info",
+              "title": "Üç Tanıdık Koruyucu: Sorbat, Benzoat ve Propiyonat",
+              "body": "Raflarda en sık üç koruyucuyla karşılaşırsınız: **Potasyum sorbat (E202)** peynir, sos ve reçellerde küfü önler; **sodyum benzoat (E211)** asitli içecek ve turşularda etkilidir; **kalsiyum propiyonat (E282)** ise paketli ekmeklerin hızla küflenmesini geciktirir. Bu maddeler yasal limitlerde güvenle değerlendirilmiştir; yine de günlük beslenmenin temeli taze gıdalar olmalıdır.",
+              "example": "Fırından taze alınan ekmeği birkaç günde yemek veya dilimleyip buzlukta saklamak, hiç koruyucu gerekmeden tazelik sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Gıdaları bozulmaya karşı koruyan üç yaygın E200 koruyucusunu sık görüldükleri ürünlerle eşleştirin.",
+              "pairs": [
+                [
+                  "Potasyum sorbat (E202)",
+                  "Peynir, reçel, sos ve meyveli ürünlerde küf/maya önleyici"
+                ],
+                [
+                  "Sodyum benzoat (E211)",
+                  "Asitli içecekler, turşu ve şuruplarda koruyucu"
+                ],
+                [
+                  "Kalsiyum propiyonat (E282)",
+                  "Paketli dilimli ekmek ve keklerde küf önleyici"
+                ]
+              ],
+              "explanation": "E202 sorbat, E211 benzoat ve E282 propiyonat en yaygın üç E200 koruyucusudur; her biri farklı nem ve asitlik ortamında etkilidir."
+            },
+            {
+              "type": "multi",
+              "question": "Evde koruyuculu paketli ürünlere bağımlılığı azaltmanın pratik ve güvenli yolları hangileridir?",
+              "answers": [
+                "Ekmeği taze alıp artanını dilimleyerek derin dondurucuda saklamak",
+                "Günlük öğünlerin temelini taze sebze, meyve, bakliyat ve ev yemeğiyle kurmak",
+                "Kavanoz sos ve konserveleri açtıktan sonra buzdolabında saklayıp kısa sürede tüketmek"
+              ],
+              "distractors": [
+                "Küflenmiş ekmeğin yalnızca yeşil kısmını kesip kalanını yemek",
+                "Süt ve peyniri oda sıcaklığında günlerce bekletmek"
+              ],
+              "explanation": "Küf kökleri gözle görülmeyen yerlere yayılabilir; güvenli yol taze tüketim, dondurma ve doğru soğutma alışkanlıklarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — Ünite 1) Ambalaj ön yüzünde 'Koruyucu İçermez' yazan bir paketli meyve suyunda aşağıdakilerden hangisi yine de bulunabilir?",
+              "answer": "Yüksek miktarda ilave şeker, aroma verici veya renklendirici",
+              "distractors": [
+                "Sodyum benzoat (E211)",
+                "Potasyum sorbat (E202)",
+                "Kalsiyum propiyonat (E282)"
+              ],
+              "explanation": "'Koruyucu içermez' yalnızca E200 koruyucu grubunun olmadığını söyler; üründe hâlâ bol şeker, boya veya aroma bulunabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki örnekleri 'Geleneksel/Fiziksel Koruma' ve 'E200 Koruyucu Katkı' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Geleneksel veya Fiziksel Koruma",
+                  "items": [
+                    "Ekmeği buzlukta dondurmak",
+                    "Sebzeyi sirkeli turşu yapmak",
+                    "Meyveyi güneşte kurutmak"
+                  ]
+                },
+                {
+                  "name": "E200 Koruyucu Katkı",
+                  "items": [
+                    "Potasyum sorbat (E202)",
+                    "Sodyum benzoat (E211)",
+                    "Kalsiyum propiyonat (E282)"
+                  ]
+                }
+              ],
+              "explanation": "Dondurma, sirkeleme ve kurutma fiziksel/geleneksel koruma yöntemleridir; E202, E211 ve E282 ise E200 koruyucu katkılarıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Paketli ekmek ve keklerde küflenmeyi geciktirmek için sıkça kullanılan koruyucu {{kalsiyum propiyonat (E282)}}, peynir ve soslarda küf önleyen yaygın koruyucu ise {{potasyum sorbat (E202)}} olarak bilinir.",
+              "distractors": [
+                "C vitamini (E300)",
+                "beta-karoten (E160a)"
+              ],
+              "explanation": "E282 özellikle fırıncılık ürünlerinde, E202 ise peynir, sos ve reçellerde küf ve maya gelişimini önler."
+            },
+            {
+              "type": "type",
+              "question": "Asitli içecek ve turşularda sıkça kullanılan sodyum benzoatın E-kodu nedir?",
+              "answer": "E211",
+              "accept": [
+                "e211",
+                "211",
+                "E 211"
+              ],
+              "explanation": "Sodyum benzoatın standart E-kodu E211'dir ve E200 koruyucu ailesindedir."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "İşlenmiş Etlerde Nitrit (E250) ve Akıllı Pişirme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Sucuk ve Salamda Nitrit (E250) Neden Bulunur?",
+              "body": "Sucuk, salam, sosis ve pastırma gibi işlenmiş etlerin etiketinde **sodyum nitrit (E250)** görürsünüz. Nitritin bir numaralı görevi renk değil, hayati güvenliktir: oksijensiz pakette üreyip ölümcül zehirlenmeye yol açabilen **botulizm bakterisini** (*Clostridium botulinum*) engeller! Ayrıca ete pembe rengini ve tanıdık lezzetini verir.",
+              "example": "E250 olmasaydı vakumlu et ürünlerinde çok ciddi gıda zehirlenmesi riski doğardı; ancak kullanım miktarı yasalarla sıkı sınırlandırılır."
+            },
+            {
+              "type": "choice",
+              "question": "İşlenmiş et ürünlerinde sodyum nitrit (E250) kullanılmasının en hayati gıda güvenliği nedeni nedir?",
+              "answer": "Ölümcül botulizm bakterisinin üremesini engellemek",
+              "distractors": [
+                "Etin içindeki protein miktarını iki katına çıkarmak",
+                "Etin pişme süresini bir saniyeye indirmek",
+                "Ürüne tatlı meyve aroması kazandırmak"
+              ],
+              "explanation": "Sodyum nitrit (E250) özellikle vakumlu veya fermente işlenmiş etlerde tehlikeli botulizm bakterisinin gelişimini durdurur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Nitrit (E250) işlenmiş etlere yalnızca pembe renk vermek için eklenir; gıda güvenliğinde hiçbir rolü yoktur.",
+              "answer": false,
+              "explanation": "Yanlış! Nitritin birincil görevi tehlikeli botulizm bakterisini önlemektir; pembe renk ve lezzet bunun yanında gelen ikincil özelliklerdir."
+            },
+            {
+              "type": "info",
+              "title": "Yüksek Ateşten Kaçınmak ve C Vitamini Desteği",
+              "body": "Nitritli etler **çok yüksek ateşte yanıp kömürleştiğinde** istenmeyen bileşikler (**nitrozaminler**) artar. Bunu azaltmanın iki basit yolu vardır: (1) İşlenmiş etleri **yakmadan, orta ısıda** pişirmek ve her gün değil **ara sıra** tüketmek; (2) Yanında **C vitamini (E300)** zengini taze sebze (biber, domates, limonlu yeşillik) yemek — C vitamini nitrozamin oluşumunu frenler!",
+              "example": "Birçok kaliteli sucuk üreticisi de formüle E300 (C vitamini) ekleyerek hem rengi korur hem de nitrozamin oluşumunu azaltır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Nitrit içeren sucuk veya sosisi çok yüksek ateşte yakarak kızartmak neden önerilmez?",
+              "back": "Çok yüksek sıcaklıkta ve yanma/kömürleşme durumunda nitrit, etteki protein bileşenleriyle tepkimeye girerek sağlık açısından istenmeyen nitrozamin adlı maddelerin oluşumunu artırabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Sucuk, sosis veya salam gibi işlenmiş etleri tüketirken riski azaltan akıllı mutfak alışkanlıkları hangileridir?",
+              "answers": [
+                "Bu ürünleri her gün değil, ara sıra ve makul porsiyonlarda tüketmek",
+                "Yüksek ateşte yakmadan ve kömürleştirmeden orta ısıda pişirmek",
+                "Yanında C vitamini zengini taze biber, domates veya limonlu salata yemek"
+              ],
+              "distractors": [
+                "Yağda koyu siyahlaşana kadar çok yüksek ateşte kızartmak",
+                "Her öğünde taze et veya bakliyat yerine işlenmiş et yemek"
+              ],
+              "explanation": "Sıklığı azaltmak, yakmadan pişirmek ve C vitamini zengini taze sebzelerle eşleştirmek en etkili pratik önlemlerdir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U2/L1) Peynir ve reçelde küf önleyen E202 (potasyum sorbat) ile işlenmiş ette botulizmi önleyen E250 (nitrit) hangi ortak E-kodu ailesindedir?",
+              "answer": "E200 (Koruyucular) ailesi",
+              "distractors": [
+                "E100 (Renklendiriciler) ailesi",
+                "E400 (Kıvam artırıcılar) ailesi",
+                "E900 (Tatlandırıcılar) ailesi"
+              ],
+              "explanation": "Hem E202 hem de E250, 200'lü seri olan koruyucu maddeler ailesine dahildir."
+            },
+            {
+              "type": "categorize",
+              "question": "İşlenmiş et tüketimine dair alışkanlıkları 'Akıllı ve Dengeli Alışkanlık' ve 'Riski Artıran Alışkanlık' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Akıllı ve Dengeli Alışkanlık",
+                  "items": [
+                    "Sucuğu kısık veya orta ısıda yakmadan pişirmek",
+                    "Yanında bol limonlu salata ve taze biber tüketmek",
+                    "İşlenmiş etleri haftalık beslenmede ara sıra yemek"
+                  ]
+                },
+                {
+                  "name": "Riski Artıran Alışkanlık",
+                  "items": [
+                    "Sosisi yüksek ateşte kömürleşene kadar kızartmak",
+                    "Her gün kahvaltı ve akşamda yoğun işlenmiş et yemek",
+                    "Etiketleri hiç okumadan sürekli işlenmiş ürün seçmek"
+                  ]
+                }
+              ],
+              "explanation": "Miktar, sıklık, pişirme sıcaklığı ve yanında C vitamini zengini taze sebze tüketimi riski doğrudan şekillendirir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafiğe göre nitritli bir işlenmiş et, yüksek ateşte kömürleştirildiğinde oluşan istenmeyen madde düzeyi, haşlamaya kıyasla kaç katına çıkmaktadır?",
+              "chart": {
+                "type": "bar",
+                "title": "Pişirme Yöntemine Göre Nitritli Ette İstenmeyen Madde (Nitrozamin) Göreli Düzeyi",
+                "labels": [
+                  "Haşlama",
+                  "Fırında Orta Isı",
+                  "Tavada Kızartma",
+                  "Yüksek Ateşte Kömürleştirme"
+                ],
+                "values": [
+                  10,
+                  25,
+                  65,
+                  140
+                ],
+                "x": "Pişirme Yöntemi",
+                "y": "Göreli Düzey"
+              },
+              "answer": "14 katına (140 / 10)",
+              "distractors": [
+                "2 katına (20 / 10)",
+                "5 katına (50 / 10)",
+                "Hiç değişmez (1 katı)"
+              ],
+              "explanation": "Grafikte haşlama 10, yüksek ateşte kömürleştirme ise 140 değerindedir (140 / 10 = 14 kat). Bu yüzden nitritli etleri yakmadan pişirmek çok önemlidir."
+            },
+            {
+              "type": "fill",
+              "text": "İşlenmiş etlerdeki {{sodyum nitrit (E250)}} tehlikeli botulizm bakterisini önler; yanında taze sebze veya {{C vitamini (E300)}} bulunması istenmeyen nitrozamin oluşumunu azaltmaya yardım eder.",
+              "distractors": [
+                "glikoz şurubu",
+                "pektin (E440)"
+              ],
+              "explanation": "E250 botulizme karşı koruma sağlar; E300 (C vitamini) ise nitrozamin oluşumunu yavaşlatan güçlü bir antioksidandır."
+            },
+            {
+              "type": "order",
+              "question": "Grafikteki verilere göre işlenmiş et pişirme yöntemlerini istenmeyen madde oluşumu EN AZ olandan EN ÇOK olana doğru sıralayın.",
+              "items": [
+                "Haşlama (en düşük sıcaklık)",
+                "Fırında orta ısıda pişirme",
+                "Tavada kızartma",
+                "Yüksek ateşte yakarak kömürleştirme (en yüksek risk)"
+              ],
+              "explanation": "Pişirme sıcaklığı yükseldikçe ve yüzey yandıkça istenmeyen bileşik oluşumu hızla artar; en güvenli yol haşlama veya yakmadan orta ısıda pişirmedir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Renklendiriciler ve Kararmayı Önleyen Antioksidanlar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Doğal Pigmentler ve Yapay Boyalar (E100 Ailesi)",
+              "body": "**Renklendiriciler (E100 ailesi)** ikiye ayrılır. **Doğal pigmentler** bitkilerden gelir: **E162** pancar kırmızısı, **E100** zerdeçal sarısı, **E160a** havuç beta-karoteni, **E140** yeşil klorofil. **E102** (sarı) ve **E129** (kırmızı) gibi bazı **yapay boyalar** ise etiketlerde *'Çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir'* uyarısını zorunlu kılar.",
+              "example": "Renkli şekerleme ve içecek alırken parlak yapay boyalar yerine pancar veya havuç özütü içeren sade ürünleri seçebilirsiniz."
+            },
+            {
+              "type": "match",
+              "question": "Aşağıdaki doğal renklendirici E-kodlarını elde edildikleri bitkisel kaynaklarla eşleştirin.",
+              "pairs": [
+                [
+                  "E162 (Betanin)",
+                  "Kırmızı pancar"
+                ],
+                [
+                  "E100 (Kurkumin)",
+                  "Zerdeçal"
+                ],
+                [
+                  "E160a (Beta-karoten)",
+                  "Havuç ve turuncu sebzeler"
+                ],
+                [
+                  "E140 (Klorofil)",
+                  "Ispanak gibi yeşil yapraklı bitkiler"
+                ]
+              ],
+              "explanation": "E162 pancardan, E100 zerdeçaldan, E160a havuçtan ve E140 yeşil yapraklı bitkilerden elde edilen doğal pigmentlerdir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "E102 ve E129 gibi bazı yapay gıda boyalarını içeren paketlerin üzerinde çocukların aktivite ve dikkatleri hakkında yasal uyarı yazması zorunludur.",
+              "answer": true,
+              "explanation": "Doğru! Avrupa ve Türk Gıda Kodeksi kuralları gereği belirli 6 yapay boyadan (ör. E102, E110, E129) biri varsa 'Çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir' uyarısı yazılır."
+            },
+            {
+              "type": "choice",
+              "question": "Çocuğunuz için renkli bir atıştırmalık alırken etikette 'Çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir' uyarısını görüyorsanız bunun nedeni genellikle nedir?",
+              "answer": "E102 veya E129 gibi belirli yapay gıda boyalarının kullanılmış olması",
+              "distractors": [
+                "Ürüne havuçtan gelen beta-karoten (E160a) eklenmiş olması",
+                "Ürünün içinde C vitamini (E300) bulunması",
+                "Ürünün sade yoğurt ve taze meyveden yapılmış olması"
+              ],
+              "explanation": "Bu zorunlu uyarı, bazı hassas çocuklarda dikkat ve hareketliliği etkileyebildiği gözlenen belirli yapay boyalar için etikete eklenir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki renklendiricileri 'Doğal Bitkisel Pigment' ve 'Çocuk Uyarısı Gerektiren Yapay Boya' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Doğal Bitkisel Pigment",
+                  "items": [
+                    "E162 (Pancar kırmızısı)",
+                    "E100 (Zerdeçal kurkumini)",
+                    "E160a (Beta-karoten)"
+                  ]
+                },
+                {
+                  "name": "Uyarı Gerektiren Yapay Boya",
+                  "items": [
+                    "E102 (Tartrazin sarısı)",
+                    "E129 (Allura kırmızısı)"
+                  ]
+                }
+              ],
+              "explanation": "E162, E100 ve E160a bitkisel doğal renklerdir; E102 ve E129 ise etiket uyarısı zorunlu sentetik boyalardandır."
+            },
+            {
+              "type": "info",
+              "title": "Elma Neden Kararır? Antioksidanların (E300) Rolü",
+              "body": "Kesilmiş bir elmayı tabakta bırakınca kısa sürede kararır; ceviz veya yağ açıkta kalınca tadı acır. Bunun sebebi havadaki **oksijenle tepkime** (oksitlenme) olmasıdır. Elmaya biraz limon sıkınca kararma durur çünkü limondaki **C vitamini (E300)** bir **antioksidandır**! Paketli gıdalarda da **E300** ve **E vitamini (E306)** tazeliği korur.",
+              "example": "Evde avokado veya elma dilimlerine limon sıkmak, gıda sanayisindeki antioksidan kullanımının mutfaktaki birebir aynısıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Gıdalardaki koruyucular (E200) ile antioksidanlar (E300) arasındaki basit fark nedir?",
+              "back": "Koruyucular (E200) küf ve bakteri üremesini engeller; antioksidanlar (E300) ise havadaki oksijenin yol açtığı kararma ve yağ acımasını yavaşlatır."
+            },
+            {
+              "type": "multi",
+              "question": "Antioksidanlar (E300 ailesi) hakkında hangileri doğrudur?",
+              "answers": [
+                "Havadaki oksijenin neden olduğu kararma ve yağ acımasını geciktirirler",
+                "C vitamini (E300) ve E vitamini (E306) en bilinen doğal antioksidanlardır",
+                "Kesilmiş elmaya limon sıkmak doğal bir antioksidan uygulamasıdır"
+              ],
+              "distractors": [
+                "Tüm antioksidanlar yalnızca yapay kırmızı boyalardan üretilir",
+                "Antioksidanlar gıdanın tadını aşırı tatlı yapmak için şeker yerine konur"
+              ],
+              "explanation": "Antioksidanlar oksijen kaynaklı bozulmayı önler; C ve E vitaminleri hem doğada hem de etiketlerde en yaygın antioksidanlardır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U2/L2) İşlenmiş etlerin yanında C vitamini (E300) zengini salata yemenin faydası neydi?",
+              "answer": "Nitritin istenmeyen nitrozaminlere dönüşümünü azaltmaya yardımcı olması",
+              "distractors": [
+                "Etin pişirme sıcaklığını 250 dereceye çıkarması",
+                "Etin içindeki tuzu tamamen yok etmesi",
+                "Etin yapay boya içermesini sağlaması"
+              ],
+              "explanation": "C vitamini güçlü bir antioksidan olarak hem kararmayı önler hem de nitritli etlerde istenmeyen nitrozamin oluşumunu frenlemeye yardımcı olur."
+            },
+            {
+              "type": "fill",
+              "text": "Kırmızı pancardan elde edilen doğal boya {{E162}}, yağların acımasını önleyen E vitamini kökenli antioksidan ise {{E306}} kodunu taşır.",
+              "distractors": [
+                "E102",
+                "E250"
+              ],
+              "explanation": "E162 pancar kırmızısı (betanin), E306 ise tokoferol yani E vitamini antioksidanıdır."
+            },
+            {
+              "type": "build",
+              "question": "Kesilmiş elmanın limon sıkılınca neden kararmadığını açıklayan cümleyi doğru parçalarla kurun.",
+              "answer": [
+                "Limondaki C vitamini (E300)",
+                "antioksidan görevi görerek",
+                "oksijenin elmayı karartmasını yavaşlatır"
+              ],
+              "distractors": [
+                "elmaya yapay sarı boya ekleyerek",
+                "elmayı şeker alkolüne çevirerek"
+              ],
+              "explanation": "Limondaki C vitamini (E300) oksijenle tepkimeyi yavaşlatarak meyvenin doğal rengini korur."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Emülgatörler ve Kıvam Vericiler: Mutfaktaki Bilim",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Su ile Yağı Barıştıran Köprü: Emülgatörler",
+              "body": "Bir kâsede su ile zeytinyağını çırpıp bırakırsanız saniyeler içinde tekrar ayrılırlar. **Emülgatörler**, bir ucu suyu diğer ucu yağı seven köprü maddelerdir; karışımın pürüzsüz kalmasını sağlarlar. En tanıdık doğal örnek, mayonezde yumurta sarısından ve çikolatada soya/ayçiçeğinden gelen **lesitin (E322)**dir!",
+              "example": "Evde mayonez yaparken yumurta sarısı eklemeseydiniz yağ ile limon suyu hiç karışmaz, pürüzsüz sos oluşmazdı."
+            },
+            {
+              "type": "choice",
+              "question": "Çikolata, mayonez veya salata sosunda su ile yağın ayrışmadan pürüzsüz kalmasını sağlayan madde grubuna ne ad verilir?",
+              "answer": "Emülgatör",
+              "distractors": [
+                "Tatlandırıcı",
+                "Yapay renklendirici",
+                "Küf koruyucu"
+              ],
+              "explanation": "Emülgatörler, normalde birbirine karışmayan su ve yağ damlacıklarını bir arada tutarak pürüzsüz kıvam sağlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çikolata etiketlerinde sıkça gördüğümüz lesitin (E322), yumurta sarısı, soya ve ayçiçeğinde doğal olarak bulunan bir emülgatördür.",
+              "answer": true,
+              "explanation": "Doğru! Lesitin (E322) doğada bolca bulunur ve çikolatada kakao yağı ile diğer bileşenlerin pürüzsüz akmasını sağlar."
+            },
+            {
+              "type": "info",
+              "title": "Reçeldeki Pektin ve Dondurmadaki Doğal Gamlar",
+              "body": "**Kıvam artırıcılar (E400 ailesi)** gıdaya dolgunluk ve güzel doku verir. Elma ve ayvada doğal bulunan **pektin (E440)** reçeli jöleleştirir. **Guar gam (E412)** bir baklagil tohumundan, **ksantan gam (E415)** ise doğal şeker fermantasyonundan elde edilir; dondurmanın taş gibi buzlanmasını önler, salata sosunun dibe çökmesini engeller.",
+              "example": "Evde ayva reçeli yaparken tencereye birkaç ayva çekirdeği atmak, aslında doğal pektin eklemek demektir!"
+            },
+            {
+              "type": "flashcard",
+              "front": "Reçel yaparken meyve suyunun akıp gitmeyip kaşıkta duran kıvama gelmesini sağlayan doğal madde nedir?",
+              "back": "Pektin (E440)! Elma, ayva ve portakal kabuğunda doğal olarak bulunan bir lif türüdür; reçel ve marmelatlara kıvam verir."
+            },
+            {
+              "type": "match",
+              "question": "Sık görülen kıvam ve emülgatör maddelerini doğal kaynakları veya görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Lesitin (E322)",
+                  "Yumurta sarısı, soya ve ayçiçeği kaynaklı emülgatör"
+                ],
+                [
+                  "Pektin (E440)",
+                  "Elma ve turunçgil kabuğundan gelen reçel kıvam vericisi"
+                ],
+                [
+                  "Guar gam (E412)",
+                  "Guar fasulyesi tohumundan elde edilen kıvam artırıcı"
+                ],
+                [
+                  "Ksantan gam (E415)",
+                  "Sos ve dondurmayı pürüzsüz tutan doğal fermantasyon gamı"
+                ]
+              ],
+              "explanation": "Lesitin su-yağ köprüsü kurarken; pektin, guar gam ve ksantan gam gıdalara kıvam ve kremsi doku kazandırır."
+            },
+            {
+              "type": "categorize",
+              "question": "Ünite 2'de öğrendiğiniz katkıları doğru görev gruplarına ayırın.",
+              "categories": [
+                {
+                  "name": "Koruyucu veya Antioksidan",
+                  "items": [
+                    "Potasyum sorbat (E202)",
+                    "Sodyum nitrit (E250)",
+                    "C vitamini (E300)"
+                  ]
+                },
+                {
+                  "name": "Emülgatör veya Kıvam Verici",
+                  "items": [
+                    "Lesitin (E322)",
+                    "Pektin (E440)",
+                    "Guar gam (E412)"
+                  ]
+                }
+              ],
+              "explanation": "E202, E250 ve E300 güvenlik ve tazelik korurken; E322, E440 ve E412 gıdanın kıvamını ve pürüzsüz yapısını düzenler."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U2/L3) Bir dondurmada renk için pancar özütü (E162), kıvam için guar gam (E412) kullanılmışsa hangi ifade doğrudur?",
+              "answer": "Her ikisi de bitkisel kaynaklı doğal kökenli katkılardır",
+              "distractors": [
+                "İkisi de çocuk dikkat uyarısı gerektiren yapay boyadır",
+                "İkisi de işlenmiş etlerde kullanılan koruyuculardır",
+                "İkisi de yapay tatlandırıcıdır"
+              ],
+              "explanation": "E162 kırmızı pancardan, E412 ise guar baklagil tohumundan elde edilir; ikisi de bitkisel kökenlidir."
+            },
+            {
+              "type": "fill",
+              "text": "Evde mayonez yaparken su ile yağı birleştiren yumurta sarısındaki doğal emülgatör {{lesitin (E322)}}, reçele kıvam veren elma ve ayva lifi ise {{pektin (E440)}} olarak bilinir.",
+              "distractors": [
+                "sodyum nitrit (E250)",
+                "tartrazin (E102)"
+              ],
+              "explanation": "Lesitin (E322) emülgatör, pektin (E440) ise doğal bitkisel kıvam vericidir."
+            },
+            {
+              "type": "build",
+              "question": "Dondurmada guar gam (E412) veya ksantan gam (E415) kullanılmasının nedenini doğru parçalarla kurun.",
+              "answer": [
+                "Doğal gamlar suyu bağlayarak",
+                "büyük buz kristali oluşumunu önler",
+                "ve dondurmanın kremsi kalmasını sağlar"
+              ],
+              "distractors": [
+                "dondurmaya yapay pembe renk verir",
+                "ürünü 5 yıl oda sıcaklığında saklar"
+              ],
+              "explanation": "Guar ve ksantan gam suyu tutarak dondurmada buzlanmayı azaltır ve ağızda yumuşak, kremsi bir doku oluşturur."
+            },
+            {
+              "type": "type",
+              "question": "Elma, ayva ve portakal kabuğunda doğal olarak bulunan, reçele kıvam veren E440 kodlu maddenin adı nedir? (tek kelime)",
+              "answer": "Pektin",
+              "accept": [
+                "pektin",
+                "Pektin (E440)"
+              ],
+              "explanation": "E440 kodlu doğal bitkisel kıvam artırıcı maddenin adı pektindir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Tatlandırıcılar, Tuz, Lezzet ve Paketli Atıştırmalıklar",
+      "description": "Şekersiz ürünlerdeki yoğun tatlandırıcıları ve şeker alkollerini, MSG ve umami tadını, paketli gıdalardaki gizli tuz hesabını ve market sepetini sadeleştirmenin yollarını öğrenin.",
+      "emoji": "🧂",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Şeker Yerine Tatlandırıcılar: \"Şekersiz\" Sınırsız mıdır?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Yoğun Tatlandırıcılar (E900 Ailesi)",
+              "body": "Şekersiz veya 'zero' içeceklerde sofra şekeri yerine **yoğun tatlandırıcılar (E900 ailesi)** kullanılır. Şekerden yüzlerce kat tatlı oldukları için çok minik bir miktarla kalori eklemeden tatlılık verirler. En yaygın üç örnek: **Aspartam (E951)**, **Sukraloz (E955)** ve stevya bitkisinden elde edilen **Steviol glikozitleri (E960)**dir.",
+              "example": "Bir kutu şekersiz içecekte yalnızca miligram düzeyinde tatlandırıcı bulunur; bu yüzden kalori neredeyse sıfırdır."
+            },
+            {
+              "type": "choice",
+              "question": "Şekersiz ürünlerde kullanılan tatlandırıcıların neredeyse sıfır kalori eklemesinin temel nedeni nedir?",
+              "answer": "Şekerden yüzlerce kat tatlı oldukları için çok küçük miktarda kullanılmaları",
+              "distractors": [
+                "İçlerine buz eklenerek kalorinin dondurulması",
+                "Yalnızca tuzdan üretilmeleri",
+                "Hiç tat vermemeleri"
+              ],
+              "explanation": "Yoğun tatlandırıcılar sofra şekerinden 200–600 kat daha tatlı olduğundan birkaç miligramı bile yeterli tatlılığı sağlar."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Steviol glikozitleri (E960), Güney Amerika kökenli stevya bitkisinin yapraklarından elde edilen bitkisel kökenli bir tatlandırıcıdır.",
+              "answer": true,
+              "explanation": "Doğru! E960 kodu, stevya bitkisinin tatlı yapraklarından saflaştırılan steviol glikozitlerini temsil eder."
+            },
+            {
+              "type": "info",
+              "title": "PKU Etiket Uyarısı ve \"Şekersiz\" Yanılgısı",
+              "body": "Aspartam (E951) içeren ürünlerde **'Fenilalanin kaynağı içerir'** yazısı zorunludur; bu uyarı nadir kalıtsal **PKU** hastalığı olanlar için hayati önem taşır. Ayrıca bir içeceğin **'şekersiz'** olması sınırsız su yerine geçeceği anlamına gelmez: asitli içecekler diş minesini aşındırabilir ve sürekli aşırı tatlı tatlara alışmak damak tadını şekere bağlı tutabilir.",
+              "example": "Şekerli koladan şekersize geçmek bir ara adım olabilir; ancak günlük temel içecek her zaman su, ayran veya şekersiz çay olmalıdır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Aspartam (E951) içeren her gıdanın üzerinde neden 'Fenilalanin kaynağı içerir' uyarısı yazmak zorundadır?",
+              "back": "Doğuştan gelen nadir PKU (fenilketonüri) hastalığı olan bireyler fenilalanin adlı bileşeni vücutlarında işleyemez; bu yüzden etiket uyarısı onlar için hayati koruma sağlar."
+            },
+            {
+              "type": "match",
+              "question": "Yaygın tatlandırıcıları E-kodları veya önemli özellikleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Aspartam (E951)",
+                  "Etikette 'Fenilalanin kaynağı içerir' (PKU) uyarısı zorunludur"
+                ],
+                [
+                  "Sukraloz (E955)",
+                  "Isıya dayanıklı, şekerden üretilen yoğun tatlandırıcı"
+                ],
+                [
+                  "Steviol glikozit (E960)",
+                  "Stevya bitkisinin yapraklarından elde edilen tatlandırıcı"
+                ]
+              ],
+              "explanation": "E951 aspartam PKU uyarısı taşır; E955 sukraloz ve E960 stevya diğer iki yaygın tatlandırıcıdır."
+            },
+            {
+              "type": "multi",
+              "question": "Şekersiz (tatlandırıcılı) içeceklerle ilgili dengeli ve bilimsel tüketici yaklaşımları hangileridir?",
+              "answers": [
+                "Şekerli içecek yerine ara sıra geçiş adımı olarak değerlendirilebilirler",
+                "Günlük temel su ihtiyacının yerine sınırsız olarak geçmemelidirler",
+                "PKU hastalığı olan bireyler aspartam (E951) ve fenilalanin uyarısını mutlaka kontrol etmelidir"
+              ],
+              "distractors": [
+                "Sıfır kalori yazdığı için su içmek yerine günde 3 litre tüketilmelidir",
+                "Üzerinde E960 yazıyorsa içinde kesinlikle yüksek sofra şekeri vardır"
+              ],
+              "explanation": "Tatlandırıcılar onaylı limitlerde güvenlidir, ancak ana içecek daima sudur ve PKU gibi özel durumlarda etiket kontrolü şarttır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U1/L4) Ön yüzünde 'Şeker İlavesiz' yazan bir meyve barı ile 'Şekersiz' yazan bir tatlandırıcılı içecek arasındaki temel fark nedir?",
+              "answer": "'Şeker ilavesiz' üründe hurma veya meyve konsantresi kaynaklı doğal şeker yüksek olabilir",
+              "distractors": [
+                "'Şeker ilavesiz' üründe her zaman sıfır gram karbonhidrat bulunur",
+                "İki ifade etiket mevzuatında birebir aynı anlama gelir",
+                "'Şekersiz' ürünlerde mutlaka glikoz şurubu ilk sırada yer alır"
+              ],
+              "explanation": "'Şeker ilavesiz' yalnızca dışarıdan sofra şekeri konmadığını bildirir; meyve konsantresi veya hurma yüzünden şeker oranı hâlâ yüksek olabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki içecek ve ifadeleri 'Günlük Temel İçecek' ve 'Ara Sıra / Kontrollü Seçenek' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Günlük Temel İçecek",
+                  "items": [
+                    "Temiz içme suyu",
+                    "Sade maden suyu veya şekersiz bitki çayı",
+                    "Az tuzlu sade ayran"
+                  ]
+                },
+                {
+                  "name": "Ara Sıra / Kontrollü Seçenek",
+                  "items": [
+                    "Tatlandırıcılı asitli 'zero' içecek",
+                    "Şekerli meyveli gazoz",
+                    "Yoğun meyve konsantreli hazır soğuk çay"
+                  ]
+                }
+              ],
+              "explanation": "Su, sade maden suyu ve ayran günlük en sağlıklı temel içeceklerdir; hem şekerli hem tatlandırıcılı asitli içecekler sınırlı tutulmalıdır."
+            },
+            {
+              "type": "fill",
+              "text": "Aspartam ({{E951}}) içeren tüm paketli ürünlerde {{PKU}} hastalığı olan bireyleri korumak için 'Fenilalanin kaynağı içerir' uyarısı yer alır.",
+              "distractors": [
+                "E300",
+                "gribal"
+              ],
+              "explanation": "E951 (aspartam) parçalandığında fenilalanin açığa çıkar; bu nedenle PKU (fenilketonüri) hastaları için etiket uyarısı zorunludur."
+            },
+            {
+              "type": "type",
+              "question": "Stevya bitkisinin yapraklarından elde edilen tatlandırıcının E-kodu nedir?",
+              "answer": "E960",
+              "accept": [
+                "e960",
+                "960",
+                "E 960"
+              ],
+              "explanation": "Steviol glikozitlerinin (stevya tatlandırıcısı) standart kodu E960'tır."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sakız ve Şekersiz Ürünlerde Şeker Alkolleri",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Adında 'Alkol' Geçse de İçki Alkolü Değildir!",
+              "body": "Şekersiz sakız, nane şekeri, pastil ve bazı diyet çikolataların arkasında **ksilitol (E967)**, **sorbitol (E420)** veya **maltitol (E965)** yazısını görürsünüz. Bunlara **şeker alkolleri (polioller)** denir. İsimleri kafa karıştırmasın: içki alkolü (etanol) kesinlikle içermezler; elma, armut ve huş ağacı gibi doğal kaynaklarda da az miktarda bulunurlar.",
+              "example": "Bir şekersiz sakız paketinde 'Tatlandırıcılar: Sorbitol, Ksilitol' yazması tamamen normal ve alkolsüzdür."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Şekersiz sakızlardaki ksilitol ve sorbitol gibi şeker alkolleri içki alkolü (etanol) içerir.",
+              "answer": false,
+              "explanation": "Yanlış! Şeker alkolleri kimyasal yapı adından dolayı bu ismi alır; içeceklerdeki etanolle hiçbir ilgisi yoktur ve sarhoşluk yapmaz."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U3/L1) Aşağıdaki tatlandırıcılardan hangisi şeker alkolü DEĞİL, PKU uyarısı gerektiren bir yoğun tatlandırıcıdır?",
+              "answer": "Aspartam (E951)",
+              "distractors": [
+                "Ksilitol (E967)",
+                "Sorbitol (E420)",
+                "Maltitol (E965)"
+              ],
+              "explanation": "Ksilitol, sorbitol ve maltitol şeker alkolüdür; aspartam (E951) ise yoğun tatlandırıcıdır ve fenilalanin (PKU) uyarısı taşır."
+            },
+            {
+              "type": "info",
+              "title": "Diş Dostu Ama Porsiyon Önemli: Laksatif Etki Uyarısı",
+              "body": "Ağızdaki bakteriler **ksilitol** ve **sorbitolden** çürük yapan asit üretemez; bu yüzden şekersiz sakızlar diş dostudur. Ancak şeker alkolleri bağırsaktan tam emilemediği için bir oturuşta koca bir paket şekersiz şekerleme yerseniz **şişkinlik, gaz ve ishal (laksatif etki)** yapabilir. Bu yüzden %10'dan fazla içeren paketlerde **laksatif etki uyarısı** zorunludur.",
+              "example": "Bir-iki şekersiz sakız sorun yaratmaz; ancak tüm kutu şekersiz pastili bir saatte bitirmek karın ağrısı ve ishale neden olabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Diş hekimlerinin şekersiz sakızlarda özellikle ksilitol (E967) gibi şeker alkollerini diş dostu bulmasının nedeni nedir?",
+              "answer": "Ağızdaki bakterilerin bunları çürük yapan aside dönüştürememesi",
+              "distractors": [
+                "Dişlerin üzerine sert plastik bir tabaka kaplaması",
+                "İçinde yüksek oranda sofra şekeri bulunması",
+                "Diş fırçalamanın yerine tamamen geçebilmesi"
+              ],
+              "explanation": "Ağızdaki çürük bakterileri şeker alkollerinden asit üretemez; ayrıca sakız çiğnemek tükürük akışını artırarak dişleri korur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Şekersiz pastil veya sakız kutusunda yazan 'Aşırı tüketimi laksatif etki yaratabilir' uyarısı ne demektir?",
+              "back": "Şeker alkolleri bağırsaktan yavaş ve eksik emildiği için kısa sürede çok fazla yenirse karında şişkinlik, gaz ve ishal (müshil/laksatif etki) yapabilir demektir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki özellikleri 'Şeker Alkollerinin Avantajı' ve 'Fazla Tüketimde Dikkat Edilecek Etki' olarak ayırın.",
+              "categories": [
+                {
+                  "name": "Şeker Alkollerinin Avantajı",
+                  "items": [
+                    "Diş çürüğüne yol açmaması",
+                    "Sofra şekerine göre daha düşük kalori vermesi",
+                    "Kan şekerini sofra şekeri kadar hızlı yükseltmemesi"
+                  ]
+                },
+                {
+                  "name": "Fazla Tüketimde Dikkat Edilecek Etki",
+                  "items": [
+                    "Karın şişkinliği ve gaz yapabilmesi",
+                    "İshal (laksatif etki) oluşturabilmesi",
+                    "Hassas bağırsaklı kişilerde huzursuzluk verebilmesi"
+                  ]
+                }
+              ],
+              "explanation": "Şeker alkolleri diş dostu ve düşük kalorilidir; ancak porsiyonu abartılırsa bağırsakta su çekerek şişkinlik ve ishale yol açabilir."
+            },
+            {
+              "type": "multi",
+              "question": "Şekersiz çikolata veya pastil alırken etiketinde sorbitol (E420) ya da maltitol (E965) gördüğünüzde hangi kararlar doğrudur?",
+              "answers": [
+                "Tek seferde tüm paketi bitirmek yerine küçük porsiyonda tüketmek",
+                "Ürünün diş çürüğüne şekerli versiyonu kadar yol açmadığını bilmek",
+                "Hassas sindirim sistemi veya küçük çocuklar için miktara özellikle dikkat etmek"
+              ],
+              "distractors": [
+                "İçinde içki alkolü olduğunu düşünüp tamamen paniklemek",
+                "Şekersiz yazdığı için hiçbir sindirim etkisi olmayacağını varsaymak"
+              ],
+              "explanation": "Porsiyon kontrolü yapıldığında şeker alkolleri güvenle tüketilir; aşırı miktarda ise laksatif etki görülebilir."
+            },
+            {
+              "type": "fill",
+              "text": "Şekersiz sakızlardaki {{ksilitol}} ve {{sorbitol}} diş çürüğüne yol açmaz; ancak kısa sürede aşırı tüketilirlerse bağırsakta {{laksatif}} (ishal) etki yapabilirler.",
+              "distractors": [
+                "sodyum nitrit",
+                "pektin"
+              ],
+              "explanation": "Ksilitol ve sorbitol diş dostu şeker alkolleridir; yüksek miktarları ise bağırsakta su tutarak laksatif etki oluşturabilir."
+            },
+            {
+              "type": "build",
+              "question": "Şeker alkollerinin aşırı tüketimde neden şişkinlik ve ishal yaptığını doğru parçalarla açıklayın.",
+              "answer": [
+                "Şeker alkolleri ince bağırsaktan",
+                "yavaş ve eksik emildiği için",
+                "kalın bağırsakta su çekip gaz ve ishal yapabilir"
+              ],
+              "distractors": [
+                "midede anında ete dönüştüğü için",
+                "içlerinde yüksek oranda tuz bulunduğu için"
+              ],
+              "explanation": "Bağırsaktan tam emilemeyen şeker alkolleri kalın bağırsağa ulaşarak su çeker ve bakterilerce fermente edilip gaz/ishale neden olabilir."
+            },
+            {
+              "type": "order",
+              "question": "Şekersiz bir pastil kutusu alırken izleyeceğiniz bilinçli tüketim adımlarını sıralayın.",
+              "items": [
+                "Arka etikette sorbitol, ksilitol veya maltitol gibi şeker alkollerini kontrol edin",
+                "Varsa 'Aşırı tüketimi laksatif etki yaratabilir' uyarısını okuyun",
+                "Günde yalnızca birkaç adet gibi makul bir porsiyon belirleyin",
+                "Küçük çocukların tüm kutuyu tek seferde yemesini engelleyin"
+              ],
+              "explanation": "Etiketi okumak, laksatif uyarısını fark etmek ve porsiyonu küçük tutmak hem dişleri hem sindirimi korur."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Lezzet Artırıcılar (MSG / E621) ve Gizli Tuz Hesabı",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "MSG (E621) ve Beşinci Tat: Umami",
+              "body": "Tatlı, tuzlu, ekşi ve acının yanında beşinci temel tat olan **umami** (dolgun, doyurucu lezzet) vardır. **MSG (Monosodyum glutamat, E621)** bu umami tadını güçlendirir. Glutamat aslında olgun domates, mantar, et suyu ve eski peynirde de doğal olarak bulunur. EFSA ve FDA, E621'i yasal miktarlarda genel toplum için güvenli bulur; asıl dikkat edilecek nokta MSG'nin genelde **çok tuzlu paketli ürünlerde** yer almasıdır.",
+              "example": "Evde domates salçası ve mantarla yapılan yemeklerin o derin lezzeti, doğal glutamattan gelen umami tadıdır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "MSG (E621) içindeki glutamat maddesi, doğada domates, mantar ve olgun peynir gibi besinlerde de doğal olarak bulunur.",
+              "answer": true,
+              "explanation": "Doğru! Glutamat doğada birçok proteinli ve olgun sebze-peynirde doğal olarak yer alır ve umami tadını oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Hazır çorba, cips veya paketli erişte etiketinde 'Lezzet Artırıcı (E621)' görüyorsanız bu neyin en güçlü ipucudur?",
+              "answer": "Üründe umami tadını güçlendiren MSG kullanıldığı ve ürünün büyük olasılıkla yüksek tuzlu işlenmiş bir gıda olduğu",
+              "distractors": [
+                "Ürünün yalnızca taze domates ve su ile evde hazırlandığı",
+                "Ürünün içinde hiç sodyum (tuz) bulunmadığı",
+                "E621'in bir yapay kırmızı gıda boyası olduğu"
+              ],
+              "explanation": "E621 (MSG) onaylı bir lezzet artırıcıdır; ancak çoğunlukla yüksek sodyumlu ve çok işlenmiş paketli ürünlerde karşımıza çıkar."
+            },
+            {
+              "type": "info",
+              "title": "Etikette Sodyumu Tuza Çevirmenin Pratik Yolu",
+              "body": "Tuzun temel bileşeni **sodyumdur**; ancak etikette bazen 'tuz', bazen yalnızca 'sodyum' yazar. Pratik dönüşüm çok kolaydır: **Tuz (gram) = Sodyum (gram) × 2,5**. Örneğin 1 gram (1000 mg) sodyum, **2,5 gram tuz** demektir. Sağlıklı bir yetişkin için DSÖ'nün günlük üst sınırı **2000 mg sodyum** yani **5 gram tuzdur**.",
+              "example": "Tek bir paket hazır erişte 1200 mg sodyum (3 g tuz) içererek günün yarısından fazlasını tek başına doldurabilir!"
+            },
+            {
+              "type": "flashcard",
+              "front": "Dünya Sağlık Örgütü (DSÖ), sağlıklı bir yetişkin için günlük tuz ve sodyum üst sınırını ne kadar önerir?",
+              "back": "En fazla 5 gram tuz (yaklaşık 1 silme çay kaşığı) — bu da yaklaşık 2000 mg (2 gram) sodyuma karşılık gelir."
+            },
+            {
+              "type": "multi",
+              "question": "Günlük gizli tuz alımını azaltmak için markette ve mutfakta işe yarayan pratik alışkanlıklar hangileridir?",
+              "answers": [
+                "Hazır çorba, hazır erişte ve tuzlu krakerlerin 100 g ve porsiyon tuz/sodyum değerine bakmak",
+                "Yemeğe lezzet katmak için ekstra tuz yerine kekik, nane, limon, sarımsak ve baharat kullanmak",
+                "Etikette yalnızca sodyum yazıyorsa 2,5 ile çarpıp gerçek tuz miktarını hesaplamak"
+              ],
+              "distractors": [
+                "Tuzlu tadı hissetmediğimiz paketli bisküvi ve soslarda hiç sodyum olmadığını varsaymak",
+                "Günlük sodyum üst sınırını 10.000 mg olarak kabul etmek"
+              ],
+              "explanation": "Baharatlarla lezzetlendirmek ve sodyum/tuz etiketini kontrol etmek, tadı azaltmadan tuz yükünü yarıya indirmenin en kolay yoludur."
+            },
+            {
+              "type": "number",
+              "question": "Pratik dönüşüme göre (Tuz = Sodyum × 2,5), günde 2 gram sodyum tüketen bir kişi kaç gram tuz almış olur?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "g",
+              "hint": "2 gram sodyumu 2,5 ile çarpın.",
+              "solution": "Tuz = Sodyum × 2,5\nTuz = 2 × 2,5 = 5 g",
+              "explanation": "2 gram (2000 mg) sodyum, tam 5 gram tuza eşittir; bu da Dünya Sağlık Örgütü'nün sağlıklı yetişkinler için önerdiği günlük üst sınırdır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U3/L2) Şekersiz bir nane şekerinde 'Aşırı tüketimi laksatif etki yaratabilir' yazması hangi bileşenden kaynaklanır?",
+              "answer": "Sorbitol veya ksilitol gibi şeker alkollerinden",
+              "distractors": [
+                "MSG (E621) lezzet artırıcısından",
+                "Yüksek sodyumdan",
+                "Lesitin (E322) emülgatöründen"
+              ],
+              "explanation": "Laksatif etki uyarısı, bağırsaktan yavaş emilen sorbitol, ksilitol ve maltitol gibi şeker alkolleri %10'u geçtiğinde zorunludur."
+            },
+            {
+              "type": "info",
+              "title": "Gizli Tuz Yemeklik Tuzluktan Değil, Paketlerden Gelir",
+              "body": "Çoğu kişi fazla tuzun yalnızca masadaki tuzluktan geldiğini düşünür. Oysa günlük tuzun büyük bölümü **ekmek, peynir, zeytin, hazır çorba, hazır erişte, soslar ve tuzlu atıştırmalıklardan** gizlice gelir. İki pratik hazır ürün bir araya geldiğinde, günün tüm sodyum limiti tek öğünde dolabilir!",
+              "example": "Bir paket hazır erişte ve bir kase hazır çorba, başka hiçbir şey yemeden günlük 2000 mg sodyum sınırına ulaşabilir."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre 1 paket hazır erişte ve 1 kase hazır çorba tüketen biri toplam kaç mg sodyum almış olur?",
+              "chart": {
+                "type": "bar",
+                "title": "4 Günlük Üründe 1 Porsiyon Sodyum Miktarı (mg)",
+                "labels": [
+                  "Hazır Erişte (1 pkt)",
+                  "Hazır Çorba (1 kase)",
+                  "Tuzlu Kraker (1 pkt)",
+                  "Sade Ayran (1 brd)"
+                ],
+                "values": [
+                  1200,
+                  800,
+                  450,
+                  150
+                ],
+                "x": "Ürün",
+                "y": "Sodyum (mg)"
+              },
+              "answer": 2000,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Grafikten hazır erişte (1200 mg) ile hazır çorba (800 mg) değerlerini toplayın.",
+              "solution": "Hazır erişte = 1200 mg\nHazır çorba = 800 mg\nToplam = 1200 + 800 = 2000 mg",
+              "explanation": "1200 + 800 = 2000 mg sodyum! Yalnızca bu iki hazır ürün, DSÖ'nün tüm gün için önerdiği 2000 mg sodyum (5 g tuz) sınırını tek başına doldurur."
+            },
+            {
+              "type": "fill",
+              "text": "Beşinci temel tat olan {{umami}} lezzetini güçlendiren lezzet artırıcı {{MSG (E621)}} olup, günlük sağlıklı yetişkin sodyum üst sınırı {{2000 mg}} olarak önerilir.",
+              "distractors": [
+                "E300",
+                "5000 mg"
+              ],
+              "explanation": "MSG (E621) umami tadını artırır; DSÖ günlük sodyum sınırını en fazla 2000 mg (5 g tuz) olarak önerir."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Az İşlenmiş mi, Çok İşlenmiş mi? Sepeti Sadeleştirme",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Tek Tek Kod Avı Değil, Büyük Resme Bakmak",
+              "body": "Bilinçli tüketici tek bir E-koduna takılıp kaygılanmak yerine ürünün **işlenme düzeyine** bakar. **Az işlenmiş gıdalar** (taze sebze-meyve, yumurta, süt, sade yoğurt, kuru fasulye, yulaf) tanıdık temel besinlerdir. **Çok işlenmiş (ultra işlenmiş) ürünler** ise (aromalı cipsler, dolgulu gofret, hazır noodle, gazlı içecekler) uzun içerik listesi, bol şeker/tuz ve ev mutfağında bulunmayan katkılarla üretilir.",
+              "example": "Dondurulmuş bezelye veya pastörize süt güvenli biçimde az işlenmiş gıdadır; aromalı peynir topları ise çok işlenmiş bir atıştırmalıktır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki market ürünlerini 'Az İşlenmiş Temel Gıda' ve 'Çok İşlenmiş (Ultra İşlenmiş) Ürün' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Az İşlenmiş Temel Gıda",
+                  "items": [
+                    "Sade yoğurt ve taze meyve",
+                    "Dondurulmuş sade bezelye",
+                    "Yumurta ve yulaf ezmesi"
+                  ]
+                },
+                {
+                  "name": "Çok İşlenmiş Ürün",
+                  "items": [
+                    "Baharat aromalı ve E621'li hazır erişte",
+                    "Glikoz şuruplu ve yapay boyalı jöle şeker",
+                    "Krema dolgulu paketli gofret"
+                  ]
+                }
+              ],
+              "explanation": "Az işlenmiş gıdalar doğal yapısını korur; çok işlenmiş ürünler ise rafine bileşenler, şeker/tuz ve çoklu kozmetik katkılarla üretilir."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdakilerden hangisi bir ürünün 'çok işlenmiş (ultra işlenmiş)' olduğunu gösteren en pratik ipucudur?",
+              "answer": "İçindekiler listesinin çok uzun olması; şeker şurupları, aromalar, boyalar ve ev mutfağında kullanılmayan çok sayıda madde içermesi",
+              "distractors": [
+                "Ürünün buzdolabında veya derin dondurucuda satılması",
+                "Paketin üzerinde yalnızca 'Domates, tuz' gibi iki tanıdık malzeme yazması",
+                "Ürünün cam kavanozda paketlenmiş olması"
+              ],
+              "explanation": "Dondurma veya pastörizasyon tek başına ultra işlenme demek değildir; asıl işaret uzun ve ev mutfağında bulunmayan bileşen listeleridir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Katkısız dondurulmuş sebzeler ve pastörize süt, güvenli biçimde korunan az işlenmiş gıdalardır.",
+              "answer": true,
+              "explanation": "Doğru! Dondurma ve pastörizasyon besini güvenle saklayan işlemlerdir; bu ürünler ultra işlenmiş değildir."
+            },
+            {
+              "type": "info",
+              "title": "Market Sepetini Sadeleştirmenin 3 Kolay Kuralı",
+              "body": "Sağlıklı alışveriş mükemmeliyetçilik değil, küçük alışkanlıklardır: (1) **Kısa ve tanıdık liste** kuralı — malzemeleri ev mutfağından tanıyorsanız harika! (2) **Akıllı değişim** — şekerli gevrek yerine yulaf + muz, aromalı soda yerine maden suyu + limon. (3) **Denge kuralı** — çok işlenmiş ürünleri yasaklayıp stres yapmak yerine ana öğün değil, **ara sıra keyiflik** yapın.",
+              "example": "Sepetinizin %80'ini taze ve az işlenmiş temel gıdalar oluşturduğunda, arada yenen bir paket kraker veya çikolata için kaygılanmanıza gerek kalmaz."
+            },
+            {
+              "type": "flashcard",
+              "front": "Market sepetini strese girmeden sadeleştirmek için 'akıllı değişim' (smart swap) ne demektir?",
+              "back": "Sevdiğiniz tadı yasaklamak yerine daha sade karşılığını seçmektir: meyveli yoğurt yerine sade yoğurt + taze meyve, hazır çorba yerine ev çorbası veya az tuzlu alternatif gibi."
+            },
+            {
+              "type": "match",
+              "question": "Çok işlenmiş ürünleri en pratik 'akıllı değişim' (daha sade) karşılıklarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Hazır şekerli meyveli yoğurt",
+                  "Sade yoğurt + taze çilek veya muz"
+                ],
+                [
+                  "Şekerli ve boyalı meyveli soda",
+                  "Sade maden suyu + taze limon dilimi"
+                ],
+                [
+                  "Çok tuzlu hazır paket çorba",
+                  "Mercimek veya sebzeyle kısa sürede pişen ev çorbası"
+                ],
+                [
+                  "Glikoz şuruplu şekerli bar",
+                  "Bir avuç çiğ kuruyemiş + taze veya kuru meyve"
+                ]
+              ],
+              "explanation": "Akıllı değişimler lezzetten vazgeçmeden şeker, tuz ve gereksiz katkı yükünü büyük ölçüde azaltır."
+            },
+            {
+              "type": "multi",
+              "question": "Ünite 3 boyunca öğrendiklerimize göre, dengeli bir market sepeti hazırlarken hangileri doğru yaklaşımlardır?",
+              "answers": [
+                "Sepetin büyük kısmını taze sebze, meyve, süt ürünleri, yumurta ve bakliyatla doldurmak",
+                "Paketli ürün alırken şeker, tuz/sodyum ve içindekiler uzunluğunu kıyaslamak",
+                "Çok işlenmiş atıştırmalıkları her gün ana öğün yerine koymak yerine ara sıra tüketmek"
+              ],
+              "distractors": [
+                "Pakette tek bir E-kodu bile varsa ürünü mutlaka çöpe atmak",
+                "Dondurulmuş sade sebzeleri de ultra işlenmiş sayıp hiç almamak"
+              ],
+              "explanation": "Amaç panik yapmak değil, genel beslenme örüntüsünü sade, taze ve az işlenmiş gıdalar üzerine kurmaktır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U3/L3) Bir hazır erişte paketinin etiketinde '1000 mg (1 g) sodyum' yazıyorsa bu paket yaklaşık kaç gram tuz içerir?",
+              "answer": "2,5 gram tuz",
+              "distractors": [
+                "0,5 gram tuz",
+                "1 gram tuz",
+                "10 gram tuz"
+              ],
+              "explanation": "Pratik dönüşümden hatırlayın: Tuz (g) = Sodyum (g) × 2,5. Yani 1 g sodyum = 2,5 g tuz (günlük DSÖ sınırının yarısı!)."
+            },
+            {
+              "type": "build",
+              "question": "Sağlıklı ve sürdürülebilir market alışverişinin temel felsefesini doğru parçalarla kurun.",
+              "answer": [
+                "Tek tek katkılardan korkmak yerine",
+                "sepetin temelini az işlenmiş gıdalarla kurup",
+                "paketli ürünlerde akıllı değişimler yapmak en iyisidir"
+              ],
+              "distractors": [
+                "tüm paketli gıdaları sonsuza dek yasaklayıp",
+                "yalnızca ön yüz sloganlarına göre alışveriş yapmak"
+              ],
+              "explanation": "Bilimsel tüketici bilinci panik yerine bütüncül beslenme dengesi ve pratik akıllı değişimlere dayanır."
+            },
+            {
+              "type": "order",
+              "question": "Haftalık market alışverişini sadeleştirmek için uygulayacağınız 4 adımı baştan sona sıralayın.",
+              "items": [
+                "Alışverişe tok karınla ve temel gıdaları içeren kısa bir listeyle çıkın",
+                "Sepetin ana kısmını taze sebze, meyve, bakliyat, yumurta ve sade süt ürünleriyle doldurun",
+                "Alacağınız paketli ürünlerde kısa içindekiler listesi ve düşük şeker/tuz seçin",
+                "Atıştırmalıkları küçük porsiyonlarda ve ara sıra tüketilecek şekilde planlayın"
+              ],
+              "explanation": "Bu 4 basit adım, hem bütçenizi hem sağlığınızı koruyan kalıcı bir alışveriş alışkanlığı kazandırır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "İlaç Kutularındaki Yardımcı Maddeler ve Kullanma Talimatı",
+      "description": "İlaçlardaki etkin ve yardımcı maddelerin görevini, bazı tabletlerin neden kırılmaması gerektiğini, şurup/damla/efervesan detaylarını ve Kullanma Talimatı okumayı öğrenin.",
+      "emoji": "💊",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "İlaçta \"Etkin Madde\" ve \"Yardımcı Madde\" Nedir?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Bir Tabletin İçinde Neden Başka Maddeler de Var?",
+              "body": "Bir ilacın iyileştirici etkisini sağlayan asıl bileşene **etkin madde** denir. Pek çok ilaçta etkin madde bir toplu iğne başı kadar küçüktür (örneğin yalnızca 5 mg veya 10 mg!). Bu minicik tozu elinizle tutup yutmanız imkânsızdır. İşte **yardımcı maddeler**, o küçük dozu güvenle yutulabilir, ölçülü ve dayanıklı bir tablete dönüştürür.",
+              "example": "Toplam 500 mg ağırlığındaki bir tabletin yalnızca 10 mg'ı etkin madde, kalan 490 mg'ı ise tablete şekil ve dayanıklılık veren yardımcı maddelerdir."
+            },
+            {
+              "type": "choice",
+              "question": "Bir ilaç tabletinde asıl tedavi edici etkiyi gösteren bileşene ne ad verilir?",
+              "answer": "Etkin madde",
+              "distractors": [
+                "Dolgu maddesi",
+                "Kaplama boyası",
+                "Bağlayıcı nişasta"
+              ],
+              "explanation": "İyileştirici etkiyi sağlayan bileşen etkin maddedir; dolgu, bağlayıcı ve kaplama maddeleri ise yardımcı maddelerdir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "İlaçlardaki yardımcı maddeler gereksiz eklemeler değil, çok küçük dozdaki etkin maddeyi güvenle yutulabilir ve doğru zamanda dağılabilir hâle getiren görevli bileşenlerdir.",
+              "answer": true,
+              "explanation": "Doğru! Yardımcı maddeler olmadan birkaç miligramlık etkin maddeyi doğru dozda üretmek, korumak ve yutmak mümkün olmazdı."
+            },
+            {
+              "type": "info",
+              "title": "Dört Temel Görevli: Dolgu, Bağlayıcı, Dağıtıcı, Kaplama",
+              "body": "Tabletlerde en sık dört yardımcı madde grubu çalışır: **Dolgu maddeleri** (laktoz, bitkisel selüloz) hacim verir; **bağlayıcılar** (nişasta) tozu sıkıca birleştirir; **dağıtıcılar** tabletin midede suyla temas edince açılmasını sağlar; **kaplama maddeleri** ise ilacı ışıktan/nemden koruyup acı tadını gizler. Hepsi Sağlık Bakanlığı (TİTCK) ve EMA kurallarıyla denetlenir.",
+              "example": "Film kaplı bir tabletin kaygan dış yüzeyi boğazda takılmadan kolayca yutulmasını sağlar."
+            },
+            {
+              "type": "flashcard",
+              "front": "İlaç kutusunda veya prospektüste görülen 'yardımcı madde' (eksipiyan) ne işe yarar?",
+              "back": "Etkin maddeye hacim verir (dolgu), tozu tablet hâlinde bir arada tutar (bağlayıcı), midede hızla dağılmasını sağlar (dağıtıcı) ve acı tadı gizleyip yutmayı kolaylaştırır (kaplama)."
+            },
+            {
+              "type": "match",
+              "question": "Tablet üretimindeki temel yardımcı madde gruplarını görevleriyle eşleştirin.",
+              "pairs": [
+                [
+                  "Dolgu maddesi (ör. laktoz, selüloz)",
+                  "Minik etkin maddeye tutulabilir tablet hacmi kazandırır"
+                ],
+                [
+                  "Bağlayıcı (ör. nişasta)",
+                  "Tablet tozlarının dağılmadan bir arada durmasını sağlar"
+                ],
+                [
+                  "Dağıtıcı",
+                  "Tablet yutulunca midede hızla parçalanmasına yardım eder"
+                ],
+                [
+                  "Kaplama maddesi",
+                  "Acı tadı gizler, yutmayı kolaylaştırır ve nemden korur"
+                ]
+              ],
+              "explanation": "Her yardımcı madde grubunun tabletin üretimi, raf ömrü ve vücutta doğru çalışması için belirli bir görevi vardır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ilaç bileşenlerini 'Etkin Madde (Tedavi Edici)' ve 'Yardımcı Madde (Taşıyıcı/Koruyucu)' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Etkin Madde (Tedavi Edici)",
+                  "items": [
+                    "Ağrı kesici parasetamol",
+                    "Tansiyon düşürücü ilaç bileşeni"
+                  ]
+                },
+                {
+                  "name": "Yardımcı Madde (Taşıyıcı/Koruyucu)",
+                  "items": [
+                    "Tablete hacim veren laktoz veya selüloz",
+                    "Acı tadı örten film kaplama",
+                    "Tableti midede açan dağıtıcı nişasta"
+                  ]
+                }
+              ],
+              "explanation": "Etkin madde tedaviyi sağlar; laktoz, selüloz, nişasta ve kaplama ise bu etkin maddeyi güvenle taşıyan yardımcı maddelerdir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U2/L4) Gıdalarda kıvam ve pürüzsüzlük veren pektin (E440) veya lesitin (E322) ile ilaçlardaki yardımcı maddelerin ortak yönü nedir?",
+              "answer": "Her ikisinin de ürüne yapı, dayanıklılık veya kullanım kolaylığı kazandırmak için belirli bir görevle eklenmesi",
+              "distractors": [
+                "İkisinin de yalnızca ürüne parlak kırmızı renk vermesi",
+                "İkisinin de tamamen gereksiz ve yasak olması",
+                "İkisinin de yalnızca soğuk içeceklerde kullanılması"
+              ],
+              "explanation": "Hem gıdalardaki kıvam/emülgatörler hem de ilaçlardaki yardımcı maddeler rastgele değil, belirli bir teknolojik görev için kullanılır."
+            },
+            {
+              "type": "fill",
+              "text": "Bir ilaçta tedavi edici etkiyi {{etkin madde}} sağlarken, acı tadı gizleyip yutmayı kolaylaştıran dış tabaka {{kaplama}} yardımcı maddesi olarak görev yapar.",
+              "distractors": [
+                "koruyucu tuz",
+                "yapay aroma"
+              ],
+              "explanation": "Etkin madde tedaviyi gerçekleştirir; kaplama ise ilacı nemden korur, acı tadı örter ve yutulmasını kolaylaştırır."
+            },
+            {
+              "type": "build",
+              "question": "Küçük dozdaki bir etkin maddeye neden dolgu maddesi eklendiğini doğru parçalarla açıklayın.",
+              "answer": [
+                "10 mg gibi çok küçük bir doz",
+                "tek başına elle tutulup yutulamayacağı için",
+                "dolgu maddesiyle güvenli tablet boyutuna getirilir"
+              ],
+              "distractors": [
+                "ilacın etkisini azaltmak için",
+                "kutuyu gereksiz yere ağırlaştırmak için"
+              ],
+              "explanation": "Dolgu maddeleri birkaç miligramlık etkin maddeyi güvenli, doğru dozlu ve kolay yutulabilir bir tablete dönüştürür."
+            },
+            {
+              "type": "number",
+              "question": "Toplam ağırlığı 500 mg olan bir tablette 10 mg etkin madde bulunuyorsa, geriye kalan yardımcı maddelerin toplam ağırlığı kaç mg olur?",
+              "answer": 490,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Tabletin toplam ağırlığından (500 mg) etkin madde miktarını (10 mg) çıkarın.",
+              "solution": "Toplam tablet = 500 mg\nEtkin madde = 10 mg\nYardımcı maddeler = 500 - 10 = 490 mg",
+              "explanation": "500 - 10 = 490 mg! Pek çok tabletin büyük kısmı, o 10 mg etkin maddeyi güvenle taşıyan ve doğru yerde salan yardımcı maddelerden oluşur."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Neden Bazı Tabletler Kırılmaz, Ezilmez veya Çiğnenmez?",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "İki Özel Tablet: Mide Koruyucu ve Yavaş Salımlı",
+              "body": "Her tablet ortadan ikiye kırılıp ezilemez! İki özel tasarımı tanımak çok önemlidir: **Enterik (mideye dayanıklı) kaplı tabletler** mide asidinden zarar görmeden bağırsağa ulaşmak veya mideyi tahriş etmemek için bütün yutulur. **Yavaş salımlı (uzatılmış salım — XR / SR / CR) tabletler** ise 12 veya 24 saatlik dozu gün boyu azar azar salacak şekilde tasarlanır.",
+              "example": "Bir tansiyon veya mide ilacının kutusunda 'enterik kaplı' veya 'uzatılmış salımlı (XR/SR)' yazıyorsa o tablet kesinlikle ezilmemelidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Yutmakta zorlanılan her tablet, etkisinde hiçbir değişiklik olmadan kaşıkla ezilip suya karıştırılabilir.",
+              "answer": false,
+              "explanation": "Yanlış! Enterik kaplı ve yavaş salımlı (XR/SR) tabletlerin ezilmesi, ilacın koruyucu veya kontrollü salım mekanizmasını bozarak ciddi risk oluşturur."
+            },
+            {
+              "type": "choice",
+              "question": "Enterik (mideye dayanıklı) kaplı bir tableti kırıp veya çiğneyip yutarsanız ne olabilir?",
+              "answer": "İlaç mideyi tahriş edebilir veya mide asidi etkin maddeyi bozup ilacı etkisizleştirebilir",
+              "distractors": [
+                "İlacın tadı meyve şekerine dönüşür ve etkisi iki kat iyileşir",
+                "Tablet midede hiç çözünmeden tamamen bozulmadan kalır",
+                "Hiçbir değişiklik olmaz çünkü kaplama yalnızca süs içindir"
+              ],
+              "explanation": "Enterik kaplama, ilacı mide asidinden korumak veya mide duvarını tahrişten korumak için tasarlanmıştır; kırılırsa bu kalkan yok olur."
+            },
+            {
+              "type": "flashcard",
+              "front": "Yavaş salımlı (XR / SR / uzatılmış salım) bir tableti ezerek yutmanın en büyük tehlikesi nedir?",
+              "back": "Gün boyu yavaş yavaş salınması gereken 12–24 saatlik tüm dozun bir anda kana boşalması! Bu ani yükselme yan etki ve zehirlenme riskini artırır, sonra da günün kalanında ilaç etkisiz kalır."
+            },
+            {
+              "type": "info",
+              "title": "Yutma Zorluğunda Altın Kural: Eczacı ve Hekime Danışın",
+              "body": "Bazı tabletlerin ortasında çentik olsa bile bu her zaman ikiye bölünebileceği anlamına gelmez; bazen çentik yalnızca görsel tasarım içindir. **Altın kural:** Büyük bir tableti yutmakta zorlanıyorsanız ilacınızı **asla kendi başınıza bırakmayın, ezmeyin veya çiğnemeyin**! Doktorunuza ya da eczacınıza danışın; çoğu ilacın şurup, damla veya bölünebilir seçeneği vardır.",
+              "example": "Eczacınız tek bakışta elinizdeki tabletin bölünüp bölünemeyeceğini veya daha kolay yutulabilir eşdeğerini söyleyebilir."
+            },
+            {
+              "type": "match",
+              "question": "İlaç formlarını doğru kullanım kuralıyla eşleştirin.",
+              "pairs": [
+                [
+                  "Enterik kaplı tablet",
+                  "Mide asidini geçip bağırsakta açılması için bütün yutulmalıdır"
+                ],
+                [
+                  "Yavaş salımlı (XR / SR) tablet",
+                  "Tüm günün dozu bir anda boşalmasın diye kırılmaz ve ezilmez"
+                ],
+                [
+                  "Çentikli standart tablet",
+                  "Yalnızca prospektüs veya eczacı onaylıysa çentikten bölünebilir"
+                ],
+                [
+                  "Yutma güçlüğü yaşandığında",
+                  "Kendi başına ezmek yerine hekim veya eczacıdan uygun form sorulur"
+                ]
+              ],
+              "explanation": "Her tabletin dış tasarımı özel bir amaca hizmet eder; bölme veya ezme kararı mutlaka eczacı/hekim ve Kullanma Talimatı ile verilmelidir."
+            },
+            {
+              "type": "multi",
+              "question": "Babası büyük bir tansiyon tabletini yutmakta zorlanan bir hasta yakını için DOĞRU davranışlar hangileridir?",
+              "answers": [
+                "Tableti ezmeden önce kutuyu ve Kullanma Talimatı'nı kontrol etmek",
+                "Eczacıya veya hekime danışıp tabletin bölünüp bölünemeyeceğini sormak",
+                "Gerekirse doktorun önereceği daha küçük veya farklı formda bir ilaca geçmek"
+              ],
+              "distractors": [
+                "Yavaş salımlı tableti havanda toz hâline getirip çaya karıştırmak",
+                "Zor yutulduğu için reçeteli tansiyon ilacını tamamen bırakmak"
+              ],
+              "explanation": "Reçeteli ilaç asla kendi başına bırakılmamalı veya danışmadan ezilmemelidir; güvenli çözüm her zaman hekim ve eczacı desteğiyle bulunur."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U4/L1) Bir tablette dış kaplamanın acı tadı gizlemesi ve nemden koruması hangi madde grubunun görevidir?",
+              "answer": "Yardımcı maddeler",
+              "distractors": [
+                "Etkin madde",
+                "Yalnızca gıda koruyucuları",
+                "Sodyum nitrit"
+              ],
+              "explanation": "Önceki derste öğrendiğimiz gibi kaplama, dolgu ve bağlayıcılar ilacın yardımcı maddeleridir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte yavaş salımlı (XR) bir tablet bütün yutulduğunda ile ezilip içildiğinde kandaki ilaç düzeyi karşılaştırılıyor. 2. saatte ezilmiş tablette ne görülür?",
+              "chart": {
+                "type": "line",
+                "title": "Bütün Tablet vs Ezilmiş Yavaş Salımlı Tablet — Kandaki İlaç Düzeyi",
+                "labels": [
+                  "0 sa",
+                  "2 sa",
+                  "4 sa",
+                  "8 sa",
+                  "12 sa",
+                  "16 sa"
+                ],
+                "series": [
+                  {
+                    "name": "Bütün Tablet (Dengeli Salım)",
+                    "values": [
+                      0,
+                      4,
+                      5,
+                      5,
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "name": "Ezilmiş Tablet (Ani Yüklenme)",
+                    "values": [
+                      0,
+                      14,
+                      7,
+                      2,
+                      1,
+                      0
+                    ]
+                  }
+                ],
+                "x": "Zaman (Saat)",
+                "y": "Kandaki İlaç Düzeyi (birim)"
+              },
+              "answer": "Bütün tablete göre çok ani ve tehlikeli bir yükselme (14 birim), ardından etkinin erkenden bitmesi",
+              "distractors": [
+                "16 saat boyunca hiç değişmeyen sabit ve dengeli bir düzey (5 birim)",
+                "Kanda hiçbir ilaç düzeyinin oluşmaması (0 birim)",
+                "Bütün tabletin 2. saatte ezilmiş tabletten daha yüksek zirve yapması"
+              ],
+              "explanation": "Grafikte ezilmiş tablet 2. saatte 14 birime fırlayıp (ani doz yüklenmesi) 8. saatten sonra hızla düşüyor; bütün tablet ise saatlerce 4–5 birimlik güvenli aralıkta kalıyor."
+            },
+            {
+              "type": "fill",
+              "text": "Mide asidine dayanıklı dış kabuğu olan tabletlere {{enterik kaplı}}, ilacı 12–24 saat boyunca azar azar salan tabletlere ise {{yavaş salımlı}} tablet denir.",
+              "distractors": [
+                "şeker alkollü",
+                "çiğneme"
+              ],
+              "explanation": "Enterik kaplı tabletler mideyi veya ilacı korur; yavaş (uzatılmış) salımlı tabletler ise ilacı gün boyu dengeli biçimde salar."
+            },
+            {
+              "type": "order",
+              "question": "Yeni reçete edilen bir tableti yutmakta zorlandığınızda izlemeniz gereken güvenli adımları sıralayın.",
+              "items": [
+                "Tableti kendi başınıza kırmadan, ezmeden ve ilacı bırakmadan durun",
+                "Kutu üzerinde 'enterik kaplı' veya 'uzatılmış salım (XR/SR)' uyarısı var mı bakın",
+                "Doktorunuzu veya eczacınızı arayarak yutma zorluğunuzu bildirin",
+                "Uzmanın önerdiği güvenli bölme yöntemine veya alternatif ilaç formuna geçin"
+              ],
+              "explanation": "Önce durmak, etiketi kontrol etmek ve hekim/eczacıya danışmak ilaç kazalarını önleyen en güvenli alışkanlıktır."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Şurup, Göz Damlası ve Suda Eriyen (Efervesan) Tabletler",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Şuruplarda Tatlandırıcılar ve Doğru Ölçek",
+              "body": "Çocuk ve yetişkin **şuruplarında** acı ilaç tadını yumuşatmak için şeker, **sorbitol** veya diğer tatlandırıcılar, ayrıca sıvının bozulmaması için koruyucular bulunabilir. Diyabeti olanlar veya şeker kısıtlaması gerekenler eczacıdan şekersiz şurup seçeneğini sorabilir. Şuruplar evdeki farklı boyutlu yemek kaşıklarıyla değil, mutlaka **kutudan çıkan ölçek kaşığı veya şırıngasıyla** ölçülmelidir.",
+              "example": "Evdeki tatlı kaşıkları 3 mL ile 7 mL arasında değişebilir; ölçek kaşığı kullanmak yanlış doz riskini önler."
+            },
+            {
+              "type": "choice",
+              "question": "Şurup kullanırken evdeki sıradan kaşıklar yerine kutudan çıkan ölçek kaşığını veya doz şırıngasını kullanmak neden önemlidir?",
+              "answer": "Ev kaşıklarının boyutu değiştiği için yanlış doz verme riskini önlemek",
+              "distractors": [
+                "Ev kaşıkları metal olduğu için ilacı anında zehre çevirdiği için",
+                "Ölçek kaşığı şurubun içindeki şekeri yok ettiği için",
+                "Yalnızca ilacın rengini korumak için"
+              ],
+              "explanation": "Evdeki kaşıklar standart hacimde değildir; doğru tedavi ve güvenlik için daima ilacın kendi ölçeği kullanılmalıdır."
+            },
+            {
+              "type": "info",
+              "title": "Göz Damlalarında Koruyucu ve Açıldıktan Sonraki Süre",
+              "body": "Çoklu kullanımlık **göz damlaları**, şişe açıldığında içine mikrop bulaşıp göz enfeksiyonu yapmasın diye koruyucu (ör. benzalkonyum klorür) içerebilir. Kontakt lens takanlar veya uzun süre damla kullananlar eczacıdan **tek kullanımlık koruyucusuz** damla seçeneklerini öğrenebilir. Ayrıca damlanın açılış tarihini kutunun üstüne yazmak, **28 gün** kuralını hatırlamanızı kolaylaştırır.",
+              "example": "Açılış tarihini kalemle kutuya not etmek, tarihi geçmiş eski bir göz damlasını yanlışlıkla kullanmanızı engeller."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Çoklu kullanımlık göz damlası şişeleri açıldıktan sonra sonsuza kadar değil, genellikle 28 gün (veya kutuda yazan süre) içinde kullanılıp atılmalıdır.",
+              "answer": true,
+              "explanation": "Doğru! Göz damlası açıldığında mikrop bulaşma riski başlar; koruyucu etkisi ve sterillik kutuda belirtilen süre (çoğunlukla 28 gün) boyunca güvence altındadır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Kontakt lens kullanan veya gözleri çok hassas olan biri göz damlası alırken eczacıya neyi sorabilir?",
+              "back": "Çoklu şişelerdeki koruyucular (ör. benzalkonyum klorür) lenslere tutunup tahriş yapabileceğinden, tek kullanımlık 'koruyucusuz' göz damlası seçenekleri olup olmadığını sorabilir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U3/L3) Dünya Sağlık Örgütü'nün sağlıklı yetişkinler için önerdiği günlük toplam sodyum üst sınırı kaç mg idi?",
+              "answer": "2000 mg",
+              "distractors": [
+                "500 mg",
+                "5000 mg",
+                "10000 mg"
+              ],
+              "explanation": "Ünite 3'ten hatırlayın: DSÖ günlük en fazla 2000 mg sodyum (5 g tuz) önerir; bu bilgi efervesan tabletlerdeki gizli sodyumu değerlendirmek için çok önemlidir."
+            },
+            {
+              "type": "info",
+              "title": "Suda Eriyen (Efervesan) Tabletlerdeki Gizli Tuz",
+              "body": "**Suda eriyen (efervesan) tabletler**, suya atılınca köpürüp hızlı çözünmek için **sodyum bikarbonat** içerir. Tadı portakallı veya limonlu olsa da tek bir efervesan tablette **300–500 mg gizli sodyum** bulunabilir! Günde 3–4 tablet içildiğinde, yemeklerden hiç tuz almadan bile günlük sodyum sınırının büyük kısmı dolabilir. Yüksek tansiyonunuz varsa eczacınızdan standart tablet seçeneğini sorun.",
+              "example": "Aynı ağrı kesicinin efervesan formunda 400 mg sodyum varken, standart yutulabilir tabletinde neredeyse hiç sodyum yoktur!"
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ifadeleri ilgili ilaç formuna göre 'Şurup / Göz Damlası' ve 'Suda Eriyen (Efervesan) Tablet' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Şurup veya Göz Damlası",
+                  "items": [
+                    "Mutlaka kendi ölçek kaşığıyla ölçülmelidir",
+                    "Açıldıktan sonra genellikle 28 gün kuralına dikkat edilir",
+                    "Lens kullanıcıları koruyucusuz tek kullanımlık form sorabilir"
+                  ]
+                },
+                {
+                  "name": "Suda Eriyen (Efervesan) Tablet",
+                  "items": [
+                    "Köpürmek için sodyum bikarbonat içerir",
+                    "Tek tablette 300–500 mg gizli sodyum bulunabilir",
+                    "Yüksek tansiyonu olanlar eczacıya düşük sodyumlu form sorabilir"
+                  ]
+                }
+              ],
+              "explanation": "Her ilaç formunun kendine özgü pratik bir dikkat noktası vardır: şurupta ölçek, göz damlasında süre/koruyucu, efervesanda ise gizli sodyum!"
+            },
+            {
+              "type": "multi",
+              "question": "Yüksek tansiyonu olan ve tuz kısıtlaması uygulayan bir kişi, sık baş ağrısı için suda eriyen (efervesan) tablet kullanmayı düşünüyorsa hangi adımlar DOĞRUDUR?",
+              "answers": [
+                "Kullanma Talimatı'nda tablet başına sodyum miktarını kontrol etmek",
+                "Eczacıya veya doktoruna danışıp aynı etkin maddenin düşük sodyumlu yutulabilir tabletini sormak",
+                "Mevcut reçeteli tansiyon ilaçlarını kendi başına değiştirmeden düzenli sürdürmek"
+              ],
+              "distractors": [
+                "Efervesan tablet suda köpürdüğü için içinde hiç tuz olmadığını varsaymak",
+                "Günde 5–6 efervesan tableti tansiyonu etkilemez diye rahatça içmek"
+              ],
+              "explanation": "Efervesan tabletlerde köpürmeyi sağlayan sodyum bikarbonat yüksek gizli sodyum yükü taşır; tansiyon hastaları eczacı/hekimle düşük sodyumlu formu seçmelidir."
+            },
+            {
+              "type": "choice",
+              "question": "Grafikte günde 3 suda eriyen (efervesan) tablet alan bir kişinin günlük toplam sodyum alımının kaynakları görülüyor. En büyük pay hangisine aittir?",
+              "chart": {
+                "type": "pie",
+                "title": "Günde 3 Efervesan Tablet Alan Birinin Günlük Sodyum Kaynakları (%)",
+                "labels": [
+                  "Efervesan Tabletler (3 adet)",
+                  "Ekmek ve Paketli Gıdalar",
+                  "Ev Yemekleri"
+                ],
+                "values": [
+                  60,
+                  25,
+                  15
+                ]
+              },
+              "answer": "Efervesan tabletler (%60)",
+              "distractors": [
+                "Ev yemekleri (%15)",
+                "Ekmek ve paketli gıdalar (%25)",
+                "Üç kaynak da eşit (%33)"
+              ],
+              "explanation": "Pasta grafikte günlük toplam sodyumun %60'ı (yarısından fazlası) tek başına 3 adet efervesan tabletten gelmektedir."
+            },
+            {
+              "type": "number",
+              "question": "Tek bir suda eriyen (efervesan) tablette 400 mg sodyum varsa, günde 2 adet içen biri yalnızca bu ilaçtan kaç mg sodyum almış olur?",
+              "answer": 800,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "2 tableti 400 mg ile çarpın.",
+              "solution": "1 tablet = 400 mg sodyum\n2 tablet = 2 × 400 = 800 mg sodyum",
+              "explanation": "2 × 400 = 800 mg sodyum! Yalnızca 2 efervesan tablet bile günlük 2000 mg sodyum sınırının %40'ını doldurur."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Kullanma Talimatını Okumak ve Eczacıya Sorular",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Kullanma Talimatı (Prospektüs) Neden En İyi Dostunuzdur?",
+              "body": "İlaç kutusundaki **Kullanma Talimatı'nda** her satırı ezberlemenize gerek yoktur; **iki bölüme** bakmak yeterlidir: **'Yardımcı maddeler'** ve **'Bazı yardımcı maddeler hakkında önemli bilgiler'**. Burada **laktoz** (süt şekeri), **buğday nişastası/glüten**, **sodyum**, **sorbitol**, **aspartam (PKU)** ve alerji yapabilen **boya maddeleri** açıkça uyarılır.",
+              "example": "Laktoz hassasiyeti, çölyak hastalığı veya yüksek tansiyonu olan biri, bu bölümden saniyeler içinde kritik uyarıyı yakalayabilir."
+            },
+            {
+              "type": "choice",
+              "question": "Çölyak hastalığı (glüten hassasiyeti) veya laktoz intoleransı olan biri, yeni aldığı bir ilacın Kullanma Talimatı'nda ilk olarak hangi bölüme bakmalıdır?",
+              "answer": "'Yardımcı maddeler' ve 'Bazı yardımcı maddeler hakkında önemli bilgiler' bölümüne",
+              "distractors": [
+                "Yalnızca kutunun dışındaki barkod numarasına",
+                "Yalnızca üretici fabrikanın posta adresine",
+                "Yalnızca tabletin çap uzunluğuna"
+              ],
+              "explanation": "Laktoz, buğday nişastası (glüten), sodyum, sorbitol, aspartam ve boya uyarıları Kullanma Talimatı'nın yardımcı maddeler kısımlarında açıkça belirtilir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Bir ilacın Kullanma Talimatı'nda laktoz veya sodyum uyarısı görürseniz, reçeteli ilacınızı doktorunuza ve eczacınıza danışmadan hemen kendi başınıza kesmelisiniz.",
+              "answer": false,
+              "explanation": "Yanlış! Reçeteli bir ilacı kendi başınıza kesmek ciddi sağlık riski yaratabilir. Uyarıyı fark ettiğinizde ilacı bırakmadan doktorunuza veya eczacınıza danışıp uygun eşdeğer/çözüm istemelisiniz."
+            },
+            {
+              "type": "flashcard",
+              "front": "İlaç prospektüsünde en sık özel uyarı gerektiren yardımcı maddeler hangileridir?",
+              "back": "Laktoz (süt şekeri hassasiyeti), buğday nişastası/glüten (çölyak/buğday alerjisi), yüksek sodyum (tansiyon), sorbitol (laksatif/fruktoz hassasiyeti), aspartam (PKU) ve bazı boyalar."
+            },
+            {
+              "type": "multi",
+              "question": "Kullanma Talimatı'nda 'Bazı yardımcı maddeler hakkında önemli bilgiler' kısmında aşağıdakilerden hangileri için özel tüketici uyarısı görebilirsiniz?",
+              "answers": [
+                "Laktoz (süt şekerine karşı tahammülsüzlük)",
+                "Sodyum (tuz kısıtlaması ve tansiyon hastaları için)",
+                "Aspartam (PKU / fenilalanin uyarısı)",
+                "Buğday nişastası veya belirli boya maddeleri (alerji uyarısı)"
+              ],
+              "distractors": [
+                "Kutu kapağının hangi renkte basıldığı",
+                "Eczanenin açık olduğu çalışma saatleri"
+              ],
+              "explanation": "Sağlık Bakanlığı (TİTCK) standartları gereği belirli hassasiyet ve alerji gruplarını ilgilendiren tüm yardımcı maddeler bu bölümde zorunlu olarak uyarılır."
+            },
+            {
+              "type": "info",
+              "title": "Hekim ve Eczacıya Sorulacak 3 Altın Soru",
+              "body": "Eczaneden yeni bir ilaç alırken 30 saniyede şu **3 soruyu** sormak büyük fark yaratır: **(1)** *Bu tableti bütün mü yutmalıyım, kırılabilir mi?* **(2)** *Alerjim, şekerim veya tansiyonum için dikkat etmem gereken yardımcı madde var mı?* **(3)** *Aç mı tok mu almalıyım ve kaçınmam gereken bir yiyecek/içecek var mı?*",
+              "example": "Eczacılar ilaçların hem etkin maddesi hem de yardımcı maddeleri konusunda uzman sağlık danışmanlarınızdır; sormaktan hiç çekinmeyin."
+            },
+            {
+              "type": "match",
+              "question": "Hasta profilini, Kullanma Talimatı'nda özellikle kontrol etmesi gereken yardımcı maddeyle eşleştirin.",
+              "pairs": [
+                [
+                  "Yüksek tansiyonu ve tuz kısıtlaması olan kişi",
+                  "Efervesan tabletlerdeki sodyum miktarı"
+                ],
+                [
+                  "Süt şekeri hassasiyeti (laktoz intoleransı) olan kişi",
+                  "Tablet dolgusunda laktoz bulunup bulunmadığı"
+                ],
+                [
+                  "PKU (fenilketonüri) hastalığı olan birey",
+                  "Çiğneme tableti veya şurupta aspartam varlığı"
+                ],
+                [
+                  "Ağır buğday alerjisi olan birey",
+                  "Buğday nişastası / glüten uyarısı"
+                ]
+              ],
+              "explanation": "Kişisel sağlık durumunu bilmek, Kullanma Talimatı'nda tam olarak hangi satıra dikkat edeceğinizi belirler."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U4/L2) Eczacınıza sorduğunuzda elinizdeki tabletin 'enterik kaplı' olduğunu söylerse bu tableti nasıl almalısınız?",
+              "answer": "Kırmadan, ezmeden ve çiğnemeden bir bardak suyla bütün olarak yutmalısınız",
+              "distractors": [
+                "İkiye bölüp yemekle karıştırmalısınız",
+                "Ağzınızda iyice çiğneyip eritmelisiniz",
+                "Sıcak çayın içine atıp çözmelisiniz"
+              ],
+              "explanation": "Enterik kaplı tabletlerin dış kabuğu mide asidine karşı koruyucudur; bütün olarak suyla yutulmalıdır."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki eczane ve ilaç alışkanlıklarını 'Güvenli ve Bilinçli Davranış' ve 'Kaçınılması Gereken Davranış' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Güvenli ve Bilinçli Davranış",
+                  "items": [
+                    "Yeni ilaçta eczacıya alerji ve kronik hastalıklarını söylemek",
+                    "Kullanma Talimatı'ndaki yardımcı madde uyarılarına göz atmak",
+                    "İlacı kendi kutusunda ve prospektüsüyle birlikte saklamak"
+                  ]
+                },
+                {
+                  "name": "Kaçınılması Gereken Davranış",
+                  "items": [
+                    "Prospektüsü hiç okumadan hemen çöpe atmak",
+                    "Yardımcı madde görüp doktoruna sormadan reçeteli ilacı bırakmak",
+                    "Komşunun iyi gelen ilacını kendi başına kullanmak"
+                  ]
+                }
+              ],
+              "explanation": "Kutuyu ve Kullanma Talimatı'nı saklamak, alerjileri hekim/eczacıya bildirmek ve reçeteli ilacı danışmadan kesmemek temel ilaç güvenliğidir."
+            },
+            {
+              "type": "fill",
+              "text": "İlaç kutusundaki {{Kullanma Talimatı}} içinde alerjen ve sodyum bilgileri açıkça yazar; önemli bir uyarı fark edildiğinde ilacı kesmeden mutlaka {{hekim veya eczacıya}} danışılmalıdır.",
+              "distractors": [
+                "market fişi",
+                "sosyal medyaya"
+              ],
+              "explanation": "Kullanma Talimatı resmi ve güvenilir kaynaktır; herhangi bir değişiklik kararı ise mutlaka hekim veya eczacı eşliğinde verilmelidir."
+            },
+            {
+              "type": "order",
+              "question": "Eczaneden yeni bir ilaç aldığınızda uygulayacağınız 4 adımlı güvenli ilaç kontrol sırasını dizin.",
+              "items": [
+                "Varsa alerjilerinizi, hamilelik veya tansiyon gibi durumlarınızı eczacıya söyleyin",
+                "Eczacıya tabletin kırılıp kırılmayacağını ve aç/tok kullanımını sorun",
+                "Evde Kullanma Talimatı'ndaki 'yardımcı maddeler' uyarısına göz atın",
+                "İlacı kendi kutusu ve Kullanma Talimatı ile birlikte serin, kuru yerde saklayın"
+              ],
+              "explanation": "Bu 4 adımlı alışkanlık, ilaç kullanımını hem çok güvenli hem de kaygısız hâle getirir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Günlük Hayatta Bilinçli Tüketici Alışkanlıkları",
+      "description": "Günlük güvenli sınır (ADI) mantığını çocuk ve yetişkin farkıyla kavramayı, sosyal medya yanılgılarını ayıklamayı, mutfak/ilaç dolabı güvenliğini ve gerçek alışveriş vakalarını pekiştirin.",
+      "emoji": "🧭",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "\"Miktar Önemlidir\": Günlük Güvenli Sınır (ADI) ve Çocuklar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Zehri Yapan Madde Değil, Miktardır: ADI Nedir?",
+              "body": "Bilimin en temel kurallarından biri şudur: **Önemli olan yalnızca hangi madde olduğu değil, ne kadar alındığıdır.** Su bile aşırı içilirse zarar verir. Bilim insanları (EFSA, JECFA) her onaylı katkı için **ADI (Kabul Edilebilir Günlük Alım)** sınırı belirler: bir kişinin ömür boyu her gün güvenle alabileceği, **100 kat güvenlik paylı** kilogram başına günlük miktar!",
+              "example": "ADI değerinde 100 kat güvenlik payı bırakıldığı için, bir gün sınırı çok az aşmak anında zehirlenme demek değildir; ancak sürekli aşmamak hedeflenir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "ADI (Kabul Edilebilir Günlük Alım), bir katkı maddesinin bir insan tarafından ömür boyu her gün güvenle tüketilebileceği tahmin edilen kilogram başına üst sınırı gösterir.",
+              "answer": true,
+              "explanation": "Doğru! ADI değeri geniş bir güvenlik payı (genellikle 100 kat) bırakılarak bilimsel otoritelerce belirlenir."
+            },
+            {
+              "type": "choice",
+              "question": "Aynı paket şekerli içecek veya atıştırmalık, 20 kg'lık bir küçük çocuğu 80 kg'lık bir yetişkine göre neden daha çabuk günlük sınırına (ADI) yaklaştırır?",
+              "answer": "Güvenli sınır vücut ağırlığına (kg) göre hesaplandığı için küçük çocuğun günlük payı dörtte biri kadardır",
+              "distractors": [
+                "Çocukların paketleri her zaman yetişkin paketlerinden dört kat daha büyük olduğu için",
+                "Çocuklar için gıda etiketlerinde E-kodları yazılmadığı için",
+                "Yetişkinlerde hiçbir katkı maddesinin sınırı olmadığı için"
+              ],
+              "explanation": "ADI kilogram başına (mg/kg) belirlenir; kilosu dörtte bir olan çocuğun günlük güvenli limiti de yetişkinin dörtte biri kadardır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bilimsel otoriteler ADI sınırını hesaplarken neden genellikle 100 kat güvenlik payı bırakır?",
+              "back": "İnsanlar arasındaki bireysel farkları, çocukları, yaşlıları ve hassas grupları ekstra korumak için; deneylerde hiç zarar görülmeyen düzeyin genellikle yüzde biri güvenli sınır seçilir."
+            },
+            {
+              "type": "info",
+              "title": "Çocuklarda Porsiyon Neden Çok Daha Önemlidir?",
+              "body": "ADI vücut ağırlığına (kg) göre hesaplandığından **20 kg'lık bir çocuk**, aynı içecekten 1 kutu içtiğinde **80 kg'lık bir yetişkinin 4 kutu içmesine benzer** görece bir yük alır! Bu yüzden çocuk beslenmesinde panik yapmadan ama özenle davranmak gerekir: günlük temel olarak **su, süt, ayran, taze meyve ve ev yemeği** seçmek en kolay ve etkili korumadır.",
+              "example": "Çocuğun beslenme çantasına şekerli ve boyalı paketli içecek yerine su veya ayran koymak günlük katkı ve şeker yükünü hızla düşürür."
+            },
+            {
+              "type": "multi",
+              "question": "Küçük çocukları olan aileler için ADI ve miktar mantığına uygun dengeli alışkanlıklar hangileridir?",
+              "answers": [
+                "Çocukların porsiyonlarını yetişkin porsiyonlarıyla aynı tutmamak",
+                "Günlük temel içecek olarak su, süt ve sade ayranı tercih etmek",
+                "Aynı tür paketli atıştırmalığı her gün çoklu paketler hâlinde vermemek"
+              ],
+              "distractors": [
+                "Çocuk kilosu küçük olduğu için tüm doğal meyveleri de yasaklamak",
+                "Bir yetişkinin yediği her paket miktarının küçük çocuk için de birebir aynı olduğunu düşünmek"
+              ],
+              "explanation": "Çocuklarda vücut ağırlığı düşük olduğundan yaşa uygun porsiyon ve sade temel besinler en sağlıklı yaklaşımı sağlar."
+            },
+            {
+              "type": "number",
+              "question": "Bir katkı maddesinin günlük güvenli sınırı (ADI) kilogram başına 5 mg ise, 20 kg'lık bir çocuk için günlük üst sınır kaç mg olur?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Çocuğun kilosunu (20 kg) kilogram başına sınırla (5 mg) çarpın.",
+              "solution": "Günlük sınır = Kilo × ADI\nGünlük sınır = 20 × 5 = 100 mg",
+              "explanation": "20 kg × 5 mg/kg = 100 mg! 80 kg bir yetişkin için aynı sınır 400 mg olur; çocukta sınırın neden daha çabuk dolduğu bu basit çarpımla açıkça görülür."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U2/L1) Aşağıdaki grafikte örneğini göreceğimiz E211 (sodyum benzoat) hangi katkı ailesindendir ve nerede kullanılır?",
+              "answer": "Koruyucu (E200 ailesi) — asitli içecekler ve turşularda bozulmayı önler",
+              "distractors": [
+                "Renklendirici (E100 ailesi) — kırmızı renk verir",
+                "Kıvam artırıcı (E400 ailesi) — reçeli koyulaştırır",
+                "Tatlandırıcı (E900 ailesi) — sakıza tatlılık verir"
+              ],
+              "explanation": "Ünite 2'den hatırlayın: E211 (sodyum benzoat), E200 koruyucu ailesindedir ve asitli içeceklerle turşularda küf/maya önler."
+            },
+            {
+              "type": "info",
+              "title": "Farklı Ürünlerden Gelen Toplam Yüke Dikkat",
+              "body": "Bazen tek bir paketteki miktar oldukça düşüktür; ancak aynı gün içinde birden fazla benzer paketli içecek, sos ve atıştırmalık tüketildiğinde toplam miktar birikir. Çeşitli, taze ve ev yapımı ağırlıklı beslenmek hem besin değerini artırır hem de tek bir katkı maddesinde yoğunlaşmayı doğal biçimde önler.",
+              "example": "Aynı koruyucuyu içeren 4 farklı paketli içeceği bir günde içmek yerine su ve taze meyveyle dengelemek en akıllı yoldur."
+            },
+            {
+              "type": "number",
+              "question": "Grafiğe göre 70 kg bir yetişkinin günlük E211 güvenli sınırı, 30 kg bir çocuğun sınırından kaç mg fazladır?",
+              "chart": {
+                "type": "line",
+                "title": "Vücut Ağırlığına Göre Günlük Güvenli Üst Sınır (ADI) — E211 (5 mg/kg)",
+                "labels": [
+                  "15 kg",
+                  "30 kg",
+                  "50 kg",
+                  "70 kg",
+                  "90 kg"
+                ],
+                "values": [
+                  75,
+                  150,
+                  250,
+                  350,
+                  450
+                ],
+                "x": "Vücut Ağırlığı",
+                "y": "Günlük Güvenli Sınır (mg)"
+              },
+              "answer": 200,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "Grafikte 70 kg değerini (350 mg) ve 30 kg değerini (150 mg) bulup çıkarın.",
+              "solution": "70 kg yetişkin sınırı = 350 mg\n30 kg çocuk sınırı = 150 mg\nFark = 350 - 150 = 200 mg",
+              "explanation": "Grafikten 70 kg için 350 mg ve 30 kg için 150 mg okunur; aradaki fark 200 mg'dır. Vücut ağırlığı arttıkça günlük sınır da doğru orantılı artar."
+            },
+            {
+              "type": "fill",
+              "text": "Bir katkı maddesinin ömür boyu her gün güvenle alınabilecek kilogram başına miktarına {{ADI}} denir ve küçük çocukların {{vücut ağırlığı}} düşük olduğu için günlük üst sınırları daha küçüktür.",
+              "distractors": [
+                "MSG",
+                "boy uzunluğu"
+              ],
+              "explanation": "ADI (Kabul Edilebilir Günlük Alım) kilogram başına hesaplandığından, kilosu az olan çocukların toplam günlük sınırı yetişkinlerden düşüktür."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "Sosyal Medyadaki Yaygın Yanılgıları Ayıklama",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Korku Paylaşımları vs Bilimsel Gerçekler",
+              "body": "Sosyal medyada korkutucu başlıklarla yayılan iki büyük efsane vardır: **Efsane 1: 'Tüm E-kodları yapay zehirdir.'** Oysa E300 (C vitamini), E160a (beta-karoten) ve E440 (pektin) doğaldır. **Efsane 2: 'Doğal olan her şey her zaman zararsızdır.'** Oysa zehirli mantarlar, küflü kuruyemişteki toksinler ve aşırı şeker/tuz da tamamen doğaldır ama sağlığa zararlıdır!",
+              "example": "Korkutucu bir videoyu paylaşmadan önce 'Kaynak kim, miktar ne, doğal mı yapay mı?' diye sormak sizi bilgi kirliliğinden korur."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Doğadan gelen her madde istisnasız zararsızdır; bu yüzden 'doğal' yazan her ürün sınırsız ve risksiz biçimde tüketilebilir.",
+              "answer": false,
+              "explanation": "Yanlış! Zehirli yabani mantarlar, küflenmiş fıstıktaki aflatoksin, hatta aşırı sofra şekeri ve tuz doğaldır ama zarar verebilir. Önemli olan maddenin güvenliği ve miktarıdır."
+            },
+            {
+              "type": "choice",
+              "question": "Sosyal medyada 'Bu üründe E300 ve E330 var, kesinlikle yemeyin!' şeklinde korkutucu bir gönderi gördüğünüzde bilimsel gerçek nedir?",
+              "answer": "E300 C vitamini, E330 ise limondaki sitrik asittir; yalnızca E-koduna bakarak panik yapmak yanıltıcıdır",
+              "distractors": [
+                "E300 ve E330 yasaklanmış en tehlikeli yapay boyalardır",
+                "Bu iki kod yalnızca sanayi deterjanlarında bulunur",
+                "Sosyal medyadaki her korku paylaşımı bilimsel kanıt yerine geçer"
+              ],
+              "explanation": "E300 askorbik asit (C vitamini) ve E330 limon asididir; korku paylaşımları çoğu zaman tanıdık maddeleri E-koduyla yazıp panik yaratır."
+            },
+            {
+              "type": "info",
+              "title": "Üçüncü Efsane: Uzun Prospektüs ve Güvenilir Bilgi Kaynakları",
+              "body": "**Efsane 3: 'Prospektüste çok yan etki ve yardımcı madde yazıyorsa ilaç kötüdür.'** Tam tersi! İlaçlar sıkı denetimden geçer; 10.000 kişide 1 görülen nadir durumlar bile şeffaflık gereği yazılır. Bitkisel kürlerin prospektüsü olmaması zararsız oldukları anlamına gelmez. Güvenilir bilgi için **EFSA, DSÖ, TİTCK (Sağlık Bakanlığı), Türk Gıda Kodeksi** ve doktorunuz/eczacınızı esas alın.",
+              "example": "Bir arkadaş tavsiyesiyle reçeteli ilacı bırakıp kontrolsüz bitkisel karışım kullanmak ciddi sağlık sorunlarına yol açabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki cümleleri 'Yaygın Efsane / Yanılgı' ve 'Bilimsel Gerçek' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Yaygın Efsane / Yanılgı",
+                  "items": [
+                    "Tüm E-kodları yapay ve zararlı kimyasallardır",
+                    "Doğal olan her şey sınırsız ve zararsızdır",
+                    "Prospektüsü uzun olan ilaç kesinlikle güvensizdir"
+                  ]
+                },
+                {
+                  "name": "Bilimsel Gerçek",
+                  "items": [
+                    "E-kodu güvenlik değerlendirmesinden geçmiş kayıt kodudur",
+                    "Güvenlikte hem maddenin türü hem de tüketilen miktar belirleyicidir",
+                    "Prospektüsteki uzun liste şeffaflık ve hasta güvenliği içindir"
+                  ]
+                }
+              ],
+              "explanation": "Bilimsel tüketici okuryazarlığı korkuya değil, kanıta, miktara ve güvenilir sağlık otoritelerine dayanır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Bir ilacın Kullanma Talimatı'nda çok sayıda yardımcı madde ve nadir yan etki yazması ilacın kötü olduğu anlamına mı gelir?",
+              "back": "Hayır! Tam tersine bu, ilacın ayrıntılı biçimde test edildiğini ve şeffaflık gereği çok nadir olasılıkların bile (ör. 10.000 kişide 1) hasta güvenliği için açıkça bildirildiğini gösterir."
+            },
+            {
+              "type": "match",
+              "question": "Güvenilir bilimsel kurumları ve rolleri doğru biçimde eşleştirin.",
+              "pairs": [
+                [
+                  "EFSA",
+                  "Avrupa'da gıda katkılarının bilimsel güvenliğini ve ADI sınırlarını değerlendirir"
+                ],
+                [
+                  "TİTCK (Sağlık Bakanlığı)",
+                  "Türkiye'de ilaçları, yardımcı maddeleri ve Kullanma Talimatlarını denetler"
+                ],
+                [
+                  "Türk Gıda Kodeksi",
+                  "Türkiye'de gıda etiketleme, alerjen ve katkı kurallarını belirler"
+                ],
+                [
+                  "Hekim ve Eczacı",
+                  "Kişisel sağlık durumunuza göre ilaç ve tedavi kararında en doğru danışmandır"
+                ]
+              ],
+              "explanation": "Sosyal medya söylentileri yerine resmi bilimsel otoriteler ve sağlık profesyonelleri güvenilir bilgi kaynaklarıdır."
+            },
+            {
+              "type": "multi",
+              "question": "İnternette bir gıda veya ilaç hakkında korkutucu bir iddia okuduğunuzda hangilerini yapmak bilinçli bir davranıştır?",
+              "answers": [
+                "İddianın EFSA, DSÖ, TİTCK veya Türk Gıda Kodeksi gibi güvenilir kaynaklara dayanıp dayanmadığına bakmak",
+                "İlaçla ilgili bir kaygınız varsa ilacı bırakmadan doktorunuza veya eczacınıza sormak",
+                "Korkutulan E-kodunun aslında hangi madde olduğunu ve ne kadar miktarla ilişkili olduğunu kontrol etmek"
+              ],
+              "distractors": [
+                "Kaynağını kontrol etmeden hemen tüm aile gruplarında paylaşmak",
+                "Videoyu izleyip doktorun yazdığı ilacı o gün çöpe atmak"
+              ],
+              "explanation": "Doğrulama, kaynak kontrolü ve sağlık profesyoneline danışma; bilgi kirliliğine karşı en güçlü kalkandır."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U4/L4) Bir ilacın prospektüsünde uzun bir yardımcı madde listesi ve nadir yan etkiler gören bir hasta ne yapmalıdır?",
+              "answer": "İlacı kendi başına kesmeden, aklına takılan noktaları doktoruna veya eczacısına sormalıdır",
+              "distractors": [
+                "Uzun prospektüslü tüm ilaçları hemen bırakmalıdır",
+                "Sadece sosyal medyada övülen onaysız tozları kullanmalıdır",
+                "Tableti ezerek yan etkileri tamamen yok etmeye çalışmalıdır"
+              ],
+              "explanation": "Ünite 4'te pekiştirdiğimiz gibi reçeteli ilaçlar asla kendi başına bırakılmaz; tüm sorular hekim ve eczacıyla netleştirilir."
+            },
+            {
+              "type": "build",
+              "question": "Sosyal medyadaki gıda ve ilaç iddialarını değerlendirme kuralını doğru parçalarla oluşturun.",
+              "answer": [
+                "Korku uyandıran paylaşımlara hemen inanmak yerine",
+                "maddenin kimliğini, miktarını ve resmi kaynakları kontrol edip",
+                "ilaç konularında mutlaka hekim veya eczacıya danışmalıyız"
+              ],
+              "distractors": [
+                "en çok izlenen videoyu kesin doğru kabul edip",
+                "tüm E-kodlu gıdaları ve reçeteli ilaçları reddetmeliyiz"
+              ],
+              "explanation": "Bilimsel okuryazarlık korku yerine sakin doğrulama ve uzman danışmanlığı gerektirir."
+            },
+            {
+              "type": "type",
+              "question": "Avrupa'da gıda katkı maddelerinin bilimsel güvenlik değerlendirmesini yapan kurumun 4 harfli kısaltması nedir?",
+              "answer": "EFSA",
+              "accept": [
+                "efsa",
+                "Efsa"
+              ],
+              "explanation": "EFSA (Avrupa Gıda Güvenliği Otoritesi), gıda katkı maddelerinin güvenliğini ve ADI sınırlarını bilimsel olarak değerlendirir."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "Mutfak ve İlaç Dolabında Güvenli Alışkanlıklar",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "STT ile TETT Arasındaki Hayati Fark",
+              "body": "Ambalajlarda iki farklı tarih görürsünüz: **STT (Son Tüketim Tarihi)** süt, yoğurt, et ve tavuk gibi çabuk bozulan gıdalarda **güvenlik sınırıdır** — geçtiyse koku normal gelse bile yenmez! **TETT (Tavsiye Edilen Tüketim Tarihi)** ise makarna, pirinç, çay ve bisküvi gibi kuru gıdalarda **tazelik/kalite** göstergesidir — paket sağlam, tat ve koku normalse tarih geçse de hâlâ güvenlidir.",
+              "example": "TETT'si geçen kuru makarnayı hemen çöpe atmak yerine kontrol etmek gereksiz gıda israfını önler; ancak STT'si geçen kıymayı asla yememelisiniz."
+            },
+            {
+              "type": "choice",
+              "question": "Aşağıdaki ürünlerden hangisinin üzerinde yer alan tarih geçerse güvenlik nedeniyle kesinlikle tüketilmemelidir?",
+              "answer": "STT (Son Tüketim Tarihi) geçmiş taze tavuk veya pastörize süt",
+              "distractors": [
+                "TETT'si 1 hafta geçmiş, paketi açılmamış kuru makarna",
+                "TETT'si birkaç gün geçmiş, kuru ve kapalı çay paketi",
+                "TETT'si yeni geçmiş, bozulma belirtisi olmayan kuru kırmızı mercimek"
+              ],
+              "explanation": "STT (Son Tüketim Tarihi) çabuk bozulan gıdalarda güvenlik sınırıdır; TETT ise kuru gıdalarda kalite/tazelik göstergesidir."
+            },
+            {
+              "type": "truefalse",
+              "statement": "TETT (Tavsiye Edilen Tüketim Tarihi) geçmiş ama ambalajı sağlam, kokusu ve görünümü tamamen normal olan kuru pirinç veya makarna hâlâ güvenle tüketilebilir.",
+              "answer": true,
+              "explanation": "Doğru! TETT güvenlik değil, en yüksek kalite/lezzet süresidir; paket sağlam ve bozulma belirtisi yoksa tüketilebilir ve israf önlenir."
+            },
+            {
+              "type": "info",
+              "title": "Sıcak Yemek–Plastik Kuralı ve İlaç Dolabı",
+              "body": "Gıda güvenliği yalnızca içindekilerle bitmez, **kap ve saklama** da önemlidir! Kaynar çorba veya sıcak yemeği plastik kapta bekletmeyin, mikrodalgaya uygun olmayan plastikle ısıtmayın — **cam veya porselen** seçin. İlaçlarınızı ise buharlı ve sıcak **banyo dolabında** değil, kendi kutusunda **serin, kuru ve çocukların ulaşamayacağı** bir dolapta saklayın.",
+              "example": "Banyodaki nem ve sıcaklık, tabletlerin kaplamasını bozup etkin maddesinin gücünü zamanından önce düşürebilir."
+            },
+            {
+              "type": "match",
+              "question": "Mutfak ve ilaç dolabı güvenlik kavramlarını doğru uygulamalarıyla eşleştirin.",
+              "pairs": [
+                [
+                  "STT (Son Tüketim Tarihi)",
+                  "Et, süt, yoğurt gibi çabuk bozulanlarda güvenlik sınırı — geçince yenmez"
+                ],
+                [
+                  "TETT (Tavsiye Edilen Tüketim Tarihi)",
+                  "Kuru gıdalarda kalite tarihi — sağlam ve normalse tüketilebilir"
+                ],
+                [
+                  "Çok sıcak yemek ve plastik kap",
+                  "Sıcak yemeği plastikte bekletmeyin; cam veya porselen kullanın"
+                ],
+                [
+                  "İlaç saklama yeri",
+                  "Nemli banyo yerine serin, kuru, karanlık ve çocukların ulaşamayacağı dolap"
+                ]
+              ],
+              "explanation": "Tarihleri doğru ayırt etmek, sıcak gıdada cam/porselen seçmek ve ilaçları nemden uzak tutmak temel ev güvenliğidir."
+            },
+            {
+              "type": "choice",
+              "question": "(Tekrar — U4/L3) İlaç dolabındaki açılmış çoklu kullanımlık bir göz damlası için temel güvenlik alışkanlığı nedir?",
+              "answer": "Açılış tarihini kutuya not etmek ve kutudaki süre (genellikle 28 gün) dolunca kullanmamak",
+              "distractors": [
+                "Son kullanma tarihine kadar 2 yıl boyunca açık şişeyi kullanmaya devam etmek",
+                "Göz damlasını buharlı banyo rafında kapağı açık tutmak",
+                "İçine kaynamış su ekleyip çoğaltmak"
+              ],
+              "explanation": "Ünite 4'ten hatırlayın: Çoklu kullanımlık göz damlası açıldıktan sonra kutuda belirtilen süre (çoğunlukla 28 gün) sonunda atılmalıdır."
+            },
+            {
+              "type": "info",
+              "title": "Doğal Ama Güçlü Etkileşim: Greyfurt Suyu ve İlaçlar",
+              "body": "Greyfurt çok sağlıklı doğal bir meyvedir; ancak **bazı tansiyon, kolesterol ve kalp ilaçlarıyla** güçlü etkileşime girer! Greyfurt suyundaki doğal maddeler, bu ilaçların vücutta parçalanmasını yavaşlatıp kandaki ilaç düzeyini **tehlikeli biçimde artırabilir**. Düzenli ilaç kullanıyorsanız greyfurt konusunda **eczacınıza veya doktorunuza** mutlaka danışın — doğal olması etkileşim yapmayacağı anlamına gelmez!",
+              "example": "Bazı ilaç kutularında ve Kullanma Talimatları'nda 'Greyfurt suyu ile birlikte almayınız' uyarısı doğrudan bu nedenle yer alır."
+            },
+            {
+              "type": "flashcard",
+              "front": "Tamamen doğal bir meyve olan greyfurt suyu bazı ilaçlarla neden dikkatle ele alınmalıdır?",
+              "back": "Greyfurt suyundaki doğal bileşenler, bazı tansiyon, kolesterol ve kalp ilaçlarının karaciğer/bağırsakta parçalanmasını yavaşlatarak ilacın kanda tehlikeli düzeylere çıkmasına yol açabilir."
+            },
+            {
+              "type": "categorize",
+              "question": "Aşağıdaki ev alışkanlıklarını 'Güvenli Ev Alışkanlığı' ve 'Riskli Ev Alışkanlığı' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Güvenli Ev Alışkanlığı",
+                  "items": [
+                    "Sıcak çorbayı cam veya porselen kapta saklamak",
+                    "İlaçları kendi kutusunda serin ve kuru dolapta tutmak",
+                    "STT geçmiş süt ve et ürünlerini tüketmemek"
+                  ]
+                },
+                {
+                  "name": "Riskli Ev Alışkanlığı",
+                  "items": [
+                    "Kaynar yemeği ince plastik kapta saatlerce bekletmek",
+                    "İlaçları nemli banyo dolabında veya ocak yanında saklamak",
+                    "Tansiyon ilacıyla greyfurt suyu uyarısını hiç sormadan bolca içmek"
+                  ]
+                }
+              ],
+              "explanation": "Sıcak gıdada cam/porselen kullanmak, ilaçları nemden korumak ve besin–ilaç etkileşimlerini bilmek evdeki gizli riskleri önler."
+            },
+            {
+              "type": "multi",
+              "question": "Mutfakta ve ilaç dolabında güvenli alışkanlıklar oluşturmak için hangileri DOĞRUDUR?",
+              "answers": [
+                "Düzenli tansiyon veya kolesterol ilacı kullanıyorsanız greyfurt suyu konusunda eczacıya/doktora danışmak",
+                "Sıcak yemekleri plastik yerine cam veya porselen kaplara koymak",
+                "İlaçların son kullanma tarihini yılda birkaç kez kontrol edip çocukların erişemeyeceği serin/kuru yerde tutmak"
+              ],
+              "distractors": [
+                "Greyfurt doğal bir meyve olduğu için hiçbir ilaçla etkileşmeyeceğinden emin olmak",
+                "Banyodaki nemli dolabın ilaç saklamak için en ideal yer olduğunu düşünmek"
+              ],
+              "explanation": "Doğal meyveler bile ilaç metabolizmasını etkileyebilir; ayrıca ısı ve nem hem plastik kapları hem de ilaçların yapısını olumsuz etkiler."
+            },
+            {
+              "type": "order",
+              "question": "Yeni bir ev düzeni kurarken 'Güvenli Mutfak ve İlaç Dolabı' kontrol listesini mantıklı sıraya dizin.",
+              "items": [
+                "Buzdolabında et, süt ve yoğurdun STT (Son Tüketim Tarihi) etiketlerini kontrol edin",
+                "Kuru bakliyat ve makarnada TETT geçmişse atmadan önce paket, koku ve görünümü inceleyin",
+                "Sıcak yemekler için plastik yerine cam veya porselen saklama kaplarını öne alın",
+                "Tüm ilaçları banyodan çıkarıp kendi kutularıyla serin, kuru ve çocukların ulaşamayacağı dolaba yerleştirin"
+              ],
+              "explanation": "Bu 4 pratik ev adımı hem gıda zehirlenmesini ve israfı önler hem de ilaçlarınızın etkisini güvende tutar."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "title": "Market & Eczane Uygulama Vakası (Final)",
+          "context": "Vaka: Zeynep Hanım (58 yaş, yüksek tansiyonu var) ve 6 yaşındaki torunu Efe (20 kg) için 4 ürün inceliyoruz. Ürün 1 — Meyveli Yoğurt: Süt, şeker, çilek (%5), E129 boya. Ürün 2 — Sade Yoğurt: Pastörize süt, yoğurt kültürü. Ürün 3 — Hazır Çorba: 1 kasede 900 mg sodyum, E621. İlaç 4 — Efervesan Ağrı Kesici: 1 tablette 400 mg sodyum.",
+          "exercises": [
+            {
+              "type": "info",
+              "title": "Aynı Alışveriş Sepeti, İki Farklı Öncelik",
+              "body": "Kurs boyunca öğrendiğimiz her şeyi gerçek bir aile vakasında birleştirelim! Yukarıdaki Vaka Kartı'nda **yüksek tansiyonu olan Zeynep Hanım** ve **20 kg'lık 6 yaşındaki torunu Efe** var. Aynı 4 ürün iki kişi için farklı noktalarda dikkat gerektiriyor: Efe için **şeker ve yapay boya**, Zeynep Hanım için ise **gizli sodyum yükü** ön planda!",
+              "example": "Bilinçli tüketici, etiketleri her zaman ürünü tüketecek kişinin yaşına, kilosuna ve sağlık durumuna göre okur."
+            },
+            {
+              "type": "choice",
+              "question": "Vaka Kartı'ndaki Ürün 1 (Meyveli Yoğurt) etiketine göre Efe için en önemli iki dikkat noktası nedir?",
+              "answer": "İkinci sırada şeker bulunması (çilek yalnızca %5) ve çocuk dikkat uyarısı gerektiren E129 yapay boyası içermesi",
+              "distractors": [
+                "İçinde pastörize süt bulunması ve hiç şeker olmaması",
+                "Yalnızca 900 mg sodyum ve E621 içermesi",
+                "İçinde sodyum nitrit (E250) bulunması"
+              ],
+              "explanation": "Ürün 1'de şeker ikinci sıradadır (çilekten fazladır) ve E129 (Allura kırmızısı) çocukların dikkat/aktivitesi için uyarı gerektiren yapay boyadır."
+            },
+            {
+              "type": "truefalse",
+              "statement": "Vaka Kartı'na göre Ürün 2 (Sade Yoğurt), evde taze çilek eklenerek Efe için Ürün 1'in yerine geçebilecek harika bir 'akıllı değişim' seçeneğidir.",
+              "answer": true,
+              "explanation": "Doğru! Sade yoğurt yalnızca süt ve yoğurt kültüründen oluşan az işlenmiş bir temel gıdadır; taze çilekle hem şekeri hem boyayı ortadan kaldırır."
+            },
+            {
+              "type": "match",
+              "question": "Vaka Kartı'ndaki 4 ürünü en belirgin etiket bulgusuyla eşleştirin.",
+              "pairs": [
+                [
+                  "Ürün 1 (Meyveli Yoğurt)",
+                  "İkinci sırada şeker + E129 yapay boya"
+                ],
+                [
+                  "Ürün 2 (Sade Yoğurt)",
+                  "Yalnızca iki tanıdık malzeme — az işlenmiş temel gıda"
+                ],
+                [
+                  "Ürün 3 (Hazır Çorba)",
+                  "Tek kasede 900 mg yüksek sodyum + E621 lezzet artırıcı"
+                ],
+                [
+                  "İlaç 4 (Efervesan Ağrı Kesici)",
+                  "Tablet başına 400 mg gizli sodyum yükü"
+                ]
+              ],
+              "explanation": "Tüm kurs boyunca öğrendiğimiz etiket okuma becerisiyle 4 ürünün öne çıkan noktaları birkaç saniyede netleşir."
+            },
+            {
+              "type": "flashcard",
+              "front": "Zeynep Hanım yüksek tansiyonu varken İlaç 4 konusunda kendi başına ne yapmamalı, kime danışmalıdır?",
+              "back": "Reçeteli tansiyon ilaçlarını asla kendi başına bırakmamalı; baş ağrısı için 400 mg sodyumlu efervesan yerine düşük sodyumlu standart yutulabilir seçeneği doktoruna veya eczacısına sormalıdır."
+            },
+            {
+              "type": "info",
+              "title": "Yasakçı Panik Yok, Akıllı Değişim Var!",
+              "body": "Bilinçli tüketici panikle eli boş dönmez; **akıllı değişim** yapar! Efe için Ürün 1 yerine **sade yoğurt + taze çilek**; Zeynep Hanım için 900 mg sodyumlu hazır çorba yerine **az tuzlu ev çorbası** ve 400 mg sodyumlu efervesan yerine **eczacı/hekim onaylı düşük sodyumlu tablet** seçmek hem lezzetli hem de bilimsel olarak güvenlidir.",
+              "example": "Aynı gün içinde hem gıdadaki hem de ilaçtaki gizli sodyumu birlikte fark etmek gerçek sağlık okuryazarlığıdır!"
+            },
+            {
+              "type": "multi",
+              "question": "Vaka Kartı'na göre Zeynep Hanım (yüksek tansiyon) için DOĞRU tüketici kararları hangileridir?",
+              "answers": [
+                "900 mg sodyum içeren Ürün 3 (hazır çorba) yerine az tuzlu ev çorbası tercih etmek",
+                "İlaç 4'teki 400 mg gizli sodyumu fark edip eczacıya veya hekime düşük sodyumlu tablet sormak",
+                "Düzenli kullandığı reçeteli tansiyon ilaçlarını hekim kontrolünde aksatmadan sürdürmek"
+              ],
+              "distractors": [
+                "İlaç 4 suda köpürdüğü için sodyumu zararsız sayıp günde 4 tablet içmek",
+                "Hazır çorbanın tadı güzel olduğu için günde 3 kase içmenin tansiyona etkisi olmadığını düşünmek"
+              ],
+              "explanation": "Hem hazır çorba hem efervesan tablet yüksek gizli sodyum taşır; çözüm akıllı alternatifler seçmek ve hekim/eczacıyla ilerlemektir."
+            },
+            {
+              "type": "categorize",
+              "question": "Vaka Kartı bağlamında aşağıdaki 6 seçeneği 'Dikkat Gerektiren / Sınırlandırılacak' ve 'Akıllı ve Güvenli Seçim' olarak sınıflandırın.",
+              "categories": [
+                {
+                  "name": "Dikkat Gerektiren / Sınırlandırılacak",
+                  "items": [
+                    "E129 boyalı ve şekerli meyveli yoğurt (Efe için)",
+                    "900 mg sodyumlu hazır çorba (Zeynep Hanım için)",
+                    "400 mg sodyumlu efervesan tablet (Zeynep Hanım için)"
+                  ]
+                },
+                {
+                  "name": "Akıllı ve Güvenli Seçim",
+                  "items": [
+                    "Sade yoğurt ve taze çilek",
+                    "Baharatla lezzetlendirilmiş az tuzlu ev çorbası",
+                    "Eczacı/hekim onaylı düşük sodyumlu standart tablet"
+                  ]
+                }
+              ],
+              "explanation": "Her yüksek şekerli, boyalı veya yüksek sodyumlu seçeneğin karşısında kolay, ulaşılabilir ve güvenli bir alternatif vardır."
+            },
+            {
+              "type": "type",
+              "question": "Ürün 1'deki E129 kodu hangi katkı ailesindendir? (tek kelime)",
+              "answer": "Renklendirici",
+              "accept": [
+                "renklendirici",
+                "renklendiriciler",
+                "boya",
+                "yapay boya"
+              ],
+              "explanation": "E100–E199 arası tüm kodlar renklendirici ailesindendir; E129 kırmızı bir yapay boyadır."
+            },
+            {
+              "type": "number",
+              "question": "Zeynep Hanım 1 kase hazır çorba (900 mg) ve 2 efervesan tablet (2 × 400 mg) alırsa toplam kaç mg sodyum almış olur?",
+              "answer": 1700,
+              "tolerance": 0,
+              "unit": "mg",
+              "hint": "900 mg ile 2 tabletin sodyumunu (800 mg) toplayın.",
+              "solution": "Hazır çorba = 900 mg\n2 efervesan tablet = 2 × 400 = 800 mg\nToplam = 900 + 800 = 1700 mg",
+              "explanation": "900 + 800 = 1700 mg sodyum! Başka hiçbir yemek yemeden günlük 2000 mg sodyum sınırının %85'i dolmuş olur; bu yüzden gıda ve ilaçtaki sodyumu birlikte görmek çok değerlidir."
+            },
+            {
+              "type": "order",
+              "question": "Artık bir bilinçli tüketicisiniz! Tüm kursu özetleyen 5 adımlı Günlük Market & Eczane Rehberini sıraya dizin.",
+              "items": [
+                "Ön yüz sloganlarını geçip arka yüzdeki ilk üç bileşene ve gizli şeker/tuza bakın",
+                "E-kodlarından korkmak yerine görev adına, miktara (ADI) ve çocuğun kilosuna dikkat edin",
+                "Alışveriş sepetinin temelini az işlenmiş taze gıdalar ve akıllı değişimlerle kurun",
+                "İlaçlarda kırılmaz tablet, gizli sodyum ve Kullanma Talimatı alerjenlerini kontrol edin",
+                "İlaç değişikliklerinde asla kendi başınıza karar vermeyip hekim ve eczacıya danışın"
+              ],
+              "explanation": "Tebrikler! Bu 5 temel alışkanlık, hem market raflarında hem de eczanede sakin, bilimsel ve sağlıklı kararlar almanızı ömür boyu kolaylaştıracaktır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
